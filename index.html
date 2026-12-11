@@ -7,6 +7,13 @@
 <meta name="color-scheme" content="light dark"/>
 <link rel="icon" href="data:,"/>
 <meta name="description" content="3D-Druck in Berlin-Wedding. Funktionsteile, Ersatzteile und Kleinserien von 1 bis 50 Stück mit Preisrechner und individueller Prüfung."><title>Wedding 3D · 3D-Druck in Berlin-Wedding</title>
+<link rel="canonical" href="https://www.chenshunweng.com/wedding-3d-print/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Wedding 3D · 3D-Druck in Berlin-Wedding"/>
+<meta property="og:description" content="Funktionsteile, Ersatzteile und Kleinserien von 1 bis 50 Stück – erst Prüfung durch einen Fertigungsingenieur, dann Druck. Abholung in Wedding / Moabit, Kommunikation auf Deutsch, Chinesisch und Englisch."/>
+<meta property="og:url" content="https://www.chenshunweng.com/wedding-3d-print/"/>
+<meta name="twitter:card" content="summary"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Wedding 3D","description":"Small-batch engineering-material 3D printing in Berlin Wedding: brackets, enclosures, jigs and spare-part rescue, engineer-reviewed before printing.","areaServed":"Berlin","url":"https://www.chenshunweng.com/wedding-3d-print/","priceRange":"€€","knowsLanguage":["de","zh","en"]}</script>
 <style>
 :root{
 --bg:#f4f2ed; --surface:#ffffff; --surface2:#ece9e2; --ink:#191b1e; --muted:#5d6268;
@@ -895,7 +902,7 @@ $("vQty").textContent=q+" "+d.qtyUnit;
 function summary(){
 $("direct").hidden=!selectedFile;
 $("send").textContent=selectedFile?T[lang].sendFile:T[lang].send;
-const note=selectedFile ? selectedFile.name+" · "+Math.ceil(selectedFile.size/1024)+" KB · "+T[lang].local+(/\.stl$/i.test(selectedFile.name)?"":" "+T[lang].onlyStl) : (T[lang][modelState]||"");
+const note=selectedFile ? selectedFile.name+" · "+Math.ceil(selectedFile.size/1024)+" KB · "+T[lang].local+(/\.stl$/i.test(selectedFile.name)||fileMeta?"":" "+T[lang].onlyStl) : (T[lang][modelState]||"");
 $("fileNote").textContent=$("attachment").textContent=note;
 $("removeFile").hidden=$("clear").hidden=!selectedFile;
 var d=T[lang];
@@ -984,6 +991,9 @@ upload:["Datei wählen · STL, STEP, 3MF, Foto · ≤ 25 MB","选择文件 · ST
 oversize:["Über 25 MB. Bitte einen Freigabelink in die Beschreibung einfügen.","文件超过 25 MB，请在描述中填写分享链接。","Over 25 MB. Paste a sharing link in the description."],
 emptyFile:["Leere Datei. Bitte neu auswählen.","文件为空，请重新选择。","Empty file. Choose another file."],
 onlyStl:["Automatische Berechnung nur für STL.","仅 STL 支持自动估算。","Automatic estimates are only available for STL."],
+mfFound:["{n} Objekte auf {p} Druckplatten erkannt. Stückzahl angepasst – bitte Gewicht und Zeit pro Stück aus dem Slicer eintragen.","已识别 {p} 个打印盘共 {n} 个零件，数量已自动调整。请按切片结果填写单件重量和单件时长。","{n} objects on {p} plates detected. Quantity adjusted – enter per-piece weight and time from your slicer."],
+mfManual:["Für diese Datei gibt es keine automatische Schätzung. Bitte Stückzahl, Gewicht und Zeit pro Stück aus dem Slicer eintragen.","该文件无法自动估算，请按切片结果填写数量、单件重量和单件时长。","No automatic estimate for this file. Enter quantity, per-piece weight and time from your slicer."],
+badContact:["Bitte eine gültige E-Mail oder Telefon-/WhatsApp-Nummer angeben.","请填写有效的邮箱或电话/WhatsApp 号码。","Enter a valid email or phone/WhatsApp number."],
 blockedFile:["Upload fehlgeschlagen. Anfrage nicht gesendet. Erneut versuchen oder ohne Datei senden.","上传失败，询价尚未提交。请重试或选择仅发送询价。","Upload failed. Inquiry not sent. Retry or send without the file."],
 remove:["Entfernen","移除","Remove"],apply:["Schätzung übernehmen","使用估算值","Apply estimate"],
 minimum:["Mindestpreis-Ausgleich","最低收费补差","Minimum charge adjustment"],
@@ -1035,11 +1045,31 @@ function mesh(buffer){
  if(count<4||!Number.isFinite(cc)||!cc||cc>size.reduce((x,y)=>x*y,1)/999)throw Error();
  return {cc,size};
 }
+
+async function inflateRaw(bytes){if(typeof DecompressionStream==="undefined")throw Error();const ds=new DecompressionStream("deflate-raw");return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(ds)).arrayBuffer())}
+async function parse3mf(file){
+ const buf=new Uint8Array(await file.arrayBuffer()),view=new DataView(buf.buffer,buf.byteOffset,buf.byteLength);
+ let eocd=-1;for(let i=buf.length-22;i>=Math.max(0,buf.length-65557);i--){if(view.getUint32(i,true)===0x06054b50){eocd=i;break}}
+ if(eocd<0)throw Error();
+ const total=view.getUint16(eocd+10,true);let off=view.getUint32(eocd+16,true);const entries={};
+ for(let k=0;k<total;k++){if(view.getUint32(off,true)!==0x02014b50)break;const nlen=view.getUint16(off+28,true),elen=view.getUint16(off+30,true),clen=view.getUint16(off+32,true);entries[new TextDecoder().decode(buf.subarray(off+46,off+46+nlen))]={method:view.getUint16(off+10,true),csize:view.getUint32(off+20,true),lho:view.getUint32(off+42,true)};off+=46+nlen+elen+clen}
+ async function read(name){const e=entries[name];if(!e)return null;const start=e.lho+30+view.getUint16(e.lho+26,true)+view.getUint16(e.lho+28,true),data=buf.subarray(start,start+e.csize);if(e.method===0)return data;if(e.method===8)return inflateRaw(data);throw Error()}
+ let objects=0,plates=0;
+ for(const name of Object.keys(entries)){if(!/^Metadata\/plate_\d+\.json$/i.test(name))continue;const raw=await read(name);if(!raw)continue;try{const objs=(JSON.parse(new TextDecoder().decode(raw)).bbox_objects||[]).filter(o=>o.name!=="wipe_tower");if(objs.length){plates++;objects+=objs.length}}catch{}}
+ if(!objects){const raw=await read("Metadata/model_settings.config");if(raw){const n=(new TextDecoder().decode(raw).match(/<object id=/g)||[]).length;if(n)objects=n}}
+ if(!objects)throw Error();
+ return {objects,plates:plates||1};
+}
+function validContact(c){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)||/^\+?\d{7,15}$/.test(c.replace(/[\s()\/-]/g,""))}
 let shape=null,modelState="",estimate=null;
 function modelInfo(){
  const d=T[lang];$("apply").hidden=true;estimate=null;
  $("analysis").textContent=modelState==="bad"?d.bad:"";
- if(!shape)return;
+ if(!shape){
+  if(fileMeta)$("analysis").textContent=d.mfFound.replace("{n}",fileMeta.objects).replace("{p}",fileMeta.plates)+(fileMeta.objects>50?" · "+d.outside:"");
+  else if(selectedFile&&/\.(3mf|step|stp)$/i.test(selectedFile.name))$("analysis").textContent=d.mfManual;
+  return;
+ }
  const density={PETG:1.27,ASA:1.07,TPU:1.21,"PAHT-CF":1.06,"PA6-CF":1.09,"PET-CF":1.29,PC:1.2,PVA:1.23}[$("fMat").value];
  const material=shape.cc*.35, grams=material*density,hours=material/18;
  const outside=grams>400||hours>24||shape.size.some((x,i)=>x>[256,256,260][i]);
@@ -1048,13 +1078,13 @@ function modelInfo(){
  if(!outside){estimate={w,h};$("apply").hidden=false}
 }
 $("apply").onclick=()=>{if(estimate){$("fWeight").value=estimate.w;$("fHours").value=estimate.h;update()}};
-let revision=0,selectedFile=null;
+let revision=0,selectedFile=null,fileMeta=null;
 async function chooseFile(input){
  const file=input?.files[0];
  if(input&&!file)return;
  const token=++revision;
  $("consent").checked=false;$("status").textContent="";
- shape=null;selectedFile=null;previousUpload=null;
+ shape=null;selectedFile=null;fileMeta=null;previousUpload=null;
  $("extraFile").value=$("model").value="";
  modelState="";
  if(file){
@@ -1068,6 +1098,11 @@ async function chooseFile(input){
  if(selectedFile&&/\.stl$/i.test(file.name)){
   try{const data=await file.arrayBuffer();if(token!==revision)return;shape=mesh(data)}
   catch{if(token!==revision)return;modelState="bad"}update();
+ }
+ if(selectedFile&&/\.3mf$/i.test(file.name)){
+  try{const meta=await parse3mf(file);if(token!==revision)return;fileMeta=meta;$("fQty").value=Math.min(50,Math.max(1,meta.objects))}
+  catch{if(token!==revision)return;fileMeta=null}
+  update();
  }
 }
 for(const id of ["model","extraFile"])$(id).onchange=()=>chooseFile($(id));
@@ -1094,7 +1129,9 @@ async function submitInquiry(withFile){
  const link=$("fileLink").value.trim(), hasFile=!!selectedFile;
  if(withFile&&!hasFile)return;
  if(link){try{const u=new URL(link);if(u.protocol!=="https:"||!u.hostname||u.password||u.username)throw Error()}catch{status.textContent=T[lang].linkError;$("fileLink").focus();return}}
- if(!contact||!$("consent").checked){status.textContent=T[lang].required;$(contact?"consent":"iContact").focus();return}
+ if(!contact){status.textContent=T[lang].required;$("iContact").focus();return}
+ if(!validContact(contact)){status.textContent=T[lang].badContact;$("iContact").focus();return}
+ if(!$("consent").checked){status.textContent=T[lang].required;$("consent").focus();return}
  summary();
  const data=new FormData();
  data.set("subject","[Wedding 3D] 3D 询价 · "+$("fMat").value+" × "+$("fQty").value);
@@ -1119,6 +1156,7 @@ async function submitInquiry(withFile){
    return;
   }
   status.textContent=withFile?T[lang].complete:link&&!withFile?T[lang].sentLink:hasFile&&!withFile?T[lang].sentPlain:T[lang].sent;$("consent").checked=false;
+  if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"3d-inquiry-sent",title:"3D inquiry sent",event:true});
  }catch(err){status.textContent=transferring?T[lang].blockedFile+(/^HTTP \d+$/.test(err.message)?" ("+err.message+")":""):T[lang].failed}
  finally{busy=false;for(const id of ["send","direct","fileLink","extraFile","model","clear","removeFile"])$(id).disabled=false}
 };
@@ -1140,6 +1178,17 @@ if(typeof window!=="undefined"){
   document.querySelectorAll("main .sec-head,.sample,.step,.price-card").forEach(el=>observer.observe(el));
  }
 }
+/* Privacy-conscious analytics (GoatCounter, same counter as the other sites).
+   No cookies, no personal data, no query strings; respects Do-Not-Track / Global Privacy Control. */
+(function(){
+  if(navigator.doNotTrack==="1"||window.doNotTrack==="1"||navigator.globalPrivacyControl)return;
+  try{if(localStorage.getItem("gc-optout")==="1")return}catch(e){}
+  window.goatcounter={no_onload:true,path:function(){return location.pathname}};
+  var sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";sc.referrerPolicy="no-referrer";
+  sc.setAttribute("data-goatcounter","https://chenshunweng.goatcounter.com/count");
+  sc.addEventListener("load",function(){if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:location.pathname,title:document.title})});
+  document.head.appendChild(sc);
+})();
 </script>
 </body>
 </html>

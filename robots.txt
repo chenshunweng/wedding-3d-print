@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://www.chenshunweng.com/wedding-3d-print/sitemap.xml
