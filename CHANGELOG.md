@@ -1,5 +1,15 @@
 # Wedding 3D 变更记录
 
+## 2026-12-11（移动端日期框溢出第二轮修复）
+
+PR #8 合并后真机（iOS）移动端复测：单列布局下「期望交期」日期框右缘仍伸出表单卡片右界、贴近视口右缘，同卡片其他输入框均有内边距。基于 main a23d049（动手前复核）。价格公式与锚点未动，法务页未动。
+
+### 日期框溢出第二轮修复（原则 4、8）
+- 改了什么：三层保险逐层收紧。① 父容器：`.est` 与 `.form-grid` 的网格列由 `1fr`（等价 minmax(auto,1fr)）改为 `minmax(0,1fr)`（含移动端单列），`.field` 子元素补 `min-width:0;max-width:100%`。② 日期框本身：保留 PR #8 的 appearance 重置，补 `max-width:100%`、`min-inline-size:0`、`font-size:16px`（防 iOS 聚焦自动缩放），并给 `::-webkit-datetime-edit` 与 `::-webkit-date-and-time-value` 设 `min-width:0`。③ wrapper 兜底：日期框外加 `.date-wrap`，边框/圆角/背景移到 wrapper，wrapper `width:100%;max-width:100%;min-width:0;overflow:hidden`，input 在 wrapper 内去边框透明底 100% 宽；焦点环改 wrapper `:focus-within`，过去日期无效态红框改 wrapper `:has(>input[aria-invalid="true"])`。
+- 为什么改：PR #8 的 appearance:none + width:100% 在真机 iOS 仍溢出——原生日期控件有固有最小宽度，input 层面的约束压不住，且父级网格列的 auto 最小值会被其 min-content 撑开。逐层排查后以 minmax(0,1fr) 断开轨道撑开、以 wrapper overflow:hidden 做最终裁剪兜底，任一层失效其余层仍生效。
+- 怎么改：仅 CSS 与一处 HTML 包裹（`<div class="date-wrap">` 包住 #iDate）；min=今天、过去日期警告、格式提示与三语文案全部保留，JS 未动。
+- 如何验证：jsdom 35 项断言全过（父列 minmax(0,1fr)、wrapper 兜底规则、min-width:0/max-width:100%、16px、旧 1fr 清除、功能标记不减少、iDate 在 wrapper 内、min=今天、过去日期警告与 aria-invalid 正常、label 关联保留）；JS 语法通过。真机布局（360–420 px 日期框完整可见、不贴边）待合并后在设备浏览器复查（无布局引擎，如实标注）。
+
 ## 2026-12-11（尼尔森修复批线上验证残留三项小修复）
 
 PR #7 合并后真机移动端验证发现三处残留，本批小修复。基于 main 8e5fa75（动手前复核）。价格公式与锚点未动，法务页未动。
