@@ -267,6 +267,8 @@ section{padding:40px 0 18px}
 .field label.picker,.picker{display:block;position:relative;overflow:hidden;padding:14px;border:1px dashed currentColor;border-radius:8px;cursor:pointer;font-size:15px;font-weight:600}
 .picker:focus-within{outline:3px solid #408dff}
 .picker #model,.picker #extraFile{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+#fileLink{display:block;width:100%;margin-top:8px;padding:12px;border-radius:6px;border:1px solid #78818a;font-size:16px;background:#1a222b;color:white}
+#direct{width:100%;margin-top:10px}#direct[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -525,10 +527,13 @@ section{padding:40px 0 18px}
 <div class="r-tag mono" style="font-size:11.5px;letter-spacing:.14em;color:#ffb37a" data-t="sumTag">询价摘要 · 复制发送</div>
 <pre id="summary" style="margin-top:14px"></pre>
 <label class="picker" for="extraFile"><span data-t="upload"></span><input id="extraFile" type="file"></label>
+<p><label for="fileLink" data-t="linkLabel"></label>
+<input type="url" id="fileLink" maxlength="2000" placeholder="https://" autocapitalize="off" spellcheck="false"></p>
 <p id="attachment" role="status"></p>
 <button type="button" id="removeFile" hidden data-t="remove"></button>
 <p><label><input id="consent" type="checkbox"> <span data-t="consent"></span></label> <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener">Formspree ↗</a></p>
 <button type="button" class="btn btn-primary" id="send" data-t="send"></button>
+<button hidden type="button" class="btn btn-ghost" id="direct" data-t="direct"></button>
 <p role="status" id="status"></p>
 <button type="button" class="btn btn-ghost" id="btnCopy" data-t="btnCopy">复制询价摘要</button>
 <span class="copied" id="copiedMsg" hidden data-t="copied">已复制 ✓</span>
@@ -811,11 +816,14 @@ $("vHours").textContent=h+" h";
 $("vQty").textContent=q+" "+d.qtyUnit;
 }
 function summary(){
+$("direct").hidden=!selectedFile;
+$("send").textContent=selectedFile?T[lang].plain:T[lang].send;
 const note=selectedFile ? selectedFile.name+" · "+Math.ceil(selectedFile.size/1024)+" KB · "+T[lang].local+(/\.stl$/i.test(selectedFile.name)?"":" "+T[lang].onlyStl) : (T[lang][modelState]||"");
 $("fileNote").textContent=$("attachment").textContent=note;
 $("removeFile").hidden=$("clear").hidden=!selectedFile;
 var d=T[lang];
 var lines=[d.sumTitle,
+...($("fileLink").value.trim()?["URL: "+$("fileLink").value.trim()]:[]),
 d.fWeight+": "+$("fWeight").value+" g · "+d.fHours+": "+$("fHours").value+" h",
 d.fRush+": "+($("fRush").checked?d.yes:d.no)+" · "+d.fCad+": "+($("fCad").checked?d.yes:d.no),
 ...(selectedFile?[selectedFile.name+" "+$("analysis").textContent]:[]),
@@ -873,6 +881,13 @@ ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}ta.remove
 }
 });
 const labels={
+linkLabel:["Freigabelink zur Datei (optional, HTTPS)","文件分享链接（可选，HTTPS）","File sharing link (optional, HTTPS)"],
+linkError:["Bitte einen gültigen HTTPS-Link eingeben.","请填写有效的 HTTPS 分享链接。","Enter a valid HTTPS sharing link."],
+plain:["Anfrage ohne Anhang senden","发送询价（不含附件）","Send inquiry without attachment"],
+direct:["Mit Anhang versuchen","尝试连同附件发送","Try sending with attachment"],
+noFile:["Datei nicht angehängt","未附原文件","File not attached"],
+sentPlain:["Anfrage gesendet. Die Datei wurde nicht hochgeladen.","询价已发送，原文件未上传。","Inquiry sent. File not uploaded."],
+sentLink:["Anfrage mit Link gesendet. Kein Dateiupload.","询价和分享链接已发送，原文件未上传。","Inquiry and link sent. File not uploaded."],
 h1:["3D-Druck für<br><em>Funktionsteile.</em>","功能件打印，<br><em>从一件开始。</em>","3D printing for<br><em>functional parts.</em>"],
 lead:["Halter, Gehäuse und Ersatzteile in kleinen Serien von 1 bis 50 Stück. Ich prüfe Wandstärken, Passungen und Material, bevor du den Auftrag bestätigst.","柏林 Wedding 本地制作支架、外壳与替换件，单次 1–50 件。下单前，我会核对壁厚、配合公差和材料。","Brackets, enclosures and replacement parts in runs of 1–50. I check wall thickness, fit and material before you commit."],
 badge:["Berlin-Wedding · Abholung nach Termin","柏林 Wedding · 预约自提","Berlin-Wedding · Pickup by appointment"],
@@ -885,21 +900,21 @@ upload:["Datei wählen · STL, STEP, 3MF, Foto · ≤ 25 MB","选择文件 · ST
 oversize:["Über 25 MB. Bitte einen Freigabelink in die Beschreibung einfügen.","文件超过 25 MB，请在描述中填写分享链接。","Over 25 MB. Paste a sharing link in the description."],
 emptyFile:["Leere Datei. Bitte neu auswählen.","文件为空，请重新选择。","Empty file. Choose another file."],
 onlyStl:["Automatische Berechnung nur für STL.","仅 STL 支持自动估算。","Automatic estimates are only available for STL."],
-blockedFile:["Anhang nicht bestätigt. Datei entfernen und Freigabelink einfügen.","未确认附件提交成功。可移除附件，改在描述中填写分享链接。","Attachment not confirmed. Remove it and paste a sharing link."],
+blockedFile:["Anhang nicht bestätigt. Bitte ohne Anhang senden, bei Bedarf mit Freigabelink.","附件提交未确认。无需移除文件，可填写分享链接并点击「发送询价（不含附件）」。","Attachment unconfirmed. Keep the file selected and send without attachment, optionally with a link."],
 remove:["Entfernen","移除","Remove"],apply:["Schätzung übernehmen","使用估算值","Apply estimate"],
 minimum:["Mindestpreis-Ausgleich","最低收费补差","Minimum charge adjustment"],
 yes:["Ja","是","Yes"],no:["Nein","否","No"],
 tiers:["Rabatt nur auf die jeweiligen Stücke","按件分段折扣","Discount on units in each tier only"].map(x=>x+" · 10–24: −10% / 25–49: −18% / 50: −25%"),
 inqSub:["Kontaktdaten und Einsatzzweck angeben. Datei und Vorschau unten prüfen, dann senden.","请填写联系方式和用途，核对附件与报价后发送。","Enter contact details and intended use. Review the attachment and estimate before sending."],
 sumTag:["Anfrage prüfen","确认询价内容","Review inquiry"],
-consent:["Ich stimme der Übermittlung meiner Angaben und der gewählten Datei über Formspree zu.","我同意通过 Formspree 发送所填信息和所选附件。","I agree to send my details and selected file via Formspree."],
+consent:["Ich stimme der Übermittlung über Formspree zu. Die Datei wird nur über die Anhang-Option übertragen.","我同意通过 Formspree 提交信息。仅选择附件发送时才上传原文件。","I agree to submission via Formspree. The file is uploaded only with the attachment option."],
 send:["Anfrage senden","发送询价","Send inquiry"],pending:["Wird gesendet…","发送中…","Sending…"],
 sent:["Anfrage übermittelt.","询价已提交。","Inquiry submitted."],
-failed:["Übermittlung nicht bestätigt. Angaben bleiben erhalten. Bei Bedarf Datei entfernen und Link einfügen.","未确认提交成功，内容已保留。可移除附件，改填文件链接后重试。","Submission unconfirmed. Your details are intact. You can remove the file and paste a link instead."],
+failed:["Übermittlung nicht bestätigt. Eingaben bleiben erhalten.","未确认提交成功，填写内容已保留。","Submission unconfirmed. Your details are intact."],
 manual:["Bitte Text manuell kopieren.","请手动复制摘要。","Please copy the text manually."],
 required:["Bitte Kontakt angeben und Übermittlung bestätigen.","请填写联系方式并同意提交。","Enter contact details and consent to sending."],
 invalid:["Dateityp oder Größe prüfen.","请检查文件格式和大小。","Check file type and size."],
-local:["Lokal ausgewählt. Upload erst beim Senden.","已在本地选择，仅发送时上传。","Selected locally. Only uploaded on send."],
+local:["Lokal ausgewählt. Für die Datei bitte einen Freigabelink angeben oder den separaten Anhang-Button verwenden.","文件已在本地选好。要提供原文件，请填写分享链接，或单独选择「尝试连同附件发送」。","Selected locally. Add a sharing link or use the separate attachment button to provide the file."],
 bad:["Keine sichere STL-Schätzung. Werte manuell eingeben.","无法可靠估算，请手动填写。","No reliable STL estimate. Enter values manually."],
 rough:["Grobe Näherung für geschlossene Modelle in mm, 35 % des Vollvolumens, ohne Stützen. Slicerwerte bevorzugen.","粗估仅适用于毫米单位的封闭模型，按实体体积的 35% 计，不含支撑。以切片结果为准。","Rough estimate for closed meshes in mm at 35% of solid volume, excluding supports. Prefer slicer values."],
 outside:["Außerhalb des Rechnerbereichs. Bitte manuell anfragen.","超出估价范围，请联系人工报价。","Outside calculator limits. Request a manual quote."],
@@ -972,18 +987,25 @@ async function chooseFile(input){
 }
 for(const id of ["model","extraFile"])$(id).onchange=()=>chooseFile($(id));
 $("clear").onclick=$("removeFile").onclick=()=>chooseFile(null);
+$("fileLink").oninput=()=>{$("consent").checked=false;summary()};
 let busy=false;
-$("send").onclick=async()=>{
+$("send").onclick=()=>submitInquiry(false);
+$("direct").onclick=()=>submitInquiry(true);
+async function submitInquiry(withFile){
  if(busy)return;
  const status=$("status"),contact=$("iContact").value.trim();
+ const link=$("fileLink").value.trim(), hasFile=!!selectedFile;
+ if(withFile&&!hasFile)return;
+ if(link){try{const u=new URL(link);if(u.protocol!=="https:"||!u.hostname||u.password||u.username)throw Error()}catch{status.textContent=T[lang].linkError;$("fileLink").focus();return}}
  if(!contact||!$("consent").checked){status.textContent=T[lang].required;$(contact?"consent":"iContact").focus();return}
  summary();
  const data=new FormData();
  data.set("subject","[Wedding 3D] 3D 询价 · "+$("fMat").value+" × "+$("fQty").value);
- data.set("message",$("summary").textContent);data.set("contact",contact);
+ data.set("message",$("summary").textContent+(hasFile&&!withFile?"\n"+T[lang].noFile:""));
+ if(link)data.set("file_link",link);data.set("contact",contact);
  if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact))data.set("email",contact);
- if(selectedFile)data.set("attachment",selectedFile,selectedFile.name);
- busy=true;for(const id of ["send","extraFile","model","clear","removeFile"])$(id).disabled=true;status.textContent=T[lang].pending;
+ if(withFile)data.set("attachment",selectedFile,selectedFile.name);
+ busy=true;for(const id of ["send","direct","fileLink","extraFile","model","clear","removeFile"])$(id).disabled=true;status.textContent=T[lang].pending;
  try{
   const res=await fetch("https://formspree.io/f/meogvvze",{method:"POST",headers:{Accept:"application/json"},body:data});
   const result=await res.json().catch(()=>({}));
@@ -992,9 +1014,9 @@ $("send").onclick=async()=>{
    status.textContent=(data.has("attachment")?T[lang].blockedFile:T[lang].failed)+" (HTTP "+res.status+") "+reason;
    return;
   }
-  status.textContent=T[lang].sent;$("consent").checked=false;
- }catch{status.textContent=T[lang].failed}
- finally{busy=false;for(const id of ["send","extraFile","model","clear","removeFile"])$(id).disabled=false}
+  status.textContent=link&&!withFile?T[lang].sentLink:hasFile&&!withFile?T[lang].sentPlain:T[lang].sent;$("consent").checked=false;
+ }catch{status.textContent=withFile?T[lang].blockedFile:T[lang].failed}
+ finally{busy=false;for(const id of ["send","direct","fileLink","extraFile","model","clear","removeFile"])$(id).disabled=false}
 };
 
 renderStatic();update();
