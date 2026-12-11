@@ -1,6 +1,7 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-type="service">
 <head>
+<meta name="page-type" content="service"><meta name="site-kind" content="other">
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
@@ -269,6 +270,45 @@ section{padding:40px 0 18px}
 .picker #model,.picker #extraFile{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
 #fileLink{display:block;width:100%;margin-top:8px;padding:12px;border-radius:6px;border:1px solid #78818a;font-size:16px;background:#1a222b;color:white}
 #direct{width:100%;margin-top:10px}#direct[hidden]{display:none}
+/* Service flow */
+.hero-in{min-height:clamp(520px,72svh,740px);gap:clamp(24px,4vw,70px)}
+.hero-in h1{font-size:clamp(36px,4.85vw,64px);text-wrap:balance}
+.machine-head,.spec-grid{display:none}
+.machine svg{max-height:460px}
+.entries{padding-bottom:32px;gap:1px}
+.entry{background:#1b222a;color:#fff;border:0;border-top:1px solid #53606d;border-radius:0}
+.entry p{color:#c3ccd5}.entry .num,.entry .go{color:#ffaf75}
+.entry:hover{background:#25303b}
+.sec-head .tag{letter-spacing:.13em;font-size:12px}
+#estimator .est,#inquiry .est{gap:24px}
+#estimator .card,#inquiry .card,.result,.summary-box{padding:clamp(18px,3vw,32px)}
+#estimator .picker,.summary-box .picker{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;min-height:100px;border-radius:8px;background:color-mix(in srgb,var(--accent2) 8%,transparent);text-align:center;border:1px dashed #aa7348}
+.picker:before{content:"↑";font-size:24px;line-height:1;font-weight:500}
+.picker:hover{background-color:#f5a45929!important}
+#attachment:empty,#fileNote:empty,#analysis:empty,#status:empty{display:none}
+#attachment,#fileNote{padding:10px 0;font-weight:600}
+#rPrice{font-size:clamp(24px,2.65vw,34px);line-height:1.28;margin-block:16px}
+.linkOption{padding:14px 0;color:#d6dde5;font-size:14px}
+.linkOption summary{cursor:pointer;min-height:32px}
+.summary-box p:has(#consent){font-size:14px;color:#cbd4dd}
+.summary-box pre{font:14px/1.65 system-ui;overflow-wrap:anywhere}
+button:disabled{opacity:.6;cursor:progress}
+#direct{font-size:14px;border:none;text-decoration:underline}
+#status{font-weight:600;line-height:1.5}
+@media(max-width:860px){
+.hero-in{min-height:0;gap:4px;padding-block:28px 14px}
+.hero-in h1{font-size:clamp(33px,9vw,54px);line-height:1.09;margin-block:16px}
+.lead{margin-bottom:20px;line-height:1.5}
+.machine svg{max-height:225px}
+.entries{padding-bottom:18px}.entry p,.entry .go{display:none}
+.entry{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:14px 16px}
+.entry h3{margin:2px 0;font-size:17px}
+.entry:after{content:"↗";grid-column:2;grid-row:1/3;align-self:center;color:#ffaf75}
+#estimator .est,#inquiry .est{gap:14px}
+}
+.range-row .range-val{flex:none;white-space:nowrap;min-width:76px}
+.range-row input{min-width:0;flex:1}
+#estimator .field label .hint{display:block;margin-top:3px}
 </style>
 </head>
 <body>
@@ -367,44 +407,8 @@ section{padding:40px 0 18px}
 </div>
 
 <main class="wrap">
-
-<section id="materials">
-<div class="sec-head"><span class="tag">MATERIALS</span><h2 data-t="matH">材料菜单</h2></div>
-<p class="sec-sub" data-t="matSub">常备工程材料，打印前按烘干规范处理。不确定选哪种？把用途告诉我，我按强度、温度和预算推荐。</p>
-<div class="grid3" id="matGrid"></div>
-</section>
-
-<section id="nozzles">
-<div class="sec-head"><span class="tag">NOZZLES</span><h2 data-t="nozH">喷嘴怎么选</h2></div>
-<p class="sec-sub" data-t="nozSub">三支碳化钨喷嘴全套齐备，纤维增强材料也不怕磨。估价时选不准没关系，审图时会帮你定。</p>
-<div class="grid3">
-<div class="card nozzle">
-<svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><path d="M14 8h26v14l-8 18h-10l-8-18Z" fill="none" stroke="var(--accent)" stroke-width="2.4"/><circle cx="27" cy="46" r="2.4" fill="var(--accent)"/></svg>
-<div class="mm">0.4 <small>mm</small></div><h3 data-t="n1t">细节与试装</h3>
-<p data-t="n1p">小特征、螺纹孔、卡扣试装件。表面最细，适合先验证配合。</p>
-</div>
-<div class="card nozzle best">
-<svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><path d="M12 8h30v14l-9 18H21l-9-18Z" fill="none" stroke="var(--accent)" stroke-width="2.4"/><circle cx="27" cy="46" r="3.6" fill="var(--accent)"/></svg>
-<div class="mm">0.6 <small>mm</small></div><h3 data-t="n2t">CF / GF 强度主力</h3>
-<p data-t="n2p">碳纤 / 玻纤材料默认选择：流量高、不易堵、层间结合更强。</p>
-<p style="margin-top:10px"><span class="pill" data-t="n2pill">推荐默认</span></p>
-</div>
-<div class="card nozzle">
-<svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><path d="M10 8h34v14l-10 18H20L10 22Z" fill="none" stroke="var(--accent)" stroke-width="2.4"/><circle cx="27" cy="46" r="5" fill="var(--accent)"/></svg>
-<div class="mm">0.8 <small>mm</small></div><h3 data-t="n3t">大件与治具</h3>
-<p data-t="n3p">大尺寸、厚壁、赶工期。速度优先，表面纹理更明显。</p>
-</div>
-</div>
-</section>
-
-<section id="samples">
-<div class="sec-head"><span class="tag">SAMPLES</span><h2 data-t="samH">首批样品</h2></div>
-<p class="sec-sub" data-t="samSub">六个能摸到实物的样品方向，谈小商家合作时可带上门看。点任意样品，估价器会自动带入对应材料。</p>
-<div class="grid3" id="sampleGrid"></div>
-</section>
-
 <section id="estimator">
-<div class="sec-head"><span class="tag">ESTIMATOR</span><h2 data-t="estH">报价估算器</h2></div>
+<div class="sec-head"><span class="tag">01 / START</span><h2 data-t="estH">报价估算器</h2></div>
 <p class="sec-sub" data-t="estSub">原型估算，含增值税（MwSt.）。最终价格以审图后的书面报价为准——结构有问题我会先说，不会闷头打印。</p>
 <div class="est">
 <div class="card">
@@ -458,53 +462,8 @@ section{padding:40px 0 18px}
 </div>
 </div>
 </section>
-
-<section id="process">
-<div class="sec-head"><span class="tag">PROCESS</span><h2 data-t="proH">怎么做</h2></div>
-<p class="sec-sub" data-t="proSub">四步，每一步都有照片或文字确认，不用猜进度。</p>
-<div class="steps">
-<div class="step"><div class="n">1</div><h3 data-t="s1t">发文件或照片</h3><p data-t="s1p">STL / STEP，或坏件照片 + 关键尺寸。WhatsApp / 邮件都可以。</p></div>
-<div class="step"><div class="n">2</div><h3 data-t="s2t">工程师审图报价</h3><p data-t="s2p">壁厚、公差、方向、材料逐项看过，给含税书面报价和交期。</p></div>
-<div class="step"><div class="n">3</div><h3 data-t="s3t">打印 + 出货前照片</h3><p data-t="s3p">烘干、打印、去支撑、简单后处理；发货 / 自提前发实物照片确认。</p></div>
-<div class="step"><div class="n">4</div><h3 data-t="s4t">自提或寄送 · 档案留存</h3><p data-t="s4p">Wedding / Moabit 预约自提或同城寄送。文件与参数留档，复购一句话。</p></div>
-</div>
-</section>
-
-<section id="pricing">
-<div class="sec-head"><span class="tag">PRICING</span><h2 data-t="priH">价格锚点</h2></div>
-<p class="sec-sub" data-t="priSub">先给你一个量级感，免得询价像开盲盒。均为原型估算、含增值税，最终以审图报价为准。</p>
-<div class="price-grid" id="priceGrid">
-<div class="card price-card"><span class="pill grey" data-t="p1tag">单件功能件</span><div class="amt">€15–35</div><p data-t="p1p">PETG / ASA 支架、外壳类，含审图与出货前照片。</p></div>
-<div class="card price-card"><span class="pill grey">PAHT-CF × 50</span><div class="amt">€9–13<small data-t="pPer"> / 件</small></div><p data-t="p2p">高强度小批量，0.6 mm 碳化钨喷嘴，阶梯价已含。</p></div>
-<div class="card price-card"><span class="pill grey">CAD</span><div class="amt">€60<small data-t="pHour"> / 小时</small></div><p data-t="p3p">坏件测绘建模、改图优化。先报工时上限，再开工。</p></div>
-<div class="card price-card"><span class="pill grey" data-t="p4tag">小商家月包</span><div class="amt">€59–99<small data-t="pMonth"> / 月</small></div><p data-t="p4p">月度小批量额度 + 优先排产，适合咖啡馆与工作室。</p></div>
-</div>
-<details>
-<summary data-t="d1t">交期与急件怎么算？</summary>
-<p data-t="d1p">常规 2–5 个工作日，视排产和材料烘干时间。急件先问档期，确认能做再收急件费（约 +40%）；做不到会直说，不接了再拖。</p>
-</details>
-<details>
-<summary data-t="d2t">打印失败 / 尺寸不对怎么办？</summary>
-<p data-t="d2p">我的参数或机器问题导致失败，免费重打。因文件本身尺寸错误导致的配合问题，审图时我会尽量提前指出；试装件就是为了先花小钱验证。</p>
-</details>
-<details>
-<summary data-t="d3t">哪些件不接？</summary>
-<p data-t="d3p">安全关键承重件（刹车、吊挂人身等）只做外形原型，不作强度保证。食品直接接触件、医疗植入相关不接。SLA / SLS / 金属件可帮你转介合作方。</p>
-</details>
-</section>
-
-<section id="trust">
-<div class="sec-head"><span class="tag">QUALITY</span><h2 data-t="truH">为什么找我</h2></div>
-<p class="sec-sub" data-t="truSub">一台机器的产能有限，所以更要把每一件做对。</p>
-<div class="trust">
-<div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></div><div><h3 data-t="t1t">制造工程师审图</h3><p data-t="t1p">本职是生产工程方向的制造设计。壁厚、公差、受力方向，打印前先把坑填上。</p></div></div>
-<div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></div><div><h3 data-t="t2t">工程材料真烘干</h3><p data-t="t2p">AMS HT 85°C 烘干 PA / PC / PVA，碳化钨喷嘴打纤维材料。不是拿 PLA 冒充强度件。</p></div></div>
-<div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg></div><div><h3 data-t="t3t">照片确认 + 失败重打</h3><p data-t="t3p">出货前发实物照片；我的问题免费重打。中文把材料和公差讲清楚，不用猜。</p></div></div>
-</div>
-</section>
-
 <section id="inquiry" style="padding-bottom:8px">
-<div class="sec-head"><span class="tag">INQUIRY</span><h2 data-t="inqH">询价单</h2></div>
+<div class="sec-head"><span class="tag">02 / CONTACT</span><h2 data-t="inqH">询价单</h2></div>
 <p class="sec-sub" data-t="inqSub">请填写联系方式和用途，核对附件与报价后发送。</p>
 <div class="est">
 <div class="card">
@@ -527,8 +486,8 @@ section{padding:40px 0 18px}
 <div class="r-tag mono" style="font-size:11.5px;letter-spacing:.14em;color:#ffb37a" data-t="sumTag">询价摘要 · 复制发送</div>
 <pre id="summary" style="margin-top:14px"></pre>
 <label class="picker" for="extraFile"><span data-t="upload"></span><input id="extraFile" type="file"></label>
-<p><label for="fileLink" data-t="linkLabel"></label>
-<input type="url" id="fileLink" maxlength="2000" placeholder="https://" autocapitalize="off" spellcheck="false"></p>
+<details class="linkOption"><summary data-t="linkLabel"></summary><label for="fileLink">URL</label>
+<input type="url" id="fileLink" maxlength="2000" placeholder="https://" autocapitalize="off" spellcheck="false"></details>
 <p id="attachment" role="status"></p>
 <button type="button" id="removeFile" hidden data-t="remove"></button>
 <p><label><input id="consent" type="checkbox"> <span data-t="consent"></span></label> <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener">Formspree ↗</a></p>
@@ -538,6 +497,79 @@ section{padding:40px 0 18px}
 <button type="button" class="btn btn-ghost" id="btnCopy" data-t="btnCopy">复制询价摘要</button>
 <span class="copied" id="copiedMsg" hidden data-t="copied">已复制 ✓</span>
 </div>
+</div>
+</section>
+<section id="samples">
+<div class="sec-head"><span class="tag">SAMPLES</span><h2 data-t="samH">首批样品</h2></div>
+<p class="sec-sub" data-t="samSub">六个能摸到实物的样品方向，谈小商家合作时可带上门看。点任意样品，估价器会自动带入对应材料。</p>
+<div class="grid3" id="sampleGrid"></div>
+</section>
+<section id="materials">
+<div class="sec-head"><span class="tag">MATERIALS</span><h2 data-t="matH">材料菜单</h2></div>
+<p class="sec-sub" data-t="matSub">常备工程材料，打印前按烘干规范处理。不确定选哪种？把用途告诉我，我按强度、温度和预算推荐。</p>
+<div class="grid3" id="matGrid"></div>
+</section>
+<section id="nozzles">
+<div class="sec-head"><span class="tag">NOZZLES</span><h2 data-t="nozH">喷嘴怎么选</h2></div>
+<p class="sec-sub" data-t="nozSub">三支碳化钨喷嘴全套齐备，纤维增强材料也不怕磨。估价时选不准没关系，审图时会帮你定。</p>
+<div class="grid3">
+<div class="card nozzle">
+<svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><path d="M14 8h26v14l-8 18h-10l-8-18Z" fill="none" stroke="var(--accent)" stroke-width="2.4"/><circle cx="27" cy="46" r="2.4" fill="var(--accent)"/></svg>
+<div class="mm">0.4 <small>mm</small></div><h3 data-t="n1t">细节与试装</h3>
+<p data-t="n1p">小特征、螺纹孔、卡扣试装件。表面最细，适合先验证配合。</p>
+</div>
+<div class="card nozzle best">
+<svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><path d="M12 8h30v14l-9 18H21l-9-18Z" fill="none" stroke="var(--accent)" stroke-width="2.4"/><circle cx="27" cy="46" r="3.6" fill="var(--accent)"/></svg>
+<div class="mm">0.6 <small>mm</small></div><h3 data-t="n2t">CF / GF 强度主力</h3>
+<p data-t="n2p">碳纤 / 玻纤材料默认选择：流量高、不易堵、层间结合更强。</p>
+<p style="margin-top:10px"><span class="pill" data-t="n2pill">推荐默认</span></p>
+</div>
+<div class="card nozzle">
+<svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><path d="M10 8h34v14l-10 18H20L10 22Z" fill="none" stroke="var(--accent)" stroke-width="2.4"/><circle cx="27" cy="46" r="5" fill="var(--accent)"/></svg>
+<div class="mm">0.8 <small>mm</small></div><h3 data-t="n3t">大件与治具</h3>
+<p data-t="n3p">大尺寸、厚壁、赶工期。速度优先，表面纹理更明显。</p>
+</div>
+</div>
+</section>
+<section id="pricing">
+<div class="sec-head"><span class="tag">PRICING</span><h2 data-t="priH">价格锚点</h2></div>
+<p class="sec-sub" data-t="priSub">先给你一个量级感，免得询价像开盲盒。均为原型估算、含增值税，最终以审图报价为准。</p>
+<div class="price-grid" id="priceGrid">
+<div class="card price-card"><span class="pill grey" data-t="p1tag">单件功能件</span><div class="amt">€15–35</div><p data-t="p1p">PETG / ASA 支架、外壳类，含审图与出货前照片。</p></div>
+<div class="card price-card"><span class="pill grey">PAHT-CF × 50</span><div class="amt">€9–13<small data-t="pPer"> / 件</small></div><p data-t="p2p">高强度小批量，0.6 mm 碳化钨喷嘴，阶梯价已含。</p></div>
+<div class="card price-card"><span class="pill grey">CAD</span><div class="amt">€60<small data-t="pHour"> / 小时</small></div><p data-t="p3p">坏件测绘建模、改图优化。先报工时上限，再开工。</p></div>
+<div class="card price-card"><span class="pill grey" data-t="p4tag">小商家月包</span><div class="amt">€59–99<small data-t="pMonth"> / 月</small></div><p data-t="p4p">月度小批量额度 + 优先排产，适合咖啡馆与工作室。</p></div>
+</div>
+<details>
+<summary data-t="d1t">交期与急件怎么算？</summary>
+<p data-t="d1p">常规 2–5 个工作日，视排产和材料烘干时间。急件先问档期，确认能做再收急件费（约 +40%）；做不到会直说，不接了再拖。</p>
+</details>
+<details>
+<summary data-t="d2t">打印失败 / 尺寸不对怎么办？</summary>
+<p data-t="d2p">我的参数或机器问题导致失败，免费重打。因文件本身尺寸错误导致的配合问题，审图时我会尽量提前指出；试装件就是为了先花小钱验证。</p>
+</details>
+<details>
+<summary data-t="d3t">哪些件不接？</summary>
+<p data-t="d3p">安全关键承重件（刹车、吊挂人身等）只做外形原型，不作强度保证。食品直接接触件、医疗植入相关不接。SLA / SLS / 金属件可帮你转介合作方。</p>
+</details>
+</section>
+<section id="process">
+<div class="sec-head"><span class="tag">PROCESS</span><h2 data-t="proH">怎么做</h2></div>
+<p class="sec-sub" data-t="proSub">四步，每一步都有照片或文字确认，不用猜进度。</p>
+<div class="steps">
+<div class="step"><div class="n">1</div><h3 data-t="s1t">发文件或照片</h3><p data-t="s1p">STL / STEP，或坏件照片 + 关键尺寸。WhatsApp / 邮件都可以。</p></div>
+<div class="step"><div class="n">2</div><h3 data-t="s2t">工程师审图报价</h3><p data-t="s2p">壁厚、公差、方向、材料逐项看过，给含税书面报价和交期。</p></div>
+<div class="step"><div class="n">3</div><h3 data-t="s3t">打印 + 出货前照片</h3><p data-t="s3p">烘干、打印、去支撑、简单后处理；发货 / 自提前发实物照片确认。</p></div>
+<div class="step"><div class="n">4</div><h3 data-t="s4t">自提或寄送 · 档案留存</h3><p data-t="s4p">Wedding / Moabit 预约自提或同城寄送。文件与参数留档，复购一句话。</p></div>
+</div>
+</section>
+<section id="trust">
+<div class="sec-head"><span class="tag">QUALITY</span><h2 data-t="truH">为什么找我</h2></div>
+<p class="sec-sub" data-t="truSub">一台机器的产能有限，所以更要把每一件做对。</p>
+<div class="trust">
+<div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></div><div><h3 data-t="t1t">制造工程师审图</h3><p data-t="t1p">本职是生产工程方向的制造设计。壁厚、公差、受力方向，打印前先把坑填上。</p></div></div>
+<div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></div><div><h3 data-t="t2t">工程材料真烘干</h3><p data-t="t2p">AMS HT 85°C 烘干 PA / PC / PVA，碳化钨喷嘴打纤维材料。不是拿 PLA 冒充强度件。</p></div></div>
+<div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg></div><div><h3 data-t="t3t">照片确认 + 失败重打</h3><p data-t="t3p">出货前发实物照片；我的问题免费重打。中文把材料和公差讲清楚，不用猜。</p></div></div>
 </div>
 </section>
 </main>
@@ -817,7 +849,7 @@ $("vQty").textContent=q+" "+d.qtyUnit;
 }
 function summary(){
 $("direct").hidden=!selectedFile;
-$("send").textContent=selectedFile?T[lang].plain:T[lang].send;
+$("send").textContent=selectedFile?T[lang].sendFile:T[lang].send;
 const note=selectedFile ? selectedFile.name+" · "+Math.ceil(selectedFile.size/1024)+" KB · "+T[lang].local+(/\.stl$/i.test(selectedFile.name)?"":" "+T[lang].onlyStl) : (T[lang][modelState]||"");
 $("fileNote").textContent=$("attachment").textContent=note;
 $("removeFile").hidden=$("clear").hidden=!selectedFile;
@@ -884,7 +916,13 @@ const labels={
 linkLabel:["Freigabelink zur Datei (optional, HTTPS)","文件分享链接（可选，HTTPS）","File sharing link (optional, HTTPS)"],
 linkError:["Bitte einen gültigen HTTPS-Link eingeben.","请填写有效的 HTTPS 分享链接。","Enter a valid HTTPS sharing link."],
 plain:["Anfrage ohne Anhang senden","发送询价（不含附件）","Send inquiry without attachment"],
-direct:["Mit Anhang versuchen","尝试连同附件发送","Try sending with attachment"],
+direct:["Ohne Datei senden","仅发送询价，不传文件","Send without file"],
+sendFile:["Anfrage mit Datei senden","发送询价和文件","Send inquiry with file"],
+uploading:["Datei wird übertragen …","正在上传文件…","Uploading file…"],
+complete:["Datei hochgeladen und Anfrage übermittelt. Der Download ist 7 Tage gültig.","文件已上传，询价已提交。下载链接有效期为 7 天。","File uploaded and inquiry submitted. The download link expires in 7 days."],
+ctaQuote:["Preis berechnen","立即估价","Estimate price"],
+ctaAsk:["Anfrage stellen","直接询价","Request a quote"],
+estSub:["Datei auswählen oder Werte von Hand eingeben. STL-Dateien werden vorab im Browser ausgewertet.","选择文件或手动填写参数。STL 会在浏览器内估算重量和打印时间。","Choose a file or enter values manually. STL estimates run in your browser."],
 noFile:["Datei nicht angehängt","未附原文件","File not attached"],
 sentPlain:["Anfrage gesendet. Die Datei wurde nicht hochgeladen.","询价已发送，原文件未上传。","Inquiry sent. File not uploaded."],
 sentLink:["Anfrage mit Link gesendet. Kein Dateiupload.","询价和分享链接已发送，原文件未上传。","Inquiry and link sent. File not uploaded."],
@@ -900,21 +938,21 @@ upload:["Datei wählen · STL, STEP, 3MF, Foto · ≤ 25 MB","选择文件 · ST
 oversize:["Über 25 MB. Bitte einen Freigabelink in die Beschreibung einfügen.","文件超过 25 MB，请在描述中填写分享链接。","Over 25 MB. Paste a sharing link in the description."],
 emptyFile:["Leere Datei. Bitte neu auswählen.","文件为空，请重新选择。","Empty file. Choose another file."],
 onlyStl:["Automatische Berechnung nur für STL.","仅 STL 支持自动估算。","Automatic estimates are only available for STL."],
-blockedFile:["Anhang nicht bestätigt. Bitte ohne Anhang senden, bei Bedarf mit Freigabelink.","附件提交未确认。无需移除文件，可填写分享链接并点击「发送询价（不含附件）」。","Attachment unconfirmed. Keep the file selected and send without attachment, optionally with a link."],
+blockedFile:["Upload fehlgeschlagen. Anfrage nicht gesendet. Erneut versuchen oder ohne Datei senden.","上传失败，询价尚未提交。请重试或选择仅发送询价。","Upload failed. Inquiry not sent. Retry or send without the file."],
 remove:["Entfernen","移除","Remove"],apply:["Schätzung übernehmen","使用估算值","Apply estimate"],
 minimum:["Mindestpreis-Ausgleich","最低收费补差","Minimum charge adjustment"],
 yes:["Ja","是","Yes"],no:["Nein","否","No"],
 tiers:["Rabatt nur auf die jeweiligen Stücke","按件分段折扣","Discount on units in each tier only"].map(x=>x+" · 10–24: −10% / 25–49: −18% / 50: −25%"),
 inqSub:["Kontaktdaten und Einsatzzweck angeben. Datei und Vorschau unten prüfen, dann senden.","请填写联系方式和用途，核对附件与报价后发送。","Enter contact details and intended use. Review the attachment and estimate before sending."],
 sumTag:["Anfrage prüfen","确认询价内容","Review inquiry"],
-consent:["Ich stimme der Übermittlung über Formspree zu. Die Datei wird nur über die Anhang-Option übertragen.","我同意通过 Formspree 提交信息。仅选择附件发送时才上传原文件。","I agree to submission via Formspree. The file is uploaded only with the attachment option."],
+consent:["Ich stimme der Übermittlung über Formspree zu. Anhänge werden in R2 über ChatGPT Sites gespeichert. Wer den Link hat, kann die Datei 7 Tage herunterladen. Danach wird sie beim nächsten Zugriff auf den Dienst zur Löschung vorgemerkt.","同意通过 Formspree 发送询价。附件由 ChatGPT Sites 的 R2 存储，持链接者可在 7 天内下载，过期后随服务访问清理。","I agree to send the inquiry via Formspree. Files are stored in R2 via ChatGPT Sites. Anyone with the link can download for 7 days. Expired files are cleared on subsequent service requests."],
 send:["Anfrage senden","发送询价","Send inquiry"],pending:["Wird gesendet…","发送中…","Sending…"],
 sent:["Anfrage übermittelt.","询价已提交。","Inquiry submitted."],
 failed:["Übermittlung nicht bestätigt. Eingaben bleiben erhalten.","未确认提交成功，填写内容已保留。","Submission unconfirmed. Your details are intact."],
 manual:["Bitte Text manuell kopieren.","请手动复制摘要。","Please copy the text manually."],
 required:["Bitte Kontakt angeben und Übermittlung bestätigen.","请填写联系方式并同意提交。","Enter contact details and consent to sending."],
 invalid:["Dateityp oder Größe prüfen.","请检查文件格式和大小。","Check file type and size."],
-local:["Lokal ausgewählt. Für die Datei bitte einen Freigabelink angeben oder den separaten Anhang-Button verwenden.","文件已在本地选好。要提供原文件，请填写分享链接，或单独选择「尝试连同附件发送」。","Selected locally. Add a sharing link or use the separate attachment button to provide the file."],
+local:["Bereit zum Senden","已选好，发送时上传","Ready to send"],
 bad:["Keine sichere STL-Schätzung. Werte manuell eingeben.","无法可靠估算，请手动填写。","No reliable STL estimate. Enter values manually."],
 rough:["Grobe Näherung für geschlossene Modelle in mm, 35 % des Vollvolumens, ohne Stützen. Slicerwerte bevorzugen.","粗估仅适用于毫米单位的封闭模型，按实体体积的 35% 计，不含支撑。以切片结果为准。","Rough estimate for closed meshes in mm at 35% of solid volume, excluding supports. Prefer slicer values."],
 outside:["Außerhalb des Rechnerbereichs. Bitte manuell anfragen.","超出估价范围，请联系人工报价。","Outside calculator limits. Request a manual quote."],
@@ -970,7 +1008,7 @@ async function chooseFile(input){
  if(input&&!file)return;
  const token=++revision;
  $("consent").checked=false;$("status").textContent="";
- shape=null;selectedFile=null;
+ shape=null;selectedFile=null;previousUpload=null;
  $("extraFile").value=$("model").value="";
  modelState="";
  if(file){
@@ -988,9 +1026,21 @@ async function chooseFile(input){
 for(const id of ["model","extraFile"])$(id).onchange=()=>chooseFile($(id));
 $("clear").onclick=$("removeFile").onclick=()=>chooseFile(null);
 $("fileLink").oninput=()=>{$("consent").checked=false;summary()};
+const fileService="https://wedding-3d-files.softpaste2.chatgpt.site";
+let previousUpload=null;
+async function transfer(file){
+ if(previousUpload?.file===file && previousUpload.until>Date.now())return previousUpload.url;
+ const ext=file.name.split(".").pop().toLowerCase();
+ const res=await fetch(fileService+"/upload?ext="+encodeURIComponent(ext),{method:"POST",body:file,headers:{"Content-Type":"application/octet-stream"},credentials:"omit",signal:AbortSignal.timeout(90000)});
+ if(!res.ok)throw Error("HTTP "+res.status);
+ const meta=await res.json();
+ if(!/^\/d\/\d{5}\/[0-9a-f-]{72}\.[a-z0-9]{3,4}$/.test(meta.path)||meta.size!==file.size||!Number.isFinite(meta.expires))throw Error("Invalid receipt");
+ previousUpload={file,url:fileService+meta.path,until:Date.now()+1800000};
+ return previousUpload.url;
+}
 let busy=false;
-$("send").onclick=()=>submitInquiry(false);
-$("direct").onclick=()=>submitInquiry(true);
+$("send").onclick=()=>submitInquiry(!!selectedFile);
+$("direct").onclick=()=>submitInquiry(false);
 async function submitInquiry(withFile){
  if(busy)return;
  const status=$("status"),contact=$("iContact").value.trim();
@@ -1004,9 +1054,16 @@ async function submitInquiry(withFile){
  data.set("message",$("summary").textContent+(hasFile&&!withFile?"\n"+T[lang].noFile:""));
  if(link)data.set("file_link",link);data.set("contact",contact);
  if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact))data.set("email",contact);
- if(withFile)data.set("attachment",selectedFile,selectedFile.name);
+ let transferring=withFile;
  busy=true;for(const id of ["send","direct","fileLink","extraFile","model","clear","removeFile"])$(id).disabled=true;status.textContent=T[lang].pending;
  try{
+  if(withFile){
+   status.textContent=T[lang].uploading;
+   const url=await transfer(selectedFile);
+   data.set("download_7_days",url);
+   data.set("message",data.get("message")+"\nDownload (7 days): "+url);
+   transferring=false;status.textContent=T[lang].pending;
+  }
   const res=await fetch("https://formspree.io/f/meogvvze",{method:"POST",headers:{Accept:"application/json"},body:data});
   const result=await res.json().catch(()=>({}));
   if(!res.ok||result.ok===false||(!result.ok&&!result.next)||result.errors?.length){
@@ -1014,8 +1071,8 @@ async function submitInquiry(withFile){
    status.textContent=(data.has("attachment")?T[lang].blockedFile:T[lang].failed)+" (HTTP "+res.status+") "+reason;
    return;
   }
-  status.textContent=link&&!withFile?T[lang].sentLink:hasFile&&!withFile?T[lang].sentPlain:T[lang].sent;$("consent").checked=false;
- }catch{status.textContent=withFile?T[lang].blockedFile:T[lang].failed}
+  status.textContent=withFile?T[lang].complete:link&&!withFile?T[lang].sentLink:hasFile&&!withFile?T[lang].sentPlain:T[lang].sent;$("consent").checked=false;
+ }catch(err){status.textContent=transferring?T[lang].blockedFile+(/^HTTP \d+$/.test(err.message)?" ("+err.message+")":""):T[lang].failed}
  finally{busy=false;for(const id of ["send","direct","fileLink","extraFile","model","clear","removeFile"])$(id).disabled=false}
 };
 
