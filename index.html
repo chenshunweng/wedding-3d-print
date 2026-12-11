@@ -482,6 +482,40 @@ table.cmp tr:last-child td{border-bottom:0}
 @media(max-width:560px){.tier-row{grid-template-columns:1fr;gap:var(--space-2)}.tier-val{text-align:left}}
 @media(max-width:860px){.eic{display:none}}
 
+
+/* ===== Motion tokens ===== */
+:root{
+--dur-fast:150ms; --dur-base:250ms; --dur-slow:400ms;
+--ease-out:cubic-bezier(0.22,1,0.36,1); --ease-in:cubic-bezier(0.5,0,0.75,0);
+--ease-in-out:cubic-bezier(0.65,0,0.35,1); --ease-spring:cubic-bezier(0.34,1.3,0.64,1);
+}
+.btn,.entry,.seg button,.lang button,.nav a,.picker,.pickerBtn,.sample{transition:transform var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),box-shadow var(--dur-base) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
+.btn:active,.entry:active,.seg button:active,.pickerBtn:active{transform:scale(.97)}
+@media(hover:hover){
+.sample:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,.18)}
+}
+.reveal{animation:arrive var(--dur-slow) var(--ease-out) both}
+@keyframes arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+details[open] p{animation:fadeSlide var(--dur-base) var(--ease-out)}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+#preview{animation:popIn var(--dur-base) var(--ease-spring)}
+@keyframes popIn{0%{opacity:0;transform:scale(.98)}60%{opacity:1;transform:scale(1.02)}100%{opacity:1;transform:scale(1)}}
+.shake{animation:shake 300ms var(--ease-in-out)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-4px)}}
+.copied svg path,#okCheck path{stroke-dasharray:24;stroke-dashoffset:24}
+.copied:not([hidden]) svg path,#okCheck:not([hidden]) path{animation:drawCheck 400ms var(--ease-out) forwards}
+@keyframes drawCheck{to{stroke-dashoffset:0}}
+#okCheck{display:inline-flex;vertical-align:-4px;margin-right:6px;color:var(--accent)}
+#okCheck svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.picker.drag-over{border-color:var(--accent);background:var(--accent-soft);transform:scale(1.01)}
+.machine .insert,.machine .callouts,.machine .guides{animation-timing-function:var(--ease-in-out)}
+@media(prefers-reduced-motion:reduce){
+.reveal,#preview,.shake,details[open] p{animation:none}
+.copied svg path,#okCheck path{animation:none;stroke-dashoffset:0}
+.btn:active,.entry:active,.seg button:active,.pickerBtn:active{transform:none}
+.sample:hover{transform:none;box-shadow:none}
+}
+
 </style>
 </head>
 <body>
@@ -679,7 +713,7 @@ table.cmp tr:last-child td{border-bottom:0}
 <p class="fine" data-t="payNote"></p>
 <button type="button" class="btn btn-primary" id="send" data-t="send"></button>
 <button hidden type="button" class="btn btn-ghost" id="direct" data-t="direct"></button>
-<p role="status" id="status"></p>
+<span id="okCheck" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg></span><p role="status" id="status"></p>
 <button type="button" class="btn btn-ghost" id="btnCopy" data-t="btnCopy">复制询价摘要</button>
 <span class="copied" id="copiedMsg" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-t="copied">已复制</span></span>
 </div>
@@ -1040,7 +1074,7 @@ $("fMat").value=matById(cur).id;
 function feedback(el){
  if(!el.animate||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  el.getAnimations().forEach(a=>a.cancel());
- el.animate([{transform:"translateY(2px)",opacity:.78},{transform:"translateY(0)",opacity:1}],{duration:210,easing:"ease-out"});
+ el.animate([{transform:"translateY(2px)",opacity:.78},{transform:"translateY(0)",opacity:1}],{duration:200,easing:"cubic-bezier(0.22,1,0.36,1)"});
 }
 function track(name){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:name,event:true})}catch(e){}}
 var whConfirmed=false,qtyActual=null;
@@ -1184,7 +1218,7 @@ summary();
 });
 function checkDate(){var v=$("iDate").value,de=$("dateErr"),bad=datePast(v);de.hidden=!bad;de.textContent=bad?T[lang].pastDate:"";if(bad)$("iDate").setAttribute("aria-invalid","true");else $("iDate").removeAttribute("aria-invalid");return !bad}
 $("iDate").min=todayStr();
-$("iContact").addEventListener("blur",function(){var v=$("iContact").value.trim(),ce=$("contactErr");if(v&&!validContact(v)){ce.hidden=false;ce.textContent=T[lang].badContact;$("iContact").setAttribute("aria-invalid","true")}else{ce.hidden=true;$("iContact").removeAttribute("aria-invalid")}});
+$("iContact").addEventListener("blur",function(){var v=$("iContact").value.trim(),ce=$("contactErr");if(v&&!validContact(v)){ce.hidden=false;ce.textContent=T[lang].badContact;$("iContact").setAttribute("aria-invalid","true");shakeField($("iContact"))}else{ce.hidden=true;$("iContact").removeAttribute("aria-invalid")}});
 $("btnCopy").addEventListener("click",function(){
 var text=$("summary").textContent;
 function done(){var b=$("btnCopy"),orig=b.textContent;$("copiedMsg").hidden=false;b.textContent=T[lang].copied;setTimeout(function(){$("copiedMsg").hidden=true;b.textContent=orig},2200)}
@@ -1627,7 +1661,7 @@ async function submitInquiry(withFile){
  if(withFile&&!hasFile)return;
  if(link){try{const u=new URL(link);if(u.protocol!=="https:"||!u.hostname||u.password||u.username)throw Error()}catch{track("3d-inquiry-invalid");status.textContent=T[lang].linkError;$("fileLink").focus();return}}
  if(!contact){track("3d-inquiry-invalid");status.textContent=T[lang].required;$("iContact").focus();return}
- if(!validContact(contact)){track("3d-inquiry-invalid");status.textContent=T[lang].badContact;$("iContact").focus();return}
+ if(!validContact(contact)){track("3d-inquiry-invalid");status.textContent=T[lang].badContact;$("iContact").setAttribute("aria-invalid","true");shakeField($("iContact"));$("iContact").focus();return}
  if(!checkDate()){track("3d-inquiry-invalid");status.textContent=T[lang].pastDate;$("iDate").focus();return}
  if(!$("consent").checked){track("3d-inquiry-invalid");status.textContent=T[lang].required;$("consent").focus();return}
  summary();
@@ -1653,7 +1687,7 @@ async function submitInquiry(withFile){
    status.textContent=(data.has("attachment")?T[lang].blockedFile:T[lang].failed)+" (HTTP "+res.status+") "+reason;
    return;
   }
-  status.textContent=withFile?T[lang].complete:link&&!withFile?T[lang].sentLink:hasFile&&!withFile?T[lang].sentPlain:T[lang].sent;$("consent").checked=false;
+  status.textContent=withFile?T[lang].complete:link&&!withFile?T[lang].sentLink:hasFile&&!withFile?T[lang].sentPlain:T[lang].sent;$("consent").checked=false;showOkCheck();
   if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"3d-inquiry-sent",title:"3D inquiry sent",event:true});
  }catch(err){if(transferring)track("3d-upload-fail");status.textContent=transferring?T[lang].blockedFile+(/^HTTP \d+$/.test(err.message)?" ("+err.message+")":""):T[lang].failed}
  finally{busy=false;for(const id of ["send","direct","fileLink","pickFile","model","clear","removeFile"])$(id).disabled=false}
@@ -1673,7 +1707,7 @@ if(typeof window!=="undefined"){
    observer.unobserve(e.target);
    if(!reduced.matches)e.target.classList.add("reveal");
   }),{threshold:.08});
-  document.querySelectorAll("main .sec-head,.sample,.step,.price-card").forEach(el=>observer.observe(el));
+  const groups={};document.querySelectorAll("main .sec-head,.sample,.step,.price-card,.entry,#matGrid .card").forEach(el=>{const p=el.parentElement;groups[p]=groups[p]||0;el.style.animationDelay=Math.min(groups[p]*40,100)+"ms";groups[p]++;observer.observe(el)});
  }
 }
 /* Privacy-conscious analytics (GoatCounter, same counter as the other sites).
@@ -1686,6 +1720,14 @@ if(typeof window!=="undefined"){
   sc.setAttribute("data-goatcounter","https://chenshunweng.goatcounter.com/count");
   sc.addEventListener("load",function(){if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:location.pathname,title:document.title})});
   document.head.appendChild(sc);
+})();
+
+/* ---- motion helpers ---- */
+function shakeField(el){if(!el||matchMedia("(prefers-reduced-motion: reduce)").matches)return;el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");el.addEventListener("animationend",function(){el.classList.remove("shake")},{once:true})}
+function showOkCheck(){var ok=$("okCheck");if(!ok)return;ok.hidden=true;void ok.offsetWidth;ok.hidden=false}
+(function(){var picker=document.querySelector(".picker");if(!picker)return;
+["dragenter","dragover"].forEach(function(ev){picker.addEventListener(ev,function(e){e.preventDefault();picker.classList.add("drag-over")})});
+["dragleave","drop"].forEach(function(ev){picker.addEventListener(ev,function(){picker.classList.remove("drag-over")})});
 })();
 </script>
 </body>
