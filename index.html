@@ -260,6 +260,13 @@ section{padding:40px 0 18px}
 @keyframes appear{from{opacity:0;transform:translateY(8px)}}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+#extraFile{display:block;width:100%;min-width:0;margin:10px 0}
+#removeFile{padding:7px 14px;cursor:pointer}
+#attachment,#fileNote{overflow-wrap:anywhere;font-size:14px}
+#attachment{color:#ffcd9a}#fileNote{color:var(--muted)}
+.field label.picker,.picker{display:block;position:relative;overflow:hidden;padding:14px;border:1px dashed currentColor;border-radius:8px;cursor:pointer;font-size:15px;font-weight:600}
+.picker:focus-within{outline:3px solid #408dff}
+.picker #model,.picker #extraFile{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
 </style>
 </head>
 <body>
@@ -400,10 +407,9 @@ section{padding:40px 0 18px}
 <div class="est">
 <div class="card">
 <div class="field">
-<label for="model" data-t="upload"></label>
-<input id="model" type="file" accept=".stl,.step,.stp,.png,.jpg,.jpeg,.webp,.heic">
+<label class="picker" for="model"><span data-t="upload"></span><input id="model" type="file"></label>
 <button type="button" id="clear" hidden data-t="remove"></button>
-<p id="analysis" role="status"></p><button id="apply" type="button" hidden data-t="apply"></button>
+<p id="fileNote" role="status"></p><p id="analysis" role="status"></p><button id="apply" type="button" hidden data-t="apply"></button>
 </div><div class="field"><label for="fType" data-t="fType">需求类型</label>
 <select id="fType">
 <option value="file" data-t="optFile">有文件打印（STL / STEP）</option>
@@ -518,7 +524,9 @@ section{padding:40px 0 18px}
 <div class="summary-box">
 <div class="r-tag mono" style="font-size:11.5px;letter-spacing:.14em;color:#ffb37a" data-t="sumTag">询价摘要 · 复制发送</div>
 <pre id="summary" style="margin-top:14px"></pre>
-<p><a href="#model" id="attachment"></a></p>
+<label class="picker" for="extraFile"><span data-t="upload"></span><input id="extraFile" type="file"></label>
+<p id="attachment" role="status"></p>
+<button type="button" id="removeFile" hidden data-t="remove"></button>
 <p><label><input id="consent" type="checkbox"> <span data-t="consent"></span></label> <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener">Formspree ↗</a></p>
 <button type="button" class="btn btn-primary" id="send" data-t="send"></button>
 <p role="status" id="status"></p>
@@ -802,12 +810,15 @@ $("vWeight").textContent=w+" g";
 $("vHours").textContent=h+" h";
 $("vQty").textContent=q+" "+d.qtyUnit;
 }
-function summary(){ $("attachment").textContent=$("model").files[0]?.name||T[lang].upload;
+function summary(){
+const note=selectedFile ? selectedFile.name+" · "+Math.ceil(selectedFile.size/1024)+" KB · "+T[lang].local+(/\.stl$/i.test(selectedFile.name)?"":" "+T[lang].onlyStl) : (T[lang][modelState]||"");
+$("fileNote").textContent=$("attachment").textContent=note;
+$("removeFile").hidden=$("clear").hidden=!selectedFile;
 var d=T[lang];
 var lines=[d.sumTitle,
 d.fWeight+": "+$("fWeight").value+" g · "+d.fHours+": "+$("fHours").value+" h",
 d.fRush+": "+($("fRush").checked?d.yes:d.no)+" · "+d.fCad+": "+($("fCad").checked?d.yes:d.no),
-...($("model").files.length?[$("model").files[0].name+" "+$("analysis").textContent]:[]),
+...(selectedFile?[selectedFile.name+" "+$("analysis").textContent]:[]),
 d.sName+": "+($("iName").value.trim()||d.sNone),
 d.sContact+": "+($("iContact").value.trim()||d.sNone),
 d.sType+": "+d.typeName[$("iType").value],
@@ -870,7 +881,11 @@ priH:["Preisbeispiele","参考价格","Example prices"],
 priSub:["Richtwerte inkl. MwSt. Der endgültige Preis folgt nach der Prüfung.","以下为含税参考价，最终报价以审图为准。","Indicative prices including VAT. Final quote after review."],
 
 title:["3D-Druck in Berlin-Wedding","柏林工程件打印","3D printing in Berlin-Wedding"],
-upload:["Datei wählen · STL, STEP, Foto · ≤ 25 MB","选择文件 · STL、STEP 或照片 · ≤ 25 MB","Choose STL, STEP or photo · ≤ 25 MB"],
+upload:["Datei wählen · STL, STEP, 3MF, Foto · ≤ 25 MB","选择文件 · STL、STEP、3MF 或照片 · ≤ 25 MB","Choose STL, STEP, 3MF or photo · ≤ 25 MB"],
+oversize:["Über 25 MB. Bitte einen Freigabelink in die Beschreibung einfügen.","文件超过 25 MB，请在描述中填写分享链接。","Over 25 MB. Paste a sharing link in the description."],
+emptyFile:["Leere Datei. Bitte neu auswählen.","文件为空，请重新选择。","Empty file. Choose another file."],
+onlyStl:["Automatische Berechnung nur für STL.","仅 STL 支持自动估算。","Automatic estimates are only available for STL."],
+blockedFile:["Anhang nicht bestätigt. Datei entfernen und Freigabelink einfügen.","未确认附件提交成功。可移除附件，改在描述中填写分享链接。","Attachment not confirmed. Remove it and paste a sharing link."],
 remove:["Entfernen","移除","Remove"],apply:["Schätzung übernehmen","使用估算值","Apply estimate"],
 minimum:["Mindestpreis-Ausgleich","最低收费补差","Minimum charge adjustment"],
 yes:["Ja","是","Yes"],no:["Nein","否","No"],
@@ -924,7 +939,7 @@ function mesh(buffer){
 let shape=null,modelState="",estimate=null;
 function modelInfo(){
  const d=T[lang];$("apply").hidden=true;estimate=null;
- $("analysis").textContent=d[modelState]||"";
+ $("analysis").textContent=modelState==="bad"?d.bad:"";
  if(!shape)return;
  const density={PETG:1.27,ASA:1.07,TPU:1.21,"PAHT-CF":1.06,"PA6-CF":1.09,"PET-CF":1.29,PC:1.2,PVA:1.23}[$("fMat").value];
  const material=shape.cc*.35, grams=material*density,hours=material/18;
@@ -934,19 +949,29 @@ function modelInfo(){
  if(!outside){estimate={w,h};$("apply").hidden=false}
 }
 $("apply").onclick=()=>{if(estimate){$("fWeight").value=estimate.w;$("fHours").value=estimate.h;update()}};
-let revision=0;
-$("model").onchange=async()=>{
- $("consent").checked=false;$("status").textContent="";const token=++revision,file=$("model").files[0];shape=null;modelState=file?"local":"";
- if(file&&(!file.size||file.size>25000000||!/[.](stl|step|stp|png|jpe?g|webp|heic)$/i.test(file.name))){
-  $("model").value="";modelState="invalid";
+let revision=0,selectedFile=null;
+async function chooseFile(input){
+ const file=input?.files[0];
+ if(input&&!file)return;
+ const token=++revision;
+ $("consent").checked=false;$("status").textContent="";
+ shape=null;selectedFile=null;
+ $("extraFile").value=$("model").value="";
+ modelState="";
+ if(file){
+  if(!file.size)modelState="emptyFile";
+  else if(file.size>25000000)modelState="oversize";
+  else if(!/[.](stl|step|stp|3mf|png|jpe?g|webp|heic|heif)$/i.test(file.name))modelState="invalid";
+  else {selectedFile=file;modelState="local"}
  }
- $("clear").hidden=!$("model").files.length;update();
- if(modelState==="local"&&/\.stl$/i.test(file.name)){
+ update();
+ if(selectedFile&&/\.stl$/i.test(file.name)){
   try{const data=await file.arrayBuffer();if(token!==revision)return;shape=mesh(data)}
   catch{if(token!==revision)return;modelState="bad"}update();
  }
-};
-$("clear").onclick=()=>{$("model").value="";$("model").onchange()};
+}
+for(const id of ["model","extraFile"])$(id).onchange=()=>chooseFile($(id));
+$("clear").onclick=$("removeFile").onclick=()=>chooseFile(null);
 let busy=false;
 $("send").onclick=async()=>{
  if(busy)return;
@@ -957,15 +982,19 @@ $("send").onclick=async()=>{
  data.set("subject","[Wedding 3D] 3D 询价 · "+$("fMat").value+" × "+$("fQty").value);
  data.set("message",$("summary").textContent);data.set("contact",contact);
  if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact))data.set("email",contact);
- if($("model").files.length)data.set("attachment",$("model").files[0]);
- busy=true;$("send").disabled=true;status.textContent=T[lang].pending;
+ if(selectedFile)data.set("attachment",selectedFile,selectedFile.name);
+ busy=true;for(const id of ["send","extraFile","model","clear","removeFile"])$(id).disabled=true;status.textContent=T[lang].pending;
  try{
   const res=await fetch("https://formspree.io/f/meogvvze",{method:"POST",headers:{Accept:"application/json"},body:data});
-  if(!res.ok)throw Error();
-  const result=await res.json();if(result.ok===false||result.errors?.length)throw Error();
+  const result=await res.json().catch(()=>({}));
+  if(!res.ok||result.ok===false||(!result.ok&&!result.next)||result.errors?.length){
+   const reason=String(result.errors?.[0]?.message||result.error||"").slice(0,200);
+   status.textContent=(data.has("attachment")?T[lang].blockedFile:T[lang].failed)+" (HTTP "+res.status+") "+reason;
+   return;
+  }
   status.textContent=T[lang].sent;$("consent").checked=false;
  }catch{status.textContent=T[lang].failed}
- finally{busy=false;$("send").disabled=false}
+ finally{busy=false;for(const id of ["send","extraFile","model","clear","removeFile"])$(id).disabled=false}
 };
 
 renderStatic();update();
