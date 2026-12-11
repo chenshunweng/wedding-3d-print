@@ -579,14 +579,14 @@ details[open] summary::after{transform:rotate(180deg)}
 <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 35 11.5v17L20 37 5 28.5v-17Z" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent)"/><path d="M5 11.5 20 20l15-8.5M20 20v17" fill="none" stroke="#f5f3ee" stroke-width="2"/></svg>
 <span>WEDDING·3D<small data-t="logoSub">Berlin · Kleinserie &amp; Ersatzteile</small></span>
 </div>
-<button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="nav" id="links">
+<button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menu" data-aria="menuAria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="nav" id="links">
 <a href="#estimator" data-t="navQuote">估算</a>
 <a href="#inquiry" data-t="inqH">询价单</a>
 <a href="#samples" data-t="navSamples">应用示例</a>
 <a href="#materials" data-t="navMat">材料</a>
 <a href="#pricing" data-t="navPrice">价格</a>
 <a href="#process" data-t="navProcess">流程</a></nav>
-<div class="lang" role="group" aria-label="Language">
+<div class="lang" role="group" aria-label="Language" data-aria="langAria">
 <button type="button" data-lang="zh" class="on">中文</button>
 <button type="button" data-lang="de">DE</button>
 <button type="button" data-lang="en">EN</button>
@@ -681,7 +681,7 @@ details[open] summary::after{transform:rotate(180deg)}
 <p class="fine"><span data-t="fmtHint"></span> <a href="#faq" data-t="faqLink"></a></p>
 <div id="preview" hidden>
 <div class="pv-head"><b data-t="pvTitle"></b><span id="pvInfo"></span></div>
-<canvas id="pvCanvas" aria-label="3D preview"></canvas>
+<canvas id="pvCanvas" aria-label="3D preview" data-aria="previewAria"></canvas>
 <p id="pvStatus" role="status"></p>
 <button type="button" id="pvRetry" hidden data-t="pvRetry"></button>
 <p class="pv-note" data-t="pvHint"></p>
@@ -962,7 +962,7 @@ pad:'<svg width="86" height="72" viewBox="0 0 86 72" fill="none" stroke="#e8e5dc
 complex:'<svg width="86" height="72" viewBox="0 0 86 72" fill="none" stroke="#e8e5dc" stroke-width="2.4"><path d="M20 62V30a23 16 0 0 1 46 0v32"/><path d="M32 62V38a11 8 0 0 1 22 0v24" stroke="#f48c06"/><path d="M14 62h58" stroke="#8a929e"/></svg>'
 };
 var T={
-zh:{logoSub:"柏林 · 小批量与坏件救援",navMat:"材料",navSamples:"应用示例",navQuote:"估算",navPrice:"价格",navProcess:"流程",navQuote2:"价格估算",navSamples2:"应用示例",
+zh:{logoSub:"柏林 · 小批量与坏件救援",menuAria:"菜单",langAria:"语言",previewAria:"3D 预览",navMat:"材料",navSamples:"应用示例",navQuote:"估算",navPrice:"价格",navProcess:"流程",navQuote2:"价格估算",navSamples2:"应用示例",
 badge:"柏林 Wedding 本地 · 预约自提 · 中 / 德 / 英沟通",
 h1:"小批量功能件，<br>先经<em>工程师审图</em>，<br>再上机打印。",
 lead:"1–50 件工程材料小批量：支架、外壳、治具与停产坏件。设备 Bambu Lab X2D（256×256×260 mm），AMS HT 85°C 烘干，碳化钨喷嘴 0.4 / 0.6 / 0.8 mm。打印前审图：壁厚、公差、受力方向，书面报价确认后再开工。",
@@ -1011,7 +1011,7 @@ foot2:"设备：Bambu Lab X2D · AMS 2 Pro · AMS HT（85°C 烘干）· 碳化�
 footProto:"价格为估算，最终以审图后书面报价为准",footNav:"快速入口",
 cmpH:"材料对比",cmpSub:"同一张表看清定位与处理方式。价格随材料与机时变化，用上方估算器算区间。",colMat:"材料",colTrait:"定位",colUse:"典型用途",colPrep:"处理要点",barDetail:"细节",barSpeed:"速度",barStrength:"强度",tierH:"批量价格与交期",tierSub:"单价区间对比（横条按 €35 上限缩放）。批量单价取 PETG × 50 的站内锚点。",tierSingle:"单件功能件",tierBatch:"批量 50 件（PETG）",tierLead:"常规交期",tierLeadVal:"2–5 工作日",tierRush:"急件加价",sumTitle:"[Wedding·3D 询价]",sName:"称呼",sContact:"联系方式",sType:"类型",sMat:"材料",sQty:"数量",sNozzle:"喷嘴",sEst:"估算区间（初步估算）",sDate:"期望交期",sDesc:"描述",sNone:"（未填）",
 typeName:{file:"有文件打印",rescue:"坏件救援",batch:"小商家小批量"}},
-de:{logoSub:"Berlin · Kleinserie & Ersatzteile",navMat:"Material",navSamples:"Beispiele",navQuote:"Preisrechner",navPrice:"Preise",navProcess:"Ablauf",navQuote2:"Preisrechner",navSamples2:"Beispiele",
+de:{logoSub:"Berlin · Kleinserie & Ersatzteile",menuAria:"Menü",langAria:"Sprache",previewAria:"3D-Vorschau",navMat:"Material",navSamples:"Beispiele",navQuote:"Preisrechner",navPrice:"Preise",navProcess:"Ablauf",navQuote2:"Preisrechner",navSamples2:"Beispiele",
 badge:"Berlin Wedding · Abholung nach Termin · CN / DE / EN",
 h1:"Funktionsteile in Kleinserie –<br>erst <em>Ingenieur-Check</em>,<br>dann Druck.",
 lead:"Kleinserien von 1–50 Stück in technischen Materialien: Halter, Gehäuse, Vorrichtungen und nicht mehr erhältliche Ersatzteile. Bambu Lab X2D (256×256×260 mm), AMS HT mit 85 °C Trocknung, Hartmetalldüsen 0,4 / 0,6 / 0,8 mm. Vor dem Druck prüfe ich Wandstärke, Toleranzen und Lastrichtung; gestartet wird erst nach schriftlichem Angebot.",
@@ -1060,7 +1060,7 @@ foot2:"Gerät: Bambu Lab X2D · AMS 2 Pro · AMS HT (85 °C Trocknung) · Hartme
 footProto:"Preise sind Schätzungen – verbindlich ist das Angebot nach Datei-Check",footNav:"Schnellzugriff",
 cmpH:"Materialvergleich",cmpSub:"Positionierung und Verarbeitung in einer Tabelle. Der Preis hängt von Material und Druckzeit ab – der Rechner oben gibt die Spanne.",colMat:"Material",colTrait:"Profil",colUse:"Typische Anwendung",colPrep:"Verarbeitung",barDetail:"Detail",barSpeed:"Tempo",barStrength:"Festigkeit",tierH:"Staffelpreise und Lieferzeit",tierSub:"Stückpreis-Spannen im Vergleich (Balken auf 35 € skaliert). Staffelwert: PETG × 50 laut Preisanker.",tierSingle:"Einzelteil",tierBatch:"50 Stück (PETG)",tierLead:"Reguläre Lieferzeit",tierLeadVal:"2–5 Werktage",tierRush:"Eilaufpreis",sumTitle:"[Wedding·3D Anfrage]",sName:"Name",sContact:"Kontakt",sType:"Typ",sMat:"Material",sQty:"Stückzahl",sNozzle:"Düse",sEst:"Schätzung (vorläufig)",sDate:"Wunschtermin",sDesc:"Beschreibung",sNone:"(nicht angegeben)",
 typeName:{file:"Druck aus Datei",rescue:"Ersatzteil-Rettung",batch:"Kleinserie für Betriebe"}},
-en:{logoSub:"Berlin · Small batches & spare parts",navMat:"Materials",navSamples:"Examples",navQuote:"Estimator",navPrice:"Prices",navProcess:"Process",navQuote2:"Estimator",navSamples2:"Examples",
+en:{logoSub:"Berlin · Small batches & spare parts",menuAria:"Menu",langAria:"Language",previewAria:"3D preview",navMat:"Materials",navSamples:"Examples",navQuote:"Estimator",navPrice:"Prices",navProcess:"Process",navQuote2:"Estimator",navSamples2:"Examples",
 badge:"Berlin Wedding local · pickup by appointment · CN / DE / EN",
 h1:"Small-batch functional parts,<br><em>engineer-reviewed</em> first,<br>then printed.",
 lead:"Small batches of 1–50 pieces in engineering materials: brackets, enclosures, jigs and discontinued spare parts. Bambu Lab X2D (256×256×260 mm), AMS HT drying at 85 °C, tungsten-carbide nozzles 0.4 / 0.6 / 0.8 mm. Every file is reviewed for wall thickness, tolerances and load direction before a written quote.",
@@ -1123,6 +1123,7 @@ document.documentElement.lang = lang==="zh"?"zh-CN":lang;
 document.querySelectorAll("[data-t]").forEach(function(el){var k=el.getAttribute("data-t");if(d[k]!=null)el.textContent=d[k]});
 document.querySelectorAll("[data-t-html]").forEach(function(el){var k=el.getAttribute("data-t-html");if(d[k]!=null)el.innerHTML=d[k]});
 document.querySelectorAll("[data-ph]").forEach(function(el){var k=el.getAttribute("data-ph");if(d[k]!=null)el.placeholder=d[k]});
+document.querySelectorAll("[data-aria]").forEach(function(el){var k=el.getAttribute("data-aria");if(d[k]!=null)el.setAttribute("aria-label",d[k])});
 document.querySelectorAll(".lang button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-lang")===lang)});
 // materials
 $("matGrid").innerHTML=MATERIALS.map(function(m){
