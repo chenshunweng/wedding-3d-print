@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
 <link rel="icon" href="data:,"/>
-<title>Wedding 3D — Berlin 小批量工程材料打印</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="3D-Druck in Berlin-Wedding. Funktionsteile, Ersatzteile und Kleinserien von 1 bis 50 Stück mit Preisrechner und individueller Prüfung."><title>Wedding 3D · 3D-Druck in Berlin-Wedding</title>
 <style>
 :root{
 --bg:#f4f2ed; --surface:#ffffff; --surface2:#ece9e2; --ink:#191b1e; --muted:#5d6268;
@@ -44,7 +42,7 @@ a{color:inherit}
 linear-gradient(#ffffff10 1px,transparent 1px),linear-gradient(90deg,#ffffff10 1px,transparent 1px);
 background-size:44px 44px;mask-image:radial-gradient(ellipse 90% 80% at 70% 20%,#000 30%,transparent 75%)}
 .hero::after{content:"";position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,#e85d0433,transparent 65%);right:-140px;top:-220px}
-.hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr.85fr;gap:36px;padding-top:52px;padding-bottom:44px;align-items:center}
+.hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;padding-top:52px;padding-bottom:44px;align-items:center}
 @media(max-width:860px){.hero-in{grid-template-columns:1fr;padding-top:36px;padding-bottom:32px}}
 .badge{display:inline-flex;gap:8px;align-items:center;border:1px solid #3a4048;background:#1e2126;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;color:#e8e5dc}
 .badge i{width:8px;height:8px;border-radius:50%;background:#37d67a;display:inline-block}
@@ -71,15 +69,15 @@ h1 em{font-style:normal;color:var(--accent2)}
 @media(max-width:860px){.entries{grid-template-columns:1fr}}
 .entry{text-align:left;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);padding:20px;cursor:pointer;transition:border-color.15s,transform.15s;width:100%}
 .entry:hover{border-color:var(--accent);transform:translateY(-2px)}
-.entry.num{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--accent);font-weight:600;letter-spacing:.12em}
+.entry .num{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--accent);font-weight:600;letter-spacing:.12em}
 .entry h3{margin:8px 0 6px;font-size:19px}
 .entry p{margin:0;color:var(--muted);font-size:14.5px}
-.entry.go{margin-top:14px;font-weight:800;font-size:14px;color:var(--accent)}
+.entry .go{margin-top:14px;font-weight:800;font-size:14px;color:var(--accent)}
 /* sections */
 section{padding:52px 0 8px}
 .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
 .sec-head h2{font-size:clamp(24px,3.4vw,34px);margin:0;font-weight:900}
-.sec-head.tag{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--accent);letter-spacing:.14em;font-weight:600}
+.sec-head .tag{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--accent);letter-spacing:.14em;font-weight:600}
 .sec-sub{color:var(--muted);max-width:46em;margin:6px 0 22px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -95,8 +93,8 @@ section{padding:52px 0 8px}
 /* nozzle */
 .nozzle{text-align:center;padding:22px 18px}
 .nozzle svg{margin:0 auto 6px;display:block}
-.nozzle.mm{font-size:30px;font-weight:900}
-.nozzle.mm small{font-size:14px;color:var(--muted);font-weight:600}
+.nozzle .mm{font-size:30px;font-weight:900}
+.nozzle .mm small{font-size:14px;color:var(--muted);font-weight:600}
 .nozzle h3{margin:4px 0 6px}
 .nozzle.best{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
 /* samples */
@@ -108,11 +106,11 @@ section{padding:52px 0 8px}
 .sample-body p{margin:0;color:var(--muted);font-size:14px}
 .sample-meta{display:flex;gap:14px;margin-top:12px;font-size:12.5px;color:var(--muted);font-family:"IBM Plex Mono",monospace;flex-wrap:wrap}
 /* estimator */
-.est{display:grid;grid-template-columns:1.1fr.9fr;gap:14px;align-items:start}
+.est{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;align-items:start}
 @media(max-width:860px){.est{grid-template-columns:1fr}}
 .field{margin-bottom:16px}
 .field label{display:block;font-weight:700;font-size:14px;margin-bottom:7px}
-.field.hint{font-weight:400;color:var(--muted);font-size:12.5px}
+.field .hint{font-weight:400;color:var(--muted);font-size:12.5px}
 select,input[type=text],input[type=number],input[type=date],textarea{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:11px;padding:11px 12px;font-size:15px}
 textarea{resize:vertical;min-height:96px}
 input[type=range]{width:100%;accent-color:var(--accent);min-height:40px}
@@ -129,20 +127,20 @@ input[type=range]{width:100%;accent-color:var(--accent);min-height:40px}
 .toggle span{font-size:12.5px;color:var(--muted)}
 .result{background:var(--dark);color:#f5f3ee;border-radius:var(--radius);padding:22px;position:sticky;top:76px}
 @media(max-width:860px){.result{position:static}}
-.result.r-tag{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;color:#ffb37a;text-transform:uppercase}
-.result.price{font-size:clamp(30px,4.5vw,42px);font-weight:900;margin:8px 0 2px;line-height:1.1}
-.result.per{color:#b9bec6;font-size:14px;margin-bottom:16px}
+.result .r-tag{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;color:#ffb37a;text-transform:uppercase}
+.result .price{font-size:clamp(30px,4.5vw,42px);font-weight:900;margin:8px 0 2px;line-height:1.1}
+.result .per{color:#b9bec6;font-size:14px;margin-bottom:16px}
 .breakdown{border-top:1px solid #333942;padding-top:14px;display:grid;gap:8px;font-size:14px}
 .breakdown div{display:flex;justify-content:space-between;gap:12px}
 .breakdown span{color:#b9bec6}
 .breakdown b{font-family:"IBM Plex Mono",monospace;font-weight:600}
-.result.fine{font-size:12.5px;color:#9aa1ab;margin-top:16px;line-height:1.6}
+.result .fine{font-size:12.5px;color:#9aa1ab;margin-top:16px;line-height:1.6}
 /* process */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 @media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
 @media(max-width:540px){.steps{grid-template-columns:1fr}}
 .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
-.step.n{width:34px;height:34px;border-radius:10px;background:var(--dark);color:#ffb37a;display:flex;align-items:center;justify-content:center;font-weight:900;font-family:"IBM Plex Mono",monospace;margin-bottom:12px}
+.step .n{width:34px;height:34px;border-radius:10px;background:var(--dark);color:#ffb37a;display:flex;align-items:center;justify-content:center;font-weight:900;font-family:"IBM Plex Mono",monospace;margin-bottom:12px}
 .step h3{margin:0 0 5px;font-size:16px}
 .step p{margin:0;color:var(--muted);font-size:14px}
 /* pricing */
@@ -150,16 +148,16 @@ input[type=range]{width:100%;accent-color:var(--accent);min-height:40px}
 @media(max-width:900px){.price-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.price-grid{grid-template-columns:1fr}}
 .price-card{text-align:left}
-.price-card.amt{font-size:27px;font-weight:900;margin:6px 0 2px}
-.price-card.amt small{font-size:14px;color:var(--muted);font-weight:600}
+.price-card .amt{font-size:27px;font-weight:900;margin:6px 0 2px}
+.price-card .amt small{font-size:14px;color:var(--muted);font-weight:600}
 details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 18px;margin-top:10px}
 summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:15px}
 details p{color:var(--muted);font-size:14px;margin:0 0 14px}
 /* trust */
 .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 @media(max-width:860px){.trust{grid-template-columns:1fr}}
-.trust.card{display:flex;gap:13px}
-.trust.ic{flex:0 0 40px;width:40px;height:40px;border-radius:11px;background:color-mix(in srgb,var(--accent) 13%,transparent);display:flex;align-items:center;justify-content:center}
+.trust .card{display:flex;gap:13px}
+.trust .ic{flex:0 0 40px;width:40px;height:40px;border-radius:11px;background:color-mix(in srgb,var(--accent) 13%,transparent);display:flex;align-items:center;justify-content:center}
 /* form */
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
 @media(max-width:640px){.form-grid{grid-template-columns:1fr}}
@@ -167,10 +165,101 @@ details p{color:var(--muted);font-size:14px;margin:0 0 14px}
 .summary-box pre{white-space:pre-wrap;word-break:break-word;font-family:"IBM Plex Mono",monospace;font-size:13.5px;line-height:1.7;margin:0 0 16px;min-height:120px}
 .copied{color:#37d67a;font-weight:700;font-size:14px;margin-left:10px}
 footer{margin-top:64px;background:var(--dark);color:#b9bec6;padding:36px 0 calc(36px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-footer.f-in{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:flex-start}
+footer .f-in{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:flex-start}
 footer b{color:#f5f3ee}
 footer p{margin:4px 0;font-size:13.5px;max-width:44em}
 .proto{display:inline-block;border:1px dashed #e85d04;color:#ffb37a;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;margin-top:10px}
+#menu{display:none}
+#model{max-width:100%;font-size:14px;scroll-margin-top:135px}
+#analysis,#attachment{overflow-wrap:anywhere}
+#analysis{font-size:14px;color:var(--muted)}
+#apply,#clear,::file-selector-button,#menu{border:1px solid var(--line);border-radius:6px;padding:8px 12px;color:var(--ink);background:var(--surface2);cursor:pointer}
+#status{color:#ffd69c}
+#consent{width:18px;height:18px}
+@media(max-width:980px){
+.logo small,.nav{display:none}
+#menu{display:block;order:3;color:white;background:none;border-color:#555}
+.lang{margin-left:auto}
+.topbar-in{gap:6px;padding-inline:12px}
+.nav.open{display:grid;position:absolute;top:100%;left:0;right:0;background:var(--dark);padding:10px 16px}
+.nav a{padding:13px}
+.lang button{padding:6px 8px}
+.logo{font-size:14px;gap:4px}
+.logo-mark{width:26px;height:26px;flex-basis:26px}
+}
+@media(max-width:360px){.logo-mark{display:none}.lang button{padding:5px}}
+/* Workshop layout */
+:root{--accent:#b94709;--accent2:#ffa566;--radius:10px}
+@media(prefers-color-scheme:dark){:root{--accent:#ffac73}}
+body{font-family:system-ui,-apple-system,"PingFang SC",sans-serif;overflow-wrap:anywhere}
+html{scroll-padding-top:72px}
+.wrap{max-width:1192px;padding-inline:clamp(16px,4vw,48px)}
+.wrap>* , .est>*,.field,.range-row>*,.form-grid>*,.trust .card>*,.spec-grid>*{min-width:0}
+.topbar{border-bottom:1px solid #ffffff1a;background:#11161bf5}
+.lang button.on,.btn-primary,.btn-primary:hover{background:#ff9e59;color:#191919}
+.btn-primary:hover{background:#ffb27b}
+.btn,.entry,.sample-art svg{transition:transform .2s,background .2s}
+.btn{border-radius:7px}
+.btn:hover,.entry:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(1px)}
+.hero{background:#11161b}
+.hero:after{display:none}
+.hero:before{opacity:.52;background-size:32px 32px}
+.hero-in{grid-template-columns:1.04fr 1fr;min-height:min(770px,calc(100svh - 62px));padding-block:52px}
+.badge{background:none;border:none;padding:0;letter-spacing:.06em;color:#d4dbe2}
+.badge i{background:var(--accent2);border-radius:1px}
+h1{font-size:clamp(36px,5.25vw,68px);font-weight:750;line-height:1.06;letter-spacing:-.055em;margin-block:24px}
+:lang(zh) h1{letter-spacing:-.035em;line-height:1.2}
+.lead{font-size:clamp(16px,1.42vw,19px);line-height:1.65;margin-bottom:30px}
+.hero-note{max-width:34em;color:#b5c1cb}
+.machine{padding:0;border:none;box-shadow:none;background:none}
+.machine svg{display:block;max-height:410px}
+.machine-head{border-top:1px solid #ffffff40;padding-top:16px;letter-spacing:.04em;gap:12px}
+.spec{padding:0;border:none;background:none}
+.spec-grid{gap:12px}
+.spec span,.machine-head{color:#bcc5cd}
+.entries{gap:0;margin:0 auto;padding-bottom:0}
+.entry{border-radius:0;padding:24px;display:flex;flex-direction:column;align-items:flex-start}
+.entry p{margin-bottom:20px}.entry .go{margin-top:auto}
+section{padding:64px 0 24px;border-bottom:1px solid var(--line)}
+.sec-head{display:block}.sec-head h2{letter-spacing:-.035em;font-weight:750}
+.sec-sub{margin:8px 0 26px}
+#matGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+#matGrid .card,.step{border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:20px 0}
+.sample{display:flex;flex-direction:column}.sample-body{flex:1;display:flex;align-items:flex-start;flex-direction:column}
+.sample-meta{flex:1}
+.sample-art{min-height:164px;background:#1a222b}
+.sample:hover svg{transform:scale(1.03)}
+#model,select,input[type=text],input[type=date],textarea{font-size:16px;min-width:0;max-width:100%}
+#model{width:100%;font-size:14px}
+#rPrice{font-size:clamp(24px,3vw,36px);font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+.breakdown b{white-space:nowrap}
+#send,#btnCopy{width:100%}
+:focus-visible{outline:3px solid #408dff;outline-offset:3px}
+@media(max-width:1100px){.logo small{display:none}}
+@media(max-width:980px){.topbar-in{padding-inline:12px}}
+@media(max-width:860px){
+.hero-in{grid-template-columns:minmax(0,1fr);padding-block:40px;gap:20px;min-height:auto}
+.machine{max-width:510px;margin:auto;width:100%}
+.machine svg{max-height:275px}
+h1{font-size:clamp(34px,9vw,62px)}
+.est,.grid2{grid-template-columns:minmax(0,1fr)}
+section{padding:40px 0 18px}
+.entry{padding:18px}.entry p{margin-bottom:10px}
+}
+@media(max-width:600px){
+#matGrid,.grid3{grid-template-columns:minmax(0,1fr)}
+.hero-cta{gap:8px}.hero-cta .btn{flex:auto;font-size:14px;padding:12px}
+.spec b{font-size:13px}.spec span{font-size:11px}
+.hero-in{padding-block:30px}
+.seg button{font-size:13px;padding:9px 3px}
+}
+@media(prefers-reduced-motion:no-preference){
+.hero-in{animation:appear .42s ease-out}
+.machine:hover .insert{transform:translateY(13px)}.insert{transition:transform .4s}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -181,12 +270,12 @@ footer p{margin:4px 0;font-size:13.5px;max-width:44em}
 <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 35 11.5v17L20 37 5 28.5v-17Z" fill="none" stroke="#f48c06" stroke-width="2.4"/><path d="M5 11.5 20 20l15-8.5M20 20v17" fill="none" stroke="#f5f3ee" stroke-width="2.4"/></svg>
 <span>WEDDING·3D<small data-t="logoSub">Berlin · Kleinserie &amp; Ersatzteile</small></span>
 </div>
-<nav class="nav">
+<button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menu">☰</button><nav class="nav" id="links">
 <a href="#materials" data-t="navMat">材料</a>
 <a href="#samples" data-t="navSamples">样品</a>
 <a href="#estimator" data-t="navQuote">估价</a>
 <a href="#process" data-t="navProcess">流程</a>
-</nav>
+<a href="#inquiry" data-t="inqH"></a></nav>
 <div class="lang" role="group" aria-label="Language">
 <button type="button" data-lang="zh" class="on">中文</button>
 <button type="button" data-lang="de">DE</button>
@@ -207,21 +296,38 @@ footer p{margin:4px 0;font-size:13.5px;max-width:44em}
 </div>
 <p class="hero-note" data-t="heroNote">Wedding / Moabit 预约自提 · 同城可寄送 · 急件先问档期</p>
 </div>
-<div class="machine" aria-hidden="true">
-<div class="machine-head"><b>BAMBU LAB X2D</b><span data-t="machineTag">双喷嘴 · 主动腔温</span></div>
-<svg viewBox="0 0 420 210" width="100%" role="img" aria-label="3D printer illustration">
-<rect x="70" y="18" width="280" height="168" rx="14" fill="#141619" stroke="#3a4048" stroke-width="2"/>
-<line x1="70" y1="52" x2="350" y2="52" stroke="#3a4048" stroke-width="2"/>
-<rect x="186" y="40" width="48" height="30" rx="6" fill="#262a30" stroke="#f48c06" stroke-width="2"/>
-<path d="M198 70h24l-7 16h-10Z" fill="#f48c06"/>
-<line x1="210" y1="86" x2="210" y2="128" stroke="#f48c06" stroke-width="2" stroke-dasharray="3 4"/>
-<path d="M168 128h84l10 26H158Z" fill="none" stroke="#e8e5dc" stroke-width="2.4"/>
-<path d="M168 128l14-14h56l14 14M182 114v40M238 114v40" fill="none" stroke="#8a929e" stroke-width="1.8"/>
-<rect x="96" y="160" width="228" height="7" rx="3" fill="#3a4048"/>
-<circle cx="326" cy="35" r="5" fill="#37d67a"/>
-<text x="84" y="40" fill="#9aa1ab" font-family="monospace" font-size="11">256 × 256 × 260 mm</text>
-</svg>
-<div class="spec-grid">
+<div class="machine">
+
+<svg viewBox="0 0 480 355" width="100%" aria-hidden="true">
+<defs>
+<linearGradient id="steel"><stop stop-color="#39444c"/><stop offset=".24" stop-color="#87929a"/><stop offset=".55" stop-color="#485561"/><stop offset="1" stop-color="#182028"/></linearGradient>
+<linearGradient id="face" x2=".8" y2="1"><stop stop-color="#f0f3f2"/><stop offset=".5" stop-color="#b6c1cb"/><stop offset="1" stop-color="#687985"/></linearGradient>
+<linearGradient id="ring"><stop stop-color="#b14b16"/><stop offset=".3" stop-color="#ffb167"/><stop offset="1" stop-color="#bf460d"/></linearGradient>
+<pattern id="layers" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 0h3" stroke="#111a" stroke-width="1"/></pattern>
+</defs>
+<g fill="none" stroke="#81909c" stroke-dasharray="4 5" opacity=".65">
+<path d="M240 4v347M25 121l430 202M25 323l430-202"/><ellipse cx="240" cy="222" rx="211" ry="99"/>
+</g>
+<g transform="translate(240 220)">
+<ellipse cy="40" rx="174" ry="76" fill="#06090d" opacity=".65"/>
+<path id="base" d="M-180 0v28a180 83 0 0 0 360 0V0Z" fill="url(#steel)"/>
+<path d="M-180 0v28a180 83 0 0 0 360 0V0Z" fill="url(#layers)"/>
+<ellipse rx="180" ry="83" fill="url(#face)" stroke="#d4e0ea"/>
+<ellipse cx="146.00" cy="0.00" rx="13" ry="6.5" fill="#151d26" stroke="#d3d9dd"/><ellipse cx="118.12" cy="39.38" rx="13" ry="6.5" fill="#151d26" stroke="#d3d9dd"/><ellipse cx="45.12" cy="63.72" rx="13" ry="6.5" fill="#151d26" stroke="#d3d9dd"/><ellipse cx="-45.12" cy="63.72" rx="13" ry="6.5" fill="#151d26" stroke="#d3d9dd"/><ellipse cx="-118.12" cy="39.38" rx="13" ry="6.5" fill="#151d26" stroke="#d3d9dd"/><ellipse cx="-146.00" cy="-0.00" rx="13" ry="6.5" fill="#151d26" stroke="#d3d9dd"/><ellipse cx="-118.12" cy="-39.38" rx="13" ry="6.5" fill="#151d26" stroke="#d3d9dd"/><ellipse cx="-45.12" cy="-63.72" rx="13" ry="6.5" fill="#151d26" stroke="#d3d9dd"/><ellipse cx="45.12" cy="-63.72" rx="13" ry="6.5" fill="#151d26" stroke="#d3d9dd"/><ellipse cx="118.12" cy="-39.38" rx="13" ry="6.5" fill="#151d26" stroke="#d3d9dd"/>
+<path d="M-107 0a107 49 0 0 0 214 0v-65h-214Z" fill="url(#steel)"/>
+<path d="M-107 0a107 49 0 0 0 214 0v-65h-214Z" fill="url(#layers)"/>
+<ellipse cy="-65" rx="107" ry="49" fill="url(#face)" stroke="#e1e9ed"/>
+<ellipse cy="-65" rx="65" ry="30" fill="#151e28"/>
+<g stroke="#ffa565" stroke-dasharray="3 4"><path d="M-80-143v78M80-143v78"/></g>
+<g class="insert">
+<path d="M-82-142v25a82 38 0 0 0 164 0v-25Z" fill="url(#ring)"/>
+<ellipse cy="-142" rx="82" ry="38" fill="#ffac66" stroke="#ffd0aa"/>
+<ellipse cy="-142" rx="48" ry="22" fill="#68321b"/>
+<path d="M-40-130q40-16 80 0q-40 20-80 0" fill="#151d26"/>
+</g></g>
+<g fill="none" stroke="#ffa565"><path d="M302 70l40-39h106M393 261l32 50h35"/><circle cx="302" cy="70" r="3"/><circle cx="393" cy="261" r="3"/></g>
+<g fill="#e1e7eb" font-family="monospace" font-size="13"><text x="361" y="24">01 / TPU</text><text x="356" y="332">02 / PAHT-CF</text></g></svg>
+<div class="machine-head"><b>BAMBU LAB X2D</b><span data-t="machineTag"></span></div><div class="spec-grid">
 <div class="spec"><b>AMS 2 Pro + AMS HT</b><span data-t="specAms">HT 85°C 烘干 · PA / PC / PVA 防潮</span></div>
 <div class="spec"><b>0.4 / 0.6 / 0.8 mm</b><span data-t="specNozzle">碳化钨喷嘴 · 纤维材料耐磨</span></div>
 <div class="spec"><b>256×256×260</b><span data-t="specVol">主喷嘴成型尺寸 (mm)</span></div>
@@ -294,7 +400,11 @@ footer p{margin:4px 0;font-size:13.5px;max-width:44em}
 <div class="est">
 <div class="card">
 <div class="field">
-<label for="fType" data-t="fType">需求类型</label>
+<label for="model" data-t="upload"></label>
+<input id="model" type="file" accept=".stl,.step,.stp,.png,.jpg,.jpeg,.webp,.heic">
+<button type="button" id="clear" hidden data-t="remove"></button>
+<p id="analysis" role="status"></p><button id="apply" type="button" hidden data-t="apply"></button>
+</div><div class="field"><label for="fType" data-t="fType">需求类型</label>
 <select id="fType">
 <option value="file" data-t="optFile">有文件打印（STL / STEP）</option>
 <option value="rescue" data-t="optRescue">坏件救援（无文件，需建模）</option>
@@ -306,15 +416,15 @@ footer p{margin:4px 0;font-size:13.5px;max-width:44em}
 <select id="fMat"></select>
 </div>
 <div class="field">
-<label><span data-t="fWeight">单件重量</span> <span class="hint" data-t="fWeightHint">不确定就按手掌大小约 30–60 g 估</span></label>
+<label for="fWeight"><span data-t="fWeight">单件重量</span> <span class="hint" data-t="fWeightHint">不确定就按手掌大小约 30–60 g 估</span></label>
 <div class="range-row"><input type="range" id="fWeight" min="5" max="400" step="5" value="45"><span class="range-val" id="vWeight">45 g</span></div>
 </div>
 <div class="field">
-<label><span data-t="fHours">单件打印时长</span> <span class="hint" data-t="fHoursHint">切片软件里能看到；不确定填 3 小时</span></label>
+<label for="fHours"><span data-t="fHours">单件打印时长</span> <span class="hint" data-t="fHoursHint">切片软件里能看到；不确定填 3 小时</span></label>
 <div class="range-row"><input type="range" id="fHours" min="0.5" max="24" step="0.5" value="3"><span class="range-val" id="vHours">3 h</span></div>
 </div>
 <div class="field">
-<label><span data-t="fQty">数量</span></label>
+<label for="fQty"><span data-t="fQty">数量</span></label>
 <div class="range-row"><input type="range" id="fQty" min="1" max="50" step="1" value="1"><span class="range-val" id="vQty">1</span></div>
 </div>
 <div class="field">
@@ -332,9 +442,9 @@ footer p{margin:4px 0;font-size:13.5px;max-width:44em}
 </div>
 <div class="result" aria-live="polite">
 <div class="r-tag" data-t="rTag">估算区间 · 含增值税</div>
-<div class="price" id="rPrice">€—</div>
+<div class="price" id="rPrice" aria-live="polite">€—</div>
 <div class="per" id="rPer"></div>
-<div class="breakdown" id="rBreak"></div>
+<p class="fine" data-t="tiers"></p><div class="breakdown" id="rBreak"></div>
 <p class="fine" data-t="rFine">原型估算，仅供参考。最终报价在审图后书面确认；结构风险、公差和材料建议会一并说明。安全关键件只做原型验证，不作承重保证。</p>
 <a class="btn btn-primary" href="#inquiry" style="margin-top:14px;width:100%" data-t="rCta">带着这个估算去询价 →</a>
 </div>
@@ -387,12 +497,12 @@ footer p{margin:4px 0;font-size:13.5px;max-width:44em}
 
 <section id="inquiry" style="padding-bottom:8px">
 <div class="sec-head"><span class="tag">INQUIRY</span><h2 data-t="inqH">询价单</h2></div>
-<p class="sec-sub" data-t="inqSub">填完自动生成一段询价摘要，复制后通过 WhatsApp / 邮件发给我即可。本页不会提交或保存你的信息。</p>
+<p class="sec-sub" data-t="inqSub">请填写联系方式和用途，核对附件与报价后发送。</p>
 <div class="est">
 <div class="card">
 <div class="form-grid">
 <div class="field"><label for="iName" data-t="iName">你的称呼</label><input type="text" id="iName" data-ph="iNamePh" placeholder="如：王先生 / Café Müller"></div>
-<div class="field"><label for="iContact" data-t="iContact">联系方式</label><input type="text" id="iContact" data-ph="iContactPh" placeholder="WhatsApp / 邮箱"></div>
+<div class="field"><label for="iContact" data-t="iContact">联系方式</label><input type="text" id="iContact" required data-ph="iContactPh" placeholder="WhatsApp / 邮箱"></div>
 <div class="field"><label for="iType" data-t="iType">需求类型</label>
 <select id="iType">
 <option value="file" data-t="optFile2">有文件打印（STL / STEP）</option>
@@ -402,13 +512,17 @@ footer p{margin:4px 0;font-size:13.5px;max-width:44em}
 <div class="field"><label for="iDate" data-t="iDate">期望交期</label><input type="date" id="iDate"></div>
 </div>
 <div class="field"><label for="iDesc" data-t="iDesc">零件描述</label>
-<textarea id="iDesc" data-ph="iDescPh" placeholder="用途、关键尺寸、受力 / 耐温要求、颜色……坏件救援请写明原零件装在哪台设备上。"></textarea></div>
+<textarea id="iDesc" maxlength="4000" data-ph="iDescPh" placeholder="用途、关键尺寸、受力 / 耐温要求、颜色……坏件救援请写明原零件装在哪台设备上。"></textarea></div>
 <p style="margin:0;color:var(--muted);font-size:13px" data-t="iNote">材料、数量和估算区间会自动带入右侧摘要（来自上方估算器）。</p>
 </div>
 <div class="summary-box">
 <div class="r-tag mono" style="font-size:11.5px;letter-spacing:.14em;color:#ffb37a" data-t="sumTag">询价摘要 · 复制发送</div>
 <pre id="summary" style="margin-top:14px"></pre>
-<button type="button" class="btn btn-primary" id="btnCopy" data-t="btnCopy">复制询价摘要</button>
+<p><a href="#model" id="attachment"></a></p>
+<p><label><input id="consent" type="checkbox"> <span data-t="consent"></span></label> <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener">Formspree ↗</a></p>
+<button type="button" class="btn btn-primary" id="send" data-t="send"></button>
+<p role="status" id="status"></p>
+<button type="button" class="btn btn-ghost" id="btnCopy" data-t="btnCopy">复制询价摘要</button>
 <span class="copied" id="copiedMsg" hidden data-t="copied">已复制 ✓</span>
 </div>
 </div>
@@ -623,12 +737,13 @@ footProto:"Prototype page · prices are estimates; the post-review written quote
 sumTitle:"[Wedding·3D inquiry]",sName:"Name",sContact:"Contact",sType:"Type",sMat:"Material",sQty:"Quantity",sNozzle:"Nozzle",sEst:"Estimate (incl. VAT, prototype)",sDate:"Desired date",sDesc:"Description",sNone:"(not provided)",
 typeName:{file:"Print from file",rescue:"Spare-part rescue",batch:"Small-business batch"}}
 };
-var lang="zh", nozzle="0.6", lastRange="";
+let saved;try{saved=localStorage.getItem('w3d-lang')}catch{}
+var lang=[saved,...(navigator.languages||[navigator.language]).map(l=>l.slice(0,2).toLowerCase())].find(l=>['zh','de','en'].includes(l))||'de', nozzle="0.6", lastRange="";
 function $(id){return document.getElementById(id)}
 function eur(v){return "€"+(Math.round(v*2)/2).toFixed(v%1?2:0).replace(/\.00$/,"")}
 function matById(id){for(var i=0;i<MATERIALS.length;i++)if(MATERIALS[i].id===id)return MATERIALS[i];return MATERIALS[0]}
 
-function renderStatic(){
+function renderStatic(){document.title="Wedding 3D · "+T[lang].title;
 var d=T[lang];
 document.documentElement.lang = lang==="zh"?"zh-CN":lang;
 document.querySelectorAll("[data-t]").forEach(function(el){var k=el.getAttribute("data-t");if(d[k]!=null)el.textContent=d[k]});
@@ -650,7 +765,7 @@ document.querySelectorAll("[data-sample]").forEach(function(b){
 b.addEventListener("click",function(){
 var s=SAMPLES[+b.getAttribute("data-sample")];
 $("fMat").value=s.mat; update();
-document.getElementById("estimator").scrollIntoView({behavior:"smooth"});
+document.getElementById("estimator").scrollIntoView();
 });
 });
 // material select options (keep selection)
@@ -666,18 +781,18 @@ var matCost=m.rate*w*q;
 var machine=7*h*nozFactor*q + 2*q;
 var setup=8;
 var sub=matCost+machine+setup;
-var discRate=q>=50?0.25:(q>=25?0.18:(q>=10?0.10:0));
-var disc=sub*discRate;
+// Only units in each tier earn its discount. Setup stays fixed.
+var disc=(matCost+machine)/q*(Math.max(0,Math.min(q,24)-9)*.10+Math.max(0,Math.min(q,49)-24)*.18+Math.max(0,q-49)*.25);
 var rush=$("fRush").checked?(sub-disc)*0.40:0;
 var cad=$("fCad").checked?30:0;
 var total=sub-disc+rush+cad;
-if(total<15)total=15;
+var minimum=Math.max(0,15-total);total+=minimum;
 var low=Math.max(15,total*0.9), high=total*1.15;
 lastRange=eur(low)+" – "+eur(high);
 $("rPrice").textContent=lastRange;
 $("rPer").textContent=d.perPiece.replace("{p}",eur(total/q))+" · "+q+" "+d.qtyUnit+" · "+m.id;
 var rows=[[d.bMat,matCost],[d.bMachine,machine],[d.bSetup,setup]];
-if(disc>0.5)rows.push([d.bDisc+" (−"+Math.round(discRate*100)+"%)",-disc]);
+if(disc>0)rows.push([d.bDisc,-disc]);if(minimum)rows.push([d.minimum,minimum]);
 if(rush>0)rows.push([d.bRush,rush]);
 if(cad>0)rows.push([d.bCad,cad]);
 $("rBreak").innerHTML=rows.map(function(r){
@@ -687,9 +802,12 @@ $("vWeight").textContent=w+" g";
 $("vHours").textContent=h+" h";
 $("vQty").textContent=q+" "+d.qtyUnit;
 }
-function summary(){
+function summary(){ $("attachment").textContent=$("model").files[0]?.name||T[lang].upload;
 var d=T[lang];
 var lines=[d.sumTitle,
+d.fWeight+": "+$("fWeight").value+" g · "+d.fHours+": "+$("fHours").value+" h",
+d.fRush+": "+($("fRush").checked?d.yes:d.no)+" · "+d.fCad+": "+($("fCad").checked?d.yes:d.no),
+...($("model").files.length?[$("model").files[0].name+" "+$("analysis").textContent]:[]),
 d.sName+": "+($("iName").value.trim()||d.sNone),
 d.sContact+": "+($("iContact").value.trim()||d.sNone),
 d.sType+": "+d.typeName[$("iType").value],
@@ -699,19 +817,18 @@ d.sDate+": "+($("iDate").value||d.sNone),
 d.sDesc+": "+($("iDesc").value.trim()||d.sNone)];
 $("summary").textContent=lines.join("\n");
 }
-function update(){calc();summary()}
+function update(){calc();modelInfo();summary()}
 
 document.querySelectorAll(".lang button").forEach(function(b){
-b.addEventListener("click",function(){lang=b.getAttribute("data-lang");renderStatic();update()});
+b.addEventListener("click",function(){lang=b.getAttribute("data-lang");try{localStorage.setItem("w3d-lang",lang)}catch{}renderStatic();update()});
 });
 document.querySelectorAll(".entry").forEach(function(b){
 b.addEventListener("click",function(){
 var t=b.getAttribute("data-entry");
 $("fType").value=t; $("iType").value=t;
-if(t==="rescue")$("fCad").checked=true;
-if(t==="batch"&&+$("fQty").value<10)$("fQty").value=20;
+$("fCad").checked=t==="rescue";$("fQty").value=t==="batch"?20:1;
 update();
-document.getElementById("estimator").scrollIntoView({behavior:"smooth"});
+document.getElementById("estimator").scrollIntoView();
 });
 });
 document.querySelectorAll("#segNozzle button").forEach(function(b){
@@ -723,13 +840,13 @@ update();
 });
 ["fType","fMat","fWeight","fHours","fQty","fRush","fCad"].forEach(function(id){
 $(id).addEventListener("input",function(){
-if(id==="fType")$("iType").value=$("fType").value;
+if(id==="fType"){$("iType").value=$("fType").value;$("fCad").checked=$("fType").value==="rescue"}
 update();
 });
 });
 ["iName","iContact","iType","iDate","iDesc"].forEach(function(id){
 $(id).addEventListener("input",function(){
-if(id==="iType")$("fType").value=$("iType").value;
+if(id==="iType"){$("fType").value=$("iType").value;$("fCad").checked=$("iType").value==="rescue";update()}
 summary();
 });
 });
@@ -741,9 +858,116 @@ navigator.clipboard.writeText(text).then(done,function(){fallback()});
 }else fallback();
 function fallback(){
 var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
-ta.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(ta);done();
+ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}ta.remove();if(ok)done();else $("status").textContent=T[lang].manual;
 }
 });
+const labels={
+h1:["3D-Druck für<br><em>Funktionsteile.</em>","功能件打印，<br><em>从一件开始。</em>","3D printing for<br><em>functional parts.</em>"],
+lead:["Halter, Gehäuse und Ersatzteile in kleinen Serien von 1 bis 50 Stück. Ich prüfe Wandstärken, Passungen und Material, bevor du den Auftrag bestätigst.","柏林 Wedding 本地制作支架、外壳与替换件，单次 1–50 件。下单前，我会核对壁厚、配合公差和材料。","Brackets, enclosures and replacement parts in runs of 1–50. I check wall thickness, fit and material before you commit."],
+badge:["Berlin-Wedding · Abholung nach Termin","柏林 Wedding · 预约自提","Berlin-Wedding · Pickup by appointment"],
+heroNote:["STL oder STEP vorhanden? Ein Foto mit Maßen reicht für die erste Einschätzung auch.","没有模型？发一张标注尺寸的照片也能初步评估。","No STL or STEP file? A photo with dimensions works for an initial review."],
+priH:["Preisbeispiele","参考价格","Example prices"],
+priSub:["Richtwerte inkl. MwSt. Der endgültige Preis folgt nach der Prüfung.","以下为含税参考价，最终报价以审图为准。","Indicative prices including VAT. Final quote after review."],
+
+title:["3D-Druck in Berlin-Wedding","柏林工程件打印","3D printing in Berlin-Wedding"],
+upload:["Datei wählen · STL, STEP, Foto · ≤ 25 MB","选择文件 · STL、STEP 或照片 · ≤ 25 MB","Choose STL, STEP or photo · ≤ 25 MB"],
+remove:["Entfernen","移除","Remove"],apply:["Schätzung übernehmen","使用估算值","Apply estimate"],
+minimum:["Mindestpreis-Ausgleich","最低收费补差","Minimum charge adjustment"],
+yes:["Ja","是","Yes"],no:["Nein","否","No"],
+tiers:["Rabatt nur auf die jeweiligen Stücke","按件分段折扣","Discount on units in each tier only"].map(x=>x+" · 10–24: −10% / 25–49: −18% / 50: −25%"),
+inqSub:["Kontaktdaten und Einsatzzweck angeben. Datei und Vorschau unten prüfen, dann senden.","请填写联系方式和用途，核对附件与报价后发送。","Enter contact details and intended use. Review the attachment and estimate before sending."],
+sumTag:["Anfrage prüfen","确认询价内容","Review inquiry"],
+consent:["Ich stimme der Übermittlung meiner Angaben und der gewählten Datei über Formspree zu.","我同意通过 Formspree 发送所填信息和所选附件。","I agree to send my details and selected file via Formspree."],
+send:["Anfrage senden","发送询价","Send inquiry"],pending:["Wird gesendet…","发送中…","Sending…"],
+sent:["Anfrage übermittelt.","询价已提交。","Inquiry submitted."],
+failed:["Übermittlung nicht bestätigt. Angaben bleiben erhalten. Bei Bedarf Datei entfernen und Link einfügen.","未确认提交成功，内容已保留。可移除附件，改填文件链接后重试。","Submission unconfirmed. Your details are intact. You can remove the file and paste a link instead."],
+manual:["Bitte Text manuell kopieren.","请手动复制摘要。","Please copy the text manually."],
+required:["Bitte Kontakt angeben und Übermittlung bestätigen.","请填写联系方式并同意提交。","Enter contact details and consent to sending."],
+invalid:["Dateityp oder Größe prüfen.","请检查文件格式和大小。","Check file type and size."],
+local:["Lokal ausgewählt. Upload erst beim Senden.","已在本地选择，仅发送时上传。","Selected locally. Only uploaded on send."],
+bad:["Keine sichere STL-Schätzung. Werte manuell eingeben.","无法可靠估算，请手动填写。","No reliable STL estimate. Enter values manually."],
+rough:["Grobe Näherung für geschlossene Modelle in mm, 35 % des Vollvolumens, ohne Stützen. Slicerwerte bevorzugen.","粗估仅适用于毫米单位的封闭模型，按实体体积的 35% 计，不含支撑。以切片结果为准。","Rough estimate for closed meshes in mm at 35% of solid volume, excluding supports. Prefer slicer values."],
+outside:["Außerhalb des Rechnerbereichs. Bitte manuell anfragen.","超出估价范围，请联系人工报价。","Outside calculator limits. Request a manual quote."],
+samH:["Anwendungsbeispiele","应用示例","Applications"],
+samSub:["Material für die Kalkulation auswählen. Abbildungen sind schematisch.","选择示例可带入材料。图片为示意图。","Select an example to use its material. Illustrations are schematic."],
+s1p:["STL, STEP oder Foto mit Hauptmaßen in der Anfrage ergänzen.","在询价中添加 STL、STEP 或照片并注明关键尺寸。","Include an STL, STEP or photo and key dimensions."],
+};
+for(const [k,v] of Object.entries(labels))['de','zh','en'].forEach((l,i)=>T[l][k]=v[i]);
+const menu=$("menu");
+document.addEventListener("input",()=>{if(!busy)$("status").textContent=""});
+function toggleMenu(open){menu.setAttribute("aria-expanded",String(open));$("links").classList.toggle("open",open)}
+menu.onclick=()=>toggleMenu(menu.getAttribute("aria-expanded")!=="true");
+document.addEventListener("click",e=>{if(!menu.contains(e.target))toggleMenu(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&menu.getAttribute("aria-expanded")==="true"){toggleMenu(false);menu.focus()}});
+function mesh(buffer){
+ const view=new DataView(buffer), n=buffer.byteLength>=84?view.getUint32(80,true):0;
+ let count=0,volume=0,lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity],origin;
+ function triangle(v){
+  if(v.length!==9||!v.every(Number.isFinite))throw Error();
+  origin??=v.slice(0,3);
+  const [a,b,c,d,e,f,g,h,i]=v.map((x,j)=>{let k=j%3;lo[k]=Math.min(lo[k],x);hi[k]=Math.max(hi[k],x);return x-origin[k]});
+  volume+=a*(e*i-f*h)+b*(f*g-d*i)+c*(d*h-e*g);count++;
+ }
+ if(n&&84+n*50===buffer.byteLength){
+  for(let j=0;j<n;j++)triangle(Array.from({length:9},(_,i)=>view.getFloat32(96+j*50+4*i,true)));
+ }else{
+  let v=[];
+  for(const m of new TextDecoder().decode(buffer).matchAll(/\bvertex\s+(\S+)\s+(\S+)\s+(\S+)/gi)){
+   v.push(...m.slice(1).map(Number));if(v.length===9){triangle(v);v=[]}
+  }
+  if(v.length)throw Error();
+ }
+ const size=hi.map((x,k)=>x-lo[k]),cc=Math.abs(volume)/6000;
+ if(count<4||!Number.isFinite(cc)||!cc||cc>size.reduce((x,y)=>x*y,1)/999)throw Error();
+ return {cc,size};
+}
+let shape=null,modelState="",estimate=null;
+function modelInfo(){
+ const d=T[lang];$("apply").hidden=true;estimate=null;
+ $("analysis").textContent=d[modelState]||"";
+ if(!shape)return;
+ const density={PETG:1.27,ASA:1.07,TPU:1.21,"PAHT-CF":1.06,"PA6-CF":1.09,"PET-CF":1.29,PC:1.2,PVA:1.23}[$("fMat").value];
+ const material=shape.cc*.35, grams=material*density,hours=material/18;
+ const outside=grams>400||hours>24||shape.size.some((x,i)=>x>[256,256,260][i]);
+ const w=Math.max(5,Math.round(grams/5)*5),h=Math.max(.5,Math.round(hours*2)/2);
+ $("analysis").textContent=shape.size.map(x=>+x.toFixed(2)).join(" × ")+" mm · "+shape.cc.toFixed(2)+" cm³ · "+(outside?d.outside:"≈ "+w+" g / "+h+" h · "+d.rough);
+ if(!outside){estimate={w,h};$("apply").hidden=false}
+}
+$("apply").onclick=()=>{if(estimate){$("fWeight").value=estimate.w;$("fHours").value=estimate.h;update()}};
+let revision=0;
+$("model").onchange=async()=>{
+ $("consent").checked=false;$("status").textContent="";const token=++revision,file=$("model").files[0];shape=null;modelState=file?"local":"";
+ if(file&&(!file.size||file.size>25000000||!/[.](stl|step|stp|png|jpe?g|webp|heic)$/i.test(file.name))){
+  $("model").value="";modelState="invalid";
+ }
+ $("clear").hidden=!$("model").files.length;update();
+ if(modelState==="local"&&/\.stl$/i.test(file.name)){
+  try{const data=await file.arrayBuffer();if(token!==revision)return;shape=mesh(data)}
+  catch{if(token!==revision)return;modelState="bad"}update();
+ }
+};
+$("clear").onclick=()=>{$("model").value="";$("model").onchange()};
+let busy=false;
+$("send").onclick=async()=>{
+ if(busy)return;
+ const status=$("status"),contact=$("iContact").value.trim();
+ if(!contact||!$("consent").checked){status.textContent=T[lang].required;$(contact?"consent":"iContact").focus();return}
+ summary();
+ const data=new FormData();
+ data.set("subject","[Wedding 3D] 3D 询价 · "+$("fMat").value+" × "+$("fQty").value);
+ data.set("message",$("summary").textContent);data.set("contact",contact);
+ if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact))data.set("email",contact);
+ if($("model").files.length)data.set("attachment",$("model").files[0]);
+ busy=true;$("send").disabled=true;status.textContent=T[lang].pending;
+ try{
+  const res=await fetch("https://formspree.io/f/meogvvze",{method:"POST",headers:{Accept:"application/json"},body:data});
+  if(!res.ok)throw Error();
+  const result=await res.json();if(result.ok===false||result.errors?.length)throw Error();
+  status.textContent=T[lang].sent;$("consent").checked=false;
+ }catch{status.textContent=T[lang].failed}
+ finally{busy=false;$("send").disabled=false}
+};
+
 renderStatic();update();
 </script>
 </body>
