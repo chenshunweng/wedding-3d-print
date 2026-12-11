@@ -116,8 +116,8 @@ section{padding:52px 0 8px}
 .sample-body p{margin:0;color:var(--muted);font-size:14px}
 .sample-meta{display:flex;gap:14px;margin-top:12px;font-size:12.5px;color:var(--muted);font-family:"IBM Plex Mono",monospace;flex-wrap:wrap}
 /* estimator */
-.est{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;align-items:start}
-@media(max-width:860px){.est{grid-template-columns:1fr}}
+.est{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:14px;align-items:start}
+@media(max-width:860px){.est{grid-template-columns:minmax(0,1fr)}}
 .field{margin-bottom:16px}
 .field label{display:block;font-weight:700;font-size:14px;margin-bottom:7px}
 .field .hint{font-weight:400;color:var(--muted);font-size:12.5px}
@@ -169,8 +169,8 @@ details p{color:var(--muted);font-size:14px;margin:0 0 14px}
 .trust .card{display:flex;gap:13px}
 .trust .ic{flex:0 0 40px;width:40px;height:40px;border-radius:11px;background:color-mix(in srgb,var(--accent) 13%,transparent);display:flex;align-items:center;justify-content:center}
 /* form */
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
-@media(max-width:640px){.form-grid{grid-template-columns:1fr}}
+.form-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px}
+@media(max-width:640px){.form-grid{grid-template-columns:minmax(0,1fr)}}
 .summary-box{background:var(--dark);color:#e8e5dc;border-radius:var(--radius);padding:20px}
 .summary-box pre{white-space:pre-wrap;word-break:break-word;font-family:"IBM Plex Mono",monospace;font-size:13.5px;line-height:1.7;margin:0 0 16px;min-height:120px}
 .copied{color:#37d67a;font-weight:700;font-size:14px;margin-left:10px}
@@ -519,8 +519,18 @@ details[open] p{animation:fadeSlide var(--dur-base) var(--ease-out)}
 
 /* Nielsen heuristics fixes (2026-12-11) */
 .field,.form-grid>*{min-width:0}
-input[type=date]{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;-webkit-appearance:none;appearance:none}
-input[type=date]::-webkit-date-and-time-value{text-align:left}
+.field>*{min-width:0;max-width:100%}
+/* 日期框移动端溢出第二轮修复（2026-12-11 真机证据：appearance:none 后 iOS 仍溢出）：
+   iOS Safari 原生日期控件有固有最小宽度，单靠 input 的 width/min-width 约束不住；
+   改为 wrapper 承接边框/圆角/背景并 overflow:hidden 兜底裁剪，input 在 wrapper 内 100% 宽。 */
+.date-wrap{display:block;width:100%;max-width:100%;min-width:0;overflow:hidden;border:1px solid var(--line);background:var(--bg);border-radius:var(--radius-s)}
+.date-wrap:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.date-wrap:has(>input[aria-invalid="true"]){border-color:var(--err)}
+input[type=date]{display:block;width:100%;max-width:100%;min-width:0;min-inline-size:0;box-sizing:border-box;font-size:16px;-webkit-appearance:none;appearance:none}
+.date-wrap>input[type=date]{border:none;background:transparent;border-radius:0}
+.date-wrap>input[type=date]:focus-visible{outline:none}
+input[type=date]::-webkit-datetime-edit{min-width:0}
+input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0}
 input[type=date]::-webkit-calendar-picker-indicator{margin-left:auto}
 .arr{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin-left:6px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .arr.flow{width:14px;height:14px;margin:0 4px;vertical-align:-2px}
@@ -741,7 +751,7 @@ details[open] summary::after{transform:rotate(180deg)}
 <option value="rescue" data-t="optRescue2">坏件救援（无文件，需建模）</option>
 <option value="batch" data-t="optBatch2">小商家小批量</option>
 </select></div>
-<div class="field"><label for="iDate" data-t="iDate">期望交期</label><input type="date" id="iDate"><p class="fine" data-t="dateHint"></p><p class="field-err" id="dateErr" role="alert" hidden></p></div>
+<div class="field"><label for="iDate" data-t="iDate">期望交期</label><div class="date-wrap"><input type="date" id="iDate"></div><p class="fine" data-t="dateHint"></p><p class="field-err" id="dateErr" role="alert" hidden></p></div>
 </div>
 <div class="field"><label for="iDesc"><span data-t="iDesc">零件描述</span> <span class="req" id="descReq" hidden aria-hidden="true">*</span></label>
 <textarea id="iDesc" maxlength="4000" data-ph="iDescPh" placeholder="用途、关键尺寸、受力 / 耐温要求、颜色……坏件救援请写明原零件装在哪台设备上。"></textarea><p class="field-err" id="descErr" role="alert" hidden></p></div>
