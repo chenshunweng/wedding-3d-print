@@ -256,9 +256,9 @@ section{padding:40px 0 18px}
 .seg button{font-size:13px;padding:9px 3px}
 }
 @media(prefers-reduced-motion:no-preference){
-.hero-in{animation:appear .42s ease-out}
+.hero-in{animation:appear .32s ease-out}
 
-@keyframes appear{from{opacity:0;transform:translateY(8px)}}
+@keyframes appear{from{opacity:.72;transform:translateY(6px)}}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 #extraFile{display:block;width:100%;min-width:0;margin:10px 0}
@@ -310,23 +310,45 @@ button:disabled{opacity:.6;cursor:progress}
 .range-row input{min-width:0;flex:1}
 #estimator .field label .hint{display:block;margin-top:3px}
 /* Assembly and transactional feedback */
-.replay{width:100%;display:block;position:relative;background:transparent;color:#d0d8df;cursor:pointer;border:none;padding:0}
-.replay span{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;min-height:40px}
-.replay span:before{content:"↻";color:#ffaf75;font-size:19px}
-.replay:hover span{color:white}
+.machine{position:relative;min-width:0;width:100%}
+.machine .motion-toggle{position:absolute;bottom:0;left:0;display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:50%;background:transparent;color:#a6b0bb;cursor:pointer}
+.motion-toggle:hover,.motion-toggle:focus-visible{color:white;background:#ffffff12}
+.motion-toggle::before{content:"";width:6px;height:13px;border-inline:3px solid currentColor}
+.motion-toggle[aria-pressed=true]::before{width:0;height:0;border:7px solid transparent;border-left:11px solid currentColor;transform:translateX(5px)}
 @media(prefers-reduced-motion:no-preference){
- .replay.play .insert{animation:assembly 2.9s cubic-bezier(.42,0,.2,1) both}
- .replay.play svg>g:last-child{animation:notes 2.9s ease both}
- .replay.play span:before{transform:rotate(360deg);transition:transform .75s}
- @keyframes assembly{0%,12%,100%{transform:translateY(0)}45%,62%{transform:translateY(52px)}}
- @keyframes notes{0%,10%,100%{opacity:1}33%,68%{opacity:0}}
+ .machine .insert,.machine .callouts,.machine .guides{animation:assembly 5.6s cubic-bezier(.45,0,.2,1) infinite}
+ .machine .callouts,.machine .guides{animation-name:notes}
+ .machine.paused g,.machine.offscreen g{animation-play-state:paused}
+ @keyframes assembly{0%,19%,88%,100%{transform:translateY(0)}45%,62%{transform:translateY(52px)}}
+ @keyframes notes{0%,18%,89%,100%{opacity:1}28%,79%{opacity:0}}
  .sample-art svg,.step .n{transition:transform .4s ease}
  .reveal{animation:arrive .48s cubic-bezier(.22,.7,.25,1) both}
  @keyframes arrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
  .summary-box:has(#send:disabled) #status:before{content:"";display:inline-block;width:12px;height:12px;border:2px solid #ffffff50;border-top-color:#ffaf75;border-radius:50%;margin-right:8px;animation:rotate .8s linear infinite}
  @keyframes rotate{to{transform:rotate(1turn)}}
 }
-@media(prefers-reduced-motion:reduce){.replay span{display:none}.replay{cursor:default}}
+@media(prefers-reduced-motion:reduce){.machine .motion-toggle{display:none}}
+@media(min-width:700px) and (max-width:860px){
+ .hero-in{grid-template-columns:1.12fr 1fr;gap:12px;padding-block:44px}
+ .hero-in h1{font-size:clamp(30px,4.35vw,37px)}
+ .hero-cta .btn{font-size:14px;padding:12px}
+ .machine svg{max-height:320px}
+ .entries{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .entry{grid-template-rows:2.9rem 1fr;align-content:start}
+ .entry h3{font-size:15px;align-self:start}
+ .entry .num{letter-spacing:.04em;line-height:1.45}
+}
+@media(max-width:699px){
+ .machine{max-width:360px}.machine svg{max-height:248px}
+ .hero-note{margin-bottom:4px}
+ .hero-cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero-cta .btn{padding-inline:6px}
+}
+@media(max-width:360px){.hero-cta .btn{font-size:13px}.hero-in h1{font-size:30px}}
+@media(min-width:861px){
+ .entry .num{min-height:2.9em;line-height:1.45}
+ .entry h3{line-height:1.3}
+}
 </style>
 </head>
 <body>
@@ -363,7 +385,7 @@ button:disabled{opacity:.6;cursor:progress}
 </div>
 <p class="hero-note" data-t="heroNote">Wedding / Moabit 预约自提 · 同城可寄送 · 急件先问档期</p>
 </div>
-<div class="machine"><button type="button" class="replay" id="replay">
+<div class="machine" id="assembly">
 
 <svg viewBox="0 0 480 355" width="100%" aria-hidden="true">
 <defs>
@@ -385,16 +407,16 @@ button:disabled{opacity:.6;cursor:progress}
 <path d="M-107 0a107 49 0 0 0 214 0v-65h-214Z" fill="url(#layers)"/>
 <ellipse cy="-65" rx="107" ry="49" fill="url(#face)" stroke="#e1e9ed"/>
 <ellipse cy="-65" rx="65" ry="30" fill="#151e28"/>
-<g stroke="#ffa565" stroke-dasharray="3 4"><path d="M-80-143v78M80-143v78"/></g>
+<g class="guides" stroke="#ffa565" stroke-dasharray="3 4"><path d="M-80-143v78M80-143v78"/></g>
 <g class="insert">
 <path d="M-82-142v25a82 38 0 0 0 164 0v-25Z" fill="url(#ring)"/>
 <ellipse cy="-142" rx="82" ry="38" fill="#ffac66" stroke="#ffd0aa"/>
 <ellipse cy="-142" rx="48" ry="22" fill="#68321b"/>
 <path d="M-40-130q40-16 80 0q-40 20-80 0" fill="#151d26"/>
 </g></g>
-<g fill="none" stroke="#ffa565"><path d="M302 70l40-39h106M393 261l32 50h35"/><circle cx="302" cy="70" r="3"/><circle cx="393" cy="261" r="3"/></g>
-<g fill="#e1e7eb" font-family="monospace" font-size="13"><text x="361" y="24">01 / TPU</text><text x="356" y="332">02 / PAHT-CF</text></g></svg>
-<span data-t="replay"></span></button><div class="machine-head"><b>BAMBU LAB X2D</b><span data-t="machineTag"></span></div><div class="spec-grid">
+<g class="callouts" fill="none" stroke="#ffa565"><path d="M302 70l40-39h106M393 261l32 50h35"/><circle cx="302" cy="70" r="3"/><circle cx="393" cy="261" r="3"/></g>
+<g class="callouts" fill="#e1e7eb" font-family="monospace" font-size="15"><text x="361" y="24">01 / TPU</text><text x="342" y="332">02 / PAHT-CF</text></g></svg>
+<button id="motionToggle" class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animation"></button><div class="machine-head"><b>BAMBU LAB X2D</b><span data-t="machineTag"></span></div><div class="spec-grid">
 <div class="spec"><b>AMS 2 Pro + AMS HT</b><span data-t="specAms">HT 85°C 烘干 · PA / PC / PVA 防潮</span></div>
 <div class="spec"><b>0.4 / 0.6 / 0.8 mm</b><span data-t="specNozzle">碳化钨喷嘴 · 纤维材料耐磨</span></div>
 <div class="spec"><b>256×256×260</b><span data-t="specVol">主喷嘴成型尺寸 (mm)</span></div>
@@ -806,7 +828,7 @@ function $(id){return document.getElementById(id)}
 function eur(v){return "€"+(Math.round(v*2)/2).toFixed(v%1?2:0).replace(/\.00$/,"")}
 function matById(id){for(var i=0;i<MATERIALS.length;i++)if(MATERIALS[i].id===id)return MATERIALS[i];return MATERIALS[0]}
 
-function renderStatic(){document.title="Wedding 3D · "+T[lang].title;
+function renderStatic(){if(typeof window!=="undefined")$("motionToggle").setAttribute("aria-label",T[lang].pause);document.title="Wedding 3D · "+T[lang].title;
 var d=T[lang];
 document.documentElement.lang = lang==="zh"?"zh-CN":lang;
 document.querySelectorAll("[data-t]").forEach(function(el){var k=el.getAttribute("data-t");if(d[k]!=null)el.textContent=d[k]});
@@ -936,7 +958,7 @@ ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}ta.remove
 }
 });
 const labels={
-replay:["Montage abspielen","重播装配演示","Replay assembly"],
+pause:["Animation pausieren","暂停动画","Pause animation"],
 linkLabel:["Freigabelink zur Datei (optional, HTTPS)","文件分享链接（可选，HTTPS）","File sharing link (optional, HTTPS)"],
 linkError:["Bitte einen gültigen HTTPS-Link eingeben.","请填写有效的 HTTPS 分享链接。","Enter a valid HTTPS sharing link."],
 plain:["Anfrage ohne Anhang senden","发送询价（不含附件）","Send inquiry without attachment"],
@@ -1103,13 +1125,12 @@ async function submitInquiry(withFile){
 
 renderStatic();update();
 if(typeof window!=="undefined"){
- const reduced=matchMedia("(prefers-reduced-motion: reduce)"),button=$("replay");
- function replay(){
-  if(reduced.matches)return;
-  button.classList.remove("play");void button.offsetWidth;button.classList.add("play");
- }
- function motionMode(){button.disabled=reduced.matches;if(!reduced.matches)replay()}
- motionMode();reduced.addEventListener?.("change",motionMode);button.onclick=replay;
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)"),scene=$("assembly"),toggle=$("motionToggle");
+ toggle.onclick=()=>toggle.setAttribute("aria-pressed",String(scene.classList.toggle("paused")));
+ let visible=true;
+ function syncMotion(){scene.classList.toggle("offscreen",document.hidden||!visible)}
+ document.addEventListener("visibilitychange",syncMotion);
+ if("IntersectionObserver" in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;syncMotion()}).observe(scene);
  if("IntersectionObserver" in window){
   const observer=new IntersectionObserver(events=>events.forEach(e=>{
    if(!e.isIntersecting)return;
