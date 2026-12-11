@@ -277,6 +277,16 @@ section{padding:40px 0 18px}
 .picker #model,.picker #extraFile{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
 #fileLink{display:block;width:100%;margin-top:8px;padding:12px;border-radius:6px;border:1px solid #78818a;font-size:16px;background:#1a222b;color:white}
 #direct{width:100%;margin-top:10px}#direct[hidden]{display:none}
+#preview{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:10px;background:color-mix(in srgb,var(--dark) 88%,transparent);color:#f5f3ee;max-width:100%;box-sizing:border-box}
+#preview[hidden]{display:none}
+.pv-head{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between;font-size:14px}
+.pv-head span{color:#ffb37a;font-size:13px;overflow-wrap:anywhere}
+#pvCanvas{display:block;width:100%;height:260px;max-width:100%;margin-top:8px;border-radius:8px;background:radial-gradient(120% 120% at 50% 30%,#2a313b,#14181d);touch-action:none;cursor:grab}
+#pvCanvas:active{cursor:grabbing}
+#pvStatus{font-size:13.5px;margin:8px 0 0;overflow-wrap:anywhere}
+#pvStatus:empty{display:none}
+.pv-note{font-size:12.5px;color:#b9c0c9;margin:6px 0 0}
+@media(max-width:560px){#pvCanvas{height:210px}}
 /* Service flow */
 .hero-in{min-height:clamp(520px,72svh,740px);gap:clamp(24px,4vw,70px)}
 .hero-in h1{font-size:clamp(36px,4.85vw,64px);text-wrap:balance}
@@ -460,9 +470,16 @@ button:disabled{opacity:.6;cursor:progress}
 <div class="est">
 <div class="card">
 <div class="field">
-<label class="picker" for="model"><span data-t="upload"></span><input id="model" type="file"></label>
+<label class="picker" for="model"><span data-t="upload"></span><input id="model" type="file" accept=".stl,.3mf,.step,.stp,.png,.jpg,.jpeg,.webp,.heic,.heif"></label>
 <button type="button" id="clear" hidden data-t="remove"></button>
 <p id="fileNote" role="status"></p><p id="analysis" role="status"></p><button id="apply" type="button" hidden data-t="apply"></button>
+<div id="preview" hidden>
+<div class="pv-head"><b data-t="pvTitle"></b><span id="pvInfo"></span></div>
+<canvas id="pvCanvas" aria-label="3D preview"></canvas>
+<p id="pvStatus" role="status"></p>
+<p class="pv-note" data-t="pvHint"></p>
+<p class="pv-note" data-t="pvPrivacy"></p>
+</div>
 </div><div class="field"><label for="fType" data-t="fType">需求类型</label>
 <select id="fType">
 <option value="file" data-t="optFile">有文件打印（STL / STEP）</option>
@@ -532,7 +549,7 @@ button:disabled{opacity:.6;cursor:progress}
 <div class="summary-box">
 <div class="r-tag mono" style="font-size:11.5px;letter-spacing:.14em;color:#ffb37a" data-t="sumTag">询价摘要 · 复制发送</div>
 <pre id="summary" style="margin-top:14px"></pre>
-<label class="picker" for="extraFile"><span data-t="upload"></span><input id="extraFile" type="file"></label>
+<label class="picker" for="extraFile"><span data-t="upload"></span><input id="extraFile" type="file" accept=".stl,.3mf,.step,.stp,.png,.jpg,.jpeg,.webp,.heic,.heif"></label>
 <details class="linkOption"><summary data-t="linkLabel"></summary><label for="fileLink">URL</label>
 <input type="url" id="fileLink" maxlength="2000" placeholder="https://" autocapitalize="off" spellcheck="false"></details>
 <p id="attachment" role="status"></p>
@@ -899,28 +916,69 @@ $("vWeight").textContent=w+" g";
 $("vHours").textContent=h+" h";
 $("vQty").textContent=q+" "+d.qtyUnit;
 }
+
+function inquiryData(downloadUrl){
+ const d=T[lang],link=$("fileLink").value.trim();
+ const ext=selectedFile?(selectedFile.name.match(/\.([a-z0-9]+)$/i)||[])[1]?.toLowerCase():"";
+ const size=(pvState&&pvState.kind==="ok")?pvState.size:(shape?shape.size:null);
+ const f=x=>(Math.round(x*10)/10).toLocaleString(lang);
+ const fields={};
+ const put=(k,v)=>{if(v!==null&&v!==undefined&&String(v).trim()!=="")fields[k]=String(v)};
+ put("customer_name",$("iName").value.trim());
+ put("contact",$("iContact").value.trim());
+ put("inquiry_type",d.typeName[$("iType").value]);
+ put("material",$("fMat").value);
+ put("quantity",$("fQty").value);
+ put("unit_weight_g",$("fWeight").value);
+ put("print_hours_each",$("fHours").value);
+ put("nozzle_mm",nozzle);
+ put("rush",$("fRush").checked?d.yes:d.no);
+ put("cad_help",$("fCad").checked?d.yes:d.no);
+ put("estimate_eur",lastRange);
+ put("lead_time",$("iDate").value);
+ put("part_description",$("iDesc").value.trim());
+ if(selectedFile){put("file_name",selectedFile.name);put("file_format",ext.toUpperCase())}
+ const parts=fileMeta?fileMeta.objects:((pvState&&pvState.kind==="ok")?(pvState.objects||1):null);
+ if(parts!=null)put("part_count",parts);
+ if(fileMeta)put("plate_count",fileMeta.plates);
+ if(size)put("dimensions_mm",size.map(f).join(" × "));
+ if(pvState&&pvState.kind==="ok")put("triangle_count",pvState.tris);
+ if(downloadUrl)put("download_7_days",downloadUrl);
+ if(link)put("file_link",link);
+ put("language",lang);
+ return {fields,size,ext,link};
+}
+function inquiryLines(downloadUrl){
+ const d=T[lang],{fields,size,link}=inquiryData(downloadUrl);
+ const f=x=>(Math.round(x*10)/10).toLocaleString(lang);
+ const lines=[d.sumTitle,
+ d.sMat+": "+$("fMat").value+" × "+$("fQty").value+" "+d.qtyUnit,
+ d.sEst+": "+lastRange,
+ d.sDim+": "+(size?size.map(f).join(" × ")+" mm":d.sManualFill)];
+ if(selectedFile)lines.push(d.sFile+": "+selectedFile.name);
+ if(downloadUrl)lines.push(d.sDownload+": "+downloadUrl);
+ else if(link)lines.push(d.sDownload+": "+link);
+ else if(selectedFile)lines.push(d.sDownload+": "+d.sAfterSend);
+ lines.push(d.sContact+": "+($("iContact").value.trim()||d.sNone));
+ if(fields.customer_name)lines.push(d.sName+": "+fields.customer_name);
+ lines.push(d.sType+": "+d.typeName[$("iType").value]);
+ lines.push(d.fWeight+": "+$("fWeight").value+" g · "+d.fHours+": "+$("fHours").value+" h · "+d.sNozzle+": "+nozzle+" mm");
+ lines.push(d.fRush+": "+($("fRush").checked?d.yes:d.no)+" · "+d.fCad+": "+($("fCad").checked?d.yes:d.no));
+ if(fields.part_count)lines.push(d.sParts+": "+fields.part_count+(fields.plate_count?" · "+d.sPlates+": "+fields.plate_count:""));
+ if(fields.triangle_count)lines.push(d.sTris+": "+(+fields.triangle_count).toLocaleString(lang));
+ if(fields.lead_time)lines.push(d.sDate+": "+fields.lead_time);
+ if(fields.part_description)lines.push(d.sDesc+": "+fields.part_description);
+ return lines;
+}
 function summary(){
 $("direct").hidden=!selectedFile;
 $("send").textContent=selectedFile?T[lang].sendFile:T[lang].send;
 const note=selectedFile ? selectedFile.name+" · "+Math.ceil(selectedFile.size/1024)+" KB · "+T[lang].local+(/\.stl$/i.test(selectedFile.name)||fileMeta?"":" "+T[lang].onlyStl) : (T[lang][modelState]||"");
 $("fileNote").textContent=$("attachment").textContent=note;
 $("removeFile").hidden=$("clear").hidden=!selectedFile;
-var d=T[lang];
-var lines=[d.sumTitle,
-...($("fileLink").value.trim()?["URL: "+$("fileLink").value.trim()]:[]),
-d.fWeight+": "+$("fWeight").value+" g · "+d.fHours+": "+$("fHours").value+" h",
-d.fRush+": "+($("fRush").checked?d.yes:d.no)+" · "+d.fCad+": "+($("fCad").checked?d.yes:d.no),
-...(selectedFile?[selectedFile.name+" "+$("analysis").textContent]:[]),
-d.sName+": "+($("iName").value.trim()||d.sNone),
-d.sContact+": "+($("iContact").value.trim()||d.sNone),
-d.sType+": "+d.typeName[$("iType").value],
-d.sMat+": "+$("fMat").value+" · "+d.sQty+": "+$("fQty").value+" "+d.qtyUnit+" · "+d.sNozzle+": "+nozzle+" mm",
-d.sEst+": "+lastRange,
-d.sDate+": "+($("iDate").value||d.sNone),
-d.sDesc+": "+($("iDesc").value.trim()||d.sNone)];
-$("summary").textContent=lines.join("\n");
+$("summary").textContent=inquiryLines(null).join("\n");
 }
-function update(){calc();modelInfo();summary()}
+function update(){calc();modelInfo();summary();pvText()}
 
 document.querySelectorAll(".lang button").forEach(function(b){
 b.addEventListener("click",function(){lang=b.getAttribute("data-lang");try{localStorage.setItem("w3d-lang",lang)}catch{}renderStatic();update()});
@@ -1015,6 +1073,20 @@ outside:["Außerhalb des Rechnerbereichs. Bitte manuell anfragen.","超出估价
 samH:["Anwendungsbeispiele","应用示例","Applications"],
 samSub:["Material für die Kalkulation auswählen. Abbildungen sind schematisch.","选择示例可带入材料。图片为示意图。","Select an example to use its material. Illustrations are schematic."],
 s1p:["STL, STEP oder Foto mit Hauptmaßen in der Anfrage ergänzen.","在询价中添加 STL、STEP 或照片并注明关键尺寸。","Include an STL, STEP or photo and key dimensions."],
+pvTitle:["3D-Vorschau","3D 预览","3D preview"],
+pvPrivacy:["Die Datei wird nur in Ihrem Browser gelesen und nicht hochgeladen. Erst beim Senden der Anfrage wird sie übertragen.","文件只在你的浏览器里解析，不会上传；只有发送询价时才会传输。","The file is parsed only in your browser and is not uploaded. It is transferred only when you send the inquiry."],
+pvHint:["Ziehen zum Drehen · Scrollen oder zwei Finger zum Zoomen · Doppelklick setzt zurück","拖动旋转 · 滚轮或双指缩放 · 双击复位","Drag to rotate · scroll or pinch to zoom · double-click to reset"],
+pvLoading:["Modell wird gelesen …","正在解析模型 …","Parsing model …"],
+pvStepLoading:["STEP-Kernel wird geladen (einmalig, ca. 8 MB) …","正在加载 STEP 解析内核（首次约 8 MB）…","Loading the STEP kernel (first time, about 8 MB) …"],
+pvFail:["Vorschau nicht möglich. Die Anfrage geht trotzdem – bitte Maße manuell eintragen.","预览解析失败，不影响询价，请手动填写尺寸。","Preview failed. You can still send the inquiry — please enter dimensions manually."],
+pvStepFail:["STEP-Vorschau nicht verfügbar (Kernel oder Datei). Die Anfrage geht trotzdem – bitte Maße manuell eintragen.","STEP 预览不可用（内核或文件问题），不影响询价，请手动填写尺寸。","STEP preview unavailable (kernel or file issue). You can still send the inquiry — please enter dimensions manually."],
+pvTooBig:["Modell zu groß für die Vorschau. Die Anfrage geht trotzdem.","模型过大，无法预览，不影响询价。","Model too large to preview. You can still send the inquiry."],
+pvNoGl:["3D-Vorschau wird von diesem Browser nicht unterstützt. Die Anfrage geht trotzdem.","此浏览器不支持 3D 预览，不影响询价。","3D preview is not supported in this browser. You can still send the inquiry."],
+pvInfo:["{x} × {y} × {z} mm · {n} Dreiecke","{x} × {y} × {z} mm · {n} 个三角面","{x} × {y} × {z} mm · {n} triangles"],
+pvDown:["Großes Modell: Vorschau vereinfacht dargestellt.","模型较大，预览已降采样显示。","Large model: preview shown simplified."],
+sDim:["Abmessungen","尺寸","Dimensions"],sFile:["Datei","文件","File"],sDownload:["Download (7 Tage)","下载链接（7天）","Download (7 days)"],
+sTris:["Dreiecke","三角面","Triangles"],sParts:["Teile","零件数","Parts"],sPlates:["Druckplatten","打印盘","Build plates"],
+sManualFill:["bitte manuell eintragen","请手动填写","please enter manually"],sAfterSend:["wird beim Senden erstellt (7 Tage gültig)","发送时生成（7天有效）","created when sending (valid 7 days)"],
 };
 for(const [k,v] of Object.entries(labels))['de','zh','en'].forEach((l,i)=>T[l][k]=v[i]);
 const menu=$("menu");
@@ -1057,10 +1129,245 @@ async function parse3mf(file){
  let objects=0,plates=0;
  for(const name of Object.keys(entries)){if(!/^Metadata\/plate_\d+\.json$/i.test(name))continue;const raw=await read(name);if(!raw)continue;try{const objs=(JSON.parse(new TextDecoder().decode(raw)).bbox_objects||[]).filter(o=>o.name!=="wipe_tower");if(objs.length){plates++;objects+=objs.length}}catch{}}
  if(!objects){const raw=await read("Metadata/model_settings.config");if(raw){const n=(new TextDecoder().decode(raw).match(/<object id=/g)||[]).length;if(n)objects=n}}
+ if(!objects){const raw=await read("3D/3dmodel.model");if(raw){const n=(new TextDecoder().decode(raw).match(/<item\s[^>]*objectid=/g)||[]).length;if(n)objects=n}}
  if(!objects)throw Error();
  return {objects,plates:plates||1};
 }
 function validContact(c){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)||/^\+?\d{7,15}$/.test(c.replace(/[\s()\/-]/g,""))}
+/* ---- 3D preview: parses STL / 3MF / STEP locally in the browser. Files never leave the device here. ---- */
+const PV_MAX_TRIS=60000,PV_HARD_TRIS=5000000;
+var pvState={kind:"hidden"},pvGL=null,pvProg=null,pvBuf=null,pvCount=0,pvYaw=.7,pvPitch=.5,pvDist=3.2,pvTouched=false,pvRaf=0,pvOcct=null;
+function pvText(){
+ const d=T[lang],box=$("preview");if(!box)return;
+ box.hidden=pvState.kind==="hidden";
+ if(pvState.kind==="hidden")return;
+ const info=$("pvInfo"),st=$("pvStatus");
+ if(pvState.kind==="ok"){
+  const f=x=>(Math.round(x*10)/10).toLocaleString(lang);
+  info.textContent=d.pvInfo.replace("{x}",f(pvState.size[0])).replace("{y}",f(pvState.size[1])).replace("{z}",f(pvState.size[2])).replace("{n}",pvState.tris.toLocaleString(lang));
+  st.textContent=pvState.nogl?d.pvNoGl:(pvState.down?d.pvDown:"");
+ }else{
+  info.textContent="";
+  st.textContent=pvState.kind==="loading"?(pvState.step?d.pvStepLoading:d.pvLoading):pvState.kind==="stepfail"?d.pvStepFail:pvState.kind==="toobig"?d.pvTooBig:pvState.kind==="nogl"?d.pvNoGl:d.pvFail;
+ }
+}
+function pvReset(){pvState={kind:"hidden"};pvCount=0;if(pvRaf)cancelAnimationFrame(pvRaf);pvRaf=0;pvText()}
+function pvGeom(tris){
+ // tris: flat number array, 9 values per triangle (mm)
+ const total=tris.length/9;
+ if(!total||!Number.isFinite(total))throw Error("empty");
+ if(total>PV_HARD_TRIS)throw Error("toobig");
+ const stride=Math.max(1,Math.ceil(total/PV_MAX_TRIS));
+ const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+ for(let i=0;i<tris.length;i+=3){for(let k=0;k<3;k++){const v=tris[i+k];if(!Number.isFinite(v))throw Error("nan");if(v<lo[k])lo[k]=v;if(v>hi[k])hi[k]=v}}
+ const size=hi.map((v,k)=>v-lo[k]),c=lo.map((v,k)=>v+size[k]/2);
+ const scale=2/Math.max(size[0],size[1],size[2],1e-9);
+ const pos=[],nor=[];
+ for(let t=0;t<total;t+=stride){
+  const o=t*9,a=[tris[o],tris[o+1],tris[o+2]],b=[tris[o+3],tris[o+4],tris[o+5]],q=[tris[o+6],tris[o+7],tris[o+8]];
+  const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],w=[q[0]-a[0],q[1]-a[1],q[2]-a[2]];
+  let n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];
+  const l=Math.hypot(n[0],n[1],n[2])||1;n=n.map(v=>v/l);
+  for(const v of [a,b,q]){pos.push((v[0]-c[0])*scale,(v[1]-c[1])*scale,(v[2]-c[2])*scale);nor.push(n[0],n[1],n[2])}
+ }
+ return {pos:new Float32Array(pos),nor:new Float32Array(nor),size,tris:total,down:stride>1};
+}
+async function pvParseSTL(file){
+ const buffer=await file.arrayBuffer(),view=new DataView(buffer);
+ const n=buffer.byteLength>=84?view.getUint32(80,true):0,tris=[];
+ if(n&&84+n*50===buffer.byteLength){
+  if(n>PV_HARD_TRIS)throw Error("toobig");
+  for(let j=0;j<n;j++)for(let i=0;i<9;i++)tris.push(view.getFloat32(96+j*50+4*i,true));
+ }else{
+  const text=new TextDecoder().decode(buffer);let cur=[];
+  for(const m of text.matchAll(/\bvertex\s+(\S+)\s+(\S+)\s+(\S+)/gi)){cur.push(+m[1],+m[2],+m[3]);if(cur.length===9){tris.push(...cur);cur=[];if(tris.length/9>PV_HARD_TRIS)throw Error("toobig")}}
+  if(cur.length)throw Error("ascii");
+ }
+ return tris;
+}
+async function pvZipEntries(file){
+ const buf=new Uint8Array(await file.arrayBuffer()),view=new DataView(buf.buffer,buf.byteOffset,buf.byteLength);
+ let eocd=-1;for(let i=buf.length-22;i>=Math.max(0,buf.length-65557);i--){if(view.getUint32(i,true)===0x06054b50){eocd=i;break}}
+ if(eocd<0)throw Error("zip");
+ const total=view.getUint16(eocd+10,true);let off=view.getUint32(eocd+16,true);const entries={};
+ for(let k=0;k<total;k++){if(view.getUint32(off,true)!==0x02014b50)break;const nlen=view.getUint16(off+28,true),elen=view.getUint16(off+30,true),clen=view.getUint16(off+32,true);entries[new TextDecoder().decode(buf.subarray(off+46,off+46+nlen))]={method:view.getUint16(off+10,true),csize:view.getUint32(off+20,true),lho:view.getUint32(off+42,true)};off+=46+nlen+elen+clen}
+ async function read(name){const e=entries[name];if(!e)return null;const start=e.lho+30+view.getUint16(e.lho+26,true)+view.getUint16(e.lho+28,true),data=buf.subarray(start,start+e.csize);if(e.method===0)return data;if(e.method===8)return inflateRaw(data);throw Error("zipmethod")}
+ return {entries,read};
+}
+function pvXform(attr){
+ if(!attr)return null;const v=attr.trim().split(/\s+/).map(Number);return v.length===12&&v.every(Number.isFinite)?v:null;
+}
+function pvApply(v,m){
+ if(!m)return v;
+ return [v[0]*m[0]+v[1]*m[3]+v[2]*m[6]+m[9],v[0]*m[1]+v[1]*m[4]+v[2]*m[7]+m[10],v[0]*m[2]+v[1]*m[5]+v[2]*m[8]+m[11]];
+}
+function pvMul(a,b){
+ if(!a)return b;if(!b)return a;const r=new Array(12);
+ for(let i=0;i<3;i++)for(let j=0;j<3;j++)r[i*3+j]=a[i*3]*b[j]+a[i*3+1]*b[3+j]+a[i*3+2]*b[6+j];
+ r[9]=a[9]*b[0]+a[10]*b[3]+a[11]*b[6]+b[9];r[10]=a[9]*b[1]+a[10]*b[4]+a[11]*b[7]+b[10];r[11]=a[9]*b[2]+a[10]*b[5]+a[11]*b[8]+b[11];
+ return r;
+}
+async function pvParse3MF(file){
+ const {entries,read}=await pvZipEntries(file);
+ const names=Object.keys(entries).filter(n=>/\.model$/i.test(n));
+ if(!names.length)throw Error("nomodel");
+ const unitScale={micron:.001,millimeter:1,centimeter:10,inch:25.4,foot:304.8,meter:1000};
+ const parts={};
+ for(const name of names){
+  const raw=await read(name);if(!raw)continue;
+  const doc=new DOMParser().parseFromString(new TextDecoder().decode(raw),"text/xml");
+  if(doc.querySelector("parsererror"))continue;
+  const root=doc.documentElement,scale=unitScale[(root.getAttribute("unit")||"millimeter").toLowerCase()]||1;
+  const objs={};
+  for(const o of doc.getElementsByTagName("object")){
+   const id=o.getAttribute("id");if(id==null)continue;
+   const meshEl=o.getElementsByTagName("mesh")[0],verts=[],tris=[];
+   if(meshEl){
+    for(const v of meshEl.getElementsByTagName("vertex"))verts.push([+v.getAttribute("x")*scale,+v.getAttribute("y")*scale,+v.getAttribute("z")*scale]);
+    for(const t of meshEl.getElementsByTagName("triangle"))tris.push([+t.getAttribute("v1"),+t.getAttribute("v2"),+t.getAttribute("v3")]);
+   }
+   const comps=[];
+   for(const c of o.getElementsByTagName("component")){
+    let path=null;for(const at of c.attributes)if(at.localName==="path")path=at.value.replace(/^\//,"");
+    comps.push({id:c.getAttribute("objectid"),path,m:pvXform(c.getAttribute("transform"))});
+   }
+   objs[id]={verts,tris,comps};
+  }
+  const items=[];
+  for(const it of doc.getElementsByTagName("item")){
+   let path=null;for(const at of it.attributes)if(at.localName==="path")path=at.value.replace(/^\//,"");
+   items.push({id:it.getAttribute("objectid"),path,m:pvXform(it.getAttribute("transform"))});
+  }
+  parts[name]={objs,items};
+ }
+ const mainName=names.find(n=>/3dmodel\.model$/i.test(n))||names[0];
+ const out=[];let triTotal=0,objTotal=0;const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+ function count(part,id,depth){
+  if(depth>16)return 0;const o=parts[part]?.objs[id];if(!o)return 0;
+  let n=o.tris.length;for(const c of o.comps)n+=count(c.path&&parts[c.path]?c.path:part,c.id,depth+1);return n;
+ }
+ function emit(part,id,m,depth,stride,state){
+  if(depth>16)return;const o=parts[part]?.objs[id];if(!o)return;if(o.tris.length)objTotal++;
+  for(const t of o.tris){
+   const keep=!(state.i++%stride);
+   for(const vi of t){const v=o.verts[vi];if(!v)throw Error("vidx");const w=pvApply(v,m);for(let k=0;k<3;k++){if(w[k]<lo[k])lo[k]=w[k];if(w[k]>hi[k])hi[k]=w[k]}if(keep)out.push(...w)}
+  }
+  for(const c of o.comps)emit(c.path&&parts[c.path]?c.path:part,c.id,pvMul(c.m,m),depth+1,stride,state);
+ }
+ const items=parts[mainName].items.length?parts[mainName].items:Object.keys(parts[mainName].objs).map(id=>({id,path:null,m:null}));
+ for(const it of items)triTotal+=count(it.path&&parts[it.path]?it.path:mainName,it.id,0);
+ if(!triTotal)throw Error("empty3mf");
+ if(triTotal>PV_HARD_TRIS)throw Error("toobig");
+ const stride=Math.max(1,Math.ceil(triTotal/PV_MAX_TRIS)),state={i:0};
+ for(const it of items)emit(it.path&&parts[it.path]?it.path:mainName,it.id,it.m,0,stride,state);
+ return {tris:out,total:triTotal,size:hi.map((v,k)=>v-lo[k]),objects:objTotal};
+}
+async function pvLoadOcct(){
+ if(pvOcct)return pvOcct;
+ await new Promise((resolve,reject)=>{
+  const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/occt-import-js@0.0.23/dist/occt-import-js.js";
+  s.onload=resolve;s.onerror=()=>reject(Error("cdn"));document.head.appendChild(s);
+ });
+ if(typeof occtimportjs!=="function")throw Error("cdn");
+ pvOcct=await occtimportjs({locateFile:n=>"https://cdn.jsdelivr.net/npm/occt-import-js@0.0.23/dist/"+n});
+ return pvOcct;
+}
+async function pvParseSTEP(file){
+ const occt=await pvLoadOcct();
+ const bytes=new Uint8Array(await file.arrayBuffer());
+ const result=occt.ReadStepFile(bytes,null);
+ if(!result||!result.success||!result.meshes?.length)throw Error("step");
+ let total=0;for(const m of result.meshes)total+=(m.index?.array?.length||0)/3;
+ if(!total)throw Error("step");
+ if(total>PV_HARD_TRIS)throw Error("toobig");
+ const stride=Math.max(1,Math.ceil(total/PV_MAX_TRIS)),tris=[];let ti=0;const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+ for(const m of result.meshes){
+  const pos=m.attributes.position.array,idx=m.index.array;
+  for(let i=0;i<pos.length;i+=3)for(let k=0;k<3;k++){const v=pos[i+k];if(v<lo[k])lo[k]=v;if(v>hi[k])hi[k]=v}
+  for(let i=0;i<idx.length;i+=3){
+   if(ti++%stride)continue;
+   for(let k=0;k<3;k++){const o=idx[i+k]*3;tris.push(pos[o],pos[o+1],pos[o+2])}
+  }
+ }
+ return {tris,total,size:hi.map((v,k)=>v-lo[k]),objects:result.meshes.length};
+}
+function pvInitGL(){
+ if(pvGL)return true;
+ const cv=$("pvCanvas");pvGL=cv.getContext("webgl",{alpha:true,antialias:true})||cv.getContext("experimental-webgl");
+ if(!pvGL)return false;
+ const gl=pvGL;
+ function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error("shader");return s}
+ pvProg=gl.createProgram();
+ gl.attachShader(pvProg,sh(gl.VERTEX_SHADER,"attribute vec3 p;attribute vec3 n;uniform mat4 m;uniform mat3 nm;varying float v;void main(){gl_Position=m*vec4(p,1.0);v=0.35+0.65*max(dot(normalize(nm*n),normalize(vec3(0.4,0.7,0.6))),0.0);}"));
+ gl.attachShader(pvProg,sh(gl.FRAGMENT_SHADER,"precision mediump float;varying float v;void main(){gl_FragColor=vec4(mix(vec3(0.36,0.32,0.28),vec3(1.0,0.62,0.3),v),1.0);}"));
+ gl.linkProgram(pvProg);if(!gl.getProgramParameter(pvProg,gl.LINK_STATUS))throw Error("link");
+ gl.useProgram(pvProg);gl.enable(gl.DEPTH_TEST);
+ pvBuf={p:gl.createBuffer(),n:gl.createBuffer()};
+ const pointers=new Map();let lastPinch=0;
+ cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);pvTouched=true});
+ cv.addEventListener("pointermove",e=>{
+  if(!pointers.has(e.pointerId))return;const prev=pointers.get(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pointers.size===1){pvYaw+=(e.clientX-prev[0])*.01;pvPitch=Math.max(-1.4,Math.min(1.4,pvPitch+(e.clientY-prev[1])*.01))}
+  else if(pointers.size===2){const pts=[...pointers.values()],d=Math.hypot(pts[0][0]-pts[1][0],pts[0][1]-pts[1][1]);if(lastPinch)pvDist=Math.max(1.4,Math.min(9,pvDist*lastPinch/d));lastPinch=d}
+ });
+ const release=e=>{pointers.delete(e.pointerId);if(pointers.size<2)lastPinch=0};
+ cv.addEventListener("pointerup",release);cv.addEventListener("pointercancel",release);
+ cv.addEventListener("wheel",e=>{e.preventDefault();pvTouched=true;pvDist=Math.max(1.4,Math.min(9,pvDist*(e.deltaY>0?1.1:.9)))},{passive:false});
+ cv.addEventListener("dblclick",()=>{pvYaw=.7;pvPitch=.5;pvDist=3.2});
+ return true;
+}
+function pvDraw(){
+ if(pvState.kind!=="ok"||!pvGL||!pvCount)return;
+ const gl=pvGL,cv=$("pvCanvas"),dpr=Math.min(2,window.devicePixelRatio||1);
+ const w=Math.max(50,Math.round(cv.clientWidth*dpr)),h=Math.max(50,Math.round(cv.clientHeight*dpr));
+ if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+ gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ const f=1/Math.tan(.35),asp=w/h,near=.1,far=100;
+ const cy=Math.cos(pvYaw),sy=Math.sin(pvYaw),cp=Math.cos(pvPitch),sp=Math.sin(pvPitch);
+ // m = P * T(0,0,-dist) * Rx(pitch) * Ry(yaw)
+ const r00=cy,r01=sy*sp,r02=sy*cp,r10=0,r11=cp,r12=-sp,r20=-sy,r21=cy*sp,r22=cy*cp;
+ const m=new Float32Array([f/asp*r00,f*r10,((far+near)/(near-far))*r20,-r20,f/asp*r01,f*r11,((far+near)/(near-far))*r21,-r21,f/asp*r02,f*r12,((far+near)/(near-far))*r22,-r22,f/asp*0,f*0,((far+near)/(near-far))*(-pvDist)+(2*far*near/(near-far)),pvDist]);
+ gl.uniformMatrix4fv(gl.getUniformLocation(pvProg,"m"),false,m);
+ gl.uniformMatrix3fv(gl.getUniformLocation(pvProg,"nm"),false,new Float32Array([r00,r10,r20,r01,r11,r21,r02,r12,r22]));
+ const lp=gl.getAttribLocation(pvProg,"p"),ln=gl.getAttribLocation(pvProg,"n");
+ gl.bindBuffer(gl.ARRAY_BUFFER,pvBuf.p);gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,3,gl.FLOAT,false,0,0);
+ gl.bindBuffer(gl.ARRAY_BUFFER,pvBuf.n);gl.enableVertexAttribArray(ln);gl.vertexAttribPointer(ln,3,gl.FLOAT,false,0,0);
+ gl.drawArrays(gl.TRIANGLES,0,pvCount);
+}
+function pvLoop(){
+ if(pvState.kind!=="ok")return;
+ if(!pvTouched&&!matchMedia("(prefers-reduced-motion: reduce)").matches)pvYaw+=.005;
+ if(!document.hidden)pvDraw();
+ pvRaf=requestAnimationFrame(pvLoop);
+}
+async function pvShow(file,token){
+ const ext=(file.name.match(/\.([a-z0-9]+)$/i)||[])[1]?.toLowerCase();
+ if(!["stl","3mf","step","stp"].includes(ext)){pvReset();return}
+ const isStep=ext==="step"||ext==="stp";
+ pvState={kind:"loading",step:isStep};pvText();
+ try{
+  let tris,total=null,size=null,objects=null;
+  if(ext==="stl"){tris=await pvParseSTL(file);objects=1}
+  else if(ext==="3mf"){const r=await pvParse3MF(file);tris=r.tris;total=r.total;size=r.size;objects=r.objects}
+  else{const r=await pvParseSTEP(file);tris=r.tris;total=r.total;size=r.size;objects=r.objects}
+  if(token!==revision)return;
+  const g=pvGeom(tris);
+  if(total!=null&&total!==g.tris){g.tris=total;g.down=total>PV_MAX_TRIS}
+  if(size&&size.every(Number.isFinite))g.size=size;
+  pvState={kind:"ok",size:g.size,tris:g.tris,down:g.down,objects};
+  if(!pvInitGL()){pvState.nogl=true;pvText();return}
+  const gl=pvGL;
+  gl.bindBuffer(gl.ARRAY_BUFFER,pvBuf.p);gl.bufferData(gl.ARRAY_BUFFER,g.pos,gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ARRAY_BUFFER,pvBuf.n);gl.bufferData(gl.ARRAY_BUFFER,g.nor,gl.STATIC_DRAW);
+  pvCount=g.pos.length/3;pvYaw=.7;pvPitch=.5;pvDist=3.2;pvTouched=false;
+  pvText();pvDraw();
+  if(pvRaf)cancelAnimationFrame(pvRaf);pvRaf=requestAnimationFrame(pvLoop);
+ }catch(e){
+  if(token!==revision)return;
+  pvState={kind:e&&e.message==="toobig"?"toobig":isStep?"stepfail":"fail"};pvText();
+ }
+}
+
 let shape=null,modelState="",estimate=null;
 function modelInfo(){
  const d=T[lang];$("apply").hidden=true;estimate=null;
@@ -1084,7 +1391,7 @@ async function chooseFile(input){
  if(input&&!file)return;
  const token=++revision;
  $("consent").checked=false;$("status").textContent="";
- shape=null;selectedFile=null;fileMeta=null;previousUpload=null;
+ shape=null;selectedFile=null;fileMeta=null;previousUpload=null;pvReset();
  $("extraFile").value=$("model").value="";
  modelState="";
  if(file){
@@ -1094,7 +1401,7 @@ async function chooseFile(input){
   else {selectedFile=file;modelState="local"}
  }
  update();
- if(selectedFile){feedback($("fileNote"));feedback($("attachment"))}
+ if(selectedFile){feedback($("fileNote"));feedback($("attachment"));pvShow(file,token)}
  if(selectedFile&&/\.stl$/i.test(file.name)){
   try{const data=await file.arrayBuffer();if(token!==revision)return;shape=mesh(data)}
   catch{if(token!==revision)return;modelState="bad"}update();
@@ -1134,9 +1441,10 @@ async function submitInquiry(withFile){
  if(!$("consent").checked){status.textContent=T[lang].required;$("consent").focus();return}
  summary();
  const data=new FormData();
- data.set("subject","[Wedding 3D] 3D 询价 · "+$("fMat").value+" × "+$("fQty").value);
- data.set("message",$("summary").textContent+(hasFile&&!withFile?"\n"+T[lang].noFile:""));
- if(link)data.set("file_link",link);data.set("contact",contact);
+ const subject="[Wedding 3D] 询价 · "+$("fMat").value+" × "+$("fQty").value+" · "+lastRange;
+ data.set("_subject",subject);data.set("subject",subject);
+ const fillFields=url=>{const {fields}=inquiryData(url);for(const [k,v] of Object.entries(fields))data.set(k,v);data.set("message",inquiryLines(url).join("\n")+(hasFile&&!withFile?"\n"+T[lang].noFile:""))};
+ fillFields(null);
  if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact))data.set("email",contact);
  let transferring=withFile;
  busy=true;for(const id of ["send","direct","fileLink","extraFile","model","clear","removeFile"])$(id).disabled=true;status.textContent=T[lang].pending;
@@ -1144,8 +1452,7 @@ async function submitInquiry(withFile){
   if(withFile){
    status.textContent=T[lang].uploading;
    const url=await transfer(selectedFile);
-   data.set("download_7_days",url);
-   data.set("message",data.get("message")+"\nDownload (7 days): "+url);
+   fillFields(url);
    transferring=false;status.textContent=T[lang].pending;
   }
   const res=await fetch("https://formspree.io/f/meogvvze",{method:"POST",headers:{Accept:"application/json"},body:data});

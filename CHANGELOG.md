@@ -1,6 +1,20 @@
 # Wedding 3D 变更记录
 
-## 2026-12-11（询价估算与联系方式校验修复，待推送）
+## 2026-12-11（模型 3D 预览与询价邮件结构化，待合并）
+
+### 选文件后直接解析并 3D 预览（STL / 3MF / STEP）
+- 改了什么：估价与询价两个选文件入口选好 STL、3MF 或 STEP/STP 后，页面内出现可拖动旋转、滚轮/双指缩放、双击复位的 3D 预览，并显示包围盒尺寸（mm）与三角面数；预览下方注明文件只在本机浏览器解析、不上传。两个文件选择框补上 accept 格式提示。无 WebGL 的浏览器仍显示解析出的尺寸与面数，只提示预览不可用。
+- 为什么改：访客此前只能看到文字估算，无法确认选对了文件、尺寸对不对；商家当场传文件询价时能直接看到模型，信任与转化更好。
+- 怎么改：基于 main 提交 5d05327（推送前已重新核对）增量修改 `index.html`，无新增常驻依赖：STL 自行解析二进制与 ASCII；3MF 用 DecompressionStream 解压后以 DOMParser 解析网格，应用 build item 与 component 变换并按 unit 换算毫米（生产扩展的跨文件引用按 part 路径解析，无法解析的引用跳过该对象）；STEP/STP 仅在选到 STEP 时懒加载 occt-import-js 0.0.23（jsdelivr CDN，JS+WASM 约 8 MB，LGPL-2.1），加载或解析失败显示三语提示且不影响询价。渲染为自写 WebGL 平面着色，渲染面数上限 60,000（超出降采样并提示，包围盒与面数仍按全模型计算），500 万面以上拒绝预览；尊重 reduced-motion（不自动旋转）。既有 STL 本地估算、3MF 零件/盘数识别、R2 直传、Formspree、GoatCounter 与装配演示未改动；另给既有 3MF 零件计数补了无盘面元数据时按 build item 计数的回退。
+- 验证：无头 Chrome 实测——二进制 STL 立方体 20×10×5 mm / 12 面、ASCII STL 8×8×8 mm / 12 面、双对象 3MF（含 build 变换偏移）40×10×10 mm / 24 面 / 2 件、STEP 示例立方体 300×300×300 mm / 12 面均正确显示并渲染出图；三语切换无未翻译回退，420 px 宽无横向溢出；JS 语法检查通过；与基线差异比对既有关键标记计数不减少。未验证：真实大模型与复杂 STEP 装配的解析耗时与内存、手机真机触控、CDN 不可达时的真实网络表现（已备失败提示）。
+
+### 询价邮件结构化字段
+- 改了什么：提交 Formspree 时拆成独立英文字段（customer_name、contact、inquiry_type、material、quantity、unit_weight_g、print_hours_each、nozzle_mm、rush、cad_help、estimate_eur、lead_time、part_description、file_name、file_format、part_count、plate_count、dimensions_mm、triangle_count、download_7_days、file_link、language），空值字段不提交；R2 下载链接只进 download_7_days 字段、不再拼进正文。message 改为逐行「标签：值」摘要，顶部依次是材料×数量、估算区间、尺寸、文件与下载链接、联系方式；邮件主题改为「[Wedding 3D] 询价 · {材料} × {数量} · {估算区间}」。页面上的询价摘要预览与邮件同结构，标签随页面语言。解析出尺寸/面数/零件数时自动填入对应字段，解析失败时留空并提示手动填写，不用默认值冒充。
+- 为什么改：原询价邮件是一整段文字，收件后要逐项找信息；结构化后一眼能看懂，也方便后续按字段整理订单。
+- 怎么改：新增 inquiryData/inquiryLines 统一生成字段与摘要，页面预览与提交共用同一逻辑；联系方式校验、同意勾选、R2 失败即停、纯文本询价选项不变；联系方式为邮箱时仍设置 email 字段供 Formspree 回复。
+- 验证：本地拦截 fetch 捕获 FormData 实测（未发真实邮件）：字段齐全、download_7_days 独立、message 为逐行结构、主题正确、摘要与邮件一致。未验证：Formspree 真实收件的字段排版样式，需合并后经用户授权发一封测试件确认。
+
+## 2026-12-11（询价估算与联系方式校验修复，已随 PR #1 合并）
 
 ### 3MF 多零件识别与联系方式校验
 - 改了什么：上传 Bambu Studio 导出的 3MF 时，页面在浏览器内读取打印盘信息，识别零件总数与打印盘数并自动把数量调到零件数（上限 50），同时提示按切片结果填写单件重量与时长；无法识别的 3MF/STEP 明确提示手动填写，不再静默使用默认值。联系方式新增格式校验，只接受有效邮箱或 7–15 位电话/WhatsApp 号码。
@@ -8,7 +22,7 @@
 - 怎么改：基于 main 提交 2a282b9（与统计/SEO 的 v3 同一基线）增量修改 `index.html`：新增浏览器内 ZIP 中央目录解析（deflate 用 DecompressionStream，失败时回退手动填写提示），只读取 `Metadata/plate_*.json` 的零件清单，不上传、不解析模型几何；三语文案同步补齐。
 - 验证：用该测试 3MF 在本地复算识别结果为 18 个零件、3 个打印盘；JS 语法检查与本地打开验证见推送前复核记录。真实浏览器端到端（选文件→数量变化→发送）待推送后验证。
 
-## 2026-12-11（统计、SEO 与法务页补齐，待推送）
+## 2026-12-11（统计、SEO 与法务页补齐，A 版已随 PR #1 合并）
 
 ### 访问统计、分享信息与 sitemap（A 版）
 - 改了什么：`index.html` 补 canonical、OG/Twitter 分享信息与 ProfessionalService 结构化数据；接入 GoatCounter 匿名统计（与摄影站、SparKüche 同一计数器，按路径区分，无 Cookie、不收个人数据、尊重 Do-Not-Track），询价发送成功记一个匿名事件；新增 `sitemap.xml`，`robots.txt` 增加 Sitemap 行。
