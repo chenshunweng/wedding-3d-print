@@ -1,5 +1,26 @@
 # Wedding 3D 变更记录
 
+## 2026-12-11（本地化防回归：i18n 校验脚本）
+
+基于 main 9418a40（动手前复核）。文案内容与价格未改，仅补 3 个 aria-label 的三语键与校验机制。
+
+### 新增 tools/check-i18n.mjs 校验脚本（原则 4、8）
+- 改了什么：仓库新增 `tools/check-i18n.mjs`（零依赖可跑，装有 jsdom 时做真实渲染扫描）。校验六项：①三语词典键集完全一致（T 字面量与 labels 运行时注入合并后，含嵌套键 typeName.*；labels 每条须为 [de, zh, en] 三元非空）；②页面引用全覆盖（data-t / data-t-html / data-ph / data-aria 属性键、JS 中 T[lang].x 与别名引用、modelState 与 typeName 动态键、MATERIALS / SAMPLES 内联三语对象）；③死键只报告不失败；④渲染残留扫描（de/en 不得含中文字符、zh 不得含德/英整句，白名单显式列明：语言按钮「中文」及材料/品牌/单位词）；⑤属性文案覆盖（placeholder / aria-label / title / alt 须有键或 JS 绑定，document.title 须绑定词典键）；⑥防漂移（同键三语 {占位符} 与欧元金额必须一致、其他数字不一致仅警告、全文件不得含 U+FFFD）。任一失败退出码非零。
+- 为什么改：今晚三个站都出现同类本地化事故（缺译静默混排、词典键漂移、属性文案漏译），靠人工补测发现，改一处文案要靠记忆对齐三处。把对齐规则固化成脚本，缺译在推送前就被拦下，而不是上线后靠真机截图发现。
+- 怎么改：脚本解析 index.html 中的 T / labels / MATERIALS / SAMPLES 数据并合并运行时注入语义，静态核查键集、引用与属性；渲染扫描用 jsdom 真实切换三语后扫描可见文本与属性，无 jsdom 时退化为词典语料扫描并警告。**以后改任何文案（词典、labels、材料、样品、属性）先跑 `node tools/check-i18n.mjs`，全绿才推送。**
+- 如何验证：脚本对现状全绿（268 个顶层键 / 270 个叶子路径）；负向测试 4 项均正确拦截（删 de 键、en 值混入中文、占位符改名、去掉 data-aria 覆盖），其中删 de 键时渲染扫描同时抓到静态中文回退；jsdom 三语抽查 36/36（材料卡/对比表/估算器/样品卡/价格/FAQ 口径/aria 随语言切换）；JS 语法通过；功能标记（Formspree 端点、fileService、download_7_days、occt-import-js、customer_name、3d- 漏斗事件）不减少。
+
+### 补 3 个 aria-label 的三语键（原则 4）
+- 改了什么：菜单按钮、语言切换组、3D 预览画布的 aria-label 原为写死英文（Menu / Language / 3D preview），现新增 menuAria / langAria / previewAria 三语键，元素加 data-aria 属性，renderStatic 新增 data-aria 绑定循环随语言切换更新。无 JS 时仍保留英文静态值兜底。
+- 为什么改：校验脚本属性覆盖项报出这 3 处无键覆盖；读屏用户在中/德界面会听到英文标签。
+- 怎么改：T 三语各加 3 键、renderStatic 加 1 行绑定、3 个元素加 data-aria 属性；其余文案与价格未动。
+- 如何验证：脚本属性项全绿；jsdom 抽查三语下 3 处 aria-label 分别为 菜单/语言/3D 预览、Menü/Sprache/3D-Vorschau、Menu/Language/3D preview。
+
+### 已知报告项（不失败，供后续清理）
+- 死键 4 个（plain / required / sQty / uploading）：词典有、页面未引用，未删除以免扩大改动面，后续清理文案时可一并移除。
+- labels 覆盖 T 字面量同名键 14 个（运行时以 labels 为准）：属历史注入方式，脚本以警告提示；后续可考虑把 labels 并回 T 字面量消除双来源。
+- 数字不一致警告 4 处经人工确认均为措辞差异（Sieben/Seven 拼写、ab 10 Stück、8 折 = 20%、先打 1 件），非价格漂移；欧元金额三语一致由脚本强制校验。
+
 ## 2026-12-11（批量锚点只用标准材料 PETG）
 
 用户拍板：批量锚点只写标准材料 PETG，不在批量卡与批量图表中提 ASA；ASA 仍保留在材料菜单、对比表与估算器选项中，ASA 批量走审图报价。基于 main abc89f7（动手前复核）。价格数值未变（PETG × 50 仍 €6–10/件），估算器费率未变（ASA 0.055 / PETG 0.045 €/g）。
