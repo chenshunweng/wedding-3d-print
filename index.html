@@ -41,7 +41,7 @@ a{color:inherit}
 .nav a{padding:9px 10px;border-radius:9px;text-decoration:none;font-size:14px;font-weight:600;color:#d8dbe0}
 .nav a:hover{background:#262a30;color:#fff}
 .lang{display:flex;background:#262a30;border:1px solid #363c44;border-radius:999px;padding:3px;gap:2px}
-.lang button{border:0;background:transparent;color:#c9ced6;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;cursor:pointer;min-height:34px}
+.lang button{border:0;background:transparent;color:#c9ced6;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;cursor:pointer;min-height:40px}
 .lang button.on{background:var(--accent);color:#fff}
 @media(max-width:760px){.nav{display:none}.logo small{display:none}}
 /* hero */
@@ -516,6 +516,47 @@ details[open] p{animation:fadeSlide var(--dur-base) var(--ease-out)}
 .sample:hover{transform:none;box-shadow:none}
 }
 
+
+/* Nielsen heuristics fixes (2026-12-11) */
+.field,.form-grid>*{min-width:0}
+input[type=date]{min-width:0;max-width:100%}
+.arr{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin-left:6px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.arr.flow{width:14px;height:14px;margin:0 4px;vertical-align:-2px}
+details summary{list-style:none;cursor:pointer}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"";display:inline-block;width:14px;height:14px;margin-left:8px;vertical-align:-2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform var(--dur-fast) var(--ease-out)}
+details[open] summary::after{transform:rotate(180deg)}
+#photoBox{margin-top:12px}
+#photoBox img{max-width:100%;max-height:240px;border-radius:12px;border:1px solid var(--line);display:block}
+#photoThumb{margin-top:12px}
+#photoThumb img{max-width:140px;max-height:140px;border-radius:10px;border:1px solid var(--line);display:block}
+#upBar{height:8px;background:var(--surface2);border-radius:999px;overflow:hidden;margin-top:10px}
+#upFill{height:100%;width:0;background:var(--accent);border-radius:999px;transition:width var(--dur-fast) linear}
+.carry{border-left:3px solid var(--accent);background:var(--surface2);border-radius:0 10px 10px 0;padding:10px 12px;font-size:13.5px;margin:0 0 14px;color:var(--ink)}
+.toggle.flash{outline:2px solid var(--accent);outline-offset:2px}
+#direct{text-decoration:none;border:1px solid var(--line);background:transparent}
+.sum-rows{margin-top:14px;font-size:14px}
+.sum-title{font-weight:700;margin-bottom:6px}
+.sum-row{display:flex;gap:12px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.sum-row:last-child{border-bottom:0}
+.sum-k{flex:0 0 96px;color:var(--muted)}
+.sum-v{flex:1;min-width:0;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.nav a.on{background:#262a30;color:#fff}
+.machine .motion-toggle{width:auto;height:36px;border-radius:999px;padding:0 12px;display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600}
+#pvRetry{margin-top:8px}
+#stickyBar{display:none}
+@media(max-width:860px){
+ #stickyBar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--surface);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));transition:transform var(--dur-base) var(--ease-out)}
+ #stickyBar.hide{transform:translateY(115%)}
+ body.sb-on{padding-bottom:88px}
+ .sb-in{display:flex;align-items:center;gap:12px}
+ .sb-main{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+ .sb-lab{font-size:11.5px;color:var(--muted)}
+ #sbPrice{font-size:17px;font-variant-numeric:tabular-nums}
+ .sb-file{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #sbSend{flex:none;padding:12px 18px}
+}
+@media(prefers-reduced-motion:reduce){#stickyBar,details summary::after{transition:none}}
 </style>
 </head>
 <body>
@@ -527,7 +568,7 @@ details[open] p{animation:fadeSlide var(--dur-base) var(--ease-out)}
 <span>WEDDING·3D<small data-t="logoSub">Berlin · Kleinserie &amp; Ersatzteile</small></span>
 </div>
 <button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="nav" id="links">
-<a href="#estimator" data-t="navQuote">估价</a>
+<a href="#estimator" data-t="navQuote">估算</a>
 <a href="#inquiry" data-t="inqH">询价单</a>
 <a href="#samples" data-t="navSamples">应用示例</a>
 <a href="#materials" data-t="navMat">材料</a>
@@ -548,7 +589,7 @@ details[open] p{animation:fadeSlide var(--dur-base) var(--ease-out)}
 <h1 data-t-html="h1">小批量功能件，<br>先经<em>工程师审图</em>，<br>再上机打印。</h1>
 <p class="lead" data-t="lead">不是摆件打印店。专注 1–50 件的工程材料小批量：支架、外壳、治具和买不到的坏件救援。打印前先看壁厚、公差和受力方向，报价讲清再开工。</p>
 <div class="hero-cta">
-<a class="btn btn-primary" href="#estimator" data-t="ctaQuote">先估个价 →</a>
+<a class="btn btn-primary" href="#estimator" data-t-html="ctaQuote">立即估算</a>
 <a class="btn btn-ghost" href="#inquiry" data-t="ctaAsk">发询价单</a>
 </div>
 <p class="hero-note" data-t="heroNote">Wedding / Moabit 预约自提 · 同城可寄送 · 急件先问档期</p>
@@ -584,11 +625,11 @@ details[open] p{animation:fadeSlide var(--dur-base) var(--ease-out)}
 </g></g>
 <g class="callouts" fill="none" stroke="#ffa565"><path d="M302 70l40-39h106M393 261l32 50h35"/><circle cx="302" cy="70" r="3"/><circle cx="393" cy="261" r="3"/></g>
 <g class="callouts" fill="#e1e7eb" font-family="monospace" font-size="15"><text x="361" y="24">01 / TPU</text><text x="342" y="332">02 / PAHT-CF</text></g></svg>
-<button id="motionToggle" class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animation"></button><div class="machine-head"><b>BAMBU LAB X2D</b><span data-t="machineTag"></span></div><div class="spec-grid">
+<button id="motionToggle" class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animation"><span id="motionToggleText">暂停动画</span></button><div class="machine-head"><b>BAMBU LAB X2D</b><span data-t="machineTag"></span></div><div class="spec-grid">
 <div class="spec"><b>AMS 2 Pro + AMS HT</b><span data-t="specAms">HT 85°C 烘干 · PA / PC / PVA 防潮</span></div>
 <div class="spec"><b>0.4 / 0.6 / 0.8 mm</b><span data-t="specNozzle">碳化钨喷嘴 · 纤维材料耐磨</span></div>
 <div class="spec"><b>256×256×260</b><span data-t="specVol">主喷嘴成型尺寸 (mm)</span></div>
-<div class="spec"><b>1–50 <span data-t="specQtyUnit">件</span></b><span data-t="specQty">试装 1 件 → 小批量复购</span></div>
+<div class="spec"><b>1–50 <span data-t="specQtyUnit">件</span></b><span data-t-html="specQty">试装 1 件<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>小批量复购</span></div>
 </div>
 </div>
 </div>
@@ -596,20 +637,20 @@ details[open] p{animation:fadeSlide var(--dur-base) var(--ease-out)}
 <button type="button" class="entry" data-entry="file">
 <span class="eic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4"/></svg></span><span class="num">01 · STL / STEP</span>
 <h3 data-t="e1t">有文件，直接打印</h3>
-<p data-t="e1p">发 STL / STEP，我先审图：壁厚、支撑、方向和材料是否合适，再给含税报价。</p>
-<div class="go" data-t="eGo">去估价 →</div>
+<p data-t="e1p">发 STL / STEP，我先审图：壁厚、支撑、方向和材料是否合适，再给书面报价。</p>
+<div class="go" data-t-html="eGo">去估算</div>
 </button>
 <button type="button" class="entry" data-entry="rescue">
 <span class="eic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.6l-3 3 1 2.6 2.6 1a4 4 0 0 1-5.2 4.7L8 21.6a2.1 2.1 0 0 1-3-3l7.4-7.5a4 4 0 0 1 2.1-4.6Z"/></svg></span><span class="num">02 · <span data-t="e2tag">坏件救援</span></span>
 <h3 data-t="e2t">零件坏了，买不到</h3>
 <p data-t="e2p">旋钮、卡扣、支架、相机配件、餐馆设备小件。拍照 + 量尺寸，先试装一件再批量。</p>
-<div class="go" data-t="eGo2">去估价 →</div>
+<div class="go" data-t-html="eGo2">去估算</div>
 </button>
 <button type="button" class="entry" data-entry="batch">
 <span class="eic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="num">03 · <span data-t="e3tag">小商家批量</span></span>
 <h3 data-t="e3t">小批量 / 月度额度</h3>
 <p data-t="e3p">桌号牌、QR 支架、菜单夹、样品外壳、维修小件。10–50 件阶梯价，档案留存方便复购。</p>
-<div class="go" data-t="eGo3">去估价 →</div>
+<div class="go" data-t-html="eGo3">去估算</div>
 </button>
 </div>
 </div>
@@ -617,20 +658,24 @@ details[open] p{animation:fadeSlide var(--dur-base) var(--ease-out)}
 <main class="wrap">
 <section id="estimator">
 <div class="sec-head"><span class="tag">01 / START</span><h2 data-t="estH">报价估算器</h2></div>
-<p class="sec-sub" data-t="estSub">初步估算，含增值税（MwSt.）。最终价格以审图后的书面报价为准——结构有问题我会先说，不会闷头打印。</p>
+<p class="sec-sub" data-t="estSub">价格为估算，最终以审图后书面报价为准——结构有问题我会先说，不会闷头打印。</p>
 <div class="est">
 <div class="card">
+<p class="carry" id="carryNote" hidden></p>
 <div class="field">
 <label class="picker" for="model"><svg class="up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span data-t="upload"></span><input id="model" type="file" accept=".stl,.3mf,.step,.stp,.png,.jpg,.jpeg,.webp,.heic,.heif"></label>
 <button type="button" id="clear" hidden data-t="remove"></button>
 <p id="fileNote" role="status"></p><p id="analysis" role="status"></p><button id="apply" type="button" hidden data-t="apply"></button>
+<p class="fine"><span data-t="fmtHint"></span> <a href="#faq" data-t="faqLink"></a></p>
 <div id="preview" hidden>
 <div class="pv-head"><b data-t="pvTitle"></b><span id="pvInfo"></span></div>
 <canvas id="pvCanvas" aria-label="3D preview"></canvas>
 <p id="pvStatus" role="status"></p>
+<button type="button" id="pvRetry" hidden data-t="pvRetry"></button>
 <p class="pv-note" data-t="pvHint"></p>
 <p class="pv-note" data-t="pvPrivacy"></p>
 </div>
+<div id="photoBox" hidden><img id="photoImg" alt=""><p class="fine" data-t="photoNote"></p></div>
 </div><div class="field"><label for="fType" data-t="fType">需求类型</label>
 <select id="fType">
 <option value="file" data-t="optFile">有文件打印（STL / STEP）</option>
@@ -641,6 +686,7 @@ details[open] p{animation:fadeSlide var(--dur-base) var(--ease-out)}
 <div class="field">
 <label for="fMat" data-t="fMat">材料</label>
 <select id="fMat"></select>
+<p class="fine" data-t="matHint"></p>
 </div>
 <div class="field">
 <label for="fWeight"><span data-t="fWeight">单件重量</span> <span class="hint" data-t="fWeightHint">不确定就按手掌大小约 30–60 g 估</span></label>
@@ -669,19 +715,19 @@ details[open] p{animation:fadeSlide var(--dur-base) var(--ease-out)}
 </div>
 </div>
 <div class="result" aria-live="polite">
-<div class="r-tag" data-t="rTag">估算区间 · 含增值税</div>
+<div class="r-tag" data-t="rTag">估算区间 · 初步估算</div>
 <div class="price" id="rPrice" aria-live="polite">€—</div>
 <div class="per" id="rPer"></div>
 <p class="fine" id="estNote" hidden></p>
 <p class="fine" data-t="tiers"></p><div class="breakdown" id="rBreak"></div>
 <p class="fine" data-t="rFine">初步估算，仅供参考。最终报价在审图后书面确认；结构风险、公差和材料建议会一并说明。安全关键件只做原型验证，不作承重保证。</p>
-<a class="btn btn-primary" href="#inquiry" style="margin-top:14px;width:100%" data-t="rCta">带着这个估算去询价 →</a>
+<a class="btn btn-primary" href="#inquiry" style="margin-top:14px;width:100%" data-t-html="rCta">带着这个估算去询价</a>
 </div>
 </div>
 </section>
 <section id="inquiry" style="padding-bottom:8px">
 <div class="sec-head"><span class="tag">02 / CONTACT</span><h2 data-t="inqH">询价单</h2></div>
-<p class="sec-sub" data-t="inqSub">请填写联系方式和用途，核对附件与报价后发送。</p>
+<p class="sec-sub" data-t="inqSub">请填写联系方式和用途，核对附件与估算后发送。</p>
 <div class="est">
 <div class="card">
 <div class="form-grid">
@@ -693,27 +739,32 @@ details[open] p{animation:fadeSlide var(--dur-base) var(--ease-out)}
 <option value="rescue" data-t="optRescue2">坏件救援（无文件，需建模）</option>
 <option value="batch" data-t="optBatch2">小商家小批量</option>
 </select></div>
-<div class="field"><label for="iDate" data-t="iDate">期望交期</label><input type="date" id="iDate"><p class="field-err" id="dateErr" role="alert" hidden></p></div>
+<div class="field"><label for="iDate" data-t="iDate">期望交期</label><input type="date" id="iDate"><p class="fine" data-t="dateHint"></p><p class="field-err" id="dateErr" role="alert" hidden></p></div>
 </div>
-<div class="field"><label for="iDesc" data-t="iDesc">零件描述</label>
-<textarea id="iDesc" maxlength="4000" data-ph="iDescPh" placeholder="用途、关键尺寸、受力 / 耐温要求、颜色……坏件救援请写明原零件装在哪台设备上。"></textarea></div>
-<p style="margin:0;color:var(--muted);font-size:13px" data-t="iNote">材料、数量和估算区间会自动带入右侧摘要（来自上方估算器）。</p>
+<div class="field"><label for="iDesc"><span data-t="iDesc">零件描述</span> <span class="req" id="descReq" hidden aria-hidden="true">*</span></label>
+<textarea id="iDesc" maxlength="4000" data-ph="iDescPh" placeholder="用途、关键尺寸、受力 / 耐温要求、颜色……坏件救援请写明原零件装在哪台设备上。"></textarea><p class="field-err" id="descErr" role="alert" hidden></p></div>
+<p style="margin:0;color:var(--muted);font-size:13px" data-t="iNote">材料、数量和估算区间会自动带入询价摘要（来自上方估算器）。</p>
+<p class="fine"><span data-t="draftNote"></span> <a href="#faq" data-t="faqLink"></a></p>
 <p class="fine" data-t="replyNote"></p>
 </div>
 <div class="summary-box">
 <div class="r-tag mono" style="font-size:11.5px;letter-spacing:.14em;color:#ffb37a" data-t="sumTag">询价摘要 · 复制发送</div>
-<pre id="summary" style="margin-top:14px"></pre>
+<div class="sum-rows" id="summary"></div>
+<div id="photoThumb" hidden><img id="photoImg2" alt=""></div>
 <button type="button" id="pickFile" class="pickerBtn" data-t="pickFile"></button>
 <details class="linkOption"><summary data-t="linkLabel"></summary><label for="fileLink">URL</label>
-<input type="url" id="fileLink" maxlength="2000" placeholder="https://" autocapitalize="off" spellcheck="false"></details>
+<input type="url" id="fileLink" maxlength="2000" placeholder="https://" autocapitalize="off" spellcheck="false"><p class="field-err" id="linkErr" role="alert" hidden></p></details>
 <p id="attachment" role="status"></p>
 <button type="button" id="removeFile" hidden data-t="remove"></button>
-<p><label><input id="consent" type="checkbox"> <span class="req" aria-hidden="true">*</span> <span data-t="consent"></span></label> <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener">Formspree ↗</a></p>
+<p><label><input id="consent" type="checkbox"> <span class="req" aria-hidden="true">*</span> <span data-t="consent"></span></label></p>
+<p class="field-err" id="consentErr" role="alert" hidden></p>
 <p class="fine" id="noFileNote" data-t="noFileOk"></p>
 <p class="fine" data-t="payNote"></p>
 <button type="button" class="btn btn-primary" id="send" data-t="send"></button>
 <button hidden type="button" class="btn btn-ghost" id="direct" data-t="direct"></button>
+<p class="fine" id="directNote" hidden data-t="directNote"></p>
 <span id="okCheck" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg></span><p role="status" id="status"></p>
+<div id="upBar" hidden><div id="upFill"></div></div>
 <button type="button" class="btn btn-ghost" id="btnCopy" data-t="btnCopy">复制询价摘要</button>
 <span class="copied" id="copiedMsg" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-t="copied">已复制</span></span>
 </div>
@@ -731,7 +782,7 @@ details[open] p{animation:fadeSlide var(--dur-base) var(--ease-out)}
 </section>
 <section id="nozzles">
 <div class="sec-head"><span class="tag">NOZZLES</span><h2 data-t="nozH">喷嘴怎么选</h2></div>
-<p class="sec-sub" data-t="nozSub">三支碳化钨喷嘴全套齐备，纤维增强材料也不怕磨。估价时选不准没关系，审图时会帮你定。</p>
+<p class="sec-sub" data-t="nozSub">三支碳化钨喷嘴全套齐备，纤维增强材料也不怕磨。估算时选不准没关系，审图时会帮你定。</p>
 <div class="grid3">
 <div class="card nozzle">
 <svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><path d="M14 8h26v14l-8 18h-10l-8-18Z" fill="none" stroke="var(--accent)" stroke-width="2.4"/><circle cx="27" cy="46" r="2.4" fill="var(--accent)"/></svg>
@@ -753,7 +804,7 @@ details[open] p{animation:fadeSlide var(--dur-base) var(--ease-out)}
 </section>
 <section id="pricing">
 <div class="sec-head"><span class="tag">PRICING</span><h2 data-t="priH">价格锚点</h2></div>
-<p class="sec-sub" data-t="priSub">先给你一个量级感，免得询价像开盲盒。均为含税参考价，最终以审图报价为准。</p>
+<p class="sec-sub" data-t="priSub">先给你一个量级感，免得询价像开盲盒。价格为估算，最终以审图后书面报价为准。</p>
 <div class="price-grid" id="priceGrid">
 <div class="card price-card"><span class="pill grey" data-t="p1tag">单件功能件</span><div class="amt">€15–35</div><p data-t="p1p">PETG / ASA 支架、外壳类，含审图与出货前照片。</p></div>
 <div class="card price-card"><span class="pill grey">PAHT-CF × 50</span><div class="amt">€9–13<small data-t="pPer"> / 件</small></div><p data-t="p2p">高强度小批量，0.6 mm 碳化钨喷嘴，阶梯价已含。</p></div>
@@ -766,6 +817,23 @@ details[open] p{animation:fadeSlide var(--dur-base) var(--ease-out)}
 <div class="tier-row"><span class="tier-lab" data-t="tierLead"></span><span class="tier-track"><span class="tier-fill soft" style="left:0;width:40%"></span></span><span class="tier-val" data-t="tierLeadVal"></span></div>
 <div class="tier-row"><span class="tier-lab" data-t="tierRush"></span><span class="tier-track"><span class="tier-fill soft" style="left:0;width:56%"></span></span><span class="tier-val">+40%</span></div>
 </div>
+<h3 id="faq" data-t="faqH">常见问题</h3>
+<details>
+<summary data-t="d5t">支持哪些文件格式？</summary>
+<p data-t="d5p">STL、3MF、STEP / STP 都可以，选好后浏览器里就能预览。坏件救援没有文件也没关系，发照片加尺寸即可。</p>
+</details>
+<details>
+<summary data-t="d6t">没有文件怎么办？</summary>
+<p data-t="d6p">选「坏件救援」，在描述里写清原零件装在哪台设备上、关键尺寸和照片说明，我先评估能不能建模复刻，再报工时上限。</p>
+</details>
+<details>
+<summary data-t="d7t">价格怎么定？</summary>
+<p data-t="d7p">估算由材料、机时与后处理、审图与开机费构成；10 件起有批量折扣，急件约 +40%。估算是初步量级，最终以审图后的书面报价为准。</p>
+</details>
+<details>
+<summary data-t="d8t">文件太大怎么办？</summary>
+<p data-t="d8p">单文件上限 25 MB。太大的话先压缩（zip），或把文件传到网盘后在询价区贴分享链接，我照样能审图。</p>
+</details>
 <details>
 <summary data-t="d1t">交期与急件怎么算？</summary>
 <p data-t="d1p">常规 2–5 个工作日，视排产和材料烘干时间。急件先问档期，确认能做再收急件费（约 +40%）；做不到会直说，不接了再拖。</p>
@@ -785,11 +853,11 @@ details[open] p{animation:fadeSlide var(--dur-base) var(--ease-out)}
 </section>
 <section id="process">
 <div class="sec-head"><span class="tag">PROCESS</span><h2 data-t="proH">怎么做</h2></div>
-<p class="sec-sub" data-t="proSub">四步，每一步都有照片或文字确认，不用猜进度。</p>
+<p class="sec-sub" data-t-html="proSub">四步：发文件<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>审图报价<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>打印<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>照片确认后自提或寄送。</p>
 <p class="fine" data-t="replyNote"></p>
 <div class="steps">
 <div class="step"><div class="n">1</div><h3 data-t="s1t">发文件或照片</h3><p data-t="s1p">通过询价单发送 STL、STEP 或标注尺寸的照片；进度会通过你留下的联系方式更新。</p></div>
-<div class="step"><div class="n">2</div><h3 data-t="s2t">工程师审图报价</h3><p data-t="s2p">壁厚、公差、方向、材料逐项看过，给含税书面报价和交期。</p></div>
+<div class="step"><div class="n">2</div><h3 data-t="s2t">工程师审图报价</h3><p data-t="s2p">壁厚、公差、方向、材料逐项看过，给书面报价和交期。</p></div>
 <div class="step"><div class="n">3</div><h3 data-t="s3t">打印 + 出货前照片</h3><p data-t="s3p">烘干、打印、去支撑、简单后处理；发货 / 自提前发实物照片确认。</p></div>
 <div class="step"><div class="n">4</div><h3 data-t="s4t">自提或寄送 · 档案留存</h3><p data-t="s4p">Wedding / Moabit 预约自提或同城寄送。文件与参数留档，复购一句话。</p></div>
 </div>
@@ -804,6 +872,8 @@ details[open] p{animation:fadeSlide var(--dur-base) var(--ease-out)}
 </div>
 </section>
 </main>
+
+<div id="stickyBar" class="hide"><div class="sb-in"><div class="sb-main"><span class="sb-lab" data-t="stickyEst"></span><b id="sbPrice"></b><span class="sb-file" id="sbFile"></span></div><button type="button" class="btn btn-primary" id="sbSend" data-t="send"></button></div></div>
 
 <footer>
 <div class="wrap f-in">
@@ -849,27 +919,27 @@ var MAT_ICONS={
 "PC":'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 5.5v5c0 4.6 3 8.4 7 10 4-1.6 7-5.4 7-10v-5Z"/></svg>',
 "PVA":'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c2.5 3.2 6 6.8 6 10.2a6 6 0 1 1-12 0C6 10.3 9.5 6.7 12 3.5Z"/></svg>'};
 var SAMPLES=[
-{mat:"PETG",img:"assets/sample-petg-qr-stand.svg",meta:"0.4 mm · ~25 g",
+{mat:"PETG",noz:"0.4",w:25,img:"assets/sample-petg-qr-stand.svg",meta:"0.4 mm · ~25 g",
 alt:{zh:"PETG QR 支架渲染图",de:"Rendering eines PETG QR-Halters",en:"Rendering of a PETG QR stand"},
 t:{zh:"PETG QR / 桌号支架",de:"PETG QR- / Tischnummern-Halter",en:"PETG QR / table-number stand"},
 d:{zh:"背板后倾 12°、2.2 mm 卡槽，桌号牌与二维码卡直接插放。",de:"12° geneigte Rückwand, 2,2-mm-Schlitz für Tischnummern und QR-Karten.",en:"12° tilted backrest with a 2.2 mm slot for table numbers and QR cards."}},
-{mat:"ASA",img:"assets/sample-asa-bike-mount.svg",meta:"0.4 mm · ~35 g",
+{mat:"ASA",noz:"0.4",w:35,img:"assets/sample-asa-bike-mount.svg",meta:"0.4 mm · ~35 g",
 alt:{zh:"ASA 自行车配件座渲染图",de:"Rendering eines ASA Fahrradhalters",en:"Rendering of an ASA bike mount"},
 t:{zh:"ASA 自行车配件座",de:"ASA Fahrradhalter",en:"ASA bike mount"},
 d:{zh:"户外耐候，抱箍结构与防滑纹理。",de:"Outdoor-tauglich, mit Klemme und Riffelung.",en:"Weatherproof clamp mount with anti-slip texture."}},
-{mat:"PAHT-CF",img:"assets/sample-pahtcf-bracket.svg",meta:"0.6 mm · ~60 g",
+{mat:"PAHT-CF",noz:"0.6",w:60,img:"assets/sample-pahtcf-bracket.svg",meta:"0.6 mm · ~60 g",
 alt:{zh:"PAHT-CF 机械支架渲染图",de:"Rendering eines PAHT-CF Mechanikhalters",en:"Rendering of a PAHT-CF mechanical bracket"},
 t:{zh:"PAHT-CF 机械支架",de:"PAHT-CF Mechanikhalter",en:"PAHT-CF mechanical bracket"},
 d:{zh:"碳纤尼龙强度件，层纹方向按受力设计。",de:"CF-Nylon Festigkeitsteil, Faserrichtung optimiert.",en:"Carbon-nylon strength part, grain aligned to load."}},
-{mat:"PC",img:"assets/sample-pc-enclosure.svg",meta:"0.4 mm · ~80 g",
+{mat:"PC",noz:"0.4",w:80,img:"assets/sample-pc-enclosure.svg",meta:"0.4 mm · ~80 g",
 alt:{zh:"PC 电子外壳渲染图",de:"Rendering eines PC Elektronikgehäuses",en:"Rendering of a PC electronics enclosure"},
 t:{zh:"PC 电子外壳",de:"PC Elektronikgehäuse",en:"PC electronics enclosure"},
 d:{zh:"带卡扣与螺柱的外壳，装配配合可先试装验证。",de:"Gehäuse mit Clips und Schraubdomen, Passung vorab prüfbar.",en:"Enclosure with clips and screw bosses, fit can be test-checked first."}},
-{mat:"TPU",img:"assets/sample-tpu-pad.svg",meta:"0.4 mm · ~25 g",
+{mat:"TPU",noz:"0.4",w:25,img:"assets/sample-tpu-pad.svg",meta:"0.4 mm · ~25 g",
 alt:{zh:"TPU 双材料脚垫渲染图",de:"Rendering eines TPU Dual-Material-Fußes",en:"Rendering of a TPU dual-material pad"},
 t:{zh:"TPU 双材料脚垫",de:"TPU Dual-Material-Fuß",en:"TPU dual-material pad"},
 d:{zh:"硬质底座 + 柔性垫面一次成型，减震防滑。",de:"Harte Basis + weiche Auflage in einem Druck.",en:"Rigid base with soft pad printed in one piece."}},
-{mat:"PETG",label:"PETG + PVA",img:"assets/sample-pva-complex.svg",meta:"PETG + PVA · 0.4 mm",
+{mat:"PETG",label:"PETG + PVA",noz:"0.4",w:null,img:"assets/sample-pva-complex.svg",meta:"PETG + PVA · 0.4 mm",
 alt:{zh:"PVA 支撑复杂件渲染图",de:"Rendering eines Komplexteils mit PVA-Support",en:"Rendering of a complex part with PVA support"},
 t:{zh:"PVA 支撑复杂件",de:"Komplexteil mit PVA-Support",en:"Complex part, PVA support"},
 d:{zh:"内腔悬空结构，水溶支撑去除后表面干净。",de:"Hohlräume und Überhänge, Support wasserlöslich.",en:"Internal cavities with clean soluble-support finish."}}
@@ -883,37 +953,37 @@ pad:'<svg width="86" height="72" viewBox="0 0 86 72" fill="none" stroke="#e8e5dc
 complex:'<svg width="86" height="72" viewBox="0 0 86 72" fill="none" stroke="#e8e5dc" stroke-width="2.4"><path d="M20 62V30a23 16 0 0 1 46 0v32"/><path d="M32 62V38a11 8 0 0 1 22 0v24" stroke="#f48c06"/><path d="M14 62h58" stroke="#8a929e"/></svg>'
 };
 var T={
-zh:{logoSub:"柏林 · 小批量与坏件救援",navMat:"材料",navSamples:"应用示例",navQuote:"估价",navPrice:"价格",navProcess:"流程",navQuote2:"报价估算",navSamples2:"应用示例",
+zh:{logoSub:"柏林 · 小批量与坏件救援",navMat:"材料",navSamples:"应用示例",navQuote:"估算",navPrice:"价格",navProcess:"流程",navQuote2:"价格估算",navSamples2:"应用示例",
 badge:"柏林 Wedding 本地 · 预约自提 · 中 / 德 / 英沟通",
 h1:"小批量功能件，<br>先经<em>工程师审图</em>，<br>再上机打印。",
 lead:"1–50 件工程材料小批量：支架、外壳、治具与停产坏件。设备 Bambu Lab X2D（256×256×260 mm），AMS HT 85°C 烘干，碳化钨喷嘴 0.4 / 0.6 / 0.8 mm。打印前审图：壁厚、公差、受力方向，书面报价确认后再开工。",
-ctaQuote:"先估个价 →",ctaAsk:"发询价单",ctaAsk2:"发询价单",heroNote:"Wedding / Moabit 预约自提 · 同城可寄送 · 急件先问档期",
-machineTag:"双喷嘴 · 主动腔温",specAms:"HT 85°C 烘干 · PA / PC / PVA 防潮",specNozzle:"碳化钨喷嘴 · 纤维材料耐磨",specVol:"主喷嘴成型尺寸 (mm)",specQtyUnit:"件",specQty:"试装 1 件 → 小批量复购",
-e1t:"有文件，直接打印",e1p:"上传 STL / STEP 后先审图：壁厚、支撑、打印方向与材料，确认后给含税书面报价。",eGo:"去估价 →",
-e2tag:"坏件救援",e2t:"零件坏了，买不到",e2p:"旋钮、卡扣、支架、相机配件、餐馆设备小件。拍照 + 量尺寸，先试装一件再批量。",eGo2:"去估价 →",
-e3tag:"小商家批量",e3t:"小批量 / 月度额度",e3p:"桌号牌、QR 支架、菜单夹、样品外壳、维修小件。10–50 件阶梯价，档案留存方便复购。",eGo3:"去估价 →",
+ctaQuote:"立即估算<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",ctaAsk:"发询价单",ctaAsk2:"发询价单",heroNote:"Wedding / Moabit 预约自提 · 同城可寄送 · 急件先问档期",
+machineTag:"双喷嘴 · 主动腔温",specAms:"HT 85°C 烘干 · PA / PC / PVA 防潮",specNozzle:"碳化钨喷嘴 · 纤维材料耐磨",specVol:"主喷嘴成型尺寸 (mm)",specQtyUnit:"件",specQty:"试装 1 件<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>小批量复购",
+e1t:"有文件，直接打印",e1p:"上传 STL / STEP 后先审图：壁厚、支撑、打印方向与材料，确认后给书面报价。",eGo:"去估算<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",
+e2tag:"坏件救援",e2t:"零件坏了，买不到",e2p:"旋钮、卡扣、支架、相机配件、餐馆设备小件。拍照 + 量尺寸，先试装一件再批量。",eGo2:"去估算<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",
+e3tag:"小商家批量",e3t:"小批量 / 月度额度",e3p:"桌号牌、QR 支架、菜单夹、样品外壳、维修小件。10–50 件阶梯价，档案留存方便复购。",eGo3:"去估算<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",
 matH:"材料菜单",matSub:"8 种常备材料。PA、PC、PVA 打印前经 AMS HT 85°C 烘干。选材按受力、温度与使用环境定，审图时确认。",
 nozH:"喷嘴怎么选",nozSub:"三支碳化钨喷嘴（0.4 / 0.6 / 0.8 mm）。碳纤、玻纤材料默认 0.6 mm；选不准没关系，审图时定。",
 n1t:"细节与试装",n1p:"小特征、螺纹孔、卡扣试装件。表面最细，适合先验证配合。",
 n2t:"CF / GF 强度主力",n2p:"碳纤 / 玻纤材料默认选择：流量高、不易堵、层间结合更强。",n2pill:"推荐默认",
 n3t:"大件与治具",n3p:"大尺寸、厚壁、赶工期。速度优先，表面纹理更明显。",
 samH:"应用示例",samSub:"点选示例可带入材料。图片为渲染示意，实物按需打印。",
-estH:"报价估算器",estSub:"按材料、重量、机时与数量初步估算，含增值税。审图后给出书面报价；结构或公差有问题会先说明。",
+estH:"价格估算器",estSub:"价格为估算，最终以审图后书面报价为准。按材料、重量、机时与数量初步估算；结构或公差有问题会先说明。",
 fType:"需求类型",optFile:"有文件打印（STL / STEP）",optRescue:"坏件救援（无文件，需建模）",optBatch:"小商家小批量",
 optFile2:"有文件打印（STL / STEP）",optRescue2:"坏件救援（无文件，需建模）",optBatch2:"小商家小批量",
 fMat:"材料",fWeight:"单件重量",fWeightHint:"不确定就按手掌大小约 30–60 g 估",fHours:"单件打印时长",fHoursHint:"切片软件里能看到；不确定填 3 小时",
-fQty:"数量",fNozzle:"喷嘴",fRush:"急件",fRushHint:"优先排产，约 +40%",fCad:"需要 CAD 帮忙",fCadHint:"估算含 €30 起步价；建模 €60/h 起，审图时报工时上限",
-rTag:"估算区间 · 含增值税",rFine:"初步估算，仅供参考。最终报价在审图后书面确认；结构风险、公差和材料建议会一并说明。安全关键件只做原型验证，不作承重保证。",
-rCta:"带着这个估算去询价 →",perPiece:"约 {p} / 件",qtyUnit:"件",
+fQty:"数量",fNozzle:"喷嘴",fRush:"急件",fRushHint:"优先排产，约 +40%",fCad:"需要 CAD 帮忙",fCadHint:"估算含 €30 起步价；建模 €60/小时起，审图时报工时上限",
+rTag:"估算区间 · 初步估算",rFine:"初步估算，仅供参考。最终报价在审图后书面确认；结构风险、公差和材料建议会一并说明。安全关键件只做原型验证，不作承重保证。",
+rCta:"带着这个估算去询价<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",perPiece:"约 {p} / 件",qtyUnit:"件",
 bMat:"材料",bMachine:"机时与后处理",bSetup:"审图与开机费",bDisc:"批量折扣",bRush:"急件加价",bCad:"CAD 简单改尺寸（起步价）",
-proH:"怎么做",proSub:"四步：发文件 → 审图报价 → 打印 → 照片确认后自提或寄送。",
+proH:"怎么做",proSub:"四步：发文件<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>审图报价<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>打印<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>照片确认后自提或寄送。",
 s1t:"发文件或照片",s1p:"通过询价单发送 STL、STEP 或标注尺寸的照片；进度会通过你留下的联系方式更新。",
-s2t:"工程师审图报价",s2p:"壁厚、公差、方向、材料逐项看过，给含税书面报价和交期。",
+s2t:"工程师审图报价",s2p:"壁厚、公差、方向、材料逐项看过，给书面报价和交期。",
 s3t:"打印 + 出货前照片",s3p:"烘干、打印、去支撑、简单后处理；发货 / 自提前发实物照片确认。",
 s4t:"自提或寄送 · 档案留存",s4p:"Wedding / Moabit 预约自提，或同城寄送。文件与打印参数留档，复购时直接沿用。",
-priH:"价格锚点",priSub:"含税参考价。单件功能件 €15–35，批量单价随数量下降。最终以审图后的书面报价为准。",
+priH:"价格锚点",priSub:"价格为估算，最终以审图后书面报价为准。单件功能件 €15–35，批量单价随数量下降。",
 p1tag:"单件功能件",p1p:"PETG / ASA 支架、外壳类，含审图与出货前照片。",pPer:" / 件",p2p:"高强度小批量，0.6 mm 碳化钨喷嘴，阶梯价已含。",
-pHour:" / 小时",p3p:"简单改尺寸 €30 起，坏件测绘建模 €60/h 起。先报工时上限，再开工。",p4tag:"小商家月包",pMonth:" / 月",p4p:"月度小批量额度 + 优先排产，适合咖啡馆与工作室。",
+pHour:" / 小时",p3p:"简单改尺寸 €30 起，坏件测绘建模 €60/小时起。先报工时上限，再开工。",p4tag:"小商家月包",pMonth:" / 月",p4p:"月度小批量额度 + 优先排产，适合咖啡馆与工作室。",
 d1t:"交期与急件怎么算？",d1p:"常规 2–5 个工作日（含材料烘干与排产）。急件先确认档期，确认可做后收约 +40% 急件费；排不进会直接说明。",
 d2t:"打印失败 / 尺寸不对怎么办？",d2p:"参数或机器问题导致失败：免费重打。文件尺寸本身有误：审图时指出，并建议先打 1 件试装验证配合。",
 d4t:"怎么付款？",d4p:"审图后先收到书面报价，确认并付款后开始打印；支持银行转账，可开具发票。",
@@ -922,47 +992,47 @@ truH:"为什么找我",truSub:"一台 X2D、一个工程师。产能按 1–50 �
 t1t:"制造工程师审图",t1p:"本职为生产工程制造设计。审图看壁厚、公差、支撑与层纹受力方向，风险写进报价。",
 t2t:"工程材料真烘干",t2p:"PA / PC / PVA 经 AMS HT 85°C 烘干后打印；碳化钨喷嘴用于碳纤、玻纤材料，减少喷嘴磨损造成的尺寸漂移。",
 t3t:"照片确认 + 失败重打",t3p:"出货前发实物照片确认；参数或机器问题导致的失败免费重打。沟通可用中文、德语或英语。",
-inqH:"询价单",inqSub:"请填写联系方式和用途，核对附件与报价后发送。24 小时内回复（工作日）。",
+inqH:"询价单",inqSub:"请填写联系方式和用途，核对附件与估算后发送。24 小时内回复（工作日）。",
 iName:"你的称呼",iNamePh:"如：王先生 / Café Müller",iContact:"联系方式",iContactPh:"邮箱或电话",iType:"需求类型",iDate:"期望交期",
 iDesc:"零件描述",iDescPh:"用途、关键尺寸、受力 / 耐温要求、颜色……坏件救援请写明原零件装在哪台设备上。",
-iNote:"材料、数量和估算区间会自动带入右侧摘要（来自上方估算器）。",
+iNote:"材料、数量和估算区间会自动带入询价摘要（来自上方估算器）。",
 sumTag:"询价摘要 · 复制发送",btnCopy:"复制询价摘要",copied:"已复制",
 foot1:"柏林 Wedding 本地小批量工程材料 3D 打印 · 预约自提（Wedding / Moabit）· 中 / 德 / 英沟通",
 foot2:"设备：Bambu Lab X2D · AMS 2 Pro · AMS HT（85°C 烘干）· 碳化钨喷嘴 0.4 / 0.6 / 0.8 mm",
 footProto:"价格为估算，最终以审图后书面报价为准",footNav:"快速入口",
-cmpH:"材料对比",cmpSub:"同一张表看清定位与处理方式。价格随材料与机时变化，用上方估算器算区间。",colMat:"材料",colTrait:"定位",colUse:"典型用途",colPrep:"处理要点",barDetail:"细节",barSpeed:"速度",barStrength:"强度",tierH:"批量价格与交期",tierSub:"单价区间对比（横条按 €35 上限缩放）。批量单价取 PAHT-CF × 50 的站内锚点。",tierSingle:"单件功能件",tierBatch:"批量 50 件（PAHT-CF）",tierLead:"常规交期",tierLeadVal:"2–5 工作日",tierRush:"急件加价",sumTitle:"[Wedding·3D 询价]",sName:"称呼",sContact:"联系方式",sType:"类型",sMat:"材料",sQty:"数量",sNozzle:"喷嘴",sEst:"估算区间（含税，初步估算）",sDate:"期望交期",sDesc:"描述",sNone:"（未填）",
+cmpH:"材料对比",cmpSub:"同一张表看清定位与处理方式。价格随材料与机时变化，用上方估算器算区间。",colMat:"材料",colTrait:"定位",colUse:"典型用途",colPrep:"处理要点",barDetail:"细节",barSpeed:"速度",barStrength:"强度",tierH:"批量价格与交期",tierSub:"单价区间对比（横条按 €35 上限缩放）。批量单价取 PAHT-CF × 50 的站内锚点。",tierSingle:"单件功能件",tierBatch:"批量 50 件（PAHT-CF）",tierLead:"常规交期",tierLeadVal:"2–5 工作日",tierRush:"急件加价",sumTitle:"[Wedding·3D 询价]",sName:"称呼",sContact:"联系方式",sType:"类型",sMat:"材料",sQty:"数量",sNozzle:"喷嘴",sEst:"估算区间（初步估算）",sDate:"期望交期",sDesc:"描述",sNone:"（未填）",
 typeName:{file:"有文件打印",rescue:"坏件救援",batch:"小商家小批量"}},
 de:{logoSub:"Berlin · Kleinserie & Ersatzteile",navMat:"Material",navSamples:"Beispiele",navQuote:"Preisrechner",navPrice:"Preise",navProcess:"Ablauf",navQuote2:"Preisrechner",navSamples2:"Beispiele",
 badge:"Berlin Wedding · Abholung nach Termin · CN / DE / EN",
 h1:"Funktionsteile in Kleinserie –<br>erst <em>Ingenieur-Check</em>,<br>dann Druck.",
 lead:"Kleinserien von 1–50 Stück in technischen Materialien: Halter, Gehäuse, Vorrichtungen und nicht mehr erhältliche Ersatzteile. Bambu Lab X2D (256×256×260 mm), AMS HT mit 85 °C Trocknung, Hartmetalldüsen 0,4 / 0,6 / 0,8 mm. Vor dem Druck prüfe ich Wandstärke, Toleranzen und Lastrichtung; gestartet wird erst nach schriftlichem Angebot.",
-ctaQuote:"Preis schätzen →",ctaAsk:"Anfrage senden",ctaAsk2:"Anfrage senden",heroNote:"Abholung Wedding / Moabit nach Termin · Versand möglich · Eilaufträge auf Anfrage",
-machineTag:"Dual-Nozzle · beheizte Kammer",specAms:"AMS HT 85 °C Trocknung · PA / PC / PVA",specNozzle:"Hartmetall-Düsen · faserfest",specVol:"Bauraum Hauptdüse (mm)",specQtyUnit:"Stk.",specQty:"1 Probestück → Kleinserie",
-e1t:"Datei vorhanden, direkt drucken",e1p:"STL / STEP hochladen – ich prüfe Wandstärke, Support, Druckausrichtung und Material und erstelle danach ein schriftliches Angebot inkl. MwSt.",eGo:"Zum Rechner →",
-e2tag:"Ersatzteil-Rettung",e2t:"Teil defekt, nicht mehr erhältlich",e2p:"Knöpfe, Clips, Halter, Kamera- und Gastro-Kleinteile. Foto + Maße, erst ein Probestück, dann Serie.",eGo2:"Zum Rechner →",
-e3tag:"Kleinserie für Betriebe",e3t:"Kleinserie / Monatspaket",e3p:"Tischnummern, QR-Halter, Menüklemmen, Mustergehäuse. Staffelpreise ab 10 Stück, Daten archiviert.",eGo3:"Zum Rechner →",
+ctaQuote:"Preis schätzen<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",ctaAsk:"Anfrage senden",ctaAsk2:"Anfrage senden",heroNote:"Abholung Wedding / Moabit nach Termin · Versand möglich · Eilaufträge auf Anfrage",
+machineTag:"Dual-Nozzle · beheizte Kammer",specAms:"AMS HT 85 °C Trocknung · PA / PC / PVA",specNozzle:"Hartmetall-Düsen · faserfest",specVol:"Bauraum Hauptdüse (mm)",specQtyUnit:"Stk.",specQty:"1 Probestück<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>Kleinserie",
+e1t:"Datei vorhanden, direkt drucken",e1p:"STL / STEP hochladen – ich prüfe Wandstärke, Support, Druckausrichtung und Material und erstelle danach ein schriftliches Angebot.",eGo:"Zum Rechner<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",
+e2tag:"Ersatzteil-Rettung",e2t:"Teil defekt, nicht mehr erhältlich",e2p:"Knöpfe, Clips, Halter, Kamera- und Gastro-Kleinteile. Foto + Maße, erst ein Probestück, dann Serie.",eGo2:"Zum Rechner<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",
+e3tag:"Kleinserie für Betriebe",e3t:"Kleinserie / Monatspaket",e3p:"Tischnummern, QR-Halter, Menüklemmen, Mustergehäuse. Staffelpreise ab 10 Stück, Daten archiviert.",eGo3:"Zum Rechner<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",
 matH:"Materialien",matSub:"Acht Materialien auf Lager. PA, PC und PVA werden vor dem Druck im AMS HT bei 85 °C getrocknet. Die Materialwahl richtet sich nach Belastung, Temperatur und Einsatzumgebung und wird bei der Dateiprüfung festgelegt.",
 nozH:"Welche Düse?",nozSub:"Drei Hartmetalldüsen (0,4 / 0,6 / 0,8 mm). Für kohle- und glasfaserverstärkte Materialien ist 0,6 mm der Standard; im Zweifel entscheide ich bei der Dateiprüfung.",
 n1t:"Details & Probestücke",n1p:"Kleine Features, Gewinde, Clips. Feinste Oberfläche zur Passungsprüfung.",
 n2t:"CF / GF Festigkeit",n2p:"Standard für Carbon-/Glasfaser: hoher Durchfluss, weniger Verstopfung, stärkere Schichten.",n2pill:"Empfohlen",
 n3t:"Großteile & Vorrichtungen",n3p:"Große, dickwandige Teile oder Eilaufträge. Tempo vor Oberflächenfeinheit.",
 samH:"Anwendungsbeispiele",samSub:"Beispiel wählen, um das Material zu übernehmen. Abbildungen sind Renderings – gedruckt wird nach Bestellung.",
-estH:"Preisrechner",estSub:"Vorläufige Schätzung nach Material, Gewicht, Druckzeit und Stückzahl, inkl. MwSt. Das verbindliche Angebot folgt nach der Dateiprüfung schriftlich; Konstruktions- oder Toleranzprobleme spreche ich vorher an.",
+estH:"Preisrechner",estSub:"Vorläufige Schätzung nach Material, Gewicht, Druckzeit und Stückzahl. Verbindlich ist das schriftliche Angebot nach der Dateiprüfung; Konstruktions- oder Toleranzprobleme spreche ich vorher an.",
 fType:"Anfragetyp",optFile:"Druck aus Datei (STL / STEP)",optRescue:"Ersatzteil-Rettung (ohne Datei, CAD nötig)",optBatch:"Kleinserie für Betriebe",
 optFile2:"Druck aus Datei (STL / STEP)",optRescue2:"Ersatzteil-Rettung (ohne Datei, CAD nötig)",optBatch2:"Kleinserie für Betriebe",
 fMat:"Material",fWeight:"Gewicht pro Stück",fWeightHint:"Handtellergroß ≈ 30–60 g",fHours:"Druckzeit pro Stück",fHoursHint:"Aus dem Slicer; sonst 3 h annehmen",
 fQty:"Stückzahl",fNozzle:"Düse",fRush:"Eilauftrag",fRushHint:"Priorisierte Fertigung, ca. +40 %",fCad:"CAD-Hilfe nötig",fCadHint:"Schätzung inkl. 30 € Startpreis; Modellieren ab 60 €/h, Stundenobergrenze vor Start",
-rTag:"Schätzung · inkl. MwSt.",rFine:"Vorläufige Schätzung, unverbindlich. Verbindlicher Preis nach Datei-Check; Risiken, Toleranzen und Materialempfehlung inklusive. Sicherheitskritische Teile nur als Prototyp, ohne Festigkeitszusage.",
-rCta:"Mit dieser Schätzung anfragen →",perPiece:"ca. {p}/Stück",qtyUnit:"Stk.",
+rTag:"Schätzung · vorläufig",rFine:"Vorläufige Schätzung, unverbindlich. Verbindlicher Preis nach Datei-Check; Risiken, Toleranzen und Materialempfehlung inklusive. Sicherheitskritische Teile nur als Prototyp, ohne Festigkeitszusage.",
+rCta:"Mit dieser Schätzung anfragen<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",perPiece:"ca. {p}/Stück",qtyUnit:"Stk.",
 bMat:"Material",bMachine:"Maschinenzeit & Nacharbeit",bSetup:"Check & Rüsten",bDisc:"Mengenrabatt",bRush:"Eilzuschlag",bCad:"CAD-Startpreis (kleine Änderung)",
-proH:"So läuft es",proSub:"Vier Schritte: Datei senden → Prüfung und Angebot → Druck → Foto-Bestätigung, dann Abholung oder Versand.",
+proH:"So läuft es",proSub:"Vier Schritte: Datei senden<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>Prüfung und Angebot<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>Druck<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>Foto-Bestätigung, dann Abholung oder Versand.",
 s1t:"Datei oder Foto senden",s1p:"STL, STEP oder Foto mit Hauptmaßen über das Anfrageformular senden. Fortschritt melde ich über den von Ihnen angegebenen Kontaktweg.",
-s2t:"Ingenieur-Check & Angebot",s2p:"Wandstärke, Toleranzen, Ausrichtung, Material – Festpreis inkl. MwSt. und Termin.",
+s2t:"Ingenieur-Check & Angebot",s2p:"Wandstärke, Toleranzen, Ausrichtung, Material – schriftliches Angebot und Termin.",
 s3t:"Druck + Foto vor Versand",s3p:"Trocknen, drucken, Support entfernen, leichte Nacharbeit; Foto vor Abholung/Versand.",
 s4t:"Abholung oder Versand",s4p:"Abholung in Wedding / Moabit nach Termin oder Versand. Datei und Druckparameter werden archiviert und bei Nachbestellungen wiederverwendet.",
-priH:"Preisanker",priSub:"Richtwerte inkl. MwSt. Funktionsteile einzeln 15–35 €, der Stückpreis sinkt mit der Menge. Verbindlich ist das schriftliche Angebot nach der Dateiprüfung.",
+priH:"Preisanker",priSub:"Schätzwerte. Funktionsteile einzeln 15–35 €, der Stückpreis sinkt mit der Menge. Verbindlich ist das schriftliche Angebot nach der Dateiprüfung.",
 p1tag:"Einzelnes Funktionsteil",p1p:"PETG-/ASA-Halter oder Gehäuse, inkl. Check und Foto.",pPer:"/Stück",p2p:"Hochfeste Kleinserie, 0,6-mm-Hartmetalldüse, Staffelpreis enthalten.",
-pHour:" / Stunde",p3p:"Kleine Änderungen ab 30 €, Ersatzteil-Modellierung ab 60 €/h. Stundenobergrenze vor Start.",p4tag:"Monatspaket Betriebe",pMonth:" / Monat",p4p:"Monatliches Kontingent + Priorität, für Cafés und Studios.",
+pHour:" /h",p3p:"Kleine Änderungen ab 30 €, Ersatzteil-Modellierung ab 60 €/h. Stundenobergrenze vor Start.",p4tag:"Monatspaket Betriebe",pMonth:" / Monat",p4p:"Monatliches Kontingent + Priorität, für Cafés und Studios.",
 d1t:"Lieferzeit und Eilaufträge?",d1p:"Regulär 2–5 Werktage inklusive Trocknung und Einplanung. Eilaufträge nur nach Terminbestätigung, Aufpreis ca. +40 %; wenn kein Slot frei ist, sage ich das direkt.",
 d2t:"Fehldruck oder Maßabweichung?",d2p:"Fehler durch meine Parameter oder die Maschine: kostenloser Neudruck. Maßfehler in der Datei spreche ich bei der Prüfung an und empfehle ein Probestück zur Passungskontrolle.",
 d4t:"Wie läuft die Zahlung?",d4p:"Nach der Prüfung erhalten Sie ein schriftliches Angebot; nach Bestätigung und Zahlung beginnt der Druck. Überweisung möglich, Rechnung auf Wunsch.",
@@ -979,40 +1049,40 @@ sumTag:"Anfrage-Zusammenfassung · kopieren & senden",btnCopy:"Zusammenfassung k
 foot1:"Kleinserie in technischen Materialien, Berlin Wedding · Abholung nach Termin (Wedding / Moabit) · CN / DE / EN",
 foot2:"Gerät: Bambu Lab X2D · AMS 2 Pro · AMS HT (85 °C Trocknung) · Hartmetall-Düsen 0,4 / 0,6 / 0,8 mm",
 footProto:"Preise sind Schätzungen – verbindlich ist das Angebot nach Datei-Check",footNav:"Schnellzugriff",
-cmpH:"Materialvergleich",cmpSub:"Positionierung und Verarbeitung in einer Tabelle. Der Preis hängt von Material und Druckzeit ab – der Rechner oben gibt die Spanne.",colMat:"Material",colTrait:"Profil",colUse:"Typische Anwendung",colPrep:"Verarbeitung",barDetail:"Detail",barSpeed:"Tempo",barStrength:"Festigkeit",tierH:"Staffelpreise und Lieferzeit",tierSub:"Stückpreis-Spannen im Vergleich (Balken auf 35 € skaliert). Staffelwert: PAHT-CF × 50 laut Preisanker.",tierSingle:"Einzelteil",tierBatch:"50 Stück (PAHT-CF)",tierLead:"Reguläre Lieferzeit",tierLeadVal:"2–5 Werktage",tierRush:"Eilaufpreis",sumTitle:"[Wedding·3D Anfrage]",sName:"Name",sContact:"Kontakt",sType:"Typ",sMat:"Material",sQty:"Stückzahl",sNozzle:"Düse",sEst:"Schätzung (inkl. MwSt., vorläufig)",sDate:"Wunschtermin",sDesc:"Beschreibung",sNone:"(nicht angegeben)",
+cmpH:"Materialvergleich",cmpSub:"Positionierung und Verarbeitung in einer Tabelle. Der Preis hängt von Material und Druckzeit ab – der Rechner oben gibt die Spanne.",colMat:"Material",colTrait:"Profil",colUse:"Typische Anwendung",colPrep:"Verarbeitung",barDetail:"Detail",barSpeed:"Tempo",barStrength:"Festigkeit",tierH:"Staffelpreise und Lieferzeit",tierSub:"Stückpreis-Spannen im Vergleich (Balken auf 35 € skaliert). Staffelwert: PAHT-CF × 50 laut Preisanker.",tierSingle:"Einzelteil",tierBatch:"50 Stück (PAHT-CF)",tierLead:"Reguläre Lieferzeit",tierLeadVal:"2–5 Werktage",tierRush:"Eilaufpreis",sumTitle:"[Wedding·3D Anfrage]",sName:"Name",sContact:"Kontakt",sType:"Typ",sMat:"Material",sQty:"Stückzahl",sNozzle:"Düse",sEst:"Schätzung (vorläufig)",sDate:"Wunschtermin",sDesc:"Beschreibung",sNone:"(nicht angegeben)",
 typeName:{file:"Druck aus Datei",rescue:"Ersatzteil-Rettung",batch:"Kleinserie für Betriebe"}},
 en:{logoSub:"Berlin · Small batches & spare parts",navMat:"Materials",navSamples:"Examples",navQuote:"Estimator",navPrice:"Prices",navProcess:"Process",navQuote2:"Estimator",navSamples2:"Examples",
 badge:"Berlin Wedding local · pickup by appointment · CN / DE / EN",
 h1:"Small-batch functional parts,<br><em>engineer-reviewed</em> first,<br>then printed.",
 lead:"Small batches of 1–50 pieces in engineering materials: brackets, enclosures, jigs and discontinued spare parts. Bambu Lab X2D (256×256×260 mm), AMS HT drying at 85 °C, tungsten-carbide nozzles 0.4 / 0.6 / 0.8 mm. Every file is reviewed for wall thickness, tolerances and load direction before a written quote.",
-ctaQuote:"Estimate a price →",ctaAsk:"Send an inquiry",ctaAsk2:"Send an inquiry",heroNote:"Pickup in Wedding / Moabit by appointment · shipping available · rush jobs on request",
-machineTag:"Dual nozzle · heated chamber",specAms:"AMS HT 85 °C drying · PA / PC / PVA",specNozzle:"Tungsten carbide nozzles · fibre-proof",specVol:"Main-nozzle build volume (mm)",specQtyUnit:"pcs",specQty:"1 test piece → small batch",
-e1t:"Have a file? Print it",e1p:"Upload STL / STEP. I review wall thickness, supports, print orientation and material, then send a written quote incl. VAT.",eGo:"Go to estimator →",
-e2tag:"Spare-part rescue",e2t:"Part broken, no longer sold",e2p:"Knobs, clips, brackets, camera and restaurant-equipment parts. Photo + measurements, one test piece first.",eGo2:"Go to estimator →",
-e3tag:"Small-business batches",e3t:"Small batches / monthly plan",e3p:"Table numbers, QR stands, menu clips, sample enclosures. Tiered pricing from 10 pcs, files archived.",eGo3:"Go to estimator →",
+ctaQuote:"Estimate price<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",ctaAsk:"Send an inquiry",ctaAsk2:"Send an inquiry",heroNote:"Pickup in Wedding / Moabit by appointment · shipping available · rush jobs on request",
+machineTag:"Dual nozzle · heated chamber",specAms:"AMS HT 85 °C drying · PA / PC / PVA",specNozzle:"Tungsten carbide nozzles · fibre-proof",specVol:"Main-nozzle build volume (mm)",specQtyUnit:"pcs",specQty:"1 test piece<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>small batch",
+e1t:"Have a file? Print it",e1p:"Upload STL / STEP. I review wall thickness, supports, print orientation and material, then send a written quote.",eGo:"Go to estimator<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",
+e2tag:"Spare-part rescue",e2t:"Part broken, no longer sold",e2p:"Knobs, clips, brackets, camera and restaurant-equipment parts. Photo + measurements, one test piece first.",eGo2:"Go to estimator<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",
+e3tag:"Small-business batches",e3t:"Small batches / monthly plan",e3p:"Table numbers, QR stands, menu clips, sample enclosures. Tiered pricing from 10 pcs, files archived.",eGo3:"Go to estimator<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",
 matH:"Materials",matSub:"Eight materials in stock. PA, PC and PVA are dried in the AMS HT at 85 °C before printing. Material choice follows load, temperature and environment, confirmed during the file review.",
 nozH:"Which nozzle?",nozSub:"Three tungsten-carbide nozzles (0.4 / 0.6 / 0.8 mm). Carbon- and glass-fibre materials default to 0.6 mm; if unsure, I'll decide during the file review.",
 n1t:"Detail & test pieces",n1p:"Small features, threads, clips. Finest surface for fit checks.",
 n2t:"CF / GF strength workhorse",n2p:"Default for carbon/glass fibre: high flow, fewer clogs, stronger layers.",n2pill:"Recommended",
 n3t:"Large parts & jigs",n3p:"Big, thick-walled or rush jobs. Speed over surface finesse.",
 samH:"Applications",samSub:"Select an example to use its material. Images are renderings — parts are printed to order.",
-estH:"Quote estimator",estSub:"Preliminary estimate from material, weight, print time and quantity, incl. VAT. The binding price follows the file review in writing; design or tolerance issues are flagged first.",
+estH:"Price estimator",estSub:"Preliminary estimate from material, weight, print time and quantity. The binding price is the written quote after the file review; design or tolerance issues are flagged first.",
 fType:"Request type",optFile:"Print from file (STL / STEP)",optRescue:"Spare-part rescue (no file, CAD needed)",optBatch:"Small-business batch",
 optFile2:"Print from file (STL / STEP)",optRescue2:"Spare-part rescue (no file, CAD needed)",optBatch2:"Small-business batch",
 fMat:"Material",fWeight:"Weight per piece",fWeightHint:"Palm-sized ≈ 30–60 g",fHours:"Print time per piece",fHoursHint:"From your slicer; otherwise assume 3 h",
 fQty:"Quantity",fNozzle:"Nozzle",fRush:"Rush job",fRushHint:"Priority scheduling, approx. +40%",fCad:"CAD help needed",fCadHint:"Estimate includes €30 starter fee; modelling from €60/h, hour cap agreed first",
-rTag:"Estimated range · incl. VAT",rFine:"Preliminary estimate, non-binding. Binding quote after file review, including risks, tolerances and material advice. Safety-critical parts are prototypes only, with no strength guarantee.",
-rCta:"Inquire with this estimate →",perPiece:"approx. {p} / piece",qtyUnit:"pcs",
+rTag:"Estimated range · preliminary",rFine:"Preliminary estimate, non-binding. Binding quote after file review, including risks, tolerances and material advice. Safety-critical parts are prototypes only, with no strength guarantee.",
+rCta:"Inquire with this estimate<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",perPiece:"approx. {p} / piece",qtyUnit:"pcs",
 bMat:"Material",bMachine:"Machine time & finishing",bSetup:"Review & setup",bDisc:"Volume discount",bRush:"Rush surcharge",bCad:"CAD starter fee (small edit)",
-proH:"How it works",proSub:"Four steps: send file → review and quote → print → photo confirmation, then pickup or shipping.",
+proH:"How it works",proSub:"Four steps: send file<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>review and quote<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>print<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>photo confirmation, then pickup or shipping.",
 s1t:"Send file or photo",s1p:"Send an STL, STEP or photo with key dimensions via the inquiry form. I'll update you through the contact you leave.",
-s2t:"Engineer review & quote",s2p:"Walls, tolerances, orientation, material — fixed price incl. VAT and a date.",
+s2t:"Engineer review & quote",s2p:"Walls, tolerances, orientation, material — a written quote and a date.",
 s3t:"Print + photo before handover",s3p:"Drying, printing, support removal, light finishing; photo before pickup/shipping.",
 s4t:"Pickup or shipping · archived",s4p:"Pickup in Wedding / Moabit by appointment, or shipping. Files and print settings are archived and reused for reorders.",
-priH:"Price anchors",priSub:"Indicative prices incl. VAT. Single functional parts €15–35; the per-piece price drops with quantity. The written post-review quote is binding.",
+priH:"Price anchors",priSub:"Estimates. Single functional parts €15–35; the per-piece price drops with quantity. The written post-review quote is binding.",
 p1tag:"Single functional part",p1p:"PETG / ASA bracket or enclosure, incl. review and photo.",pPer:" / piece",p2p:"High-strength small batch, 0.6 mm carbide nozzle, tier pricing included.",
-pHour:" / hour",p3p:"Small edits from €30, spare-part modelling from €60/h. Hour cap agreed before starting.",p4tag:"Small-business monthly plan",pMonth:" / month",p4p:"Monthly batch allowance + priority, for cafés and studios.",
-d1t:"Lead time and rush jobs?",d1p:"Typically 2–5 working days including drying and scheduling. Rush jobs only after a slot is confirmed, at about +40%; if no slot is free, I'll say so upfront.",
+pHour:" /h",p3p:"Small edits from €30, spare-part modelling from €60/h. Hour cap agreed before starting.",p4tag:"Small-business monthly plan",pMonth:" / month",p4p:"Monthly batch allowance + priority, for cafés and studios.",
+d1t:"Lead time and rush jobs?",d1p:"Typically 2–5 workdays including drying and scheduling. Rush jobs only after a slot is confirmed, at about +40%; if no slot is free, I'll say so upfront.",
 d2t:"Failed print or wrong dimensions?",d2p:"Failures caused by my settings or the machine: free reprint. Dimensional errors in your file are flagged during review, with a single test piece recommended to verify fit.",
 d4t:"How does payment work?",d4p:"You receive a written quote after the review; printing starts once you confirm and pay. Bank transfer accepted, invoice available.",
 d3t:"What don't you take on?",d3p:"Safety-critical load-bearing parts as shape prototypes only, no strength guarantee. No food-contact or implant parts. SLA / SLS / metal can be referred to partners.",
@@ -1028,7 +1098,7 @@ sumTag:"Inquiry summary · copy & send",btnCopy:"Copy inquiry summary",copied:"C
 foot1:"Small-batch engineering-material 3D printing, Berlin Wedding · pickup by appointment (Wedding / Moabit) · CN / DE / EN",
 foot2:"Equipment: Bambu Lab X2D · AMS 2 Pro · AMS HT (85 °C drying) · tungsten carbide nozzles 0.4 / 0.6 / 0.8 mm",
 footProto:"Prices are estimates; the post-review written quote is binding",footNav:"Quick links",
-cmpH:"Material comparison",cmpSub:"Positioning and processing in one table. Price depends on material and print time — use the estimator above for a range.",colMat:"Material",colTrait:"Profile",colUse:"Typical use",colPrep:"Processing",barDetail:"Detail",barSpeed:"Speed",barStrength:"Strength",tierH:"Batch pricing and lead time",tierSub:"Per-piece ranges compared (bars scaled to €35). Batch figure: PAHT-CF × 50 from the price anchors.",tierSingle:"Single part",tierBatch:"Batch of 50 (PAHT-CF)",tierLead:"Standard lead time",tierLeadVal:"2–5 working days",tierRush:"Rush surcharge",sumTitle:"[Wedding·3D inquiry]",sName:"Name",sContact:"Contact",sType:"Type",sMat:"Material",sQty:"Quantity",sNozzle:"Nozzle",sEst:"Estimate (incl. VAT, preliminary)",sDate:"Desired date",sDesc:"Description",sNone:"(not provided)",
+cmpH:"Material comparison",cmpSub:"Positioning and processing in one table. Price depends on material and print time — use the estimator above for a range.",colMat:"Material",colTrait:"Profile",colUse:"Typical use",colPrep:"Processing",barDetail:"Detail",barSpeed:"Speed",barStrength:"Strength",tierH:"Batch pricing and lead time",tierSub:"Per-piece ranges compared (bars scaled to €35). Batch figure: PAHT-CF × 50 from the price anchors.",tierSingle:"Single part",tierBatch:"Batch of 50 (PAHT-CF)",tierLead:"Standard lead time",tierLeadVal:"2–5 workdays",tierRush:"Rush surcharge",sumTitle:"[Wedding·3D inquiry]",sName:"Name",sContact:"Contact",sType:"Type",sMat:"Material",sQty:"Quantity",sNozzle:"Nozzle",sEst:"Estimate (preliminary)",sDate:"Desired date",sDesc:"Description",sNone:"(not provided)",
 typeName:{file:"Print from file",rescue:"Spare-part rescue",batch:"Small-business batch"}}
 };
 let saved;try{saved=localStorage.getItem('w3d-lang')}catch{}
@@ -1038,7 +1108,7 @@ function eur(v){var t=(Math.round(v*2)/2).toFixed(v%1?2:0).replace(/\.00$/,"");r
 function qtyUnitFor(q){return lang==="en"&&q===1?"pc":T[lang].qtyUnit}
 function matById(id){for(var i=0;i<MATERIALS.length;i++)if(MATERIALS[i].id===id)return MATERIALS[i];return MATERIALS[0]}
 
-function renderStatic(){if(typeof window!=="undefined")$("motionToggle").setAttribute("aria-label",$("assembly").classList.contains("paused")?T[lang].play:T[lang].pause);document.title="Wedding 3D · "+T[lang].title;
+function renderStatic(){if(typeof window!=="undefined"){$("motionToggle").setAttribute("aria-label",$("assembly").classList.contains("paused")?T[lang].play:T[lang].pause);$("motionToggleText").textContent=$("assembly").classList.contains("paused")?T[lang].play:T[lang].pause}document.title="Wedding 3D · "+T[lang].title;
 var d=T[lang];
 document.documentElement.lang = lang==="zh"?"zh-CN":lang;
 document.querySelectorAll("[data-t]").forEach(function(el){var k=el.getAttribute("data-t");if(d[k]!=null)el.textContent=d[k]});
@@ -1062,7 +1132,12 @@ return '<div class="card sample"><div class="sample-art"><span class="mat-tag">'
 document.querySelectorAll("[data-sample]").forEach(function(b){
 b.addEventListener("click",function(){
 var s=SAMPLES[+b.getAttribute("data-sample")];
-$("fMat").value=s.mat; update();
+$("fMat").value=s.mat;
+if(s.noz){nozzle=s.noz;document.querySelectorAll("#segNozzle button").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-nozzle")===nozzle)})}
+if(s.w!=null){$("fWeight").value=s.w;whConfirmed=true}
+update();
+showCarry(s.w!=null?T[lang].carrySample.replace("{m}",s.mat).replace("{n}",s.noz).replace("{w}",s.w):T[lang].carrySampleNoW.replace("{m}",s.mat).replace("{n}",s.noz));
+saveDraft();
 document.getElementById("estimator").scrollIntoView();
 });
 });
@@ -1110,7 +1185,7 @@ return "<div><span>"+r[0]+"</span><b>"+(r[1]<0?"−":"")+eurSmall(Math.abs(r[1])
 var en=$("estNote");if(en){en.hidden=!estPending();en.textContent=estPending()?d.estPending:""}
 var qn=$("qtyNote");if(qn){qn.hidden=qtyActual==null;qn.textContent=qtyActual!=null?d.qtyOver50.replace("{n}",qtyActual):""}
 $("vWeight").textContent=w+" g";
-$("vHours").textContent=h+" h";
+$("vHours").textContent=h+" "+d.hourUnit;
 $("vQty").textContent=q+" "+qtyUnitFor(q);
 }
 
@@ -1159,7 +1234,7 @@ function inquiryLines(downloadUrl){
  lines.push(d.sContact+": "+($("iContact").value.trim()||d.sNone));
  if(fields.customer_name)lines.push(d.sName+": "+fields.customer_name);
  lines.push(d.sType+": "+d.typeName[$("iType").value]);
- lines.push(d.fWeight+": "+$("fWeight").value+" g · "+d.fHours+": "+$("fHours").value+" h · "+d.sNozzle+": "+nozzle+" mm");
+ lines.push(d.fWeight+": "+$("fWeight").value+" g · "+d.fHours+": "+$("fHours").value+" "+d.hourUnit+" · "+d.sNozzle+": "+nozzle+" mm");
  lines.push(d.fRush+": "+($("fRush").checked?d.yes:d.no)+" · "+d.fCad+": "+($("fCad").checked?d.yes:d.no));
  if(fields.part_count)lines.push(d.sParts+": "+fields.part_count+(fields.plate_count?" · "+d.sPlates+": "+fields.plate_count:""));
  if(fields.triangle_count)lines.push(d.sTris+": "+(+fields.triangle_count).toLocaleString(lang));
@@ -1167,9 +1242,13 @@ function inquiryLines(downloadUrl){
  if(fields.part_description)lines.push(d.sDesc+": "+fields.part_description);
  return lines;
 }
+var lastSummaryText="",sentDone=false;
+function escHtml(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function summary(){
 $("direct").hidden=!selectedFile;
-$("send").textContent=selectedFile?T[lang].sendFile:T[lang].send;
+$("directNote").hidden=!selectedFile;
+if(sentDone){$("send").textContent=T[lang].sentBtn;$("send").disabled=true;$("direct").disabled=true}
+else{$("send").disabled=false;$("direct").disabled=false;$("send").textContent=selectedFile?T[lang].sendFile:T[lang].send}
 const note=selectedFile ? selectedFile.name+" · "+Math.ceil(selectedFile.size/1024)+" KB · "+T[lang].local+(/\.stl$/i.test(selectedFile.name)||fileMeta?"":" "+T[lang].onlyStl) : (T[lang][modelState]||"");
 $("fileNote").textContent=note;
 $("attachment").textContent=selectedFile?note:(note||T[lang].noFileState);
@@ -1177,19 +1256,33 @@ $("pickFile").textContent=selectedFile?T[lang].replaceFile:T[lang].pickFile;
 $("removeFile").hidden=$("clear").hidden=!selectedFile;
 $("fileNote").classList.toggle("warn",modelState==="oversize");$("attachment").classList.toggle("warn",modelState==="oversize");
 $("noFileNote").hidden=!!selectedFile;
-$("summary").textContent=inquiryLines(null).join("\n");
+var lines=inquiryLines(null);lastSummaryText=lines.join("\n");
+$("summary").innerHTML=lines.map(function(l,i){
+ if(i===0)return '<div class="sum-title">'+escHtml(l)+'</div>';
+ var p=l.indexOf(": ");
+ if(p<0)return '<div class="sum-row"><span class="sum-k"></span><span class="sum-v">'+escHtml(l)+'</span></div>';
+ return '<div class="sum-row"><span class="sum-k">'+escHtml(l.slice(0,p))+'</span><span class="sum-v">'+escHtml(l.slice(p+2))+'</span></div>';
+}).join("");
+var sb=$("sbPrice");if(sb)sb.textContent=estDisplay();
+var sf=$("sbFile");if(sf)sf.textContent=selectedFile?selectedFile.name:T[lang].noFileState;
+var dr=$("descReq");if(dr)dr.hidden=$("iType").value!=="rescue";
 }
 function update(){calc();modelInfo();summary();pvText()}
 
 document.querySelectorAll(".lang button").forEach(function(b){
 b.addEventListener("click",function(){lang=b.getAttribute("data-lang");try{localStorage.setItem("w3d-lang",lang)}catch{}renderStatic();update()});
 });
+function showCarry(text){var c=$("carryNote");if(!c)return;c.textContent=text;c.hidden=false}
+function flashCad(){var t=$("fCad").closest(".toggle");if(!t)return;t.classList.add("flash");setTimeout(function(){t.classList.remove("flash")},1800)}
 document.querySelectorAll(".entry").forEach(function(b){
 b.addEventListener("click",function(){
 var t=b.getAttribute("data-entry");
 $("fType").value=t; $("iType").value=t;
-$("fCad").checked=t==="rescue";$("fQty").value=t==="batch"?20:1;
+$("fCad").checked=t==="rescue";$("fQty").value=t==="batch"?20:1;qtyActual=null;
 update();
+showCarry(t==="rescue"?T[lang].carryRescue:t==="batch"?T[lang].carryBatch:T[lang].carryFile);
+if(t==="rescue")flashCad();
+saveDraft();
 document.getElementById("estimator").scrollIntoView();
 });
 });
@@ -1197,30 +1290,45 @@ document.querySelectorAll("#segNozzle button").forEach(function(b){
 b.addEventListener("click",function(){
 nozzle=b.getAttribute("data-nozzle");
 document.querySelectorAll("#segNozzle button").forEach(function(x){x.classList.toggle("on",x===b)});
+resetSent();
 update();
+saveDraft();
 });
 });
 ["fType","fMat","fWeight","fHours","fQty","fRush","fCad"].forEach(function(id){
 $(id).addEventListener("input",function(){
-if(id==="fWeight"||id==="fHours")whConfirmed=true;
+if(id==="fWeight"||id==="fHours"){whConfirmed=true;if(appliedEst){appliedEst=false;syncApplyBtn()}paramRestored=false}
 if(id==="fQty")qtyActual=null;
-if(id==="fType"){$("iType").value=$("fType").value;$("fCad").checked=$("fType").value==="rescue"}
+if(id==="fType"){$("iType").value=$("fType").value;$("fCad").checked=$("fType").value==="rescue";if($("fType").value==="rescue")flashCad()}
+if(id==="fCad"&&$("fCad").checked)flashCad();
+resetSent();
 update();
+saveDraft();
 });
 });
 ["iName","iContact","iType","iDate","iDesc"].forEach(function(id){
 $(id).addEventListener("input",function(){
-if(id==="iType"){$("fType").value=$("iType").value;$("fCad").checked=$("iType").value==="rescue";update()}
-if(id==="iContact"){var ce=$("contactErr");ce.hidden=true;$("iContact").removeAttribute("aria-invalid")}
+if(id==="iType"){$("fType").value=$("iType").value;$("fCad").checked=$("iType").value==="rescue";if($("iType").value==="rescue")flashCad();update()}
+if(id==="iContact"&&contactTouched)validateContact(false);
 if(id==="iDate")checkDate();
+if(id==="iDesc"&&descTouched)checkDesc();
+resetSent();
 summary();
+saveDraft();
 });
 });
 function checkDate(){var v=$("iDate").value,de=$("dateErr"),bad=datePast(v);de.hidden=!bad;de.textContent=bad?T[lang].pastDate:"";if(bad)$("iDate").setAttribute("aria-invalid","true");else $("iDate").removeAttribute("aria-invalid");return !bad}
 $("iDate").min=todayStr();
-$("iContact").addEventListener("blur",function(){var v=$("iContact").value.trim(),ce=$("contactErr");if(v&&!validContact(v)){ce.hidden=false;ce.textContent=T[lang].badContact;$("iContact").setAttribute("aria-invalid","true");shakeField($("iContact"))}else{ce.hidden=true;$("iContact").removeAttribute("aria-invalid")}});
+var contactTouched=false,descTouched=false;
+function validateContact(shake){var v=$("iContact").value.trim(),ce=$("contactErr");var bad=!v||!validContact(v);if(bad){ce.hidden=false;ce.textContent=v?T[lang].badContact:T[lang].contactEmpty;$("iContact").setAttribute("aria-invalid","true");if(shake)shakeField($("iContact"))}else{ce.hidden=true;$("iContact").removeAttribute("aria-invalid")}return !bad}
+$("iContact").addEventListener("blur",function(){contactTouched=true;if($("iContact").value.trim())validateContact(true)});
+$("iContact").addEventListener("change",function(){contactTouched=true;if($("iContact").value.trim())validateContact(false)});
+function checkDesc(){var need=$("iType").value==="rescue",v=$("iDesc").value.trim(),de=$("descErr");var bad=need&&!v;de.hidden=!bad;de.textContent=bad?T[lang].descRequired:"";if(bad)$("iDesc").setAttribute("aria-invalid","true");else $("iDesc").removeAttribute("aria-invalid");return !bad}
+$("iDesc").addEventListener("blur",function(){descTouched=true;checkDesc()});
+$("consent").addEventListener("change",function(){var ce=$("consentErr");if($("consent").checked){ce.hidden=true;$("consent").removeAttribute("aria-invalid")}resetSent();saveDraft()});
+function resetSent(){if(sentDone){sentDone=false;$("okCheck").hidden=true;summary()}}
 $("btnCopy").addEventListener("click",function(){
-var text=$("summary").textContent;
+var text=lastSummaryText;
 function done(){var b=$("btnCopy"),orig=b.textContent;$("copiedMsg").hidden=false;b.textContent=T[lang].copied;setTimeout(function(){$("copiedMsg").hidden=true;b.textContent=orig},2200)}
 if(navigator.clipboard&&navigator.clipboard.writeText){
 navigator.clipboard.writeText(text).then(done,function(){fallback()});
@@ -1243,7 +1351,7 @@ direct:["Ohne Datei senden","仅发送询价，不传文件","Send without file"
 sendFile:["Anfrage mit Datei senden","发送询价和文件","Send inquiry with file"],
 uploading:["Datei wird übertragen …","正在上传文件…","Uploading file…"],
 complete:["Datei hochgeladen und Anfrage übermittelt. Der Download ist 7 Tage gültig. Antwort innerhalb von 24 Stunden an Werktagen.","文件已上传，询价已提交。下载链接有效期为 7 天。24 小时内回复（工作日）。","File uploaded and inquiry submitted. The download link expires in 7 days. Reply within 24 hours on working days."],
-ctaQuote:["Preis berechnen","立即估价","Estimate price"],
+ctaQuote:["Preis schätzen<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>","立即估算<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>","Estimate price<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>"],
 ctaAsk:["Anfrage stellen","直接询价","Request a quote"],
 estSub:["Datei auswählen oder Werte von Hand eingeben. STL-Dateien werden vorab im Browser ausgewertet.","选择文件或手动填写参数。STL 会在浏览器内估算重量和打印时间。","Choose a file or enter values manually. STL estimates run in your browser."],
 noFile:["Datei nicht angehängt","未附原文件","File not attached"],
@@ -1254,7 +1362,7 @@ lead:["Halter, Gehäuse und Ersatzteile in kleinen Serien von 1 bis 50 Stück. I
 badge:["Berlin-Wedding · Abholung nach Termin","柏林 Wedding · 预约自提","Berlin-Wedding · Pickup by appointment"],
 heroNote:["STL oder STEP vorhanden? Ein Foto mit Maßen reicht für die erste Einschätzung auch.","没有模型？发一张标注尺寸的照片也能初步评估。","No STL or STEP file? A photo with dimensions works for an initial review."],
 priH:["Preisbeispiele","参考价格","Example prices"],
-priSub:["Richtwerte inkl. MwSt. Der endgültige Preis folgt nach der Prüfung.","以下为含税参考价，最终报价以审图为准。","Indicative prices including VAT. Final quote after review."],
+priSub:["Schätzwerte. Verbindlich ist das schriftliche Angebot nach der Prüfung.","价格为估算，最终以审图后书面报价为准。","Estimates. The written quote after review is binding."],
 
 title:["3D-Druck in Berlin-Wedding","柏林工程件打印","3D printing in Berlin-Wedding"],
 upload:["Datei wählen · STL, STEP, 3MF, Foto · ≤ 25 MB","选择文件 · STL、STEP、3MF 或照片 · ≤ 25 MB","Choose STL, STEP, 3MF or photo · ≤ 25 MB"],
@@ -1265,24 +1373,24 @@ onlyStl:["Automatische Berechnung nur für STL.","仅 STL 支持自动估算。"
 mfFound:["{n} Objekte auf {p} Druckplatten erkannt. Stückzahl angepasst – bitte Gewicht und Zeit pro Stück aus dem Slicer eintragen.","已识别 {p} 个打印盘共 {n} 个零件，数量已自动调整。请按切片结果填写单件重量和单件时长。","{n} objects on {p} plates detected. Quantity adjusted – enter per-piece weight and time from your slicer."],
 mfManual:["Für diese Datei gibt es keine automatische Schätzung. Bitte Stückzahl, Gewicht und Zeit pro Stück aus dem Slicer eintragen.","该文件无法自动估算，请按切片结果填写数量、单件重量和单件时长。","No automatic estimate for this file. Enter quantity, per-piece weight and time from your slicer."],
 badContact:["Bitte eine gültige E-Mail oder Telefonnummer angeben.","请填写有效的邮箱或电话号码。","Enter a valid email or phone number."],
-blockedFile:["Upload fehlgeschlagen. Anfrage nicht gesendet. Erneut versuchen oder ohne Datei senden.","上传失败，询价尚未提交。请重试或选择仅发送询价。","Upload failed. Inquiry not sent. Retry or send without the file."],
+blockedFile:["Upload fehlgeschlagen. Anfrage nicht gesendet. Erneut versuchen oder ohne Datei senden. Bereits hochgeladene Dateien werden beim erneuten Versuch wiederverwendet.","上传失败，询价尚未提交。请重试或选择仅发送询价。重试不会重复上传已传文件。","Upload failed. Inquiry not sent. Retry or send without the file. Files already uploaded are reused on retry."],
 remove:["Entfernen","移除","Remove"],apply:["Schätzung übernehmen","使用估算值","Apply estimate"],
 minimum:["Mindestpreis-Ausgleich","最低收费补差","Minimum charge adjustment"],
 yes:["Ja","是","Yes"],no:["Nein","否","No"],
 tiers:["Rabatt nur auf die jeweiligen Stücke","按件分段折扣","Discount on units in each tier only"].map(x=>x+" · 10–24: −10% / 25–49: −18% / 50: −25%"),
-inqSub:["Kontaktdaten und Einsatzzweck angeben. Datei und Vorschau unten prüfen, dann senden. Antwort innerhalb von 24 Stunden an Werktagen.","请填写联系方式和用途，核对附件与报价后发送。24 小时内回复（工作日）。","Enter contact details and intended use. Review the attachment and estimate before sending. Reply within 24 hours on working days."],
+inqSub:["Kontaktdaten und Einsatzzweck angeben. Datei und Vorschau unten prüfen, dann senden. Antwort innerhalb von 24 Stunden an Werktagen.","请填写联系方式和用途，核对附件与估算后发送。24 小时内回复（工作日）。","Enter contact details and intended use. Review the attachment and estimate before sending. Reply within 24 hours on working days."],
 sumTag:["Anfrage prüfen","确认询价内容","Review inquiry"],
-consent:["Ich stimme der Übermittlung über Formspree zu. Anhänge werden in R2 über ChatGPT Sites gespeichert. Wer den Link hat, kann die Datei 7 Tage herunterladen. Danach wird sie beim nächsten Zugriff auf den Dienst zur Löschung vorgemerkt.","同意通过 Formspree 发送询价。附件由 ChatGPT Sites 的 R2 存储，持链接者可在 7 天内下载，过期后随服务访问清理。","I agree to send the inquiry via Formspree. Files are stored in R2 via ChatGPT Sites. Anyone with the link can download for 7 days. Expired files are cleared on subsequent service requests."],
+consent:["Ich stimme zu, dass meine Anfrage an die E-Mail-Adresse des Betreibers gesendet wird. Anhänge werden über einen Dateidienst gespeichert; wer den Link hat, kann sie 7 Tage lang herunterladen.","我同意将询价发送到站主邮箱；附件经文件服务保存，持链接者 7 天内可下载。","I agree to send this inquiry to the site owner's email. Attachments are kept by a file service; anyone with the link can download them for 7 days."],
 send:["Anfrage senden","发送询价","Send inquiry"],pending:["Wird gesendet…","发送中…","Sending…"],
 sent:["Anfrage übermittelt. Antwort innerhalb von 24 Stunden an Werktagen – mit Prüfungsergebnis und Festpreis.","询价已提交。24 小时内回复（工作日），附审图结论与书面报价。","Inquiry submitted. Reply within 24 hours on working days, with review findings and a written quote."],
 failed:["Übermittlung nicht bestätigt. Eingaben bleiben erhalten.","未确认提交成功，填写内容已保留。","Submission unconfirmed. Your details are intact."],
 manual:["Bitte Text manuell kopieren.","请手动复制摘要。","Please copy the text manually."],
-required:["Bitte Kontakt angeben und Übermittlung bestätigen.","请填写联系方式并同意提交。","Enter contact details and consent to sending."],
+required:["Bitte die markierten Pflichtfelder ausfüllen.","请补全标红的必填项。","Please complete the highlighted required fields."],
 invalid:["Dateityp oder Größe prüfen.","请检查文件格式和大小。","Check file type and size."],
 local:["Bereit zum Senden","已选好，发送时上传","Ready to send"],
 bad:["Keine sichere STL-Schätzung. Werte manuell eingeben.","无法可靠估算，请手动填写。","No reliable STL estimate. Enter values manually."],
 rough:["Grobe Näherung für geschlossene Modelle in mm, 35 % des Vollvolumens, ohne Stützen. Slicerwerte bevorzugen.","粗估仅适用于毫米单位的封闭模型，按实体体积的 35% 计，不含支撑。以切片结果为准。","Rough estimate for closed meshes in mm at 35% of solid volume, excluding supports. Prefer slicer values."],
-outside:["Außerhalb des Rechnerbereichs. Bitte manuell anfragen.","超出估价范围，请联系人工报价。","Outside calculator limits. Request a manual quote."],
+outside:["Außerhalb des Rechnerbereichs. Bitte manuell anfragen.","超出估算范围，请联系人工报价。","Outside calculator limits. Request a manual quote."],
 samH:["Anwendungsbeispiele","应用示例","Applications"],
 samSub:["Beispiel wählen, um das Material zu übernehmen. Abbildungen sind Renderings – gedruckt wird nach Bestellung.","点选示例可带入材料。图片为渲染示意，实物按需打印。","Select an example to use its material. Images are renderings — parts are printed to order."],
 s1p:["STL, STEP oder Foto mit Hauptmaßen über das Anfrageformular senden. Fortschritt melde ich über den von Ihnen angegebenen Kontaktweg.","通过询价单发送 STL、STEP 或标注尺寸的照片；进度会通过你留下的联系方式更新。","Send an STL, STEP or photo with key dimensions via the inquiry form. I'll update you through the contact you leave."],
@@ -1305,6 +1413,43 @@ estPendingShort:["Werte ausstehend","待切片确认","pending slicer values"],
 qtyOver50:["{n} Stück erkannt – über 50 Stück bitte Mengenpreis anfragen; die Stückzahl wird in der Anfrage vermerkt.","已识别 {n} 件，超过 50 件请询价确认批量价，实际数量会写入询价。","{n} pieces detected — over 50, please ask for batch pricing; the actual quantity is noted in your inquiry."],
 pastDate:["Bitte ein Datum ab heute wählen.","请选择今天或之后的日期。","Please choose today or a later date."],
 noFileOk:["Keine Datei? Die Anfrage geht auch ohne – Maße und Einsatzzweck in die Beschreibung schreiben.","没有文件也可以直接发送询价，在零件描述里写明尺寸和用途即可。","No file? You can still send the inquiry — just add dimensions and intended use in the description."],
+photoNote:["Foto ausgewählt – nur Vorschau im Browser, hochgeladen wird erst beim Senden.","已选照片，仅在浏览器里预览，发送时才会上传。","Photo selected — previewed locally only, uploaded when you send."],
+uploadingPct:["Datei wird hochgeladen … {p} %","正在上传文件… {p}%","Uploading file… {p}%"],
+stickyEst:["Schätzung","估算区间","Estimate"],
+faqH:["Häufige Fragen","常见问题","Frequently asked questions"],
+faqLink:["Zu den häufigen Fragen","查看常见问题","See the FAQ"],
+d5t:["Welche Dateiformate werden unterstützt?","支持哪些文件格式？","Which file formats are supported?"],
+d5p:["STL, 3MF und STEP/STP – die Vorschau läuft direkt im Browser. Ohne Datei geht es auch: Foto plus Maße genügen für die Ersatzteil-Rettung.","STL、3MF、STEP / STP 都可以，选好后浏览器里就能预览。坏件救援没有文件也没关系，发照片加尺寸即可。","STL, 3MF and STEP/STP — preview runs right in your browser. No file? A photo plus dimensions works for spare-part rescue."],
+d6t:["Ich habe keine Datei – was dann?","没有文件怎么办？","I don't have a file — what now?"],
+d6p:["„Ersatzteil-Rettung“ wählen und in der Beschreibung angeben, wo das Teil eingebaut war, plus Hauptmaße. Ich prüfe zuerst, ob sich das Teil nachmodellieren lässt, und nenne eine Stundenobergrenze.","选「坏件救援」，在描述里写清原零件装在哪台设备上、关键尺寸和照片说明，我先评估能不能建模复刻，再报工时上限。","Choose “spare-part rescue” and describe where the part was fitted plus its key dimensions. I'll first check whether it can be remodelled and quote an hour cap."],
+d7t:["Wie setzt sich der Preis zusammen?","价格怎么定？","How is the price calculated?"],
+d7p:["Die Schätzung besteht aus Material, Maschinen- und Nachbearbeitungszeit sowie Prüf- und Einrichtkosten. Ab 10 Stück gibt es Staffelrabatt, Eilaufträge ca. +40 %. Die Schätzung ist ein Richtwert – verbindlich ist das schriftliche Angebot nach der Dateiprüfung.","估算由材料、机时与后处理、审图与开机费构成；10 件起有批量折扣，急件约 +40%。估算是初步量级，最终以审图后的书面报价为准。","The estimate covers material, machine and finishing time, plus review and setup. Tiered discounts apply from 10 pieces; rush jobs are about +40%. The estimate is indicative — the written quote after file review is binding."],
+d8t:["Meine Datei ist zu groß – was tun?","文件太大怎么办？","My file is too large — what can I do?"],
+d8p:["Maximal 25 MB pro Datei. Größere Dateien bitte als ZIP komprimieren oder über einen Freigabelink (Cloud) im Anfragefeld bereitstellen.","单文件上限 25 MB。太大的话先压缩（zip），或把文件传到网盘后在询价区贴分享链接，我照样能审图。","The limit is 25 MB per file. Compress larger files as ZIP, or share a cloud link in the inquiry form."],
+matHint:["Unsicher? PETG ist der Allrounder – die endgültige Wahl bestätige ich bei der Prüfung.","不确定就选 PETG，审图时会按用途确认。","Not sure? Pick PETG — I'll confirm the right material during review."],
+fmtHint:["STL, 3MF, STEP/STP oder Foto · max. 25 MB. Größere Datei? Siehe FAQ.","支持 STL、3MF、STEP/STP 或照片 · 最大 25 MB。文件太大见常见问题。","STL, 3MF, STEP/STP or photo · max 25 MB. File too large? See the FAQ."],
+dateHint:["Heute oder später. Regulär 2–5 Werktage.","请选择今天或之后的日期。常规交期 2–5 个工作日。","Today or later. Standard lead time is 2–5 workdays."],
+draftNote:["Entwurf wird nur in diesem Browser gespeichert.","草稿仅保存在本机浏览器。","Your draft is saved in this browser only."],
+descRequired:["Für die Ersatzteil-Rettung bitte das Teil beschreiben (Einbauort, Maße).","坏件救援请填写零件描述（装在哪台设备、关键尺寸）。","For spare-part rescue, please describe the part (where it fits, key dimensions)."],
+contactEmpty:["Bitte eine E-Mail oder Telefonnummer angeben.","请填写邮箱或电话号码。","Please enter an email or phone number."],
+consentRequired:["Bitte die Einwilligung bestätigen, damit ich antworten kann.","请勾选同意，以便我回复你。","Please tick the consent box so I can reply."],
+fixErrors:["{n} Angabe(n) bitte korrigieren – die erste ist markiert.","有 {n} 处需要修改，已定位到第一处。","{n} field(s) need fixing — the first one is highlighted."],
+netError:["Netzwerkfehler – Anfrage nicht gesendet. Ihre Eingaben bleiben erhalten, bitte erneut versuchen.","网络错误，询价尚未提交。填写内容已保留，请检查网络后重试。","Network error — inquiry not sent. Your entries are kept; please check your connection and retry."],
+timeoutError:["Zeitüberschreitung beim Senden. Ihre Eingaben bleiben erhalten – bitte erneut versuchen.","发送超时。填写内容已保留，请重试。","Sending timed out. Your entries are kept — please retry."],
+sentBtn:["Gesendet","已发送","Sent"],
+correctNote:["Etwas falsch? Einfach ändern und erneut senden.","如需修改，改完再发一次即可。","Need a change? Just edit and send again."],
+appliedBtn:["Schätzung übernommen","已应用估算值","Estimate applied"],
+restoreBtn:["Manuelle Werte wiederherstellen","恢复手动参数","Restore manual values"],
+restoredNote:["Manuelle Werte wiederhergestellt.","已恢复你之前的手动参数。","Your previous manual values were restored."],
+carrySample:["Übernommen: {m} · {n} mm · ca. {w} g (Referenzwert, anpassbar)","已带入：{m} · {n} mm · 参考重量约 {w} g（可调）","Carried over: {m} · {n} mm · approx. {w} g reference (adjustable)"],
+carrySampleNoW:["Übernommen: {m} · {n} mm. Gewicht bitte aus dem Slicer eintragen.","已带入：{m} · {n} mm。重量请按切片结果填写。","Carried over: {m} · {n} mm. Please enter the slicer weight."],
+carryRescue:["Ersatzteil-Rettung gewählt: CAD-Hilfe ist mit 30 € Startpreis eingerechnet (unten markiert).","已选坏件救援：CAD 帮忙已勾选，估算含 €30 起步价（下方已高亮）。","Spare-part rescue selected: CAD help is ticked with a €30 starter fee (highlighted below)."],
+carryBatch:["Kleinserie gewählt: Stückzahl auf 20 gesetzt, Staffelrabatt wird automatisch eingerechnet.","已选小批量：数量已设为 20，批量折扣自动计入。","Small batch selected: quantity set to 20, tier discount applied automatically."],
+carryFile:["Datei-Druck gewählt: Datei oben auswählen oder Werte von Hand eingeben.","已选有文件打印：上方选文件，或手动填参数。","File printing selected: choose a file above or enter values manually."],
+directNote:["Sendet nur die Anfrage ohne Datei – die Datei bleibt auf Ihrem Gerät.","只发送询价文字，文件不会上传。","Sends the inquiry text only — your file is not uploaded."],
+pvRetry:["Vorschau erneut versuchen","重试解析","Retry preview"],
+workerFallback:["(Parsing lief im Hauptthread.)","（本次解析在主线程完成。）","(Parsed on the main thread this time.)"],
+hourUnit:["h","小时","h"],
 };
 for(const [k,v] of Object.entries(labels))['de','zh','en'].forEach((l,i)=>T[l][k]=v[i]);
 const menu=$("menu");
@@ -1362,16 +1507,18 @@ function pvText(){
  box.hidden=pvState.kind==="hidden";
  if(pvState.kind==="hidden")return;
  const info=$("pvInfo"),st=$("pvStatus");
+ var retry=$("pvRetry");if(retry)retry.hidden=!(pvState.kind==="stepfail"||pvState.kind==="fail");
  if(pvState.kind==="ok"){
   const f=x=>(Math.round(x*10)/10).toLocaleString(lang);
   info.textContent=d.pvInfo.replace("{x}",f(pvState.size[0])).replace("{y}",f(pvState.size[1])).replace("{z}",f(pvState.size[2])).replace("{n}",pvState.tris.toLocaleString(lang));
-  st.textContent=pvState.nogl?d.pvNoGl:(pvState.down?d.pvDown:"");
+  st.textContent=(pvState.nogl?d.pvNoGl:(pvState.down?d.pvDown:""))+(workerFellBack?" "+d.workerFallback:"");
  }else{
   info.textContent="";
   st.textContent=pvState.kind==="loading"?(pvState.step?d.pvStepLoading:d.pvLoading):pvState.kind==="stepfail"?d.pvStepFail:pvState.kind==="toobig"?d.pvTooBig:pvState.kind==="nogl"?d.pvNoGl:d.pvFail;
  }
 }
 function pvReset(){pvState={kind:"hidden"};pvCount=0;if(pvRaf)cancelAnimationFrame(pvRaf);pvRaf=0;pvText()}
+$("pvRetry").onclick=function(){if(!selectedFile)return;pvOcct=null;var token=++revision;pvShow(selectedFile,token)};
 function pvGeom(tris){
  // tris: flat number array, 9 values per triangle (mm)
  const total=tris.length/9;
@@ -1560,6 +1707,163 @@ function pvLoop(){
  if(!document.hidden)pvDraw();
  pvRaf=requestAnimationFrame(pvLoop);
 }
+/* ---- Parse worker: STL/3MF parsing off the main thread (Blob worker, single-file). Falls back to main thread. ---- */
+var pvWorker=null,pvWorkerSeq=0,pvWorkerPending={},workerFellBack=false;
+function pvWorkerMain(){
+ const PV_MAX_TRIS=60000,PV_HARD_TRIS=5000000;
+ async function inflateRaw(bytes){if(typeof DecompressionStream==="undefined")throw Error("nods");const ds=new DecompressionStream("deflate-raw");return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(ds)).arrayBuffer())}
+ async function zipRead(buffer){
+  const buf=new Uint8Array(buffer),view=new DataView(buf.buffer,buf.byteOffset,buf.byteLength);
+  let eocd=-1;for(let i=buf.length-22;i>=Math.max(0,buf.length-65557);i--){if(view.getUint32(i,true)===0x06054b50){eocd=i;break}}
+  if(eocd<0)throw Error("zip");
+  const total=view.getUint16(eocd+10,true);let off=view.getUint32(eocd+16,true);const entries={};
+  for(let k=0;k<total;k++){if(view.getUint32(off,true)!==0x02014b50)break;const nlen=view.getUint16(off+28,true),elen=view.getUint16(off+30,true),clen=view.getUint16(off+32,true);entries[new TextDecoder().decode(buf.subarray(off+46,off+46+nlen))]={method:view.getUint16(off+10,true),csize:view.getUint32(off+20,true),lho:view.getUint32(off+42,true)};off+=46+nlen+elen+clen}
+  async function read(name){const e=entries[name];if(!e)return null;const start=e.lho+30+view.getUint16(e.lho+26,true)+view.getUint16(e.lho+28,true),data=buf.subarray(start,start+e.csize);if(e.method===0)return data;if(e.method===8)return inflateRaw(data);throw Error("zipmethod")}
+  return {entries,read};
+ }
+ function stlEstimate(buffer){
+  const view=new DataView(buffer),n=buffer.byteLength>=84?view.getUint32(80,true):0;
+  let count=0,volume=0,lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity],origin;
+  function triangle(v){
+   if(v.length!==9||!v.every(Number.isFinite))throw Error("tri");
+   if(!origin)origin=v.slice(0,3);
+   const m=v.map((x,j)=>{let k=j%3;lo[k]=Math.min(lo[k],x);hi[k]=Math.max(hi[k],x);return x-origin[k]});
+   volume+=m[0]*(m[4]*m[8]-m[5]*m[7])+m[1]*(m[5]*m[6]-m[3]*m[8])+m[2]*(m[3]*m[7]-m[4]*m[6]);count++;
+  }
+  if(n&&84+n*50===buffer.byteLength){
+   for(let j=0;j<n;j++)triangle(Array.from({length:9},(_,i)=>view.getFloat32(96+j*50+4*i,true)));
+  }else{
+   let v=[];
+   for(const mm of new TextDecoder().decode(buffer).matchAll(/\bvertex\s+(\S+)\s+(\S+)\s+(\S+)/gi)){
+    v.push(Number(mm[1]),Number(mm[2]),Number(mm[3]));if(v.length===9){triangle(v);v=[]}
+   }
+   if(v.length)throw Error("ascii");
+  }
+  const size=hi.map((x,k)=>x-lo[k]),cc=Math.abs(volume)/6000;
+  if(count<4||!Number.isFinite(cc)||!cc||cc>size.reduce((x,y)=>x*y,1)/999)throw Error("mesh");
+  return {cc,size};
+ }
+ function stlPreview(buffer){
+  const view=new DataView(buffer),n=buffer.byteLength>=84?view.getUint32(80,true):0;
+  const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+  function bbox(v){for(let k=0;k<3;k++){if(v[k]<lo[k])lo[k]=v[k];if(v[k]>hi[k])hi[k]=v[k]}}
+  let total=0;
+  if(n&&84+n*50===buffer.byteLength){
+   if(n>PV_HARD_TRIS)throw Error("toobig");
+   total=n;
+   const stride=Math.max(1,Math.ceil(total/PV_MAX_TRIS)),out=[];
+   for(let j=0;j<n;j++){
+    const keep=j%stride===0;
+    for(let i=0;i<9;i++){const v=view.getFloat32(96+j*50+4*i,true);if(i%3===0)bbox([v,view.getFloat32(96+j*50+4*(i+1),true),view.getFloat32(96+j*50+4*(i+2),true)]);if(keep)out.push(v)}
+   }
+   return {tris:new Float32Array(out),total,size:hi.map((v,k)=>v-lo[k]),objects:1};
+  }
+  const text=new TextDecoder().decode(buffer),all=[];let cur=[];
+  for(const mm of text.matchAll(/\bvertex\s+(\S+)\s+(\S+)\s+(\S+)/gi)){
+   const v=[Number(mm[1]),Number(mm[2]),Number(mm[3])];bbox(v);cur.push(v[0],v[1],v[2]);
+   if(cur.length===9){all.push(cur[0],cur[1],cur[2],cur[3],cur[4],cur[5],cur[6],cur[7],cur[8]);cur=[];total++;if(total>PV_HARD_TRIS)throw Error("toobig")}
+  }
+  if(cur.length||!total)throw Error("ascii");
+  const stride=Math.max(1,Math.ceil(total/PV_MAX_TRIS)),out=[];
+  for(let t=0;t<total;t+=stride)for(let i=0;i<9;i++)out.push(all[t*9+i]);
+  return {tris:new Float32Array(out),total,size:hi.map((v,k)=>v-lo[k]),objects:1};
+ }
+ async function mfCount(buffer){
+  const {entries,read}=await zipRead(buffer);
+  let objects=0,plates=0;
+  for(const name of Object.keys(entries)){if(!/^Metadata\/plate_\d+\.json$/i.test(name))continue;const raw=await read(name);if(!raw)continue;try{const objs=(JSON.parse(new TextDecoder().decode(raw)).bbox_objects||[]).filter(o=>o.name!=="wipe_tower");if(objs.length){plates++;objects+=objs.length}}catch(e){}}
+  if(!objects){const raw=await read("Metadata/model_settings.config");if(raw){const nn=(new TextDecoder().decode(raw).match(/<object id=/g)||[]).length;if(nn)objects=nn}}
+  if(!objects){const raw=await read("3D/3dmodel.model");if(raw){const nn=(new TextDecoder().decode(raw).match(/<item\s[^>]*objectid=/g)||[]).length;if(nn)objects=nn}}
+  if(!objects)throw Error("empty3mf");
+  return {objects,plates:plates||1};
+ }
+ function attr(tag,name){const m=tag.match(new RegExp("(?:^|\\s)(?:[\\w-]+:)?"+name+'="([^"]*)"'));return m?m[1]:null}
+ function xform(a){if(!a)return null;const v=a.trim().split(/\s+/).map(Number);return v.length===12&&v.every(Number.isFinite)?v:null}
+ function applyM(v,m){if(!m)return v;return [v[0]*m[0]+v[1]*m[3]+v[2]*m[6]+m[9],v[0]*m[1]+v[1]*m[4]+v[2]*m[7]+m[10],v[0]*m[2]+v[1]*m[5]+v[2]*m[8]+m[11]]}
+ function mulM(a,b){if(!a)return b;if(!b)return a;const r=new Array(12);for(let i=0;i<3;i++)for(let j=0;j<3;j++)r[i*3+j]=a[i*3]*b[j]+a[i*3+1]*b[3+j]+a[i*3+2]*b[6+j];r[9]=a[9]*b[0]+a[10]*b[3]+a[11]*b[6]+b[9];r[10]=a[9]*b[1]+a[10]*b[4]+a[11]*b[7]+b[10];r[11]=a[9]*b[2]+a[10]*b[5]+a[11]*b[8]+b[11];return r}
+ async function mfPreview(buffer){
+  const {entries,read}=await zipRead(buffer);
+  const names=Object.keys(entries).filter(nm=>/\.model$/i.test(nm));
+  if(!names.length)throw Error("nomodel");
+  const unitScale={micron:.001,millimeter:1,centimeter:10,inch:25.4,foot:304.8,meter:1000};
+  const parts={};
+  for(const name of names){
+   const raw=await read(name);if(!raw)continue;
+   const xml=new TextDecoder().decode(raw);
+   const unitM=xml.match(/<model\b[^>]*\bunit="([^"]+)"/i);
+   const scale=unitScale[(unitM?unitM[1]:"millimeter").toLowerCase()]||1;
+   const objs={};
+   for(const om of xml.matchAll(/<object\b([^>]*?)(?:\/>|>([\s\S]*?)<\/object>)/g)){
+    const id=attr(om[1],"id");if(id==null)continue;
+    const inner=om[2]||"",verts=[],tris=[],comps=[];
+    if(/<mesh\b/.test(inner)){
+     for(const vm of inner.matchAll(/<vertex\b[^>]*>/g))verts.push([Number(attr(vm[0],"x"))*scale,Number(attr(vm[0],"y"))*scale,Number(attr(vm[0],"z"))*scale]);
+     for(const tm of inner.matchAll(/<triangle\b[^>]*>/g))tris.push([Number(attr(tm[0],"v1")),Number(attr(tm[0],"v2")),Number(attr(tm[0],"v3"))]);
+    }
+    for(const cm of inner.matchAll(/<component\b[^>]*>/g)){let p=attr(cm[0],"path");if(p)p=p.replace(/^\//,"");comps.push({id:attr(cm[0],"objectid"),path:p,m:xform(attr(cm[0],"transform"))})}
+    objs[id]={verts,tris,comps};
+   }
+   const items=[];
+   for(const im of xml.matchAll(/<item\b[^>]*>/g)){let p=attr(im[0],"path");if(p)p=p.replace(/^\//,"");items.push({id:attr(im[0],"objectid"),path:p,m:xform(attr(im[0],"transform"))})}
+   parts[name]={objs,items};
+  }
+  const mainName=names.find(nm=>/3dmodel\.model$/i.test(nm))||names[0];
+  const out=[];let triTotal=0,objTotal=0;const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+  function count(part,id,depth){
+   if(depth>16)return 0;const o=parts[part]&&parts[part].objs[id];if(!o)return 0;
+   let nn=o.tris.length;for(const c of o.comps)nn+=count(c.path&&parts[c.path]?c.path:part,c.id,depth+1);return nn;
+  }
+  function emit(part,id,m,depth,stride,state){
+   if(depth>16)return;const o=parts[part]&&parts[part].objs[id];if(!o)return;if(o.tris.length)objTotal++;
+   for(const t of o.tris){
+    const keep=!(state.i++%stride);
+    for(const vi of t){const v=o.verts[vi];if(!v)throw Error("vidx");const w=applyM(v,m);for(let k=0;k<3;k++){if(w[k]<lo[k])lo[k]=w[k];if(w[k]>hi[k])hi[k]=w[k]}if(keep)out.push(w[0],w[1],w[2])}
+   }
+   for(const c of o.comps)emit(c.path&&parts[c.path]?c.path:part,c.id,mulM(c.m,m),depth+1,stride,state);
+  }
+  const items=parts[mainName].items.length?parts[mainName].items:Object.keys(parts[mainName].objs).map(id=>({id,path:null,m:null}));
+  for(const it of items)triTotal+=count(it.path&&parts[it.path]?it.path:mainName,it.id,0);
+  if(!triTotal)throw Error("empty3mf");
+  if(triTotal>PV_HARD_TRIS)throw Error("toobig");
+  const stride=Math.max(1,Math.ceil(triTotal/PV_MAX_TRIS)),state={i:0};
+  for(const it of items)emit(it.path&&parts[it.path]?it.path:mainName,it.id,it.m,0,stride,state);
+  return {tris:new Float32Array(out),total:triTotal,size:hi.map((v,k)=>v-lo[k]),objects:objTotal};
+ }
+ self.onmessage=async function(e){
+  const id=e.data.id,type=e.data.type,buffer=e.data.buffer;
+  try{
+   let r;
+   if(type==="stlEstimate")r=stlEstimate(buffer);
+   else if(type==="stlPreview")r=stlPreview(buffer);
+   else if(type==="mfCount")r=await mfCount(buffer);
+   else if(type==="mfPreview")r=await mfPreview(buffer);
+   else throw Error("badtype");
+   const tr=r&&r.tris?[r.tris.buffer]:[];
+   self.postMessage({id:id,ok:true,result:r},tr);
+  }catch(err){self.postMessage({id:id,ok:false,error:String(err&&err.message||err)})}
+ };
+}
+function pvWorkerCall(type,file){
+ return file.arrayBuffer().then(function(buf){
+  return new Promise(function(resolve,reject){
+   try{
+    if(!pvWorker){
+     pvWorker=new Worker(URL.createObjectURL(new Blob(["("+pvWorkerMain.toString()+")()"],{type:"text/javascript"})));
+     pvWorker.onmessage=function(e){var d=e.data,p=pvWorkerPending[d.id];if(!p)return;delete pvWorkerPending[d.id];if(d.ok)p.resolve(d.result);else p.reject(Error(d.error))};
+     pvWorker.onerror=function(){for(var k in pvWorkerPending){pvWorkerPending[k].reject(Error("worker"));delete pvWorkerPending[k]}pvWorker=null};
+    }
+    var id=++pvWorkerSeq;pvWorkerPending[id]={resolve:resolve,reject:reject};
+    var copy=buf.slice(0);pvWorker.postMessage({id:id,type:type,buffer:copy},[copy]);
+    setTimeout(function(){if(pvWorkerPending[id]){delete pvWorkerPending[id];reject(Error("timeout"))}},30000);
+   }catch(e){reject(e)}
+  });
+ });
+}
+async function parseViaWorker(type,file,fallbackFn){
+ try{return await pvWorkerCall(type,file)}
+ catch(e){workerFellBack=true;return fallbackFn()}
+}
+
 async function pvShow(file,token){
  const ext=(file.name.match(/\.([a-z0-9]+)$/i)||[])[1]?.toLowerCase();
  if(!["stl","3mf","step","stp"].includes(ext)){pvReset();return}
@@ -1567,8 +1871,8 @@ async function pvShow(file,token){
  pvState={kind:"loading",step:isStep};pvText();
  try{
   let tris,total=null,size=null,objects=null;
-  if(ext==="stl"){tris=await pvParseSTL(file);objects=1}
-  else if(ext==="3mf"){const r=await pvParse3MF(file);tris=r.tris;total=r.total;size=r.size;objects=r.objects}
+  if(ext==="stl"){const r=await parseViaWorker("stlPreview",file,async()=>{const t=await pvParseSTL(file);return {tris:t,total:t.length/9,size:null,objects:1}});tris=r.tris;total=r.total;size=r.size;objects=r.objects}
+  else if(ext==="3mf"){const r=await parseViaWorker("mfPreview",file,()=>pvParse3MF(file));tris=r.tris;total=r.total;size=r.size;objects=r.objects}
   else{const r=await pvParseSTEP(file);tris=r.tris;total=r.total;size=r.size;objects=r.objects}
   if(token!==revision)return;
   const g=pvGeom(tris);
@@ -1588,32 +1892,64 @@ async function pvShow(file,token){
  }
 }
 
-let shape=null,modelState="",estimate=null;
+let shape=null,modelState="",estimate=null,manualSnapshot=null,appliedEst=false,appliedVals=null,paramRestored=false;
+function syncApplyBtn(){var b=$("apply");if(!b)return;if(!estimate){b.hidden=true;return}b.hidden=false;b.textContent=appliedEst?(T[lang].appliedBtn+" · "+T[lang].restoreBtn):T[lang].apply;b.setAttribute("aria-pressed",String(appliedEst))}
+function applyEstimate(auto){
+ if(!estimate)return;
+ if(!appliedEst){
+  if(!manualSnapshot)manualSnapshot={w:+$("fWeight").value,h:+$("fHours").value,q:+$("fQty").value};
+  $("fWeight").value=estimate.w;$("fHours").value=estimate.h;appliedVals={w:estimate.w,h:estimate.h};appliedEst=true;whConfirmed=true;
+ }else{
+  if(manualSnapshot){$("fWeight").value=manualSnapshot.w;$("fHours").value=manualSnapshot.h}
+  appliedEst=false;appliedVals=null;
+ }
+ paramRestored=false;
+ update();saveDraft();
+}
 function modelInfo(){
- const d=T[lang];$("apply").hidden=true;estimate=null;
+ const d=T[lang];estimate=null;
  $("analysis").textContent=modelState==="bad"?d.bad:"";
  if(!shape){
   if(fileMeta)$("analysis").textContent=d.mfFound.replace("{n}",fileMeta.objects).replace("{p}",fileMeta.plates)+(fileMeta.objects>50?" · "+d.outside:"");
   else if(selectedFile&&/\.(3mf|step|stp)$/i.test(selectedFile.name))$("analysis").textContent=d.mfManual;
+  else if(paramRestored)$("analysis").textContent=d.restoredNote;
+  syncApplyBtn();
   return;
  }
  const density={PETG:1.27,ASA:1.07,TPU:1.21,"PAHT-CF":1.06,"PA6-CF":1.09,"PET-CF":1.29,PC:1.2,PVA:1.23}[$("fMat").value];
  const material=shape.cc*.35, grams=material*density,hours=material/18;
  const outside=grams>400||hours>24||shape.size.some((x,i)=>x>[256,256,260][i]);
  const w=Math.max(5,Math.round(grams/5)*5),h=Math.max(.5,Math.round(hours*2)/2);
- $("analysis").textContent=shape.size.map(x=>+x.toFixed(2)).join(" × ")+" mm · "+shape.cc.toFixed(2)+" cm³ · "+(outside?d.outside:"≈ "+w+" g / "+h+" h · "+d.rough);
- if(!outside){estimate={w,h};$("apply").hidden=false}
+ $("analysis").textContent=shape.size.map(x=>+x.toFixed(2)).join(" × ")+" mm · "+shape.cc.toFixed(2)+" cm³ · "+(outside?d.outside:"≈ "+w+" g / "+h+" "+d.hourUnit+" · "+d.rough);
+ if(!outside){estimate={w,h}}
+ syncApplyBtn();
 }
-$("apply").onclick=()=>{if(estimate){$("fWeight").value=estimate.w;$("fHours").value=estimate.h;whConfirmed=true;update()}};
-let revision=0,selectedFile=null,fileMeta=null;
+$("apply").onclick=()=>applyEstimate(false);
+let revision=0,selectedFile=null,fileMeta=null,photoUrl=null;
+function setPhoto(file){
+ if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=null}
+ var isImg=file&&/\.(png|jpe?g|webp|heic|heif)$/i.test(file.name);
+ $("photoBox").hidden=!isImg;$("photoThumb").hidden=!isImg;
+ if(!isImg)return;
+ photoUrl=URL.createObjectURL(file);
+ var img=$("photoImg"),img2=$("photoImg2");
+ img.onerror=function(){$("photoBox").hidden=true;$("photoThumb").hidden=true};
+ img.src=photoUrl;img2.src=photoUrl;
+ img.alt=file.name;img2.alt=file.name;
+}
 async function chooseFile(input){
  const file=input?.files[0];
  if(input&&!file)return;
  const token=++revision;
  $("status").textContent="";
- shape=null;selectedFile=null;fileMeta=null;previousUpload=null;pvReset();
- whConfirmed=false;qtyActual=null;
- if(!file){$("fWeight").value=45;$("fHours").value=3;$("fQty").value=1}
+ shape=null;selectedFile=null;fileMeta=null;previousUpload=null;pvReset();setPhoto(null);
+ whConfirmed=false;qtyActual=null;paramRestored=false;
+ if(!file){
+  var stillApplied=appliedEst&&appliedVals&&+$("fWeight").value===appliedVals.w&&+$("fHours").value===appliedVals.h;
+  if(manualSnapshot&&(stillApplied||appliedEst)){$("fWeight").value=manualSnapshot.w;$("fHours").value=manualSnapshot.h;$("fQty").value=manualSnapshot.q;paramRestored=true}
+  else if(!manualSnapshot){$("fWeight").value=45;$("fHours").value=3;$("fQty").value=1}
+  manualSnapshot=null;appliedEst=false;appliedVals=null;
+ }
  $("model").value="";
  modelState="";
  if(file){
@@ -1622,17 +1958,20 @@ async function chooseFile(input){
   else if(!/[.](stl|step|stp|3mf|png|jpe?g|webp|heic|heif)$/i.test(file.name))modelState="invalid";
   else {selectedFile=file;modelState="local";track("3d-file-selected")}
  }
+ resetSent();
  update();
- if(selectedFile){feedback($("fileNote"));feedback($("attachment"));pvShow(file,token)}
+ if(selectedFile){feedback($("fileNote"));feedback($("attachment"));setPhoto(file);pvShow(file,token)}
  if(selectedFile&&/\.stl$/i.test(file.name)){
-  try{const data=await file.arrayBuffer();if(token!==revision)return;shape=mesh(data)}
+  try{const est=await parseViaWorker("stlEstimate",file,async()=>mesh(await file.arrayBuffer()));if(token!==revision)return;shape=est}
   catch{if(token!==revision)return;modelState="bad"}update();
+  if(shape&&estimate&&!appliedEst)applyEstimate(true);
  }
  if(selectedFile&&/\.3mf$/i.test(file.name)){
-  try{const meta=await parse3mf(file);if(token!==revision)return;fileMeta=meta;$("fQty").value=Math.min(50,Math.max(1,meta.objects));qtyActual=meta.objects>50?meta.objects:null}
+  try{const meta=await parseViaWorker("mfCount",file,()=>parse3mf(file));if(token!==revision)return;fileMeta=meta;if(!manualSnapshot)manualSnapshot={w:+$("fWeight").value,h:+$("fHours").value,q:+$("fQty").value};$("fQty").value=Math.min(50,Math.max(1,meta.objects));qtyActual=meta.objects>50?meta.objects:null}
   catch{if(token!==revision)return;fileMeta=null}
   update();
  }
+ saveDraft();
 }
 $("model").onchange=()=>chooseFile($("model"));
 $("pickFile").onclick=()=>$("model").click();
@@ -1640,30 +1979,66 @@ $("clear").onclick=$("removeFile").onclick=()=>chooseFile(null);
 $("fileLink").oninput=()=>{summary()};
 const fileService="https://wedding-3d-files.softpaste2.chatgpt.site";
 let previousUpload=null;
+function setUpProgress(p){
+ var bar=$("upBar"),fill=$("upFill");if(!bar)return;
+ if(p==null){bar.hidden=true;return}
+ bar.hidden=false;fill.style.width=Math.max(0,Math.min(100,p))+"%";
+ $("status").textContent=T[lang].uploadingPct.replace("{p}",Math.round(p));
+}
 async function transfer(file){
  if(previousUpload?.file===file && previousUpload.until>Date.now())return previousUpload.url;
  const ext=file.name.split(".").pop().toLowerCase();
- const res=await fetch(fileService+"/upload?ext="+encodeURIComponent(ext),{method:"POST",body:file,headers:{"Content-Type":"application/octet-stream"},credentials:"omit",signal:AbortSignal.timeout(90000)});
- if(!res.ok)throw Error("HTTP "+res.status);
- const meta=await res.json();
- if(!/^\/d\/\d{5}\/[0-9a-f-]{72}\.[a-z0-9]{3,4}$/.test(meta.path)||meta.size!==file.size||!Number.isFinite(meta.expires))throw Error("Invalid receipt");
+ const meta=await new Promise(function(resolve,reject){
+  var xhr=new XMLHttpRequest();
+  xhr.open("POST",fileService+"/upload?ext="+encodeURIComponent(ext));
+  xhr.setRequestHeader("Content-Type","application/octet-stream");
+  xhr.timeout=90000;
+  xhr.upload.onprogress=function(e){if(e.lengthComputable)setUpProgress(e.loaded/e.total*100)};
+  xhr.onload=function(){
+   if(xhr.status>=200&&xhr.status<300){try{resolve(JSON.parse(xhr.responseText))}catch(e){reject({kind:"http",status:xhr.status})}}
+   else reject({kind:"http",status:xhr.status});
+  };
+  xhr.onerror=function(){reject({kind:"net"})};
+  xhr.ontimeout=function(){reject({kind:"timeout"})};
+  xhr.send(file);
+ });
+ if(!/^\/d\/\d{5}\/[0-9a-f-]{72}\.[a-z0-9]{3,4}$/.test(meta.path)||meta.size!==file.size||!Number.isFinite(meta.expires))throw {kind:"http",status:0};
  previousUpload={file,url:fileService+meta.path,until:Date.now()+1800000};
  return previousUpload.url;
 }
 let busy=false;
 $("send").onclick=()=>submitInquiry(!!selectedFile);
 $("direct").onclick=()=>submitInquiry(false);
+function errText(err,d){
+ var kind=err&&err.kind;
+ if(!kind&&(err instanceof TypeError||(err&&err.name==="TypeError")))kind="net";
+ if(kind==="net")return d.netError;
+ if(kind==="timeout")return d.timeoutError;
+ return d.blockedFile+" ("+(err&&err.status?("HTTP "+err.status):String(err&&err.message||err))+")";
+}
 async function submitInquiry(withFile){
- if(busy)return;
+ if(busy||sentDone)return;
  track("3d-send-click");
  const status=$("status"),contact=$("iContact").value.trim();
  const link=$("fileLink").value.trim(), hasFile=!!selectedFile;
  if(withFile&&!hasFile)return;
- if(link){try{const u=new URL(link);if(u.protocol!=="https:"||!u.hostname||u.password||u.username)throw Error()}catch{track("3d-inquiry-invalid");status.textContent=T[lang].linkError;$("fileLink").focus();return}}
- if(!contact){track("3d-inquiry-invalid");status.textContent=T[lang].required;$("iContact").focus();return}
- if(!validContact(contact)){track("3d-inquiry-invalid");status.textContent=T[lang].badContact;$("iContact").setAttribute("aria-invalid","true");shakeField($("iContact"));$("iContact").focus();return}
- if(!checkDate()){track("3d-inquiry-invalid");status.textContent=T[lang].pastDate;$("iDate").focus();return}
- if(!$("consent").checked){track("3d-inquiry-invalid");status.textContent=T[lang].required;$("consent").focus();return}
+ var errors=[];
+ if(link){try{const u=new URL(link);if(u.protocol!=="https:"||!u.hostname||u.password||u.username)throw Error()}catch{var le=$("linkErr");le.hidden=false;le.textContent=T[lang].linkError;var det=$("fileLink").closest("details");if(det)det.open=true;errors.push($("fileLink"))}}
+ else{$("linkErr").hidden=true}
+ contactTouched=true;
+ if(!validateContact(true))errors.push($("iContact"));
+ if(!checkDate())errors.push($("iDate"));
+ descTouched=true;
+ if(!checkDesc()){errors.push($("iDesc"));shakeField($("iDesc"))}
+ if(!$("consent").checked){var ce=$("consentErr");ce.hidden=false;ce.textContent=T[lang].consentRequired;$("consent").setAttribute("aria-invalid","true");errors.push($("consent"))}
+ if(errors.length){
+  track("3d-inquiry-invalid");
+  status.textContent=T[lang].fixErrors.replace("{n}",errors.length);
+  var first=errors[0],smooth=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  first.scrollIntoView({behavior:smooth?"smooth":"auto",block:"center"});
+  setTimeout(function(){try{first.focus({preventScroll:true})}catch(e){first.focus()}},smooth?380:0);
+  return;
+ }
  summary();
  const data=new FormData();
  const subject="[Wedding 3D] 询价 · "+$("fMat").value+" × "+qtyShown()+" · "+estDisplay();
@@ -1675,8 +2050,9 @@ async function submitInquiry(withFile){
  busy=true;for(const id of ["send","direct","fileLink","pickFile","model","clear","removeFile"])$(id).disabled=true;status.textContent=T[lang].pending;
  try{
   if(withFile){
-   status.textContent=T[lang].uploading;
+   setUpProgress(0);
    const url=await transfer(selectedFile);
+   setUpProgress(null);
    fillFields(url);
    transferring=false;status.textContent=T[lang].pending;
   }
@@ -1687,16 +2063,56 @@ async function submitInquiry(withFile){
    status.textContent=(data.has("attachment")?T[lang].blockedFile:T[lang].failed)+" (HTTP "+res.status+") "+reason;
    return;
   }
-  status.textContent=withFile?T[lang].complete:link&&!withFile?T[lang].sentLink:hasFile&&!withFile?T[lang].sentPlain:T[lang].sent;$("consent").checked=false;showOkCheck();
+  status.textContent=(withFile?T[lang].complete:link&&!withFile?T[lang].sentLink:hasFile&&!withFile?T[lang].sentPlain:T[lang].sent)+" "+T[lang].correctNote;$("consent").checked=false;sentDone=true;clearDraft();showOkCheck();
   if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"3d-inquiry-sent",title:"3D inquiry sent",event:true});
- }catch(err){if(transferring)track("3d-upload-fail");status.textContent=transferring?T[lang].blockedFile+(/^HTTP \d+$/.test(err.message)?" ("+err.message+")":""):T[lang].failed}
- finally{busy=false;for(const id of ["send","direct","fileLink","pickFile","model","clear","removeFile"])$(id).disabled=false}
+ }catch(err){setUpProgress(null);if(transferring)track("3d-upload-fail");status.textContent=transferring?errText(err,T[lang]):((err instanceof TypeError||(err&&err.name==="TypeError"))?T[lang].netError:T[lang].failed)}
+ finally{busy=false;for(const id of ["send","direct","fileLink","pickFile","model","clear","removeFile"])$(id).disabled=false;summary()}
 };
 
+var DRAFT_KEY="w3d-draft",CONTACT_KEY="w3d-contact";
+function lsGet(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
+function saveDraft(){lsSet(DRAFT_KEY,{iName:$("iName").value,iContact:$("iContact").value,iType:$("iType").value,iDate:$("iDate").value,iDesc:$("iDesc").value,fType:$("fType").value,fMat:$("fMat").value,fWeight:$("fWeight").value,fHours:$("fHours").value,fQty:$("fQty").value,fRush:$("fRush").checked,fCad:$("fCad").checked,nozzle:nozzle});lsSet(CONTACT_KEY,{iName:$("iName").value,iContact:$("iContact").value})}
+function clearDraft(){lsDel(DRAFT_KEY)}
+function setNozzleUI(){document.querySelectorAll("#segNozzle button").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-nozzle")===nozzle)})}
+function initControls(){
+ $("fType").value="file";$("fMat").value="PETG";$("fWeight").value=45;$("fHours").value=3;$("fQty").value=1;$("fRush").checked=false;$("fCad").checked=false;
+ $("iName").value="";$("iContact").value="";$("iType").value="file";$("iDate").value="";$("iDesc").value="";
+ nozzle="0.6";setNozzleUI();
+ var dr=lsGet(DRAFT_KEY),ct=lsGet(CONTACT_KEY);
+ if(dr){
+  if(dr.iName!=null)$("iName").value=dr.iName;
+  if(dr.iContact!=null)$("iContact").value=dr.iContact;
+  if(dr.iType){$("iType").value=dr.iType;$("fType").value=dr.iType}
+  if(dr.iDate)$("iDate").value=dr.iDate;
+  if(dr.iDesc!=null)$("iDesc").value=dr.iDesc;
+  if(dr.fMat)$("fMat").value=dr.fMat;
+  if(dr.fWeight!=null){$("fWeight").value=dr.fWeight;whConfirmed=true}
+  if(dr.fHours!=null){$("fHours").value=dr.fHours;whConfirmed=true}
+  if(dr.fQty!=null)$("fQty").value=dr.fQty;
+  $("fRush").checked=!!dr.fRush;$("fCad").checked=!!dr.fCad;
+  if(dr.nozzle){nozzle=dr.nozzle;setNozzleUI()}
+ }else if(ct){if(ct.iName)$("iName").value=ct.iName;if(ct.iContact)$("iContact").value=ct.iContact}
+}
+initControls();
 renderStatic();update();
+window.addEventListener("pageshow",function(){update()});
+(function(){
+ var bar=$("stickyBar"),send=$("send");
+ if(!bar||!send||!("IntersectionObserver" in window))return;
+ var estV=false,inqV=false,sendV=false;
+ function sync(){var show=(estV||inqV)&&!sendV;bar.classList.toggle("hide",!show);document.body.classList.toggle("sb-on",show)}
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.target.id==="estimator")estV=e.isIntersecting;else if(e.target.id==="inquiry")inqV=e.isIntersecting;else if(e.target.id==="send")sendV=e.isIntersecting});sync()},{threshold:0});
+ io.observe($("estimator"));io.observe($("inquiry"));io.observe(send);
+ $("sbSend").onclick=function(){var smooth=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;send.scrollIntoView({behavior:smooth?"smooth":"auto",block:"center"});setTimeout(function(){try{send.focus({preventScroll:true})}catch(e){send.focus()}},smooth?380:0)};
+ var navMap={};document.querySelectorAll(".nav a").forEach(function(a){var h=a.getAttribute("href");if(h&&h.charAt(0)==="#")navMap[h.slice(1)]=a});
+ var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in navMap)navMap[k].classList.toggle("on",k===e.target.id)}})},{rootMargin:"-40% 0px -55% 0px"});
+ ["estimator","inquiry","samples","materials","pricing","process"].forEach(function(id){var el=document.getElementById(id);if(el)io2.observe(el)});
+})();
 if(typeof window!=="undefined"){
  const reduced=matchMedia("(prefers-reduced-motion: reduce)"),scene=$("assembly"),toggle=$("motionToggle");
- toggle.onclick=()=>{const p=scene.classList.toggle("paused");toggle.setAttribute("aria-pressed",String(p));toggle.setAttribute("aria-label",p?T[lang].play:T[lang].pause)};
+ toggle.onclick=()=>{const p=scene.classList.toggle("paused");toggle.setAttribute("aria-pressed",String(p));toggle.setAttribute("aria-label",p?T[lang].play:T[lang].pause);$("motionToggleText").textContent=p?T[lang].play:T[lang].pause};
  let visible=true;
  function syncMotion(){scene.classList.toggle("offscreen",document.hidden||!visible)}
  document.addEventListener("visibilitychange",syncMotion);
