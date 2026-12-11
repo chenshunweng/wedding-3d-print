@@ -268,13 +268,15 @@ section{padding:40px 0 18px}
 @keyframes appear{from{opacity:.72;transform:translateY(6px)}}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-#extraFile{display:block;width:100%;min-width:0;margin:10px 0}
 #removeFile{padding:7px 14px;cursor:pointer}
+.pickerBtn{display:block;width:100%;padding:14px;border:1px dashed currentColor;border-radius:8px;cursor:pointer;font-size:15px;font-weight:600;background:transparent;color:inherit;text-align:left;margin-top:12px}
+.pickerBtn:focus-visible{outline:3px solid #408dff;outline-offset:2px}
+.pickerBtn:disabled{cursor:default;opacity:.6}
 #attachment,#fileNote{overflow-wrap:anywhere;font-size:14px}
 #attachment{color:#ffcd9a}#fileNote{color:var(--muted)}
 .field label.picker,.picker{display:block;position:relative;overflow:hidden;padding:14px;border:1px dashed currentColor;border-radius:8px;cursor:pointer;font-size:15px;font-weight:600}
 .picker:focus-within{outline:3px solid #408dff}
-.picker #model,.picker #extraFile{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.picker #model{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
 #fileLink{display:block;width:100%;margin-top:8px;padding:12px;border-radius:6px;border:1px solid #78818a;font-size:16px;background:#1a222b;color:white}
 #direct{width:100%;margin-top:10px}#direct[hidden]{display:none}
 #preview{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:10px;background:color-mix(in srgb,var(--dark) 88%,transparent);color:#f5f3ee;max-width:100%;box-sizing:border-box}
@@ -549,7 +551,7 @@ button:disabled{opacity:.6;cursor:progress}
 <div class="summary-box">
 <div class="r-tag mono" style="font-size:11.5px;letter-spacing:.14em;color:#ffb37a" data-t="sumTag">询价摘要 · 复制发送</div>
 <pre id="summary" style="margin-top:14px"></pre>
-<label class="picker" for="extraFile"><span data-t="upload"></span><input id="extraFile" type="file" accept=".stl,.3mf,.step,.stp,.png,.jpg,.jpeg,.webp,.heic,.heif"></label>
+<button type="button" id="pickFile" class="pickerBtn" data-t="pickFile"></button>
 <details class="linkOption"><summary data-t="linkLabel"></summary><label for="fileLink">URL</label>
 <input type="url" id="fileLink" maxlength="2000" placeholder="https://" autocapitalize="off" spellcheck="false"></details>
 <p id="attachment" role="status"></p>
@@ -974,7 +976,9 @@ function summary(){
 $("direct").hidden=!selectedFile;
 $("send").textContent=selectedFile?T[lang].sendFile:T[lang].send;
 const note=selectedFile ? selectedFile.name+" · "+Math.ceil(selectedFile.size/1024)+" KB · "+T[lang].local+(/\.stl$/i.test(selectedFile.name)||fileMeta?"":" "+T[lang].onlyStl) : (T[lang][modelState]||"");
-$("fileNote").textContent=$("attachment").textContent=note;
+$("fileNote").textContent=note;
+$("attachment").textContent=selectedFile?note:(note||T[lang].noFileState);
+$("pickFile").textContent=selectedFile?T[lang].replaceFile:T[lang].pickFile;
 $("removeFile").hidden=$("clear").hidden=!selectedFile;
 $("summary").textContent=inquiryLines(null).join("\n");
 }
@@ -1046,6 +1050,7 @@ priSub:["Richtwerte inkl. MwSt. Der endgültige Preis folgt nach der Prüfung.",
 
 title:["3D-Druck in Berlin-Wedding","柏林工程件打印","3D printing in Berlin-Wedding"],
 upload:["Datei wählen · STL, STEP, 3MF, Foto · ≤ 25 MB","选择文件 · STL、STEP、3MF 或照片 · ≤ 25 MB","Choose STL, STEP, 3MF or photo · ≤ 25 MB"],
+pickFile:["Datei wählen · STL, STEP, 3MF, Foto · ≤ 25 MB","选择文件 · STL、STEP、3MF 或照片 · ≤ 25 MB","Choose STL, STEP, 3MF or photo · ≤ 25 MB"],replaceFile:["Datei wechseln","更换文件","Replace file"],noFileState:["Keine Datei ausgewählt","未选择文件","No file selected"],
 oversize:["Über 25 MB. Bitte einen Freigabelink in die Beschreibung einfügen.","文件超过 25 MB，请在描述中填写分享链接。","Over 25 MB. Paste a sharing link in the description."],
 emptyFile:["Leere Datei. Bitte neu auswählen.","文件为空，请重新选择。","Empty file. Choose another file."],
 onlyStl:["Automatische Berechnung nur für STL.","仅 STL 支持自动估算。","Automatic estimates are only available for STL."],
@@ -1392,7 +1397,7 @@ async function chooseFile(input){
  const token=++revision;
  $("consent").checked=false;$("status").textContent="";
  shape=null;selectedFile=null;fileMeta=null;previousUpload=null;pvReset();
- $("extraFile").value=$("model").value="";
+ $("model").value="";
  modelState="";
  if(file){
   if(!file.size)modelState="emptyFile";
@@ -1412,7 +1417,8 @@ async function chooseFile(input){
   update();
  }
 }
-for(const id of ["model","extraFile"])$(id).onchange=()=>chooseFile($(id));
+$("model").onchange=()=>chooseFile($("model"));
+$("pickFile").onclick=()=>$("model").click();
 $("clear").onclick=$("removeFile").onclick=()=>chooseFile(null);
 $("fileLink").oninput=()=>{$("consent").checked=false;summary()};
 const fileService="https://wedding-3d-files.softpaste2.chatgpt.site";
@@ -1447,7 +1453,7 @@ async function submitInquiry(withFile){
  fillFields(null);
  if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact))data.set("email",contact);
  let transferring=withFile;
- busy=true;for(const id of ["send","direct","fileLink","extraFile","model","clear","removeFile"])$(id).disabled=true;status.textContent=T[lang].pending;
+ busy=true;for(const id of ["send","direct","fileLink","pickFile","model","clear","removeFile"])$(id).disabled=true;status.textContent=T[lang].pending;
  try{
   if(withFile){
    status.textContent=T[lang].uploading;
@@ -1465,7 +1471,7 @@ async function submitInquiry(withFile){
   status.textContent=withFile?T[lang].complete:link&&!withFile?T[lang].sentLink:hasFile&&!withFile?T[lang].sentPlain:T[lang].sent;$("consent").checked=false;
   if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"3d-inquiry-sent",title:"3D inquiry sent",event:true});
  }catch(err){status.textContent=transferring?T[lang].blockedFile+(/^HTTP \d+$/.test(err.message)?" ("+err.message+")":""):T[lang].failed}
- finally{busy=false;for(const id of ["send","direct","fileLink","extraFile","model","clear","removeFile"])$(id).disabled=false}
+ finally{busy=false;for(const id of ["send","direct","fileLink","pickFile","model","clear","removeFile"])$(id).disabled=false}
 };
 
 renderStatic();update();
