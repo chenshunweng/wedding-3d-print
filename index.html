@@ -375,6 +375,147 @@ button:disabled{opacity:.6;cursor:progress}
  .entry .num{min-height:2.9em;line-height:1.45}
  .entry h3{line-height:1.3}
 }
+
+/* ===== Design system v2: grid spacing, declutter, icons, type ===== */
+:root{
+--space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px; --space-6:32px; --space-7:48px; --space-8:64px;
+--bg:#f5f4f0; --surface:#ffffff; --surface2:#eceae4; --ink:#1a1c1e; --muted:#5c6167; --faint:#8b9096; --line:#ddd9d0;
+--accent:#d35400; --accent-ink:#b94709; --accent-soft:color-mix(in srgb,var(--accent) 10%,transparent);
+--dark:#11161b; --dark2:#1b222a; --on-dark:#f5f3ee; --on-dark-2:#c3ccd5; --on-dark-3:#8a97a3;
+--err:#c0392b; --radius:12px; --radius-s:8px;
+--font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+--font-num:ui-monospace,"SF Mono","Cascadia Mono",Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme: dark){
+:root{--bg:#101214; --surface:#1a1d20; --surface2:#23272c; --ink:#f0efe9; --muted:#a7adb5; --faint:#7d848d; --line:#2e3339; --accent:#ff9e59; --accent-ink:#ff9e59; --err:#ff8a7a}
+}
+body{font-family:var(--font-sans)}
+.mono,.entry .num,.sec-head .tag,.result .r-tag,.sample-art .mat-tag,.range-val,.breakdown b,.sample-meta,.spec b,.price-card .amt,.nozzle .mm,#rPrice,.result .price,.step .n,.summary-box pre{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+#rPrice,.result .price,.price-card .amt,.nozzle .mm{letter-spacing:-.02em}
+/* grid + spacing */
+.wrap{max-width:1120px;padding-inline:clamp(var(--space-4),4vw,var(--space-7))}
+section{padding:var(--space-8) 0 var(--space-7);border-bottom:1px solid var(--line)}
+.sec-head{margin-bottom:var(--space-2)}
+.sec-sub{margin:var(--space-2) 0 var(--space-6)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--space-4)}
+.grid2,.est{gap:var(--space-5)}
+#matGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--space-4)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:var(--space-4)}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--space-4)}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:var(--space-4)}
+.entries{gap:var(--space-4);padding-bottom:var(--space-6)}
+.card{padding:var(--space-5)}
+.entry{padding:var(--space-5)}
+.field{margin-bottom:var(--space-4)}
+.form-grid{gap:0 var(--space-4)}
+.hero-in{gap:var(--space-6);padding-block:var(--space-8)}
+.hero-cta{gap:var(--space-3)}
+footer{margin-top:var(--space-8);padding:var(--space-7) 0 calc(var(--space-7) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(max-width:860px){section{padding:var(--space-7) 0 var(--space-6)}.hero-in{padding-block:var(--space-6)}.card,.entry{padding:var(--space-4)}}
+/* declutter: no card borders, hierarchy by surface + spacing */
+.card,.entry,.step,.trust .card,#matGrid .card{border:0;background:var(--surface);border-radius:var(--radius);box-shadow:none}
+.entry{background:var(--dark2);color:var(--on-dark)}
+.entry:hover{background:#232c36;transform:none}
+.machine{border:0;box-shadow:none;background:none}
+.spec{border:0;background:none}
+.hero:before{opacity:.22;background-size:48px 48px}
+.badge{border:0;background:none;padding:0}
+.badge i{background:var(--accent);border-radius:1px}
+.btn{border-radius:var(--radius-s);padding:var(--space-3) var(--space-5);border:0}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-ink);color:#fff}
+.btn-ghost{background:transparent;color:var(--on-dark);border:1px solid #454c56}
+details{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:0}
+summary{padding:var(--space-4) 0}
+details p{margin:0 0 var(--space-4)}
+.toggle,.seg button{border:0;background:var(--surface2);border-radius:var(--radius-s)}
+.seg button.on{background:var(--accent-soft);color:var(--accent-ink)}
+select,input[type=text],input[type=number],input[type=date],textarea{border:1px solid var(--line);border-radius:var(--radius-s);padding:var(--space-3)}
+#preview{border:0;border-radius:var(--radius)}
+.sample-art .render-tag,.sample-art .mat-tag{border:0;background:rgba(17,22,27,.82)}
+.nozzle.best{border:0;box-shadow:none;background:var(--accent-soft)}
+.pill{border:0}
+.lang{border:0}
+.topbar{border-bottom:1px solid rgba(255,255,255,.08)}
+.proto{border:0;background:var(--dark2);color:var(--on-dark-2)}
+:focus-visible,.picker:focus-within,.pickerBtn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.copied{color:var(--accent)}
+.field-err,.warn{color:var(--err)!important}
+input[aria-invalid="true"]{border-color:var(--err)}
+.req{color:var(--accent)}
+#estNote{color:var(--accent)}
+.picker:before{content:none}
+.picker svg.up{width:26px;height:26px;color:var(--accent)}
+/* icons */
+.ic-svg,.eic svg,.trust .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.eic{display:inline-flex;color:var(--accent);margin-bottom:var(--space-3)}
+.trust .ic{background:var(--accent-soft);color:var(--accent-ink);border-radius:10px}
+.mat-ic{display:inline-flex;color:var(--accent-ink);vertical-align:-4px;margin-right:var(--space-2)}
+.mat-ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#menu svg{width:22px;height:22px;fill:none;stroke:#f5f3ee;stroke-width:1.8;stroke-linecap:round}
+.copied svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;margin-right:4px}
+/* charts */
+.cmp-wrap{margin-top:var(--space-6)}
+.cmp-wrap h3{margin:0 0 var(--space-2);font-size:18px}
+.cmp-wrap .cmp-sub{color:var(--muted);font-size:14px;margin:0 0 var(--space-4)}
+.cmp-scroll{overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+table.cmp th{text-align:left;color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;padding:var(--space-3);border-bottom:1px solid var(--line);white-space:nowrap}
+table.cmp td{padding:var(--space-3);border-bottom:1px solid var(--line);vertical-align:top}
+table.cmp td:first-child{font-family:var(--font-num);font-weight:700;white-space:nowrap}
+table.cmp tr:last-child td{border-bottom:0}
+.bars{margin-top:var(--space-4);display:grid;gap:var(--space-2);text-align:left}
+.bar-row{display:grid;grid-template-columns:52px 1fr;gap:var(--space-3);align-items:center;font-size:12.5px;color:var(--muted)}
+.segs{display:flex;gap:4px}
+.seg-i{height:6px;flex:1;border-radius:3px;background:var(--surface2)}
+.seg-i.on{background:var(--accent)}
+.tier{margin-top:var(--space-6);background:var(--surface);border-radius:var(--radius);padding:var(--space-5)}
+.tier h3{margin:0 0 var(--space-2);font-size:18px}
+.tier .tier-sub{color:var(--muted);font-size:14px;margin:0 0 var(--space-5)}
+.tier-row{display:grid;grid-template-columns:minmax(120px,180px) 1fr minmax(92px,120px);gap:var(--space-4);align-items:center;margin-bottom:var(--space-4);font-size:14px}
+.tier-row:last-child{margin-bottom:0}
+.tier-track{position:relative;height:10px;background:var(--surface2);border-radius:5px}
+.tier-fill{position:absolute;top:0;bottom:0;background:var(--accent);border-radius:5px}
+.tier-fill.soft{background:var(--faint)}
+.tier-val{font-family:var(--font-num);font-variant-numeric:tabular-nums;text-align:right;font-weight:700}
+.tier-lab{color:var(--muted)}
+@media(max-width:560px){.tier-row{grid-template-columns:1fr;gap:var(--space-2)}.tier-val{text-align:left}}
+@media(max-width:860px){.eic{display:none}}
+
+
+/* ===== Motion tokens ===== */
+:root{
+--dur-fast:150ms; --dur-base:250ms; --dur-slow:400ms;
+--ease-out:cubic-bezier(0.22,1,0.36,1); --ease-in:cubic-bezier(0.5,0,0.75,0);
+--ease-in-out:cubic-bezier(0.65,0,0.35,1); --ease-spring:cubic-bezier(0.34,1.3,0.64,1);
+}
+.btn,.entry,.seg button,.lang button,.nav a,.picker,.pickerBtn,.sample{transition:transform var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),box-shadow var(--dur-base) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
+.btn:active,.entry:active,.seg button:active,.pickerBtn:active{transform:scale(.97)}
+@media(hover:hover){
+.sample:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,.18)}
+}
+.reveal{animation:arrive var(--dur-slow) var(--ease-out) both}
+@keyframes arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+details[open] p{animation:fadeSlide var(--dur-base) var(--ease-out)}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+#preview{animation:popIn var(--dur-base) var(--ease-spring)}
+@keyframes popIn{0%{opacity:0;transform:scale(.98)}60%{opacity:1;transform:scale(1.02)}100%{opacity:1;transform:scale(1)}}
+.shake{animation:shake 300ms var(--ease-in-out)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-4px)}}
+.copied svg path,#okCheck path{stroke-dasharray:24;stroke-dashoffset:24}
+.copied:not([hidden]) svg path,#okCheck:not([hidden]) path{animation:drawCheck 400ms var(--ease-out) forwards}
+@keyframes drawCheck{to{stroke-dashoffset:0}}
+#okCheck{display:inline-flex;vertical-align:-4px;margin-right:6px;color:var(--accent)}
+#okCheck svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.picker.drag-over{border-color:var(--accent);background:var(--accent-soft);transform:scale(1.01)}
+.machine .insert,.machine .callouts,.machine .guides{animation-timing-function:var(--ease-in-out)}
+@media(prefers-reduced-motion:reduce){
+.reveal,#preview,.shake,details[open] p{animation:none}
+.copied svg path,#okCheck path{animation:none;stroke-dashoffset:0}
+.btn:active,.entry:active,.seg button:active,.pickerBtn:active{transform:none}
+.sample:hover{transform:none;box-shadow:none}
+}
+
 </style>
 </head>
 <body>
@@ -382,10 +523,10 @@ button:disabled{opacity:.6;cursor:progress}
 <header class="topbar">
 <div class="wrap topbar-in">
 <div class="logo">
-<svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 35 11.5v17L20 37 5 28.5v-17Z" fill="none" stroke="#f48c06" stroke-width="2.4"/><path d="M5 11.5 20 20l15-8.5M20 20v17" fill="none" stroke="#f5f3ee" stroke-width="2.4"/></svg>
+<svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 35 11.5v17L20 37 5 28.5v-17Z" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent)"/><path d="M5 11.5 20 20l15-8.5M20 20v17" fill="none" stroke="#f5f3ee" stroke-width="2"/></svg>
 <span>WEDDING·3D<small data-t="logoSub">Berlin · Kleinserie &amp; Ersatzteile</small></span>
 </div>
-<button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menu">☰</button><nav class="nav" id="links">
+<button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="nav" id="links">
 <a href="#estimator" data-t="navQuote">估价</a>
 <a href="#inquiry" data-t="inqH">询价单</a>
 <a href="#samples" data-t="navSamples">应用示例</a>
@@ -453,19 +594,19 @@ button:disabled{opacity:.6;cursor:progress}
 </div>
 <div class="wrap entries">
 <button type="button" class="entry" data-entry="file">
-<span class="num">01 · STL / STEP</span>
+<span class="eic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4"/></svg></span><span class="num">01 · STL / STEP</span>
 <h3 data-t="e1t">有文件，直接打印</h3>
 <p data-t="e1p">发 STL / STEP，我先审图：壁厚、支撑、方向和材料是否合适，再给含税报价。</p>
 <div class="go" data-t="eGo">去估价 →</div>
 </button>
 <button type="button" class="entry" data-entry="rescue">
-<span class="num">02 · <span data-t="e2tag">坏件救援</span></span>
+<span class="eic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.6l-3 3 1 2.6 2.6 1a4 4 0 0 1-5.2 4.7L8 21.6a2.1 2.1 0 0 1-3-3l7.4-7.5a4 4 0 0 1 2.1-4.6Z"/></svg></span><span class="num">02 · <span data-t="e2tag">坏件救援</span></span>
 <h3 data-t="e2t">零件坏了，买不到</h3>
 <p data-t="e2p">旋钮、卡扣、支架、相机配件、餐馆设备小件。拍照 + 量尺寸，先试装一件再批量。</p>
 <div class="go" data-t="eGo2">去估价 →</div>
 </button>
 <button type="button" class="entry" data-entry="batch">
-<span class="num">03 · <span data-t="e3tag">小商家批量</span></span>
+<span class="eic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="num">03 · <span data-t="e3tag">小商家批量</span></span>
 <h3 data-t="e3t">小批量 / 月度额度</h3>
 <p data-t="e3p">桌号牌、QR 支架、菜单夹、样品外壳、维修小件。10–50 件阶梯价，档案留存方便复购。</p>
 <div class="go" data-t="eGo3">去估价 →</div>
@@ -480,7 +621,7 @@ button:disabled{opacity:.6;cursor:progress}
 <div class="est">
 <div class="card">
 <div class="field">
-<label class="picker" for="model"><span data-t="upload"></span><input id="model" type="file" accept=".stl,.3mf,.step,.stp,.png,.jpg,.jpeg,.webp,.heic,.heif"></label>
+<label class="picker" for="model"><svg class="up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span data-t="upload"></span><input id="model" type="file" accept=".stl,.3mf,.step,.stp,.png,.jpg,.jpeg,.webp,.heic,.heif"></label>
 <button type="button" id="clear" hidden data-t="remove"></button>
 <p id="fileNote" role="status"></p><p id="analysis" role="status"></p><button id="apply" type="button" hidden data-t="apply"></button>
 <div id="preview" hidden>
@@ -572,9 +713,9 @@ button:disabled{opacity:.6;cursor:progress}
 <p class="fine" data-t="payNote"></p>
 <button type="button" class="btn btn-primary" id="send" data-t="send"></button>
 <button hidden type="button" class="btn btn-ghost" id="direct" data-t="direct"></button>
-<p role="status" id="status"></p>
+<span id="okCheck" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg></span><p role="status" id="status"></p>
 <button type="button" class="btn btn-ghost" id="btnCopy" data-t="btnCopy">复制询价摘要</button>
-<span class="copied" id="copiedMsg" hidden data-t="copied">已复制 ✓</span>
+<span class="copied" id="copiedMsg" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-t="copied">已复制</span></span>
 </div>
 </div>
 </section>
@@ -586,7 +727,7 @@ button:disabled{opacity:.6;cursor:progress}
 <section id="materials">
 <div class="sec-head"><span class="tag">MATERIALS</span><h2 data-t="matH">材料菜单</h2></div>
 <p class="sec-sub" data-t="matSub">常备工程材料，打印前按烘干规范处理。不确定选哪种？把用途告诉我，我按强度、温度和预算推荐。</p>
-<div class="grid3" id="matGrid"></div>
+<div class="grid3" id="matGrid"></div><div class="cmp-wrap"><h3 data-t="cmpH"></h3><p class="cmp-sub" data-t="cmpSub"></p><div class="cmp-scroll"><table class="cmp" id="matTable"></table></div></div>
 </section>
 <section id="nozzles">
 <div class="sec-head"><span class="tag">NOZZLES</span><h2 data-t="nozH">喷嘴怎么选</h2></div>
@@ -595,18 +736,18 @@ button:disabled{opacity:.6;cursor:progress}
 <div class="card nozzle">
 <svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><path d="M14 8h26v14l-8 18h-10l-8-18Z" fill="none" stroke="var(--accent)" stroke-width="2.4"/><circle cx="27" cy="46" r="2.4" fill="var(--accent)"/></svg>
 <div class="mm">0.4 <small>mm</small></div><h3 data-t="n1t">细节与试装</h3>
-<p data-t="n1p">小特征、螺纹孔、卡扣试装件。表面最细，适合先验证配合。</p>
+<p data-t="n1p">小特征、螺纹孔、卡扣试装件。表面最细，适合先验证配合。</p><div class="bars"><div class="bar-row"><span data-t="barDetail"></span><span class="segs"><span class="seg-i on"></span><span class="seg-i on"></span><span class="seg-i on"></span></span></div><div class="bar-row"><span data-t="barSpeed"></span><span class="segs"><span class="seg-i on"></span><span class="seg-i"></span><span class="seg-i"></span></span></div><div class="bar-row"><span data-t="barStrength"></span><span class="segs"><span class="seg-i on"></span><span class="seg-i on"></span><span class="seg-i"></span></span></div></div>
 </div>
 <div class="card nozzle best">
 <svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><path d="M12 8h30v14l-9 18H21l-9-18Z" fill="none" stroke="var(--accent)" stroke-width="2.4"/><circle cx="27" cy="46" r="3.6" fill="var(--accent)"/></svg>
 <div class="mm">0.6 <small>mm</small></div><h3 data-t="n2t">CF / GF 强度主力</h3>
 <p data-t="n2p">碳纤 / 玻纤材料默认选择：流量高、不易堵、层间结合更强。</p>
-<p style="margin-top:10px"><span class="pill" data-t="n2pill">推荐默认</span></p>
+<p style="margin-top:10px"><span class="pill" data-t="n2pill">推荐默认</span></p><div class="bars"><div class="bar-row"><span data-t="barDetail"></span><span class="segs"><span class="seg-i on"></span><span class="seg-i on"></span><span class="seg-i"></span></span></div><div class="bar-row"><span data-t="barSpeed"></span><span class="segs"><span class="seg-i on"></span><span class="seg-i on"></span><span class="seg-i"></span></span></div><div class="bar-row"><span data-t="barStrength"></span><span class="segs"><span class="seg-i on"></span><span class="seg-i on"></span><span class="seg-i on"></span></span></div></div>
 </div>
 <div class="card nozzle">
 <svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><path d="M10 8h34v14l-10 18H20L10 22Z" fill="none" stroke="var(--accent)" stroke-width="2.4"/><circle cx="27" cy="46" r="5" fill="var(--accent)"/></svg>
 <div class="mm">0.8 <small>mm</small></div><h3 data-t="n3t">大件与治具</h3>
-<p data-t="n3p">大尺寸、厚壁、赶工期。速度优先，表面纹理更明显。</p>
+<p data-t="n3p">大尺寸、厚壁、赶工期。速度优先，表面纹理更明显。</p><div class="bars"><div class="bar-row"><span data-t="barDetail"></span><span class="segs"><span class="seg-i on"></span><span class="seg-i"></span><span class="seg-i"></span></span></div><div class="bar-row"><span data-t="barSpeed"></span><span class="segs"><span class="seg-i on"></span><span class="seg-i on"></span><span class="seg-i on"></span></span></div><div class="bar-row"><span data-t="barStrength"></span><span class="segs"><span class="seg-i on"></span><span class="seg-i on"></span><span class="seg-i"></span></span></div></div>
 </div>
 </div>
 </section>
@@ -618,6 +759,12 @@ button:disabled{opacity:.6;cursor:progress}
 <div class="card price-card"><span class="pill grey">PAHT-CF × 50</span><div class="amt">€9–13<small data-t="pPer"> / 件</small></div><p data-t="p2p">高强度小批量，0.6 mm 碳化钨喷嘴，阶梯价已含。</p></div>
 <div class="card price-card"><span class="pill grey">CAD</span><div class="amt">€60<small data-t="pHour"> / 小时</small></div><p data-t="p3p">坏件测绘建模、改图优化。先报工时上限，再开工。</p></div>
 <div class="card price-card"><span class="pill grey" data-t="p4tag">小商家月包</span><div class="amt">€59–99<small data-t="pMonth"> / 月</small></div><p data-t="p4p">月度小批量额度 + 优先排产，适合咖啡馆与工作室。</p></div>
+</div>
+<div class="tier"><h3 data-t="tierH"></h3><p class="tier-sub" data-t="tierSub"></p>
+<div class="tier-row"><span class="tier-lab" data-t="tierSingle"></span><span class="tier-track"><span class="tier-fill" style="left:43%;width:57%"></span></span><span class="tier-val">€15–35</span></div>
+<div class="tier-row"><span class="tier-lab" data-t="tierBatch"></span><span class="tier-track"><span class="tier-fill" style="left:26%;width:11%"></span></span><span class="tier-val">€9–13<span data-t="pPer"></span></span></div>
+<div class="tier-row"><span class="tier-lab" data-t="tierLead"></span><span class="tier-track"><span class="tier-fill soft" style="left:0;width:40%"></span></span><span class="tier-val" data-t="tierLeadVal"></span></div>
+<div class="tier-row"><span class="tier-lab" data-t="tierRush"></span><span class="tier-track"><span class="tier-fill soft" style="left:0;width:56%"></span></span><span class="tier-val">+40%</span></div>
 </div>
 <details>
 <summary data-t="d1t">交期与急件怎么算？</summary>
@@ -651,9 +798,9 @@ button:disabled{opacity:.6;cursor:progress}
 <div class="sec-head"><span class="tag">QUALITY</span><h2 data-t="truH">为什么找我</h2></div>
 <p class="sec-sub" data-t="truSub">一台机器的产能有限，所以更要把每一件做对。</p>
 <div class="trust">
-<div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></div><div><h3 data-t="t1t">制造工程师审图</h3><p data-t="t1p">本职是生产工程方向的制造设计。壁厚、公差、受力方向，打印前先把坑填上。</p></div></div>
-<div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></div><div><h3 data-t="t2t">工程材料真烘干</h3><p data-t="t2p">AMS HT 85°C 烘干 PA / PC / PVA，碳化钨喷嘴打纤维材料。不是拿 PLA 冒充强度件。</p></div></div>
-<div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg></div><div><h3 data-t="t3t">照片确认 + 失败重打</h3><p data-t="t3p">出货前发实物照片；我的问题免费重打。中文把材料和公差讲清楚，不用猜。</p></div></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16M4 4h13l-2 4H6"/><path d="M8 8v4M11 8v3M14 8v4"/><path d="M4 20h9"/></svg></div><div><h3 data-t="t1t">制造工程师审图</h3><p data-t="t1p">本职是生产工程方向的制造设计。壁厚、公差、受力方向，打印前先把坑填上。</p></div></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a2 2 0 0 1 4 0v9.3a4.5 4.5 0 1 1-4 0Z"/><path d="M12 9v7"/><circle cx="12" cy="17.5" r="1.6"/></svg></div><div><h3 data-t="t2t">工程材料真烘干</h3><p data-t="t2p">AMS HT 85°C 烘干 PA / PC / PVA，碳化钨喷嘴打纤维材料。不是拿 PLA 冒充强度件。</p></div></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 5.5v5c0 4.6 3 8.4 7 10 4-1.6 7-5.4 7-10v-5Z"/><path d="m9 11.5 2 2 4-4.5"/></svg></div><div><h3 data-t="t3t">照片确认 + 失败重打</h3><p data-t="t3p">出货前发实物照片；我的问题免费重打。中文把材料和公差讲清楚，不用猜。</p></div></div>
 </div>
 </section>
 </main>
@@ -676,22 +823,31 @@ button:disabled{opacity:.6;cursor:progress}
 <script>
 var MATERIALS=[
 {id:"PETG",rate:0.045,tag:{zh:"通用功能件",de:"Allzweck",en:"General purpose"},
-desc:{zh:"韧性好、好打印，支架与外壳的默认选择。",de:"Zäh und unkompliziert – Standard für Halter und Gehäuse.",en:"Tough and reliable — the default for brackets and enclosures."}},
+desc:{zh:"韧性好、好打印，支架与外壳的默认选择。",de:"Zäh und unkompliziert – Standard für Halter und Gehäuse.",en:"Tough and reliable — the default for brackets and enclosures."},use:{zh:"支架、外壳、日常功能件",de:"Halter, Gehäuse, Alltags-Funktionsteile",en:"Brackets, enclosures, everyday functional parts"},prep:{zh:"常规处理",de:"Standard",en:"Standard"}},
 {id:"ASA",rate:0.055,tag:{zh:"户外耐候",de:"Outdoor",en:"Outdoor"},
-desc:{zh:"抗紫外线，适合自行车配件、户外支架。",de:"UV-beständig, ideal für Fahrradteile und Außenhalter.",en:"UV-resistant, ideal for bike parts and outdoor mounts."}},
+desc:{zh:"抗紫外线，适合自行车配件、户外支架。",de:"UV-beständig, ideal für Fahrradteile und Außenhalter.",en:"UV-resistant, ideal for bike parts and outdoor mounts."},use:{zh:"自行车配件、户外支架",de:"Fahrradteile, Außenhalter",en:"Bike parts, outdoor mounts"},prep:{zh:"常规处理",de:"Standard",en:"Standard"}},
 {id:"TPU",rate:0.065,tag:{zh:"柔性",de:"Flexibel",en:"Flexible"},
-desc:{zh:"脚垫、减震、密封件；可与硬质材料双材料打印。",de:"Füße, Dämpfer, Dichtungen; auch als Dual-Material.",en:"Pads, dampers, seals; can combine with rigid materials."}},
+desc:{zh:"脚垫、减震、密封件；可与硬质材料双材料打印。",de:"Füße, Dämpfer, Dichtungen; auch als Dual-Material.",en:"Pads, dampers, seals; can combine with rigid materials."},use:{zh:"脚垫、减震、密封件",de:"Füße, Dämpfer, Dichtungen",en:"Pads, dampers, seals"},prep:{zh:"可与硬质材料双材料打印",de:"Auch als Dual-Material",en:"Can combine with rigid materials"}},
 {id:"PAHT-CF",rate:0.13,tag:{zh:"高强度",de:"Hochfest",en:"High strength"},
-desc:{zh:"碳纤增强尼龙，机械支架主力。85°C 烘干后打印。",de:"Kohlefaser-Nylon für mechanische Halter, bei 85 °C getrocknet.",en:"Carbon-fibre nylon for mechanical brackets, dried at 85 °C."}},
+desc:{zh:"碳纤增强尼龙，机械支架主力。85°C 烘干后打印。",de:"Kohlefaser-Nylon für mechanische Halter, bei 85 °C getrocknet.",en:"Carbon-fibre nylon for mechanical brackets, dried at 85 °C."},use:{zh:"机械支架、受力件",de:"Mechanische Halter, belastete Teile",en:"Mechanical brackets, load-bearing parts"},prep:{zh:"AMS HT 85°C 烘干",de:"85 °C getrocknet (AMS HT)",en:"Dried at 85 °C (AMS HT)"}},
 {id:"PA6-CF",rate:0.12,tag:{zh:"高强度",de:"Hochfest",en:"High strength"},
-desc:{zh:"刚性与韧性均衡，齿轮、连杆类小件。",de:"Steif und zäh – für Zahnräder und Hebel.",en:"Stiff yet tough — gears and linkage parts."}},
+desc:{zh:"刚性与韧性均衡，齿轮、连杆类小件。",de:"Steif und zäh – für Zahnräder und Hebel.",en:"Stiff yet tough — gears and linkage parts."},use:{zh:"齿轮、连杆类小件",de:"Zahnräder, Hebel",en:"Gears, linkage parts"},prep:{zh:"AMS HT 85°C 烘干",de:"85 °C getrocknet (AMS HT)",en:"Dried at 85 °C (AMS HT)"}},
 {id:"PET-CF",rate:0.11,tag:{zh:"耐热刚性",de:"Hitzebeständig",en:"Heat resistant"},
-desc:{zh:"耐热、尺寸稳定，适合靠近热源的支架与治具。",de:"Hitzebeständig und formstabil, auch nahe Wärmequellen.",en:"Heat-resistant and dimensionally stable near heat sources."}},
+desc:{zh:"耐热、尺寸稳定，适合靠近热源的支架与治具。",de:"Hitzebeständig und formstabil, auch nahe Wärmequellen.",en:"Heat-resistant and dimensionally stable near heat sources."},use:{zh:"近热源支架、治具",de:"Halter nahe Wärmequellen, Vorrichtungen",en:"Mounts near heat sources, jigs"},prep:{zh:"打印前烘干",de:"Vor dem Druck getrocknet",en:"Dried before printing"}},
 {id:"PC",rate:0.09,tag:{zh:"透明 / 耐冲击",de:"Schlagfest",en:"Impact resistant"},
-desc:{zh:"外壳、护罩，耐冲击好；需烘干与腔温控制。",de:"Gehäuse und Abdeckungen, sehr schlagfest.",en:"Enclosures and covers with excellent impact strength."}},
+desc:{zh:"外壳、护罩，耐冲击好；需烘干与腔温控制。",de:"Gehäuse und Abdeckungen, sehr schlagfest.",en:"Enclosures and covers with excellent impact strength."},use:{zh:"外壳、护罩",de:"Gehäuse, Abdeckungen",en:"Enclosures, covers"},prep:{zh:"烘干 + 腔温控制",de:"Trocknung + Kammerheizung",en:"Drying + chamber heating"}},
 {id:"PVA",rate:0.10,tag:{zh:"可溶支撑",de:"Löslicher Support",en:"Soluble support"},
-desc:{zh:"水溶性支撑材料，复杂内腔与悬空结构也能干净成型。",de:"Wasserlöslicher Support für komplexe Hohlräume.",en:"Water-soluble support for complex cavities and overhangs."}}
+desc:{zh:"水溶性支撑材料，复杂内腔与悬空结构也能干净成型。",de:"Wasserlöslicher Support für komplexe Hohlräume.",en:"Water-soluble support for complex cavities and overhangs."},use:{zh:"复杂内腔、悬空结构支撑",de:"Support für Hohlräume und Überhänge",en:"Support for cavities and overhangs"},prep:{zh:"水溶去除 · 防潮烘干",de:"Wasserlöslich · trocken gelagert",en:"Water-soluble · kept dry"}}
 ];
+var MAT_ICONS={
+"PETG":'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9Z"/><path d="M12 12 20 7.5M12 12v9M12 12 4 7.5"/></svg>',
+"ASA":'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></svg>',
+"TPU":'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c3 3 5 3 8 0s5-3 8 0"/><path d="M4 12c3 3 5 3 8 0s5-3 8 0"/><path d="M4 19c3 3 5 3 8 0s5-3 8 0"/></svg>',
+"PAHT-CF":'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5"/><path d="M9 5h10v10"/><path d="M5 19h5M5 19v-5"/></svg>',
+"PA6-CF":'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>',
+"PET-CF":'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a2 2 0 0 1 4 0v9.3a4.5 4.5 0 1 1-4 0Z"/><path d="M12 9v7"/><circle cx="12" cy="17.5" r="1.6"/></svg>',
+"PC":'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 5.5v5c0 4.6 3 8.4 7 10 4-1.6 7-5.4 7-10v-5Z"/></svg>',
+"PVA":'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c2.5 3.2 6 6.8 6 10.2a6 6 0 1 1-12 0C6 10.3 9.5 6.7 12 3.5Z"/></svg>'};
 var SAMPLES=[
 {mat:"PETG",img:"assets/sample-petg-qr-stand.svg",meta:"0.4 mm · ~25 g",
 alt:{zh:"PETG QR 支架渲染图",de:"Rendering eines PETG QR-Halters",en:"Rendering of a PETG QR stand"},
@@ -730,19 +886,19 @@ var T={
 zh:{logoSub:"柏林 · 小批量与坏件救援",navMat:"材料",navSamples:"应用示例",navQuote:"估价",navPrice:"价格",navProcess:"流程",navQuote2:"报价估算",navSamples2:"应用示例",
 badge:"柏林 Wedding 本地 · 预约自提 · 中 / 德 / 英沟通",
 h1:"小批量功能件，<br>先经<em>工程师审图</em>，<br>再上机打印。",
-lead:"不是摆件打印店。专注 1–50 件的工程材料小批量：支架、外壳、治具和买不到的坏件救援。打印前先看壁厚、公差和受力方向，报价讲清再开工。",
+lead:"1–50 件工程材料小批量：支架、外壳、治具与停产坏件。设备 Bambu Lab X2D（256×256×260 mm），AMS HT 85°C 烘干，碳化钨喷嘴 0.4 / 0.6 / 0.8 mm。打印前审图：壁厚、公差、受力方向，书面报价确认后再开工。",
 ctaQuote:"先估个价 →",ctaAsk:"发询价单",ctaAsk2:"发询价单",heroNote:"Wedding / Moabit 预约自提 · 同城可寄送 · 急件先问档期",
 machineTag:"双喷嘴 · 主动腔温",specAms:"HT 85°C 烘干 · PA / PC / PVA 防潮",specNozzle:"碳化钨喷嘴 · 纤维材料耐磨",specVol:"主喷嘴成型尺寸 (mm)",specQtyUnit:"件",specQty:"试装 1 件 → 小批量复购",
-e1t:"有文件，直接打印",e1p:"发 STL / STEP，我先审图：壁厚、支撑、方向和材料是否合适，再给含税报价。",eGo:"去估价 →",
+e1t:"有文件，直接打印",e1p:"上传 STL / STEP 后先审图：壁厚、支撑、打印方向与材料，确认后给含税书面报价。",eGo:"去估价 →",
 e2tag:"坏件救援",e2t:"零件坏了，买不到",e2p:"旋钮、卡扣、支架、相机配件、餐馆设备小件。拍照 + 量尺寸，先试装一件再批量。",eGo2:"去估价 →",
 e3tag:"小商家批量",e3t:"小批量 / 月度额度",e3p:"桌号牌、QR 支架、菜单夹、样品外壳、维修小件。10–50 件阶梯价，档案留存方便复购。",eGo3:"去估价 →",
-matH:"材料菜单",matSub:"常备工程材料，打印前按烘干规范处理。不确定选哪种？把用途告诉我，我按强度、温度和预算推荐。",
-nozH:"喷嘴怎么选",nozSub:"三支碳化钨喷嘴全套齐备，纤维增强材料也不怕磨。估价时选不准没关系，审图时会帮你定。",
+matH:"材料菜单",matSub:"8 种常备材料。PA、PC、PVA 打印前经 AMS HT 85°C 烘干。选材按受力、温度与使用环境定，审图时确认。",
+nozH:"喷嘴怎么选",nozSub:"三支碳化钨喷嘴（0.4 / 0.6 / 0.8 mm）。碳纤、玻纤材料默认 0.6 mm；选不准没关系，审图时定。",
 n1t:"细节与试装",n1p:"小特征、螺纹孔、卡扣试装件。表面最细，适合先验证配合。",
 n2t:"CF / GF 强度主力",n2p:"碳纤 / 玻纤材料默认选择：流量高、不易堵、层间结合更强。",n2pill:"推荐默认",
 n3t:"大件与治具",n3p:"大尺寸、厚壁、赶工期。速度优先，表面纹理更明显。",
 samH:"应用示例",samSub:"点选示例可带入材料。图片为渲染示意，实物按需打印。",
-estH:"报价估算器",estSub:"初步估算，含增值税（MwSt.）。最终价格以审图后的书面报价为准——结构有问题我会先说，不会闷头打印。",
+estH:"报价估算器",estSub:"按材料、重量、机时与数量初步估算，含增值税。审图后给出书面报价；结构或公差有问题会先说明。",
 fType:"需求类型",optFile:"有文件打印（STL / STEP）",optRescue:"坏件救援（无文件，需建模）",optBatch:"小商家小批量",
 optFile2:"有文件打印（STL / STEP）",optRescue2:"坏件救援（无文件，需建模）",optBatch2:"小商家小批量",
 fMat:"材料",fWeight:"单件重量",fWeightHint:"不确定就按手掌大小约 30–60 g 估",fHours:"单件打印时长",fHoursHint:"切片软件里能看到；不确定填 3 小时",
@@ -750,48 +906,48 @@ fQty:"数量",fNozzle:"喷嘴",fRush:"急件",fRushHint:"优先排产，约 +40%
 rTag:"估算区间 · 含增值税",rFine:"初步估算，仅供参考。最终报价在审图后书面确认；结构风险、公差和材料建议会一并说明。安全关键件只做原型验证，不作承重保证。",
 rCta:"带着这个估算去询价 →",perPiece:"约 {p} / 件",qtyUnit:"件",
 bMat:"材料",bMachine:"机时与后处理",bSetup:"审图与开机费",bDisc:"批量折扣",bRush:"急件加价",bCad:"CAD 简单改尺寸（起步价）",
-proH:"怎么做",proSub:"四步，每一步都有照片或文字确认，不用猜进度。",
+proH:"怎么做",proSub:"四步：发文件 → 审图报价 → 打印 → 照片确认后自提或寄送。",
 s1t:"发文件或照片",s1p:"通过询价单发送 STL、STEP 或标注尺寸的照片；进度会通过你留下的联系方式更新。",
 s2t:"工程师审图报价",s2p:"壁厚、公差、方向、材料逐项看过，给含税书面报价和交期。",
 s3t:"打印 + 出货前照片",s3p:"烘干、打印、去支撑、简单后处理；发货 / 自提前发实物照片确认。",
-s4t:"自提或寄送 · 档案留存",s4p:"Wedding / Moabit 预约自提或同城寄送。文件与参数留档，复购一句话。",
-priH:"价格锚点",priSub:"先给你一个量级感，免得询价像开盲盒。均为含税参考价，最终以审图报价为准。",
+s4t:"自提或寄送 · 档案留存",s4p:"Wedding / Moabit 预约自提，或同城寄送。文件与打印参数留档，复购时直接沿用。",
+priH:"价格锚点",priSub:"含税参考价。单件功能件 €15–35，批量单价随数量下降。最终以审图后的书面报价为准。",
 p1tag:"单件功能件",p1p:"PETG / ASA 支架、外壳类，含审图与出货前照片。",pPer:" / 件",p2p:"高强度小批量，0.6 mm 碳化钨喷嘴，阶梯价已含。",
 pHour:" / 小时",p3p:"简单改尺寸 €30 起，坏件测绘建模 €60/h 起。先报工时上限，再开工。",p4tag:"小商家月包",pMonth:" / 月",p4p:"月度小批量额度 + 优先排产，适合咖啡馆与工作室。",
-d1t:"交期与急件怎么算？",d1p:"常规 2–5 个工作日，视排产和材料烘干时间。急件先问档期，确认能做再收急件费（约 +40%）；做不到会直说，不接了再拖。",
-d2t:"打印失败 / 尺寸不对怎么办？",d2p:"我的参数或机器问题导致失败，免费重打。因文件本身尺寸错误导致的配合问题，审图时我会尽量提前指出；试装件就是为了先花小钱验证。",
+d1t:"交期与急件怎么算？",d1p:"常规 2–5 个工作日（含材料烘干与排产）。急件先确认档期，确认可做后收约 +40% 急件费；排不进会直接说明。",
+d2t:"打印失败 / 尺寸不对怎么办？",d2p:"参数或机器问题导致失败：免费重打。文件尺寸本身有误：审图时指出，并建议先打 1 件试装验证配合。",
 d4t:"怎么付款？",d4p:"审图后先收到书面报价，确认并付款后开始打印；支持银行转账，可开具发票。",
 d3t:"哪些件不接？",d3p:"安全关键承重件（刹车、吊挂人身等）只做外形原型，不作强度保证。食品直接接触件、医疗植入相关不接。SLA / SLS / 金属件可帮你转介合作方。",
-truH:"为什么找我",truSub:"一台机器的产能有限，所以更要把每一件做对。",
-t1t:"制造工程师审图",t1p:"本职是生产工程方向的制造设计。壁厚、公差、受力方向，打印前先把坑填上。",
-t2t:"工程材料真烘干",t2p:"AMS HT 85°C 烘干 PA / PC / PVA，碳化钨喷嘴打纤维材料。不是拿 PLA 冒充强度件。",
-t3t:"照片确认 + 失败重打",t3p:"出货前发实物照片；我的问题免费重打。中文把材料和公差讲清楚，不用猜。",
+truH:"为什么找我",truSub:"一台 X2D、一个工程师。产能按 1–50 件小批量排产，每单审图后才上机。",
+t1t:"制造工程师审图",t1p:"本职为生产工程制造设计。审图看壁厚、公差、支撑与层纹受力方向，风险写进报价。",
+t2t:"工程材料真烘干",t2p:"PA / PC / PVA 经 AMS HT 85°C 烘干后打印；碳化钨喷嘴用于碳纤、玻纤材料，减少喷嘴磨损造成的尺寸漂移。",
+t3t:"照片确认 + 失败重打",t3p:"出货前发实物照片确认；参数或机器问题导致的失败免费重打。沟通可用中文、德语或英语。",
 inqH:"询价单",inqSub:"请填写联系方式和用途，核对附件与报价后发送。24 小时内回复（工作日）。",
 iName:"你的称呼",iNamePh:"如：王先生 / Café Müller",iContact:"联系方式",iContactPh:"邮箱或电话",iType:"需求类型",iDate:"期望交期",
 iDesc:"零件描述",iDescPh:"用途、关键尺寸、受力 / 耐温要求、颜色……坏件救援请写明原零件装在哪台设备上。",
 iNote:"材料、数量和估算区间会自动带入右侧摘要（来自上方估算器）。",
-sumTag:"询价摘要 · 复制发送",btnCopy:"复制询价摘要",copied:"已复制 ✓",
+sumTag:"询价摘要 · 复制发送",btnCopy:"复制询价摘要",copied:"已复制",
 foot1:"柏林 Wedding 本地小批量工程材料 3D 打印 · 预约自提（Wedding / Moabit）· 中 / 德 / 英沟通",
 foot2:"设备：Bambu Lab X2D · AMS 2 Pro · AMS HT（85°C 烘干）· 碳化钨喷嘴 0.4 / 0.6 / 0.8 mm",
 footProto:"价格为估算，最终以审图后书面报价为准",footNav:"快速入口",
-sumTitle:"[Wedding·3D 询价]",sName:"称呼",sContact:"联系方式",sType:"类型",sMat:"材料",sQty:"数量",sNozzle:"喷嘴",sEst:"估算区间（含税，初步估算）",sDate:"期望交期",sDesc:"描述",sNone:"（未填）",
+cmpH:"材料对比",cmpSub:"同一张表看清定位与处理方式。价格随材料与机时变化，用上方估算器算区间。",colMat:"材料",colTrait:"定位",colUse:"典型用途",colPrep:"处理要点",barDetail:"细节",barSpeed:"速度",barStrength:"强度",tierH:"批量价格与交期",tierSub:"单价区间对比（横条按 €35 上限缩放）。批量单价取 PAHT-CF × 50 的站内锚点。",tierSingle:"单件功能件",tierBatch:"批量 50 件（PAHT-CF）",tierLead:"常规交期",tierLeadVal:"2–5 工作日",tierRush:"急件加价",sumTitle:"[Wedding·3D 询价]",sName:"称呼",sContact:"联系方式",sType:"类型",sMat:"材料",sQty:"数量",sNozzle:"喷嘴",sEst:"估算区间（含税，初步估算）",sDate:"期望交期",sDesc:"描述",sNone:"（未填）",
 typeName:{file:"有文件打印",rescue:"坏件救援",batch:"小商家小批量"}},
 de:{logoSub:"Berlin · Kleinserie & Ersatzteile",navMat:"Material",navSamples:"Beispiele",navQuote:"Preisrechner",navPrice:"Preise",navProcess:"Ablauf",navQuote2:"Preisrechner",navSamples2:"Beispiele",
 badge:"Berlin Wedding · Abholung nach Termin · CN / DE / EN",
 h1:"Funktionsteile in Kleinserie –<br>erst <em>Ingenieur-Check</em>,<br>dann Druck.",
-lead:"Kein Deko-Druckshop. 1–50 Stück in technischen Materialien: Halter, Gehäuse, Vorrichtungen und Ersatzteile, die es nicht mehr zu kaufen gibt. Wandstärke, Toleranzen und Lastrichtung prüfe ich vor dem Druck.",
+lead:"Kleinserien von 1–50 Stück in technischen Materialien: Halter, Gehäuse, Vorrichtungen und nicht mehr erhältliche Ersatzteile. Bambu Lab X2D (256×256×260 mm), AMS HT mit 85 °C Trocknung, Hartmetalldüsen 0,4 / 0,6 / 0,8 mm. Vor dem Druck prüfe ich Wandstärke, Toleranzen und Lastrichtung; gestartet wird erst nach schriftlichem Angebot.",
 ctaQuote:"Preis schätzen →",ctaAsk:"Anfrage senden",ctaAsk2:"Anfrage senden",heroNote:"Abholung Wedding / Moabit nach Termin · Versand möglich · Eilaufträge auf Anfrage",
 machineTag:"Dual-Nozzle · beheizte Kammer",specAms:"AMS HT 85 °C Trocknung · PA / PC / PVA",specNozzle:"Hartmetall-Düsen · faserfest",specVol:"Bauraum Hauptdüse (mm)",specQtyUnit:"Stk.",specQty:"1 Probestück → Kleinserie",
-e1t:"Datei vorhanden, direkt drucken",e1p:"STL / STEP senden – ich prüfe Wandstärke, Support, Ausrichtung und Material, dann Festpreis inkl. MwSt.",eGo:"Zum Rechner →",
+e1t:"Datei vorhanden, direkt drucken",e1p:"STL / STEP hochladen – ich prüfe Wandstärke, Support, Druckausrichtung und Material und erstelle danach ein schriftliches Angebot inkl. MwSt.",eGo:"Zum Rechner →",
 e2tag:"Ersatzteil-Rettung",e2t:"Teil defekt, nicht mehr erhältlich",e2p:"Knöpfe, Clips, Halter, Kamera- und Gastro-Kleinteile. Foto + Maße, erst ein Probestück, dann Serie.",eGo2:"Zum Rechner →",
 e3tag:"Kleinserie für Betriebe",e3t:"Kleinserie / Monatspaket",e3p:"Tischnummern, QR-Halter, Menüklemmen, Mustergehäuse. Staffelpreise ab 10 Stück, Daten archiviert.",eGo3:"Zum Rechner →",
-matH:"Materialien",matSub:"Technische Materialien auf Lager, vor dem Druck fachgerecht getrocknet. Unsicher? Einsatzzweck nennen – ich empfehle nach Festigkeit, Temperatur und Budget.",
-nozH:"Welche Düse?",nozSub:"Hartmetall-Düsen in drei Größen – auch für faserverstärkte Materialien. Im Zweifel entscheide ich beim Datei-Check.",
+matH:"Materialien",matSub:"Acht Materialien auf Lager. PA, PC und PVA werden vor dem Druck im AMS HT bei 85 °C getrocknet. Die Materialwahl richtet sich nach Belastung, Temperatur und Einsatzumgebung und wird bei der Dateiprüfung festgelegt.",
+nozH:"Welche Düse?",nozSub:"Drei Hartmetalldüsen (0,4 / 0,6 / 0,8 mm). Für kohle- und glasfaserverstärkte Materialien ist 0,6 mm der Standard; im Zweifel entscheide ich bei der Dateiprüfung.",
 n1t:"Details & Probestücke",n1p:"Kleine Features, Gewinde, Clips. Feinste Oberfläche zur Passungsprüfung.",
 n2t:"CF / GF Festigkeit",n2p:"Standard für Carbon-/Glasfaser: hoher Durchfluss, weniger Verstopfung, stärkere Schichten.",n2pill:"Empfohlen",
 n3t:"Großteile & Vorrichtungen",n3p:"Große, dickwandige Teile oder Eilaufträge. Tempo vor Oberflächenfeinheit.",
 samH:"Anwendungsbeispiele",samSub:"Beispiel wählen, um das Material zu übernehmen. Abbildungen sind Renderings – gedruckt wird nach Bestellung.",
-estH:"Preisrechner",estSub:"Vorläufige Schätzung inkl. MwSt. Der verbindliche Preis folgt nach Datei-Check schriftlich – Konstruktionsprobleme spreche ich vorher an.",
+estH:"Preisrechner",estSub:"Vorläufige Schätzung nach Material, Gewicht, Druckzeit und Stückzahl, inkl. MwSt. Das verbindliche Angebot folgt nach der Dateiprüfung schriftlich; Konstruktions- oder Toleranzprobleme spreche ich vorher an.",
 fType:"Anfragetyp",optFile:"Druck aus Datei (STL / STEP)",optRescue:"Ersatzteil-Rettung (ohne Datei, CAD nötig)",optBatch:"Kleinserie für Betriebe",
 optFile2:"Druck aus Datei (STL / STEP)",optRescue2:"Ersatzteil-Rettung (ohne Datei, CAD nötig)",optBatch2:"Kleinserie für Betriebe",
 fMat:"Material",fWeight:"Gewicht pro Stück",fWeightHint:"Handtellergroß ≈ 30–60 g",fHours:"Druckzeit pro Stück",fHoursHint:"Aus dem Slicer; sonst 3 h annehmen",
@@ -799,48 +955,48 @@ fQty:"Stückzahl",fNozzle:"Düse",fRush:"Eilauftrag",fRushHint:"Priorisierte Fer
 rTag:"Schätzung · inkl. MwSt.",rFine:"Vorläufige Schätzung, unverbindlich. Verbindlicher Preis nach Datei-Check; Risiken, Toleranzen und Materialempfehlung inklusive. Sicherheitskritische Teile nur als Prototyp, ohne Festigkeitszusage.",
 rCta:"Mit dieser Schätzung anfragen →",perPiece:"ca. {p}/Stück",qtyUnit:"Stk.",
 bMat:"Material",bMachine:"Maschinenzeit & Nacharbeit",bSetup:"Check & Rüsten",bDisc:"Mengenrabatt",bRush:"Eilzuschlag",bCad:"CAD-Startpreis (kleine Änderung)",
-proH:"So läuft es",proSub:"Vier Schritte, jeder mit Foto oder schriftlicher Bestätigung.",
+proH:"So läuft es",proSub:"Vier Schritte: Datei senden → Prüfung und Angebot → Druck → Foto-Bestätigung, dann Abholung oder Versand.",
 s1t:"Datei oder Foto senden",s1p:"STL, STEP oder Foto mit Hauptmaßen über das Anfrageformular senden. Fortschritt melde ich über den von Ihnen angegebenen Kontaktweg.",
 s2t:"Ingenieur-Check & Angebot",s2p:"Wandstärke, Toleranzen, Ausrichtung, Material – Festpreis inkl. MwSt. und Termin.",
 s3t:"Druck + Foto vor Versand",s3p:"Trocknen, drucken, Support entfernen, leichte Nacharbeit; Foto vor Abholung/Versand.",
-s4t:"Abholung oder Versand",s4p:"Wedding / Moabit nach Termin oder Versand. Datei und Parameter archiviert für Nachbestellungen.",
-priH:"Preisanker",priSub:"Eine Größenordnung vorab, damit die Anfrage keine Wundertüte ist. Richtwerte inkl. MwSt.",
+s4t:"Abholung oder Versand",s4p:"Abholung in Wedding / Moabit nach Termin oder Versand. Datei und Druckparameter werden archiviert und bei Nachbestellungen wiederverwendet.",
+priH:"Preisanker",priSub:"Richtwerte inkl. MwSt. Funktionsteile einzeln 15–35 €, der Stückpreis sinkt mit der Menge. Verbindlich ist das schriftliche Angebot nach der Dateiprüfung.",
 p1tag:"Einzelnes Funktionsteil",p1p:"PETG-/ASA-Halter oder Gehäuse, inkl. Check und Foto.",pPer:"/Stück",p2p:"Hochfeste Kleinserie, 0,6-mm-Hartmetalldüse, Staffelpreis enthalten.",
 pHour:" / Stunde",p3p:"Kleine Änderungen ab 30 €, Ersatzteil-Modellierung ab 60 €/h. Stundenobergrenze vor Start.",p4tag:"Monatspaket Betriebe",pMonth:" / Monat",p4p:"Monatliches Kontingent + Priorität, für Cafés und Studios.",
-d1t:"Lieferzeit und Eilaufträge?",d1p:"Regulär 2–5 Werktage je nach Auslastung und Trocknung. Eilaufträge nur nach Terminbestätigung (+40 %); wenn es nicht geht, sage ich es direkt.",
-d2t:"Fehldruck oder Maßabweichung?",d2p:"Fehler durch meine Parameter oder Maschine: kostenloser Neudruck. Maßfehler in der Datei spreche ich beim Check an – dafür gibt es das Probestück.",
+d1t:"Lieferzeit und Eilaufträge?",d1p:"Regulär 2–5 Werktage inklusive Trocknung und Einplanung. Eilaufträge nur nach Terminbestätigung, Aufpreis ca. +40 %; wenn kein Slot frei ist, sage ich das direkt.",
+d2t:"Fehldruck oder Maßabweichung?",d2p:"Fehler durch meine Parameter oder die Maschine: kostenloser Neudruck. Maßfehler in der Datei spreche ich bei der Prüfung an und empfehle ein Probestück zur Passungskontrolle.",
 d4t:"Wie läuft die Zahlung?",d4p:"Nach der Prüfung erhalten Sie ein schriftliches Angebot; nach Bestätigung und Zahlung beginnt der Druck. Überweisung möglich, Rechnung auf Wunsch.",
 d3t:"Was nehme ich nicht an?",d3p:"Sicherheitskritische Tragteile nur als Formprototyp ohne Festigkeitszusage. Keine Lebensmittelkontakt- oder Implantatteile. SLA/SLS/Metall vermittle ich weiter.",
-truH:"Warum hier?",truSub:"Eine Maschine, begrenzte Kapazität – dafür jedes Teil richtig.",
-t1t:"Check durch Fertigungsingenieur",t1p:"Hauptberuf: fertigungsgerechte Konstruktion. Wandstärke, Toleranzen, Lastrichtung vor dem Druck geklärt.",
-t2t:"Echte Trocknung für Technikmaterial",t2p:"AMS HT trocknet PA / PC / PVA bei 85 °C, Hartmetalldüsen für Fasermaterial. Kein PLA als Festigkeitsteil verkauft.",
-t3t:"Foto-Bestätigung + Neudruck",t3p:"Foto vor Übergabe; mein Fehler = kostenloser Neudruck. Material und Toleranzen klar erklärt – auf Deutsch, Englisch oder Chinesisch.",
+truH:"Warum hier?",truSub:"Ein X2D, ein Ingenieur. Die Kapazität ist auf Kleinserien von 1–50 Stück ausgelegt; gedruckt wird erst nach der Dateiprüfung.",
+t1t:"Check durch Fertigungsingenieur",t1p:"Hauptberuf: fertigungsgerechte Konstruktion in der Produktionstechnik. Geprüft werden Wandstärke, Toleranzen, Support und die Lastrichtung der Schichtlinien; Risiken stehen im Angebot.",
+t2t:"Echte Trocknung für Technikmaterial",t2p:"PA / PC / PVA werden im AMS HT bei 85 °C getrocknet. Hartmetalldüsen für kohle- und glasfaserverstärkte Materialien verringern Maßdrift durch Düsenverschleiß.",
+t3t:"Foto-Bestätigung + Neudruck",t3p:"Foto des fertigen Teils vor der Übergabe. Fehler durch meine Parameter oder die Maschine: kostenloser Neudruck. Kommunikation auf Deutsch, Englisch oder Chinesisch.",
 inqH:"Anfrage",inqSub:"Kontaktdaten und Einsatzzweck angeben, Anhang und Schätzung prüfen, dann senden. Antwort innerhalb von 24 Stunden an Werktagen.",
 iName:"Ihr Name / Betrieb",iNamePh:"z. B. Café Müller",iContact:"Kontakt",iContactPh:"E-Mail oder Telefon",iType:"Anfragetyp",iDate:"Wunschtermin",
 iDesc:"Teilebeschreibung",iDescPh:"Einsatz, Hauptmaße, Last-/Temperaturanforderungen, Farbe … Bei Ersatzteilen: an welchem Gerät sitzt das Teil?",
 iNote:"Material, Stückzahl und Schätzung werden aus dem Rechner oben übernommen.",
-sumTag:"Anfrage-Zusammenfassung · kopieren & senden",btnCopy:"Zusammenfassung kopieren",copied:"Kopiert ✓",
+sumTag:"Anfrage-Zusammenfassung · kopieren & senden",btnCopy:"Zusammenfassung kopieren",copied:"Kopiert",
 foot1:"Kleinserie in technischen Materialien, Berlin Wedding · Abholung nach Termin (Wedding / Moabit) · CN / DE / EN",
 foot2:"Gerät: Bambu Lab X2D · AMS 2 Pro · AMS HT (85 °C Trocknung) · Hartmetall-Düsen 0,4 / 0,6 / 0,8 mm",
 footProto:"Preise sind Schätzungen – verbindlich ist das Angebot nach Datei-Check",footNav:"Schnellzugriff",
-sumTitle:"[Wedding·3D Anfrage]",sName:"Name",sContact:"Kontakt",sType:"Typ",sMat:"Material",sQty:"Stückzahl",sNozzle:"Düse",sEst:"Schätzung (inkl. MwSt., vorläufig)",sDate:"Wunschtermin",sDesc:"Beschreibung",sNone:"(nicht angegeben)",
+cmpH:"Materialvergleich",cmpSub:"Positionierung und Verarbeitung in einer Tabelle. Der Preis hängt von Material und Druckzeit ab – der Rechner oben gibt die Spanne.",colMat:"Material",colTrait:"Profil",colUse:"Typische Anwendung",colPrep:"Verarbeitung",barDetail:"Detail",barSpeed:"Tempo",barStrength:"Festigkeit",tierH:"Staffelpreise und Lieferzeit",tierSub:"Stückpreis-Spannen im Vergleich (Balken auf 35 € skaliert). Staffelwert: PAHT-CF × 50 laut Preisanker.",tierSingle:"Einzelteil",tierBatch:"50 Stück (PAHT-CF)",tierLead:"Reguläre Lieferzeit",tierLeadVal:"2–5 Werktage",tierRush:"Eilaufpreis",sumTitle:"[Wedding·3D Anfrage]",sName:"Name",sContact:"Kontakt",sType:"Typ",sMat:"Material",sQty:"Stückzahl",sNozzle:"Düse",sEst:"Schätzung (inkl. MwSt., vorläufig)",sDate:"Wunschtermin",sDesc:"Beschreibung",sNone:"(nicht angegeben)",
 typeName:{file:"Druck aus Datei",rescue:"Ersatzteil-Rettung",batch:"Kleinserie für Betriebe"}},
 en:{logoSub:"Berlin · Small batches & spare parts",navMat:"Materials",navSamples:"Examples",navQuote:"Estimator",navPrice:"Prices",navProcess:"Process",navQuote2:"Estimator",navSamples2:"Examples",
 badge:"Berlin Wedding local · pickup by appointment · CN / DE / EN",
 h1:"Small-batch functional parts,<br><em>engineer-reviewed</em> first,<br>then printed.",
-lead:"Not a trinket print shop. 1–50 pieces in engineering materials: brackets, enclosures, jigs, and spare parts you can no longer buy. Wall thickness, tolerances and load direction are checked before printing.",
+lead:"Small batches of 1–50 pieces in engineering materials: brackets, enclosures, jigs and discontinued spare parts. Bambu Lab X2D (256×256×260 mm), AMS HT drying at 85 °C, tungsten-carbide nozzles 0.4 / 0.6 / 0.8 mm. Every file is reviewed for wall thickness, tolerances and load direction before a written quote.",
 ctaQuote:"Estimate a price →",ctaAsk:"Send an inquiry",ctaAsk2:"Send an inquiry",heroNote:"Pickup in Wedding / Moabit by appointment · shipping available · rush jobs on request",
 machineTag:"Dual nozzle · heated chamber",specAms:"AMS HT 85 °C drying · PA / PC / PVA",specNozzle:"Tungsten carbide nozzles · fibre-proof",specVol:"Main-nozzle build volume (mm)",specQtyUnit:"pcs",specQty:"1 test piece → small batch",
-e1t:"Have a file? Print it",e1p:"Send STL / STEP. I review walls, supports, orientation and material, then quote incl. VAT.",eGo:"Go to estimator →",
+e1t:"Have a file? Print it",e1p:"Upload STL / STEP. I review wall thickness, supports, print orientation and material, then send a written quote incl. VAT.",eGo:"Go to estimator →",
 e2tag:"Spare-part rescue",e2t:"Part broken, no longer sold",e2p:"Knobs, clips, brackets, camera and restaurant-equipment parts. Photo + measurements, one test piece first.",eGo2:"Go to estimator →",
 e3tag:"Small-business batches",e3t:"Small batches / monthly plan",e3p:"Table numbers, QR stands, menu clips, sample enclosures. Tiered pricing from 10 pcs, files archived.",eGo3:"Go to estimator →",
-matH:"Materials",matSub:"Engineering materials in stock, dried properly before printing. Not sure? Tell me the use case and I'll recommend by strength, temperature and budget.",
-nozH:"Which nozzle?",nozSub:"Tungsten carbide in three sizes, fibre materials included. If unsure, I'll decide during the file review.",
+matH:"Materials",matSub:"Eight materials in stock. PA, PC and PVA are dried in the AMS HT at 85 °C before printing. Material choice follows load, temperature and environment, confirmed during the file review.",
+nozH:"Which nozzle?",nozSub:"Three tungsten-carbide nozzles (0.4 / 0.6 / 0.8 mm). Carbon- and glass-fibre materials default to 0.6 mm; if unsure, I'll decide during the file review.",
 n1t:"Detail & test pieces",n1p:"Small features, threads, clips. Finest surface for fit checks.",
 n2t:"CF / GF strength workhorse",n2p:"Default for carbon/glass fibre: high flow, fewer clogs, stronger layers.",n2pill:"Recommended",
 n3t:"Large parts & jigs",n3p:"Big, thick-walled or rush jobs. Speed over surface finesse.",
 samH:"Applications",samSub:"Select an example to use its material. Images are renderings — parts are printed to order.",
-estH:"Quote estimator",estSub:"Preliminary estimate incl. VAT (MwSt.). The binding price follows the file review in writing — design problems get flagged first, not printed blindly.",
+estH:"Quote estimator",estSub:"Preliminary estimate from material, weight, print time and quantity, incl. VAT. The binding price follows the file review in writing; design or tolerance issues are flagged first.",
 fType:"Request type",optFile:"Print from file (STL / STEP)",optRescue:"Spare-part rescue (no file, CAD needed)",optBatch:"Small-business batch",
 optFile2:"Print from file (STL / STEP)",optRescue2:"Spare-part rescue (no file, CAD needed)",optBatch2:"Small-business batch",
 fMat:"Material",fWeight:"Weight per piece",fWeightHint:"Palm-sized ≈ 30–60 g",fHours:"Print time per piece",fHoursHint:"From your slicer; otherwise assume 3 h",
@@ -848,31 +1004,31 @@ fQty:"Quantity",fNozzle:"Nozzle",fRush:"Rush job",fRushHint:"Priority scheduling
 rTag:"Estimated range · incl. VAT",rFine:"Preliminary estimate, non-binding. Binding quote after file review, including risks, tolerances and material advice. Safety-critical parts are prototypes only, with no strength guarantee.",
 rCta:"Inquire with this estimate →",perPiece:"approx. {p} / piece",qtyUnit:"pcs",
 bMat:"Material",bMachine:"Machine time & finishing",bSetup:"Review & setup",bDisc:"Volume discount",bRush:"Rush surcharge",bCad:"CAD starter fee (small edit)",
-proH:"How it works",proSub:"Four steps, each confirmed by photo or in writing.",
+proH:"How it works",proSub:"Four steps: send file → review and quote → print → photo confirmation, then pickup or shipping.",
 s1t:"Send file or photo",s1p:"Send an STL, STEP or photo with key dimensions via the inquiry form. I'll update you through the contact you leave.",
 s2t:"Engineer review & quote",s2p:"Walls, tolerances, orientation, material — fixed price incl. VAT and a date.",
 s3t:"Print + photo before handover",s3p:"Drying, printing, support removal, light finishing; photo before pickup/shipping.",
-s4t:"Pickup or shipping · archived",s4p:"Wedding / Moabit by appointment or shipped. Files and settings archived for reorders.",
-priH:"Price anchors",priSub:"A sense of scale up front, so inquiring isn't a lottery. Indicative prices incl. VAT.",
+s4t:"Pickup or shipping · archived",s4p:"Pickup in Wedding / Moabit by appointment, or shipping. Files and print settings are archived and reused for reorders.",
+priH:"Price anchors",priSub:"Indicative prices incl. VAT. Single functional parts €15–35; the per-piece price drops with quantity. The written post-review quote is binding.",
 p1tag:"Single functional part",p1p:"PETG / ASA bracket or enclosure, incl. review and photo.",pPer:" / piece",p2p:"High-strength small batch, 0.6 mm carbide nozzle, tier pricing included.",
 pHour:" / hour",p3p:"Small edits from €30, spare-part modelling from €60/h. Hour cap agreed before starting.",p4tag:"Small-business monthly plan",pMonth:" / month",p4p:"Monthly batch allowance + priority, for cafés and studios.",
-d1t:"Lead time and rush jobs?",d1p:"Typically 2–5 working days depending on queue and drying. Rush only after confirming a slot (+40%); if it can't be done, I'll say so upfront.",
-d2t:"Failed print or wrong dimensions?",d2p:"My settings or machine at fault: free reprint. Dimensional errors in your file get flagged in review — that's what the test piece is for.",
+d1t:"Lead time and rush jobs?",d1p:"Typically 2–5 working days including drying and scheduling. Rush jobs only after a slot is confirmed, at about +40%; if no slot is free, I'll say so upfront.",
+d2t:"Failed print or wrong dimensions?",d2p:"Failures caused by my settings or the machine: free reprint. Dimensional errors in your file are flagged during review, with a single test piece recommended to verify fit.",
 d4t:"How does payment work?",d4p:"You receive a written quote after the review; printing starts once you confirm and pay. Bank transfer accepted, invoice available.",
 d3t:"What don't you take on?",d3p:"Safety-critical load-bearing parts as shape prototypes only, no strength guarantee. No food-contact or implant parts. SLA / SLS / metal can be referred to partners.",
-truH:"Why here?",truSub:"One machine, limited capacity — so every part has to be right.",
-t1t:"Reviewed by a manufacturing engineer",t1p:"Day job: design for manufacturing. Walls, tolerances and load direction settled before printing.",
-t2t:"Real drying for engineering materials",t2p:"AMS HT dries PA / PC / PVA at 85 °C; carbide nozzles for fibre materials. No PLA sold as a strength part.",
-t3t:"Photo confirmation + reprint promise",t3p:"Photo before handover; my mistake means a free reprint. Materials and tolerances explained clearly in Chinese, German or English.",
+truH:"Why here?",truSub:"One X2D, one engineer. Capacity is planned for batches of 1–50 pieces; nothing prints before the file review.",
+t1t:"Reviewed by a manufacturing engineer",t1p:"Day job: manufacturing design in production engineering. The review covers wall thickness, tolerances, supports and layer load direction; risks are stated in the quote.",
+t2t:"Real drying for engineering materials",t2p:"PA / PC / PVA are dried in the AMS HT at 85 °C before printing. Tungsten-carbide nozzles for carbon- and glass-fibre materials reduce dimensional drift from nozzle wear.",
+t3t:"Photo confirmation + reprint promise",t3p:"Photo of the finished part before handover. Failures caused by my settings or the machine are reprinted free. Communication in Chinese, German or English.",
 inqH:"Inquiry",inqSub:"Enter contact details and intended use, review the attachment and estimate, then send. Reply within 24 hours on working days.",
 iName:"Your name / business",iNamePh:"e.g. Café Müller",iContact:"Contact",iContactPh:"Email or phone",iType:"Request type",iDate:"Desired date",
 iDesc:"Part description",iDescPh:"Use case, key dimensions, load/temperature requirements, colour… For spare parts: which device does it belong to?",
 iNote:"Material, quantity and estimate are carried over from the estimator above.",
-sumTag:"Inquiry summary · copy & send",btnCopy:"Copy inquiry summary",copied:"Copied ✓",
+sumTag:"Inquiry summary · copy & send",btnCopy:"Copy inquiry summary",copied:"Copied",
 foot1:"Small-batch engineering-material 3D printing, Berlin Wedding · pickup by appointment (Wedding / Moabit) · CN / DE / EN",
 foot2:"Equipment: Bambu Lab X2D · AMS 2 Pro · AMS HT (85 °C drying) · tungsten carbide nozzles 0.4 / 0.6 / 0.8 mm",
 footProto:"Prices are estimates; the post-review written quote is binding",footNav:"Quick links",
-sumTitle:"[Wedding·3D inquiry]",sName:"Name",sContact:"Contact",sType:"Type",sMat:"Material",sQty:"Quantity",sNozzle:"Nozzle",sEst:"Estimate (incl. VAT, preliminary)",sDate:"Desired date",sDesc:"Description",sNone:"(not provided)",
+cmpH:"Material comparison",cmpSub:"Positioning and processing in one table. Price depends on material and print time — use the estimator above for a range.",colMat:"Material",colTrait:"Profile",colUse:"Typical use",colPrep:"Processing",barDetail:"Detail",barSpeed:"Speed",barStrength:"Strength",tierH:"Batch pricing and lead time",tierSub:"Per-piece ranges compared (bars scaled to €35). Batch figure: PAHT-CF × 50 from the price anchors.",tierSingle:"Single part",tierBatch:"Batch of 50 (PAHT-CF)",tierLead:"Standard lead time",tierLeadVal:"2–5 working days",tierRush:"Rush surcharge",sumTitle:"[Wedding·3D inquiry]",sName:"Name",sContact:"Contact",sType:"Type",sMat:"Material",sQty:"Quantity",sNozzle:"Nozzle",sEst:"Estimate (incl. VAT, preliminary)",sDate:"Desired date",sDesc:"Description",sNone:"(not provided)",
 typeName:{file:"Print from file",rescue:"Spare-part rescue",batch:"Small-business batch"}}
 };
 let saved;try{saved=localStorage.getItem('w3d-lang')}catch{}
@@ -891,8 +1047,11 @@ document.querySelectorAll("[data-ph]").forEach(function(el){var k=el.getAttribut
 document.querySelectorAll(".lang button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-lang")===lang)});
 // materials
 $("matGrid").innerHTML=MATERIALS.map(function(m){
-return '<div class="card"><div class="mat-top"><span class="mat-name">'+m.id+'</span><span class="pill">'+m.tag[lang]+'</span></div><p>'+m.desc[lang]+'</p></div>';
+return '<div class="card"><div class="mat-top"><span class="mat-name"><span class="mat-ic">'+(MAT_ICONS[m.id]||"")+'</span>'+m.id+'</span><span class="pill">'+m.tag[lang]+'</span></div><p>'+m.desc[lang]+'</p></div>';
 }).join("");
+$("matTable").innerHTML='<thead><tr><th>'+d.colMat+'</th><th>'+d.colTrait+'</th><th>'+d.colUse+'</th><th>'+d.colPrep+'</th></tr></thead><tbody>'+MATERIALS.map(function(m){
+return '<tr><td>'+m.id+'</td><td>'+m.tag[lang]+'</td><td>'+m.use[lang]+'</td><td>'+m.prep[lang]+'</td></tr>';
+}).join("")+'</tbody>';
 // samples
 $("sampleGrid").innerHTML=SAMPLES.map(function(s,i){
 return '<div class="card sample"><div class="sample-art"><span class="mat-tag">' + (s.label||s.mat) + '</span><img src="'+s.img+'" alt="'+s.alt[lang]+'" loading="lazy" width="900" height="675"><span class="render-tag">'+d.renderTag+'</span></div>'+
@@ -915,7 +1074,7 @@ $("fMat").value=matById(cur).id;
 function feedback(el){
  if(!el.animate||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  el.getAnimations().forEach(a=>a.cancel());
- el.animate([{transform:"translateY(2px)",opacity:.78},{transform:"translateY(0)",opacity:1}],{duration:210,easing:"ease-out"});
+ el.animate([{transform:"translateY(2px)",opacity:.78},{transform:"translateY(0)",opacity:1}],{duration:200,easing:"cubic-bezier(0.22,1,0.36,1)"});
 }
 function track(name){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:name,event:true})}catch(e){}}
 var whConfirmed=false,qtyActual=null;
@@ -1059,7 +1218,7 @@ summary();
 });
 function checkDate(){var v=$("iDate").value,de=$("dateErr"),bad=datePast(v);de.hidden=!bad;de.textContent=bad?T[lang].pastDate:"";if(bad)$("iDate").setAttribute("aria-invalid","true");else $("iDate").removeAttribute("aria-invalid");return !bad}
 $("iDate").min=todayStr();
-$("iContact").addEventListener("blur",function(){var v=$("iContact").value.trim(),ce=$("contactErr");if(v&&!validContact(v)){ce.hidden=false;ce.textContent=T[lang].badContact;$("iContact").setAttribute("aria-invalid","true")}else{ce.hidden=true;$("iContact").removeAttribute("aria-invalid")}});
+$("iContact").addEventListener("blur",function(){var v=$("iContact").value.trim(),ce=$("contactErr");if(v&&!validContact(v)){ce.hidden=false;ce.textContent=T[lang].badContact;$("iContact").setAttribute("aria-invalid","true");shakeField($("iContact"))}else{ce.hidden=true;$("iContact").removeAttribute("aria-invalid")}});
 $("btnCopy").addEventListener("click",function(){
 var text=$("summary").textContent;
 function done(){var b=$("btnCopy"),orig=b.textContent;$("copiedMsg").hidden=false;b.textContent=T[lang].copied;setTimeout(function(){$("copiedMsg").hidden=true;b.textContent=orig},2200)}
@@ -1502,7 +1661,7 @@ async function submitInquiry(withFile){
  if(withFile&&!hasFile)return;
  if(link){try{const u=new URL(link);if(u.protocol!=="https:"||!u.hostname||u.password||u.username)throw Error()}catch{track("3d-inquiry-invalid");status.textContent=T[lang].linkError;$("fileLink").focus();return}}
  if(!contact){track("3d-inquiry-invalid");status.textContent=T[lang].required;$("iContact").focus();return}
- if(!validContact(contact)){track("3d-inquiry-invalid");status.textContent=T[lang].badContact;$("iContact").focus();return}
+ if(!validContact(contact)){track("3d-inquiry-invalid");status.textContent=T[lang].badContact;$("iContact").setAttribute("aria-invalid","true");shakeField($("iContact"));$("iContact").focus();return}
  if(!checkDate()){track("3d-inquiry-invalid");status.textContent=T[lang].pastDate;$("iDate").focus();return}
  if(!$("consent").checked){track("3d-inquiry-invalid");status.textContent=T[lang].required;$("consent").focus();return}
  summary();
@@ -1528,7 +1687,7 @@ async function submitInquiry(withFile){
    status.textContent=(data.has("attachment")?T[lang].blockedFile:T[lang].failed)+" (HTTP "+res.status+") "+reason;
    return;
   }
-  status.textContent=withFile?T[lang].complete:link&&!withFile?T[lang].sentLink:hasFile&&!withFile?T[lang].sentPlain:T[lang].sent;$("consent").checked=false;
+  status.textContent=withFile?T[lang].complete:link&&!withFile?T[lang].sentLink:hasFile&&!withFile?T[lang].sentPlain:T[lang].sent;$("consent").checked=false;showOkCheck();
   if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"3d-inquiry-sent",title:"3D inquiry sent",event:true});
  }catch(err){if(transferring)track("3d-upload-fail");status.textContent=transferring?T[lang].blockedFile+(/^HTTP \d+$/.test(err.message)?" ("+err.message+")":""):T[lang].failed}
  finally{busy=false;for(const id of ["send","direct","fileLink","pickFile","model","clear","removeFile"])$(id).disabled=false}
@@ -1548,7 +1707,7 @@ if(typeof window!=="undefined"){
    observer.unobserve(e.target);
    if(!reduced.matches)e.target.classList.add("reveal");
   }),{threshold:.08});
-  document.querySelectorAll("main .sec-head,.sample,.step,.price-card").forEach(el=>observer.observe(el));
+  const groups={};document.querySelectorAll("main .sec-head,.sample,.step,.price-card,.entry,#matGrid .card").forEach(el=>{const p=el.parentElement;groups[p]=groups[p]||0;el.style.animationDelay=Math.min(groups[p]*40,100)+"ms";groups[p]++;observer.observe(el)});
  }
 }
 /* Privacy-conscious analytics (GoatCounter, same counter as the other sites).
@@ -1561,6 +1720,14 @@ if(typeof window!=="undefined"){
   sc.setAttribute("data-goatcounter","https://chenshunweng.goatcounter.com/count");
   sc.addEventListener("load",function(){if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:location.pathname,title:document.title})});
   document.head.appendChild(sc);
+})();
+
+/* ---- motion helpers ---- */
+function shakeField(el){if(!el||matchMedia("(prefers-reduced-motion: reduce)").matches)return;el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");el.addEventListener("animationend",function(){el.classList.remove("shake")},{once:true})}
+function showOkCheck(){var ok=$("okCheck");if(!ok)return;ok.hidden=true;void ok.offsetWidth;ok.hidden=false}
+(function(){var picker=document.querySelector(".picker");if(!picker)return;
+["dragenter","dragover"].forEach(function(ev){picker.addEventListener(ev,function(e){e.preventDefault();picker.classList.add("drag-over")})});
+["dragleave","drop"].forEach(function(ev){picker.addEventListener(ev,function(){picker.classList.remove("drag-over")})});
 })();
 </script>
 </body>
