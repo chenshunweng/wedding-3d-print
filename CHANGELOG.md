@@ -1,5 +1,12 @@
 # Wedding 3D 变更记录
 
+## 2026-12-12 · 法务链接尾巴清理
+
+- 改了什么：`impressum.html` 页脚 Impressum 链接改指本站（模板复制时漏改）；`datenschutz.html` 正文跨站引用更新为指向本站 Impressum，删除「与摄影站共用」旧说法。
+- 为什么改：三站法务链接全复查发现遗留。
+- 怎么改：基于最新 main `197f113` 定点修改。
+- 如何验证：本地 grep 无跨站 impressum 链接；合并后线上复查。
+
 ## 2026-12-12 · 本站 Impressum 页（不再跳摄影站）
 
 - 改了什么：新增 `impressum.html`，与 Datenschutz 同款深色站风格（页眉 logo/导航/语言胶囊、深色页脚），中/德/英三语切换、语言与首页共享；内容含 § 5 DDG 运营者信息（c/o Adressgeber #2457）、联系邮箱、业务说明、§ 18 Abs. 2 MStV 内容责任、Kleinunternehmer § 19 UStG、价格估算口径、§ 36 VSBG、责任与版权。首页与 Datenschutz 页脚 Impressum 链接改指本站页面，Datenschutz 互链文案同步。
