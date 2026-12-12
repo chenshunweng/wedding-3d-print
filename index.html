@@ -342,13 +342,6 @@ button:disabled{opacity:.6;cursor:progress}
 .motion-toggle::before{content:"";width:6px;height:13px;border-inline:3px solid currentColor}
 .motion-toggle[aria-pressed=true]::before{width:0;height:0;border:7px solid transparent;border-left:11px solid currentColor;transform:translateX(5px)}
 @media(prefers-reduced-motion:no-preference){
- .machine .insert,.machine .callouts,.machine .guides{animation:assembly 7s cubic-bezier(.45,0,.2,1) infinite}
- .machine .callouts,.machine .guides{animation-name:notes}
- .machine.paused g,.machine.offscreen g{animation-play-state:paused}
- .machine .insert.cap{animation-name:seatCap}
- @keyframes assembly{0%,19%,88%,100%{transform:translateY(0)}39%,68%{transform:translateY(57px)}}
- @keyframes seatCap{0%,27%,80%,100%{transform:translateY(0)}48%,60%{transform:translateY(118px)}}
- @keyframes notes{0%,18%,89%,100%{opacity:1}28%,79%{opacity:0}}
  .sample-art img,.step .n{transition:transform .4s ease}
  .reveal{animation:arrive .48s cubic-bezier(.22,.7,.25,1) both}
  @keyframes arrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -510,7 +503,7 @@ details[open] p{animation:fadeSlide var(--dur-base) var(--ease-out)}
 #okCheck{display:inline-flex;vertical-align:-4px;margin-right:6px;color:var(--accent)}
 #okCheck svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .picker.drag-over{border-color:var(--accent);background:var(--accent-soft);transform:scale(1.01)}
-.machine .insert,.machine .callouts,.machine .guides{animation-timing-function:var(--ease-in-out)}
+
 @media(prefers-reduced-motion:reduce){
 .reveal,#preview,.shake,details[open] p{animation:none}
 .copied svg path,#okCheck path{animation:none;stroke-dashoffset:0}
@@ -574,6 +567,17 @@ details[open] summary::after{transform:rotate(180deg)}
 @media(prefers-reduced-motion:reduce){#assembly .motion-toggle{display:none}}
 .sample-art{background:radial-gradient(ellipse at 42% 28%,#354353,#131a21 85%)}
 .sample-art img{filter:drop-shadow(0 13px 10px #05090e77)}
+
+.gearViewport{position:relative;width:100%;aspect-ratio:1.16;max-height:470px;background:radial-gradient(ellipse,#34435377,transparent 71%)}
+.gearViewport img,#gearStage{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#gearStage{opacity:0;pointer-events:none}
+.gearLive #gearStage{opacity:1;pointer-events:auto;touch-action:pan-y;cursor:grab}
+.gearLive #gearStage:active{cursor:grabbing}
+#assembly.gearLive img{visibility:hidden}
+#assembly:not(.gearLive) .motion-toggle{display:none}
+#gearNote{display:block;text-align:right;font:500 12px/36px system-ui;color:#c1ced9}
+#assembly.gearLive #gearNote::after{content:" · ↔"}
+@media(max-width:760px){.gearViewport{max-height:290px}#gearNote{font-size:11px}}
 </style>
 </head>
 <body>
@@ -613,18 +617,12 @@ details[open] summary::after{transform:rotate(180deg)}
 </div>
 <div class="machine" id="assembly">
 
-<svg viewBox="0 0 480 407" width="100%" aria-hidden="true">
-<defs><radialGradient id="contact"><stop stop-opacity=".85"/><stop offset="1" stop-opacity="0"/></radialGradient></defs>
-<ellipse cx="240" cy="320" rx="208" ry="85" fill="url(#contact)"/>
-<image href="assets/layer0.webp" y="121" width="480" height="360"/>
-
-<g class="insert"><image href="assets/layer1.webp" y="64" width="480" height="360"/></g>
-<g class="insert cap"><image href="assets/layer2.webp" y="3" width="480" height="360"/></g>
-<g class="guides" stroke="#ffb378" stroke-dasharray="2 4" stroke-width="1.2"><path d="M150 123v66m0 29v39 M242 149v67m0 22v44 M331 123v66m0 29v37"/></g>
-<g class="callouts" fill="#d2dbe3" font-family="monospace" font-size="14">
-<path d="M135 65 102 28H20M358 187l36-36h65M364 323l36 32h54" stroke="#ffac68" fill="none"/>
-<text x="20" y="21">01 / PA6-CF</text><text x="393" y="144">02 / TPU</text><text x="367" y="377">03 / PA6-CF</text></g>
-</svg>
+<div class="gearViewport">
+<img src="assets/planetary.webp" width="1080" height="900" alt="" fetchpriority="high">
+<canvas id="gearStage" tabindex="0" role="img"></canvas>
+</div>
+<span id="gearNote"></span>
+<script src="planetary.js" defer></script>
 <button id="motionToggle" class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animation"><span id="motionToggleText">暂停动画</span></button><div class="machine-head"><b>BAMBU LAB X2D</b><span data-t="machineTag"></span></div><div class="spec-grid">
 <div class="spec"><b>AMS 2 Pro + AMS HT</b><span data-t="specAms">HT 85°C 烘干 · PA6-CF / PET-CF 防潮</span></div>
 <div class="spec"><b>0.4 / 0.6 / 0.8 mm</b><span data-t="specNozzle">碳化钨喷嘴 · 纤维材料耐磨</span></div>
@@ -1108,6 +1106,9 @@ function matById(id){for(var i=0;i<MATERIALS.length;i++)if(MATERIALS[i].id===id)
 function renderStatic(){if(typeof window!=="undefined"){$("motionToggle").setAttribute("aria-label",$("assembly").classList.contains("paused")?T[lang].play:T[lang].pause);$("motionToggleText").textContent=$("assembly").classList.contains("paused")?T[lang].play:T[lang].pause}document.title="Wedding 3D · "+T[lang].title;
 var d=T[lang];
 document.documentElement.lang = lang==="zh"?"zh-CN":lang;
+const gearName={zh:"行星减速器",de:"Planetengetriebe",en:"Planetary gearset"}[lang];
+$("gearNote").textContent=gearName+" · 4∶1";
+$("gearStage").setAttribute("aria-label",gearName+" · "+{zh:"拖动或按方向键旋转",de:"Ziehen oder Pfeiltasten zum Drehen",en:"Drag or use arrow keys to rotate"}[lang]);
 document.querySelectorAll("[data-t]").forEach(function(el){var k=el.getAttribute("data-t");if(d[k]!=null)el.textContent=d[k]});
 document.querySelectorAll("[data-t-html]").forEach(function(el){var k=el.getAttribute("data-t-html");if(d[k]!=null)el.innerHTML=d[k]});
 document.querySelectorAll("[data-ph]").forEach(function(el){var k=el.getAttribute("data-ph");if(d[k]!=null)el.placeholder=d[k]});
