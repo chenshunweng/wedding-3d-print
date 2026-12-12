@@ -1,5 +1,12 @@
 # Wedding 3D 变更记录
 
+## 2026-12-12 · 本站 Impressum 页（不再跳摄影站）
+
+- 改了什么：新增 `impressum.html`，与 Datenschutz 同款深色站风格（页眉 logo/导航/语言胶囊、深色页脚），中/德/英三语切换、语言与首页共享；内容含 § 5 DDG 运营者信息（c/o Adressgeber #2457）、联系邮箱、业务说明、§ 18 Abs. 2 MStV 内容责任、Kleinunternehmer § 19 UStG、价格估算口径、§ 36 VSBG、责任与版权。首页与 Datenschutz 页脚 Impressum 链接改指本站页面，Datenschutz 互链文案同步。
+- 为什么改：用户指出 3D 站 Impressum 仍跳转摄影站共用页，法务页应对应本站风格。
+- 怎么改：基于最新 main `0749cb9`，复用 Datenschutz 模板生成，未动首页其他内容；推送前核对远端 main 与未合并 PR。
+- 如何验证：`tools/check-i18n.mjs` 全绿。未验证：合并后线上三语切换（合并后复查）。
+
 ## 2026-12-12 · Datenschutz 套站风格 + 三语切换
 
 - 改了什么：`datenschutz.html` 重做为与首页一致的深色风格——深炭黑粘性页眉（立方体 logo、导航、中文/DE/EN 语言胶囊）、深色页脚（快速入口 + Impressum/Datenschutz 链接）、Archivo 字体与橙色强调；正文由德中双语同页混排改为三语切换，新增英文版，语言选择与首页共享 `w3d-lang`；德语版为准的声明保留。法务内容本身未改（责任方、托管、Formspree、文件上传 7 天、本地预览/CDN、GoatCounter、权利各节）。
