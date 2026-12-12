@@ -1,4 +1,11 @@
 # Wedding 3D 变更记录
+
+## 2026-12-12 · 法务页上线（Datenschutz + Impressum 链接 + Kleinunternehmer 口径）
+
+- 改了什么：新增 `datenschutz.html`（德文为准、中文辅助，noindex）：数据责任方 Chenshun Weng, c/o Adressgeber #2457, An der Alten Ziegelei 38, 48157 Münster，邮箱 chenshunweng.1999@gmail.com；托管（GitHub Pages）、询价表单（Formspree）、文件上传（R2 链接 7 天）、本地预览与 STEP CDN、GoatCounter 统计、权利与无自动化决策各节齐全，互链摄影站 privacy 与共用 Impressum。首页页脚新增 Impressum（主域名共用页）· Datenschutz 链接；询价同意勾选旁加 Datenschutz 链接。价格说明三语统一加入「不另计增值税（小企业豁免，§ 19 UStG）」（估算器副标题、价格锚点副标题含 labels 覆盖、页脚价格说明），保留「估算、最终以审图后书面报价为准」口径。
+- 为什么改：Adressgeber 编号 #2457 已于 2026-12-12 释放可用，摄影站共用 Impressum 已先行上线，本站补齐 Datenschutz 与法务链接，避免页脚死链；增值税口径为运营者选定的 Kleinunternehmer（§ 19 UStG）。
+- 怎么改：在最新 main `af77d1c` 上重做法务增量（法务包 v7 基线 `d68e10d` 已落后，未推旧包）；现行文案已无「含税」表述，故只叠加不另计增值税句与法务链接，保留 PR #13 装配动画与渲染案例等新功能。
+- 如何验证：`node tools/check-i18n.mjs` 全绿（仅既有警告）；datenschutz 无待填占位；本地 HTTP 检查 index/datenschutz 200。未验证：合并后线上真机三语切换（合并后复查）。
  
 ## 2026-12-12 · 首页装配动画与案例渲染
 

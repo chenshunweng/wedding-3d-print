@@ -658,7 +658,7 @@ details[open] summary::after{transform:rotate(180deg)}
 <main class="wrap">
 <section id="estimator">
 <div class="sec-head"><span class="tag">01 / START</span><h2 data-t="estH">报价估算器</h2></div>
-<p class="sec-sub" data-t="estSub">价格为估算，最终以审图后书面报价为准——结构有问题我会先说，不会闷头打印。</p>
+<p class="sec-sub" data-t="estSub">价格为估算，不另计增值税（小企业豁免，§ 19 UStG），最终以审图后书面报价为准——结构有问题我会先说，不会闷头打印。</p>
 <div class="est">
 <div class="card">
 <p class="carry" id="carryNote" hidden></p>
@@ -756,7 +756,7 @@ details[open] summary::after{transform:rotate(180deg)}
 <input type="url" id="fileLink" maxlength="2000" placeholder="https://" autocapitalize="off" spellcheck="false"><p class="field-err" id="linkErr" role="alert" hidden></p></details>
 <p id="attachment" role="status"></p>
 <button type="button" id="removeFile" hidden data-t="remove"></button>
-<p><label><input id="consent" type="checkbox"> <span class="req" aria-hidden="true">*</span> <span data-t="consent"></span></label></p>
+<p><label><input id="consent" type="checkbox"> <span class="req" aria-hidden="true">*</span> <span data-t="consent"></span></label> <a href="datenschutz.html">Datenschutz</a></p>
 <p class="field-err" id="consentErr" role="alert" hidden></p>
 <p class="fine" id="noFileNote" data-t="noFileOk"></p>
 <p class="fine" data-t="payNote"></p>
@@ -804,7 +804,7 @@ details[open] summary::after{transform:rotate(180deg)}
 </section>
 <section id="pricing">
 <div class="sec-head"><span class="tag">PRICING</span><h2 data-t="priH">价格锚点</h2></div>
-<p class="sec-sub" data-t="priSub">先给你一个量级感，免得询价像开盲盒。价格为估算，最终以审图后书面报价为准。</p>
+<p class="sec-sub" data-t="priSub">先给你一个量级感，免得询价像开盲盒。价格为估算，不另计增值税（小企业豁免，§ 19 UStG），最终以审图后书面报价为准。</p>
 <div class="price-grid" id="priceGrid">
 <div class="card price-card"><span class="pill grey" data-t="p1tag">单件功能件</span><div class="amt">€15–35</div><p data-t="p1p">PETG / ASA 支架、外壳类，含审图与出货前照片。</p></div>
 <div class="card price-card"><span class="pill grey">PETG × 50</span><div class="amt">€6–10<small data-t="pPer"> / 件</small></div><p data-t="p2p">标准材料小批量，阶梯价已含。</p></div>
@@ -881,11 +881,12 @@ details[open] summary::after{transform:rotate(180deg)}
 <b>WEDDING·3D</b>
 <p data-t="foot1">柏林 Wedding 本地小批量工程材料 3D 打印 · 预约自提（Wedding / Moabit）· 中 / 德 / 英沟通</p>
 <p data-t="foot2">设备：Bambu Lab X2D · AMS 2 Pro · AMS HT（85°C 烘干）· 碳化钨喷嘴 0.4 / 0.6 / 0.8 mm</p>
-<span class="proto" data-t="footProto">价格为估算，最终以审图后书面报价为准</span>
+<span class="proto" data-t="footProto">价格为估算，不另计增值税（小企业豁免，§ 19 UStG），最终以审图后书面报价为准</span>
 </div>
 <div>
 <p><b data-t="footNav">快速入口</b></p>
 <p><a href="#estimator" data-t="navQuote2">报价估算</a> · <a href="#inquiry" data-t="ctaAsk2">发询价单</a> · <a href="#samples" data-t="navSamples2">应用示例</a> · <a href="#materials" data-t="navMat">材料</a> · <a href="#process" data-t="navProcess">流程</a></p>
+<p><a href="https://www.chenshunweng.com/impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
 </div>
 </div>
 </footer>
@@ -965,7 +966,7 @@ n1t:"细节与试装",n1p:"小特征、螺纹孔、卡扣试装件。表面最�
 n2t:"CF 强度主力",n2p:"碳纤材料（PA6-CF / PET-CF）默认选择：流量高、不易堵、层间结合更强。",n2pill:"推荐默认",
 n3t:"大件与治具",n3p:"大尺寸、厚壁、赶工期。速度优先，表面纹理更明显。",
 samH:"应用示例",samSub:"点选示例可带入材料。图片为渲染示意，实物按需打印。",
-estH:"价格估算器",estSub:"价格为估算，最终以审图后书面报价为准。按材料、机时与数量初步估算；结构或公差有问题会先说明。",
+estH:"价格估算器",estSub:"价格为估算，不另计增值税（小企业豁免，§ 19 UStG），最终以审图后书面报价为准。按材料、机时与数量初步估算；结构或公差有问题会先说明。",
 fType:"需求类型",optFile:"有文件打印（STL / STEP）",optRescue:"坏件救援（无文件，需建模）",optBatch:"小商家小批量",
 optFile2:"有文件打印（STL / STEP）",optRescue2:"坏件救援（无文件，需建模）",optBatch2:"小商家小批量",
 fMat:"材料",fWeight:"单件重量",fWeightHint:"不确定就按手掌大小约 30–60 g 估",fHours:"单件打印时长",fHoursHint:"切片软件里能看到；不确定填 3 小时",
@@ -978,7 +979,7 @@ s1t:"发文件或照片",s1p:"通过询价单发送 STL、STEP 或标注尺寸�
 s2t:"工程师审图报价",s2p:"壁厚、公差、方向、材料逐项看过，给书面报价和交期。",
 s3t:"打印 + 出货前照片",s3p:"烘干、打印、去支撑、简单后处理；发货 / 自提前发实物照片确认。",
 s4t:"自提或寄送 · 档案留存",s4p:"Wedding / Moabit 预约自提，或同城寄送。文件与打印参数留档，复购时直接沿用。",
-priH:"价格锚点",priSub:"价格为估算，最终以审图后书面报价为准。单件功能件 €15–35，批量单价随数量下降。",
+priH:"价格锚点",priSub:"价格为估算，不另计增值税（小企业豁免，§ 19 UStG），最终以审图后书面报价为准。单件功能件 €15–35，批量单价随数量下降。",
 p1tag:"单件功能件",p1p:"PETG / ASA 支架、外壳类，含审图与出货前照片。",pPer:" / 件",p2p:"标准材料小批量，阶梯价已含。",
 pHour:" / 小时",p3p:"简单改尺寸 €30 起，坏件测绘建模 €60/小时起。先报工时上限，再开工。",p4tag:"小商家月包",pMonth:" 起 / 月",p4p:"每月含 12 件小批量额度，超出按批量价 8 折；优先排产 + 出货前照片确认，适合咖啡馆与工作室。",
 d1t:"交期与急件怎么算？",d1p:"常规 2–5 个工作日（含材料烘干与排产）。急件先确认档期，确认可做后收约 +40% 急件费；排不进会直接说明。",
@@ -996,7 +997,7 @@ iNote:"材料、数量和估算区间会自动带入询价摘要（来自上方�
 sumTag:"询价摘要 · 复制发送",btnCopy:"复制询价摘要",copied:"已复制",
 foot1:"柏林 Wedding 本地小批量工程材料 3D 打印 · 预约自提（Wedding / Moabit）· 中 / 德 / 英沟通",
 foot2:"设备：Bambu Lab X2D · AMS 2 Pro · AMS HT（85°C 烘干）· 碳化钨喷嘴 0.4 / 0.6 / 0.8 mm",
-footProto:"价格为估算，最终以审图后书面报价为准",footNav:"快速入口",
+footProto:"价格为估算，不另计增值税（小企业豁免，§ 19 UStG），最终以审图后书面报价为准",footNav:"快速入口",
 cmpH:"材料对比",cmpSub:"同一张表看清定位与处理方式。价格随材料与机时变化，用上方估算器算区间。",colMat:"材料",colTrait:"定位",colUse:"典型用途",colPrep:"处理要点",barDetail:"细节",barSpeed:"速度",barStrength:"强度",tierH:"批量价格与交期",tierSub:"单价区间对比（横条按 €35 上限缩放）。批量单价取 PETG × 50 的站内锚点。",tierSingle:"单件功能件",tierBatch:"批量 50 件（PETG）",tierLead:"常规交期",tierLeadVal:"2–5 工作日",tierRush:"急件加价",sumTitle:"[Wedding·3D 询价]",sName:"称呼",sContact:"联系方式",sType:"类型",sMat:"材料",sQty:"数量",sNozzle:"喷嘴",sEst:"估算区间（初步估算）",sDate:"期望交期",sDesc:"描述",sNone:"（未填）",
 typeName:{file:"有文件打印",rescue:"坏件救援",batch:"小商家小批量"}},
 de:{logoSub:"Berlin · Kleinserie & Ersatzteile",menuAria:"Menü",langAria:"Sprache",previewAria:"3D-Vorschau",navMat:"Material",navSamples:"Beispiele",navQuote:"Preisrechner",navPrice:"Preise",navProcess:"Ablauf",navQuote2:"Preisrechner",navSamples2:"Beispiele",
@@ -1014,7 +1015,7 @@ n1t:"Details & Probestücke",n1p:"Kleine Features, Gewinde, Clips. Feinste Oberf
 n2t:"CF-Festigkeit",n2p:"Standard für Kohlefaser (PA6-CF / PET-CF): hoher Durchfluss, weniger Verstopfung, stärkere Schichten.",n2pill:"Empfohlen",
 n3t:"Großteile & Vorrichtungen",n3p:"Große, dickwandige Teile oder Eilaufträge. Tempo vor Oberflächenfeinheit.",
 samH:"Anwendungsbeispiele",samSub:"Beispiel wählen, um das Material zu übernehmen. Abbildungen sind Renderings – gedruckt wird nach Bestellung.",
-estH:"Preisrechner",estSub:"Vorläufige Schätzung nach Material, Druckzeit und Stückzahl. Verbindlich ist das schriftliche Angebot nach der Dateiprüfung; Konstruktions- oder Toleranzprobleme spreche ich vorher an.",
+estH:"Preisrechner",estSub:"Vorläufige Schätzung nach Material, Druckzeit und Stückzahl, keine Umsatzsteuer nach § 19 UStG (Kleinunternehmer). Verbindlich ist das schriftliche Angebot nach der Dateiprüfung; Konstruktions- oder Toleranzprobleme spreche ich vorher an.",
 fType:"Anfragetyp",optFile:"Druck aus Datei (STL / STEP)",optRescue:"Ersatzteil-Rettung (ohne Datei, CAD nötig)",optBatch:"Kleinserie für Betriebe",
 optFile2:"Druck aus Datei (STL / STEP)",optRescue2:"Ersatzteil-Rettung (ohne Datei, CAD nötig)",optBatch2:"Kleinserie für Betriebe",
 fMat:"Material",fWeight:"Gewicht pro Stück",fWeightHint:"Handtellergroß ≈ 30–60 g",fHours:"Druckzeit pro Stück",fHoursHint:"Aus dem Slicer; sonst 3 h annehmen",
@@ -1027,7 +1028,7 @@ s1t:"Datei oder Foto senden",s1p:"STL, STEP oder Foto mit Hauptmaßen über das 
 s2t:"Ingenieur-Check & Angebot",s2p:"Wandstärke, Toleranzen, Ausrichtung, Material – schriftliches Angebot und Termin.",
 s3t:"Druck + Foto vor Versand",s3p:"Trocknen, drucken, Support entfernen, leichte Nacharbeit; Foto vor Abholung/Versand.",
 s4t:"Abholung oder Versand",s4p:"Abholung in Wedding / Moabit nach Termin oder Versand. Datei und Druckparameter werden archiviert und bei Nachbestellungen wiederverwendet.",
-priH:"Preisanker",priSub:"Schätzwerte. Funktionsteile einzeln 15–35 €, der Stückpreis sinkt mit der Menge. Verbindlich ist das schriftliche Angebot nach der Dateiprüfung.",
+priH:"Preisanker",priSub:"Schätzwerte, keine Umsatzsteuer nach § 19 UStG (Kleinunternehmer). Funktionsteile einzeln 15–35 €, der Stückpreis sinkt mit der Menge. Verbindlich ist das schriftliche Angebot nach der Dateiprüfung.",
 p1tag:"Einzelnes Funktionsteil",p1p:"PETG-/ASA-Halter oder Gehäuse, inkl. Check und Foto.",pPer:"/Stück",p2p:"Kleinserie im Standardmaterial; Staffelpreise inklusive.",
 pHour:" /h",p3p:"Kleine Änderungen ab 30 €, Ersatzteil-Modellierung ab 60 €/h. Stundenobergrenze vor Start.",p4tag:"Monatspaket Betriebe",pMonth:" / Monat (ab)",p4p:"12 Kleinteile pro Monat inklusive, darüber 20 % Rabatt auf Staffelpreise; Priorität + Foto vor Versand, für Cafés und Studios.",
 d1t:"Lieferzeit und Eilaufträge?",d1p:"Regulär 2–5 Werktage inklusive Trocknung und Einplanung. Eilaufträge nur nach Terminbestätigung, Aufpreis ca. +40 %; wenn kein Slot frei ist, sage ich das direkt.",
@@ -1045,7 +1046,7 @@ iNote:"Material, Stückzahl und Schätzung werden aus dem Rechner oben übernomm
 sumTag:"Anfrage-Zusammenfassung · kopieren & senden",btnCopy:"Zusammenfassung kopieren",copied:"Kopiert",
 foot1:"Kleinserie in technischen Materialien, Berlin Wedding · Abholung nach Termin (Wedding / Moabit) · CN / DE / EN",
 foot2:"Gerät: Bambu Lab X2D · AMS 2 Pro · AMS HT (85 °C Trocknung) · Hartmetall-Düsen 0,4 / 0,6 / 0,8 mm",
-footProto:"Preise sind Schätzungen – verbindlich ist das Angebot nach Datei-Check",footNav:"Schnellzugriff",
+footProto:"Preise sind Schätzungen, keine Umsatzsteuer nach § 19 UStG (Kleinunternehmer) – verbindlich ist das Angebot nach Datei-Check",footNav:"Schnellzugriff",
 cmpH:"Materialvergleich",cmpSub:"Positionierung und Verarbeitung in einer Tabelle. Der Preis hängt von Material und Druckzeit ab – der Rechner oben gibt die Spanne.",colMat:"Material",colTrait:"Profil",colUse:"Typische Anwendung",colPrep:"Verarbeitung",barDetail:"Detail",barSpeed:"Tempo",barStrength:"Festigkeit",tierH:"Staffelpreise und Lieferzeit",tierSub:"Stückpreis-Spannen im Vergleich (Balken auf 35 € skaliert). Staffelwert: PETG × 50 laut Preisanker.",tierSingle:"Einzelteil",tierBatch:"50 Stück (PETG)",tierLead:"Reguläre Lieferzeit",tierLeadVal:"2–5 Werktage",tierRush:"Eilaufpreis",sumTitle:"[Wedding·3D Anfrage]",sName:"Name",sContact:"Kontakt",sType:"Typ",sMat:"Material",sQty:"Stückzahl",sNozzle:"Düse",sEst:"Schätzung (vorläufig)",sDate:"Wunschtermin",sDesc:"Beschreibung",sNone:"(nicht angegeben)",
 typeName:{file:"Druck aus Datei",rescue:"Ersatzteil-Rettung",batch:"Kleinserie für Betriebe"}},
 en:{logoSub:"Berlin · Small batches & spare parts",menuAria:"Menu",langAria:"Language",previewAria:"3D preview",navMat:"Materials",navSamples:"Examples",navQuote:"Estimator",navPrice:"Prices",navProcess:"Process",navQuote2:"Estimator",navSamples2:"Examples",
@@ -1063,7 +1064,7 @@ n1t:"Detail & test pieces",n1p:"Small features, threads, clips. Finest surface f
 n2t:"CF strength workhorse",n2p:"Default for carbon fibre (PA6-CF / PET-CF): high flow, fewer clogs, stronger layers.",n2pill:"Recommended",
 n3t:"Large parts & jigs",n3p:"Big, thick-walled or rush jobs. Speed over surface finesse.",
 samH:"Applications",samSub:"Select an example to use its material. Images are renderings — parts are printed to order.",
-estH:"Price estimator",estSub:"Preliminary estimate from material, print time and quantity. The binding price is the written quote after the file review; design or tolerance issues are flagged first.",
+estH:"Price estimator",estSub:"Preliminary estimate from material, print time and quantity; no VAT charged under § 19 UStG (small-business scheme). The binding price is the written quote after the file review; design or tolerance issues are flagged first.",
 fType:"Request type",optFile:"Print from file (STL / STEP)",optRescue:"Spare-part rescue (no file, CAD needed)",optBatch:"Small-business batch",
 optFile2:"Print from file (STL / STEP)",optRescue2:"Spare-part rescue (no file, CAD needed)",optBatch2:"Small-business batch",
 fMat:"Material",fWeight:"Weight per piece",fWeightHint:"Palm-sized ≈ 30–60 g",fHours:"Print time per piece",fHoursHint:"From your slicer; otherwise assume 3 h",
@@ -1076,7 +1077,7 @@ s1t:"Send file or photo",s1p:"Send an STL, STEP or photo with key dimensions via
 s2t:"Engineer review & quote",s2p:"Walls, tolerances, orientation, material — a written quote and a date.",
 s3t:"Print + photo before handover",s3p:"Drying, printing, support removal, light finishing; photo before pickup/shipping.",
 s4t:"Pickup or shipping · archived",s4p:"Pickup in Wedding / Moabit by appointment, or shipping. Files and print settings are archived and reused for reorders.",
-priH:"Price anchors",priSub:"Estimates. Single functional parts €15–35; the per-piece price drops with quantity. The written post-review quote is binding.",
+priH:"Price anchors",priSub:"Estimates, no VAT charged under § 19 UStG (small-business scheme). Single functional parts €15–35; the per-piece price drops with quantity. The written post-review quote is binding.",
 p1tag:"Single functional part",p1p:"PETG / ASA bracket or enclosure, incl. review and photo.",pPer:" / piece",p2p:"Small batches in the standard material; tier pricing included.",
 pHour:" /h",p3p:"Small edits from €30, spare-part modelling from €60/h. Hour cap agreed before starting.",p4tag:"Small-business monthly plan",pMonth:" / month (from)",p4p:"12 small-batch pieces included monthly, 20% off batch rates beyond that; priority scheduling + photo confirmation, for cafés and studios.",
 d1t:"Lead time and rush jobs?",d1p:"Typically 2–5 workdays including drying and scheduling. Rush jobs only after a slot is confirmed, at about +40%; if no slot is free, I'll say so upfront.",
@@ -1094,7 +1095,7 @@ iNote:"Material, quantity and estimate are carried over from the estimator above
 sumTag:"Inquiry summary · copy & send",btnCopy:"Copy inquiry summary",copied:"Copied",
 foot1:"Small-batch engineering-material 3D printing, Berlin Wedding · pickup by appointment (Wedding / Moabit) · CN / DE / EN",
 foot2:"Equipment: Bambu Lab X2D · AMS 2 Pro · AMS HT (85 °C drying) · tungsten carbide nozzles 0.4 / 0.6 / 0.8 mm",
-footProto:"Prices are estimates; the post-review written quote is binding",footNav:"Quick links",
+footProto:"Prices are estimates, no VAT charged under § 19 UStG (small-business scheme); the post-review written quote is binding",footNav:"Quick links",
 cmpH:"Material comparison",cmpSub:"Positioning and processing in one table. Price depends on material and print time — use the estimator above for a range.",colMat:"Material",colTrait:"Profile",colUse:"Typical use",colPrep:"Processing",barDetail:"Detail",barSpeed:"Speed",barStrength:"Strength",tierH:"Batch pricing and lead time",tierSub:"Per-piece ranges compared (bars scaled to €35). Batch figure: PETG × 50 from the price anchors.",tierSingle:"Single part",tierBatch:"Batch of 50 (PETG)",tierLead:"Standard lead time",tierLeadVal:"2–5 workdays",tierRush:"Rush surcharge",sumTitle:"[Wedding·3D inquiry]",sName:"Name",sContact:"Contact",sType:"Type",sMat:"Material",sQty:"Quantity",sNozzle:"Nozzle",sEst:"Estimate (preliminary)",sDate:"Desired date",sDesc:"Description",sNone:"(not provided)",
 typeName:{file:"Print from file",rescue:"Spare-part rescue",batch:"Small-business batch"}}
 };
@@ -1362,7 +1363,7 @@ lead:["Halter, Gehäuse und Ersatzteile in kleinen Serien von 1 bis 50 Stück. I
 badge:["Berlin-Wedding · Abholung nach Termin","柏林 Wedding · 预约自提","Berlin-Wedding · Pickup by appointment"],
 heroNote:["STL oder STEP vorhanden? Ein Foto mit Maßen reicht für die erste Einschätzung auch.","没有模型？发一张标注尺寸的照片也能初步评估。","No STL or STEP file? A photo with dimensions works for an initial review."],
 priH:["Preisbeispiele","参考价格","Example prices"],
-priSub:["Schätzwerte. Verbindlich ist das schriftliche Angebot nach der Prüfung.","价格为估算，最终以审图后书面报价为准。","Estimates. The written quote after review is binding."],
+priSub:["Schätzwerte, keine Umsatzsteuer nach § 19 UStG (Kleinunternehmer). Verbindlich ist das schriftliche Angebot nach der Prüfung.","价格为估算，不另计增值税（小企业豁免，§ 19 UStG），最终以审图后书面报价为准。","Estimates, no VAT charged under § 19 UStG (small-business scheme). The written quote after review is binding."],
 
 title:["3D-Druck in Berlin-Wedding","柏林工程件打印","3D printing in Berlin-Wedding"],
 upload:["Datei wählen · STL, STEP, 3MF, Foto · ≤ 25 MB","选择文件 · STL、STEP、3MF 或照片 · ≤ 25 MB","Choose STL, STEP, 3MF or photo · ≤ 25 MB"],
