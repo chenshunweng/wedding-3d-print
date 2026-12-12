@@ -6,69 +6,117 @@
 <meta name="robots" content="noindex"/>
 <title>Datenschutz — Wedding 3D</title>
 <style>
-:root{--bg:#f4f2ed;--surface:#fff;--ink:#191b1e;--muted:#5d6268;--line:#d9d5cc;--accent:#e85d04}
-@media(prefers-color-scheme:dark){:root{--bg:#101214;--surface:#1a1d20;--ink:#f0efe9;--muted:#a7adb5;--line:#2e3339}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
-.wrap{max-width:760px;margin:0 auto;padding:32px 20px 56px}
-a{color:var(--accent)}h1{font-size:28px;margin:0 0 8px}h2{font-size:18px;margin:28px 0 6px}
-.muted{color:var(--muted);font-size:14px}
-@media(prefers-color-scheme:dark){}
-.back{display:inline-block;margin-bottom:18px;font-weight:700;text-decoration:none}
-
-@media(prefers-color-scheme:dark){}
+:root{--bg:#101214;--surface:#1a1d20;--ink:#f0efe9;--muted:#a7adb5;--line:#2e3339;--dark:#0b0c0e;--dark2:#171a1e;--accent:#ff9e59;--on-dark-2:#c3ccd5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:clamp(16px,4vw,48px)}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(17,22,27,.96);backdrop-filter:blur(10px);color:#f5f3ee;border-bottom:1px solid rgba(255,255,255,.08)}
+.topbar-in{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.02em;font-size:17px;white-space:nowrap;color:#f5f3ee;text-decoration:none}
+.logo-mark{width:34px;height:34px;flex:0 0 34px}
+.logo small{display:block;font-weight:500;font-size:10px;letter-spacing:.18em;color:#b9bec6;text-transform:uppercase}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{padding:9px 10px;border-radius:9px;text-decoration:none;font-size:14px;font-weight:600;color:#d8dbe0}
+.nav a:hover{background:#262a30;color:#fff}
+.lang{display:flex;background:#262a30;border-radius:999px;padding:3px;gap:2px}
+.lang button{border:0;background:transparent;color:#c9ced6;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;cursor:pointer;min-height:40px}
+.lang button.on{background:var(--accent);color:#191919}
+main{padding:48px 0 8px}
+.doc{max-width:820px}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.1;font-weight:900;letter-spacing:-.01em;margin:0 0 12px}
+.intro{color:var(--muted);margin:0 0 8px}
+h2{font-size:20px;margin:34px 0 8px;color:#fff}
+p{margin:8px 0;color:#dfe3e8}
+a{color:var(--accent)}
+.stand{color:var(--muted);font-size:14px;margin-top:36px}
+footer{margin-top:64px;background:var(--dark);color:#b9bec6;padding:36px 0}
+footer .f-in{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:flex-start}
+footer b{color:#f5f3ee}
+footer p{margin:4px 0;font-size:13.5px;max-width:44em;color:#b9bec6}
+footer a{color:#d8dbe0}
+.proto{display:inline-block;background:var(--dark2);color:var(--on-dark-2);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;margin-top:10px}
+@media(max-width:860px){.nav{display:none}.logo small{display:none}.lang{margin-left:auto}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<a class="back" href="./">← Wedding 3D</a>
-<h1>Datenschutz（隐私说明）</h1>
-<p class="muted">Informationen zur Verarbeitung personenbezogener Daten gemäß Art. 13 DSGVO. Deutsche Fassung maßgeblich, chinesische Hinweise dienen dem Verständnis.（德文版为准，中文为理解辅助。）</p>
-
-<h2>1. Verantwortliche Stelle（数据责任方）</h2>
-<p>Chenshun Weng<br>
-c/o Adressgeber #2457<br>
-An der Alten Ziegelei 38, 48157 Münster, Deutschland<br>
-E-Mail: <a href="mailto:chenshunweng.1999@gmail.com">chenshunweng.1999@gmail.com</a></p>
-
-<h2>2. Hosting（网站托管）</h2>
-<p>Diese Website wird über GitHub Pages (GitHub, Inc., USA) gehostet. Beim Aufruf der Seiten verarbeitet der Hoster technisch erforderliche Protokolldaten (z. B. IP-Adresse, Zugriffszeit, Browserinformationen), um die Seiten bereitzustellen und die Sicherheit zu gewährleisten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse). Eine Übermittlung in die USA kann erfolgen; GitHub ist unter dem EU-U.S. Data Privacy Framework zertifiziert.</p>
-<p class="muted">本站托管于 GitHub Pages（GitHub, Inc., 美国）。访问时托管方处理技术上必需的日志数据（如 IP 地址、访问时间、浏览器信息）以提供页面与保障安全，法律依据为 GDPR 第 6 条第 1 款 f 项（正当利益）。数据可能传输至美国，GitHub 已通过欧盟—美国数据隐私框架认证。</p>
-
-<h2>3. Anfrageformular（询价表单）</h2>
-<p>Die über das Anfrageformular übermittelten Angaben (Name/Anrede, Kontakt, Anfragetyp, Wunschtermin, Teilebeschreibung, Material- und Schätzangaben sowie ggf. ein Downloadlink zur Modelldatei) werden über den Formular-Dienst Formspree (Formspree, Inc., USA) an die E-Mail-Adresse des Betreibers übermittelt und ausschließlich zur Bearbeitung der Anfrage, zur Dateiprüfung und Angebotserstellung sowie zur weiteren Kommunikation verwendet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen) und lit. f DSGVO. Bitte übermitteln Sie keine sensiblen personenbezogenen Daten über das Formular. Anfragen ohne anschließenden Auftrag werden nach Abschluss der Bearbeitung, spätestens nach 6 Monaten, gelöscht; bei einem Auftrag gelten die gesetzlichen Aufbewahrungsfristen (z. B. 10 Jahre für Rechnungen, § 147 AO).</p>
-<p class="muted">询价单提交的信息（称呼、联系方式、需求类型、期望交期、零件描述、材料与估算摘要及可选的模型下载链接）经表单服务 Formspree（Formspree, Inc., 美国）转发至运营者邮箱，仅用于处理询价、审图报价与后续沟通，法律依据为 GDPR 第 6 条第 1 款 b 项（合同前措施）与 f 项。请勿在询价中填写敏感个人信息。未成单的询价在处理完成后删除、最迟 6 个月；成单后适用法定保存期限（如发票 10 年）。</p>
-<p>Formspree Datenschutz: <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">formspree.io/legal/privacy-policy</a></p>
-
-<h2>4. Dateiupload（模型文件上传）</h2>
-<p>Wenn Sie im Anfrageformular eine Modelldatei auswählen und der Übermittlung zustimmen, wird die Datei zunächst an den Dateidienst des Betreibers (Worker über ChatGPT Sites, Speicherung in Cloudflare R2) hochgeladen (max. 25 MB pro Datei). Der Dienst erzeugt einen Downloadlink mit zufälliger Kennung, der mit der Anfrage an den Betreiber übermittelt wird. <strong>Jede Person mit diesem Link kann die Datei innerhalb von 7 Tagen herunterladen</strong>; geben Sie den Link daher nicht öffentlich weiter. Nach Ablauf der 7 Tage wird der Link ungültig; die Datei wird bei nachfolgenden Zugriffen auf den Dienst zur Löschung vorgemerkt und gelöscht, bei Inaktivität kann die tatsächliche Löschung später erfolgen. Die Anfrage in E-Mail und Formspree wird nicht mit der Datei gelöscht (siehe Nr. 3). Schlägt der Upload fehl, wird der Versand abgebrochen; Sie können die Anfrage dann ohne Datei senden. Rechtsgrundlage ist Art. 6 Abs. 1 lit. a DSGVO (Einwilligung) und lit. b DSGVO. Modelldateien können personenbezogene Daten enthalten (z. B. Dateinamen oder Metadaten); laden Sie keine Dateien mit sensiblen Inhalten hoch.</p>
-<p class="muted">在询价单中选择模型文件并勾选同意后，文件先上传至运营者的文件服务（经 ChatGPT Sites 运行的 Worker，存于 Cloudflare R2，单文件上限 25 MB）。服务生成含随机标识的下载链接并随询价发送至运营者邮箱。<strong>持有链接者均可在 7 天内下载该文件</strong>，请勿公开分享。7 天后链接失效，文件在服务后续被访问时清理删除，空闲时实际删除可能晚于 7 天；邮件与 Formspree 中的询价记录不随文件删除（见第 3 节）。上传失败时发送中止，可改选不带文件发送。法律依据为 GDPR 第 6 条第 1 款 a 项（同意）与 b 项。模型文件可能含个人信息（如文件名或元数据），请勿上传敏感内容。</p>
-
-<h2>5. Lokale Vorschau und Schätzung（本地预览与估算）</h2>
-<p>Die 3D-Vorschau und die Preisschätzung für STL- und 3MF-Dateien werden vollständig in Ihrem Browser ausgeführt; die Datei verlässt Ihr Gerät dabei nicht. Für STEP/STP-Dateien wird bei Auswahl einer solchen Datei eine Programm-Bibliothek (occt-import-js) vom CDN jsDelivr (cdn.jsdelivr.net, betrieben über Cloudflare) nachgeladen. Dabei werden technisch erforderliche Daten (z. B. Ihre IP-Adresse) an den CDN-Betreiber übermittelt; die Modelldatei selbst wird nicht an das CDN übermittelt. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Erst wenn Sie eine Anfrage mit Datei absenden, erfolgt der Upload nach Nr. 4.</p>
-<p class="muted">STL 与 3MF 的 3D 预览和报价估算完全在你的浏览器本地完成，文件不离开设备。选择 STEP/STP 文件时，页面会从 jsDelivr CDN（cdn.jsdelivr.net，经 Cloudflare 运营）加载解析程序库，此时技术上必需的数据（如你的 IP 地址）会传输给 CDN 运营方，但模型文件本身不会传给 CDN。法律依据为 GDPR 第 6 条第 1 款 f 项。只有发送带文件的询价时，文件才会按第 4 节上传。</p>
-
-<h2>6. Webanalyse（访问统计）</h2>
-<p>Diese Website nutzt GoatCounter zur anonymen Reichweitenmessung (Skript über gc.zgo.at). Es werden keine Cookies gesetzt und keine personenbezogenen Profile erstellt; Do-Not-Track- und Global-Privacy-Control-Einstellungen des Browsers werden respektiert. Erfasst werden nur Seitenpfad, Seitentitel und Herkunftstyp; ein erfolgreiches Absenden des Anfrageformulars wird als anonymes Ereignis gezählt (ohne Anfrageinhalte). Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.</p>
-<p class="muted">本站使用 GoatCounter 进行匿名访问统计（脚本经 gc.zgo.at 加载）：不使用 Cookie、不建立个人画像，并尊重浏览器的 Do-Not-Track 与 Global Privacy Control 设置。仅记录页面路径、标题与来源类型；询价发送成功记一个匿名事件（不含询价内容）。法律依据为 GDPR 第 6 条第 1 款 f 项。</p>
-
-<h2>7. Schriftarten und externe Inhalte（字体与外部内容）</h2>
-<p>Diese Website lädt keine externen Schriftarten; die Schrift wird von Ihrem Gerät bereitgestellt. Externe Inhalte werden nur wie in Nr. 5 und 6 beschrieben geladen.</p>
-<p class="muted">本站不加载外部字体，字体由你的设备本地提供；外部内容仅按第 5、6 节所述加载。</p>
-
-<h2>8. SSL-Verschlüsselung（传输加密）</h2>
-<p>Diese Website nutzt aus Sicherheitsgründen eine SSL-/TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennen Sie an „https://“ in der Adresszeile Ihres Browsers.</p>
-<p class="muted">本站使用 SSL/TLS 加密传输，浏览器地址栏以 https:// 开头即为加密连接。</p>
-
-<h2>9. Ihre Rechte（你的权利）</h2>
-<p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung oder Einschränkung der Verarbeitung Ihrer personenbezogenen Daten, das Recht auf Widerspruch gegen die Verarbeitung sowie das Recht auf Datenübertragbarkeit (Art. 15–21 DSGVO). Zur Ausübung wenden Sie sich an die in Nr. 1 genannte E-Mail-Adresse. Außerdem haben Sie das Recht, sich bei einer Aufsichtsbehörde zu beschweren, z. B. bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit.</p>
-<p class="muted">你有权要求查阅、更正、删除或限制处理你的个人数据，有权反对处理并要求数据可携带（GDPR 第 15–21 条）。行使权利请联系第 1 节邮箱。你也有权向监管机构投诉，如柏林数据保护与信息自由专员。</p>
-
-<h2>10. Keine automatisierte Entscheidung（无自动化决策）</h2>
-<p>Es findet keine automatisierte Entscheidungsfindung einschließlich Profiling statt. Die Preisschätzung ist unverbindlich; das verbindliche Angebot erstellt der Betreiber nach manueller Dateiprüfung.</p>
-<p class="muted">本站不进行自动化决策或用户画像。报价估算仅为参考，最终报价由运营者审图后人工确认。</p>
-
-<p class="muted"><p>Die Datenschutzinformationen der Foto-Website desselben Betreibers finden Sie unter <a href="https://www.chenshunweng.com/privacy.html">chenshunweng.com/privacy.html</a>；摄影站的隐私说明见该链接。Das Impressum gilt gemeinsam für beide Websites: <a href="https://www.chenshunweng.com/impressum.html">chenshunweng.com/impressum.html</a>。</p>Stand: 12.12.2026</p>
-<p><a href="https://www.chenshunweng.com/impressum.html">Impressum</a></p>
+<header class="topbar">
+<div class="wrap topbar-in">
+<a class="logo" href="./">
+<svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 35 11.5v17L20 37 5 28.5v-17Z" fill="none" stroke="#ff9e59" stroke-width="2"/><path d="M5 11.5 20 20l15-8.5M20 20v17" fill="none" stroke="#f5f3ee" stroke-width="2"/></svg>
+<span>WEDDING·3D<small data-t="logoSub"></small></span>
+</a>
+<nav class="nav">
+<a href="./#estimator" data-t="navQuote"></a>
+<a href="./#inquiry" data-t="inqH"></a>
+<a href="./#samples" data-t="navSamples"></a>
+<a href="./#materials" data-t="navMat"></a>
+<a href="./#pricing" data-t="navPrice"></a>
+<a href="./#process" data-t="navProcess"></a>
+</nav>
+<div class="lang" role="group" aria-label="Language">
+<button type="button" data-lang="zh">中文</button>
+<button type="button" data-lang="de">DE</button>
+<button type="button" data-lang="en">EN</button>
 </div>
+</div>
+</header>
+<main>
+<div class="wrap doc">
+<h1 data-t="title"></h1>
+<p class="intro" data-t="intro"></p>
+<h2 data-t="h1"></h2>
+<p>Chenshun Weng<br>c/o Adressgeber #2457<br>An der Alten Ziegelei 38, 48157 Münster, Deutschland<br>E-Mail: <a href="mailto:chenshunweng.1999@gmail.com">chenshunweng.1999@gmail.com</a></p>
+<h2 data-t="h2"></h2>
+<p data-t-html="p2"></p>
+<h2 data-t="h3"></h2>
+<p data-t-html="p3"></p>
+<p>Formspree: <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">formspree.io/legal/privacy-policy</a></p>
+<h2 data-t="h4"></h2>
+<p data-t-html="p4"></p>
+<h2 data-t="h5"></h2>
+<p data-t-html="p5"></p>
+<h2 data-t="h6"></h2>
+<p data-t-html="p6"></p>
+<h2 data-t="h7"></h2>
+<p data-t-html="p7"></p>
+<h2 data-t="h8"></h2>
+<p data-t-html="p8"></p>
+<h2 data-t="h9"></h2>
+<p data-t-html="p9"></p>
+<h2 data-t="h10"></h2>
+<p data-t-html="p10"></p>
+<p data-t-html="cross"></p>
+<p class="stand" data-t="stand"></p>
+</div>
+</main>
+<footer>
+<div class="wrap f-in">
+<div>
+<b>WEDDING·3D</b>
+<p data-t="foot1"></p>
+<p data-t="foot2"></p>
+<span class="proto" data-t="footProto"></span>
+</div>
+<div>
+<p><b data-t="footNav"></b></p>
+<p><a href="./#estimator" data-t="navQuote2"></a> · <a href="./#inquiry" data-t="ctaAsk2"></a> · <a href="./#samples" data-t="navSamples2"></a> · <a href="./#materials" data-t="navMat"></a> · <a href="./#process" data-t="navProcess"></a></p>
+<p><a href="https://www.chenshunweng.com/impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
+</div>
+</div>
+</footer>
+<script>
+var T={"zh": {"title": "隐私说明", "intro": "按 GDPR 第 13 条说明个人数据处理。德语版为准，中文与英文为理解辅助。", "logoSub": "柏林 · 小批量与替换件", "navQuote": "估算", "inqH": "询价单", "navSamples": "应用示例", "navMat": "材料", "navPrice": "价格", "navProcess": "流程", "foot1": "柏林 Wedding 本地小批量工程材料 3D 打印 · 预约自提（Wedding / Moabit）· 中 / 德 / 英沟通", "foot2": "设备：Bambu Lab X2D · AMS 2 Pro · AMS HT（85°C 烘干）· 碳化钨喷嘴 0.4 / 0.6 / 0.8 mm", "footProto": "价格为估算，不另计增值税（小企业豁免，§ 19 UStG），最终以审图后书面报价为准", "footNav": "快速入口", "navQuote2": "报价估算", "ctaAsk2": "发询价单", "navSamples2": "应用示例", "cross": "同一运营者摄影站的隐私说明见 <a href=\"https://www.chenshunweng.com/privacy.html\">chenshunweng.com/privacy.html</a>。Impressum 为两站共用：<a href=\"https://www.chenshunweng.com/impressum.html\">chenshunweng.com/impressum.html</a>。", "stand": "更新日期：2026-12-12", "h1": "数据责任方", "h2": "网站托管", "p2": "本站托管于 GitHub Pages（GitHub, Inc., 美国）。访问时托管方处理技术上必需的日志数据（如 IP 地址、访问时间、浏览器信息）以提供页面与保障安全，法律依据为 GDPR 第 6 条第 1 款 f 项（正当利益）。数据可能传输至美国，GitHub 已通过欧盟—美国数据隐私框架认证。", "h3": "询价表单", "p3": "询价单提交的信息（称呼、联系方式、需求类型、期望交期、零件描述、材料与估算摘要及可选的模型下载链接）经表单服务 Formspree（Formspree, Inc., 美国）转发至运营者邮箱，仅用于处理询价、审图报价与后续沟通，法律依据为 GDPR 第 6 条第 1 款 b 项（合同前措施）与 f 项。请勿在询价中填写敏感个人信息。未成单的询价在处理完成后删除、最迟 6 个月；成单后适用法定保存期限（如发票 10 年）。", "h4": "模型文件上传", "p4": "在询价单中选择模型文件并勾选同意后，文件先上传至运营者的文件服务（经 ChatGPT Sites 运行的 Worker，存于 Cloudflare R2，单文件上限 25 MB）。服务生成含随机标识的下载链接并随询价发送至运营者邮箱。<strong>持有链接者均可在 7 天内下载该文件</strong>，请勿公开分享。7 天后链接失效，文件在服务后续被访问时清理删除，空闲时实际删除可能晚于 7 天；邮件与 Formspree 中的询价记录不随文件删除（见第 3 节）。上传失败时发送中止，可改选不带文件发送。法律依据为 GDPR 第 6 条第 1 款 a 项（同意）与 b 项。模型文件可能含个人信息（如文件名或元数据），请勿上传敏感内容。", "h5": "本地预览与估算", "p5": "STL 与 3MF 的 3D 预览和报价估算完全在你的浏览器本地完成，文件不离开设备。选择 STEP/STP 文件时，页面会从 jsDelivr CDN（cdn.jsdelivr.net，经 Cloudflare 运营）加载解析程序库，此时技术上必需的数据（如你的 IP 地址）会传输给 CDN 运营方，但模型文件本身不会传给 CDN。法律依据为 GDPR 第 6 条第 1 款 f 项。只有发送带文件的询价时，文件才会按第 4 节上传。", "h6": "访问统计", "p6": "本站使用 GoatCounter 进行匿名访问统计（脚本经 gc.zgo.at 加载）：不使用 Cookie、不建立个人画像，并尊重浏览器的 Do-Not-Track 与 Global Privacy Control 设置。仅记录页面路径、标题与来源类型；询价发送成功记一个匿名事件（不含询价内容）。法律依据为 GDPR 第 6 条第 1 款 f 项。", "h7": "字体与外部内容", "p7": "本站不加载外部字体，字体由你的设备本地提供；外部内容仅按第 5、6 节所述加载。", "h8": "传输加密", "p8": "本站使用 SSL/TLS 加密传输，浏览器地址栏以 https:// 开头即为加密连接。", "h9": "你的权利", "p9": "你有权要求查阅、更正、删除或限制处理你的个人数据，有权反对处理并要求数据可携带（GDPR 第 15–21 条）。行使权利请联系第 1 节邮箱。你也有权向监管机构投诉，如柏林数据保护与信息自由专员。", "h10": "无自动化决策", "p10": "本站不进行自动化决策或用户画像。报价估算仅为参考，最终报价由运营者审图后人工确认。"}, "de": {"title": "Datenschutz", "intro": "Informationen zur Verarbeitung personenbezogener Daten gemäß Art. 13 DSGVO. Deutsche Fassung maßgeblich; Übersetzungen dienen dem Verständnis.", "logoSub": "Berlin · Kleinserie & Ersatzteile", "navQuote": "Schätzung", "inqH": "Anfrage", "navSamples": "Beispiele", "navMat": "Material", "navPrice": "Preise", "navProcess": "Ablauf", "foot1": "Kleinserien-3D-Druck mit technischen Materialien in Berlin Wedding · Abholung nach Termin (Wedding / Moabit) · Kommunikation auf Deutsch, Chinesisch und Englisch", "foot2": "Gerät: Bambu Lab X2D · AMS 2 Pro · AMS HT (85°C Trocknung) · Wolframkarbid-Düsen 0.4 / 0.6 / 0.8 mm", "footProto": "Preise sind Schätzungen, keine Umsatzsteuer nach § 19 UStG (Kleinunternehmer) – verbindlich ist das Angebot nach Datei-Check", "footNav": "Schnellzugriff", "navQuote2": "Preisschätzung", "ctaAsk2": "Anfrage senden", "navSamples2": "Beispiele", "cross": "Die Datenschutzinformationen der Foto-Website desselben Betreibers finden Sie unter <a href=\"https://www.chenshunweng.com/privacy.html\">chenshunweng.com/privacy.html</a>. Das Impressum gilt gemeinsam für beide Websites: <a href=\"https://www.chenshunweng.com/impressum.html\">chenshunweng.com/impressum.html</a>.", "stand": "Stand: 12.12.2026", "h1": "1. Verantwortliche Stelle", "h2": "2. Hosting", "p2": "Diese Website wird über GitHub Pages (GitHub, Inc., USA) gehostet. Beim Aufruf der Seiten verarbeitet der Hoster technisch erforderliche Protokolldaten (z. B. IP-Adresse, Zugriffszeit, Browserinformationen), um die Seiten bereitzustellen und die Sicherheit zu gewährleisten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse). Eine Übermittlung in die USA kann erfolgen; GitHub ist unter dem EU-U.S. Data Privacy Framework zertifiziert.", "h3": "3. Anfrageformular", "p3": "Die über das Anfrageformular übermittelten Angaben (Name/Anrede, Kontakt, Anfragetyp, Wunschtermin, Teilebeschreibung, Material- und Schätzangaben sowie ggf. ein Downloadlink zur Modelldatei) werden über den Formular-Dienst Formspree (Formspree, Inc., USA) an die E-Mail-Adresse des Betreibers übermittelt und ausschließlich zur Bearbeitung der Anfrage, zur Dateiprüfung und Angebotserstellung sowie zur weiteren Kommunikation verwendet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen) und lit. f DSGVO. Bitte übermitteln Sie keine sensiblen personenbezogenen Daten über das Formular. Anfragen ohne anschließenden Auftrag werden nach Abschluss der Bearbeitung, spätestens nach 6 Monaten, gelöscht; bei einem Auftrag gelten die gesetzlichen Aufbewahrungsfristen (z. B. 10 Jahre für Rechnungen, § 147 AO).", "h4": "4. Dateiupload", "p4": "Wenn Sie im Anfrageformular eine Modelldatei auswählen und der Übermittlung zustimmen, wird die Datei zunächst an den Dateidienst des Betreibers (Worker über ChatGPT Sites, Speicherung in Cloudflare R2) hochgeladen (max. 25 MB pro Datei). Der Dienst erzeugt einen Downloadlink mit zufälliger Kennung, der mit der Anfrage an den Betreiber übermittelt wird. <strong>Jede Person mit diesem Link kann die Datei innerhalb von 7 Tagen herunterladen</strong>; geben Sie den Link daher nicht öffentlich weiter. Nach Ablauf der 7 Tage wird der Link ungültig; die Datei wird bei nachfolgenden Zugriffen auf den Dienst zur Löschung vorgemerkt und gelöscht, bei Inaktivität kann die tatsächliche Löschung später erfolgen. Die Anfrage in E-Mail und Formspree wird nicht mit der Datei gelöscht (siehe Nr. 3). Schlägt der Upload fehl, wird der Versand abgebrochen; Sie können die Anfrage dann ohne Datei senden. Rechtsgrundlage ist Art. 6 Abs. 1 lit. a DSGVO (Einwilligung) und lit. b DSGVO. Modelldateien können personenbezogene Daten enthalten (z. B. Dateinamen oder Metadaten); laden Sie keine Dateien mit sensiblen Inhalten hoch.", "h5": "5. Lokale Vorschau und Schätzung", "p5": "Die 3D-Vorschau und die Preisschätzung für STL- und 3MF-Dateien werden vollständig in Ihrem Browser ausgeführt; die Datei verlässt Ihr Gerät dabei nicht. Für STEP/STP-Dateien wird bei Auswahl einer solchen Datei eine Programm-Bibliothek (occt-import-js) vom CDN jsDelivr (cdn.jsdelivr.net, betrieben über Cloudflare) nachgeladen. Dabei werden technisch erforderliche Daten (z. B. Ihre IP-Adresse) an den CDN-Betreiber übermittelt; die Modelldatei selbst wird nicht an das CDN übermittelt. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Erst wenn Sie eine Anfrage mit Datei absenden, erfolgt der Upload nach Nr. 4.", "h6": "6. Webanalyse", "p6": "Diese Website nutzt GoatCounter zur anonymen Reichweitenmessung (Skript über gc.zgo.at). Es werden keine Cookies gesetzt und keine personenbezogenen Profile erstellt; Do-Not-Track- und Global-Privacy-Control-Einstellungen des Browsers werden respektiert. Erfasst werden nur Seitenpfad, Seitentitel und Herkunftstyp; ein erfolgreiches Absenden des Anfrageformulars wird als anonymes Ereignis gezählt (ohne Anfrageinhalte). Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.", "h7": "7. Schriftarten und externe Inhalte", "p7": "Diese Website lädt keine externen Schriftarten; die Schrift wird von Ihrem Gerät bereitgestellt. Externe Inhalte werden nur wie in Nr. 5 und 6 beschrieben geladen.", "h8": "8. SSL-Verschlüsselung", "p8": "Diese Website nutzt aus Sicherheitsgründen eine SSL-/TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennen Sie an „https://“ in der Adresszeile Ihres Browsers.", "h9": "9. Ihre Rechte", "p9": "Sie haben das Recht auf Auskunft, Berichtigung, Löschung oder Einschränkung der Verarbeitung Ihrer personenbezogenen Daten, das Recht auf Widerspruch gegen die Verarbeitung sowie das Recht auf Datenübertragbarkeit (Art. 15–21 DSGVO). Zur Ausübung wenden Sie sich an die in Nr. 1 genannte E-Mail-Adresse. Außerdem haben Sie das Recht, sich bei einer Aufsichtsbehörde zu beschweren, z. B. bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit.", "h10": "10. Keine automatisierte Entscheidung", "p10": "Es findet keine automatisierte Entscheidungsfindung einschließlich Profiling statt. Die Preisschätzung ist unverbindlich; das verbindliche Angebot erstellt der Betreiber nach manueller Dateiprüfung."}, "en": {"title": "Privacy information", "intro": "Information on the processing of personal data under Art. 13 GDPR. The German version is authoritative; translations are provided for convenience.", "logoSub": "Berlin · Small batches & spare parts", "navQuote": "Estimate", "inqH": "Inquiry", "navSamples": "Examples", "navMat": "Materials", "navPrice": "Prices", "navProcess": "Process", "foot1": "Small-batch 3D printing with engineering materials in Berlin Wedding · Pickup by appointment (Wedding / Moabit) · Communication in Chinese, German and English", "foot2": "Equipment: Bambu Lab X2D · AMS 2 Pro · AMS HT (85°C drying) · Tungsten carbide nozzles 0.4 / 0.6 / 0.8 mm", "footProto": "Prices are estimates, no VAT charged under § 19 UStG (small-business scheme); the post-review written quote is binding", "footNav": "Quick links", "navQuote2": "Price estimate", "ctaAsk2": "Send inquiry", "navSamples2": "Examples", "cross": "The privacy information for the same operator’s photography website is at <a href=\"https://www.chenshunweng.com/privacy.html\">chenshunweng.com/privacy.html</a>. The legal notice (Impressum) applies jointly to both websites: <a href=\"https://www.chenshunweng.com/impressum.html\">chenshunweng.com/impressum.html</a>.", "stand": "Last updated: 12 Dec 2026", "h1": "1. Controller", "h2": "2. Hosting", "p2": "This website is hosted by GitHub Pages (GitHub, Inc., USA). When you visit the site, the host processes technically required log data (such as IP address, access time and browser information) to deliver the pages and keep the service secure. The legal basis is Art. 6(1)(f) GDPR (legitimate interest). A transfer to the USA may occur; GitHub is certified under the EU-U.S. Data Privacy Framework.", "h3": "3. Inquiry form", "p3": "The details submitted through the inquiry form (name/salutation, contact, inquiry type, preferred date, part description, material and estimate details and, where applicable, a download link to the model file) are transmitted via the form service Formspree (Formspree, Inc., USA) to the operator’s email address and used solely to process the inquiry, review the file, prepare a quote and communicate further. The legal basis is Art. 6(1)(b) GDPR (pre-contractual measures) and (f) GDPR. Please do not submit sensitive personal data through the form. Inquiries that do not lead to an order are deleted after processing, at the latest after 6 months; where an order is placed, statutory retention periods apply (for example 10 years for invoices, § 147 AO).", "h4": "4. File upload", "p4": "If you select a model file in the inquiry form and consent to its transmission, the file is first uploaded to the operator’s file service (a Worker running via ChatGPT Sites, stored in Cloudflare R2, max. 25 MB per file). The service generates a download link with a random identifier, which is sent to the operator with the inquiry. <strong>Anyone with this link can download the file within 7 days</strong>; do not share it publicly. After 7 days the link expires; the file is marked for deletion and removed on subsequent accesses to the service, and during inactivity actual deletion may happen later. The inquiry in email and Formspree is not deleted with the file (see section 3). If the upload fails, sending is aborted; you can then send the inquiry without a file. The legal basis is Art. 6(1)(a) GDPR (consent) and (b) GDPR. Model files may contain personal data (such as file names or metadata); do not upload files with sensitive content.", "h5": "5. Local preview and estimate", "p5": "The 3D preview and price estimate for STL and 3MF files run entirely in your browser; the file does not leave your device. For STEP/STP files, selecting such a file loads a program library (occt-import-js) from the jsDelivr CDN (cdn.jsdelivr.net, operated via Cloudflare). Technically required data (such as your IP address) is transmitted to the CDN operator; the model file itself is not transmitted to the CDN. The legal basis is Art. 6(1)(f) GDPR. Upload under section 4 only happens when you send an inquiry with a file.", "h6": "6. Web analytics", "p6": "This website uses GoatCounter for anonymous reach measurement (script via gc.zgo.at). No cookies are set and no personal profiles are created; Do-Not-Track and Global Privacy Control settings are respected. Only the page path, page title and referrer type are recorded; a successfully sent inquiry form is counted as an anonymous event (without inquiry content). The legal basis is Art. 6(1)(f) GDPR.", "h7": "7. Fonts and external content", "p7": "This website loads no external fonts; fonts are provided by your device. External content is loaded only as described in sections 5 and 6.", "h8": "8. SSL encryption", "p8": "For security reasons this website uses SSL/TLS encryption. You can recognise an encrypted connection by “https://” in your browser’s address bar.", "h9": "9. Your rights", "p9": "You have the right to access, rectification, erasure or restriction of processing of your personal data, the right to object to processing, and the right to data portability (Art. 15–21 GDPR). To exercise these rights, contact the email address in section 1. You also have the right to complain to a supervisory authority, for example the Berlin Commissioner for Data Protection and Freedom of Information.", "h10": "10. No automated decision-making", "p10": "No automated decision-making, including profiling, takes place. The price estimate is non-binding; the binding quote is prepared by the operator after manual file review."}};
+function setLang(lang){
+  if(!T[lang]) lang='de';
+  document.documentElement.lang=lang==='zh'?'zh-Hans':lang;
+  document.querySelectorAll('[data-t]').forEach(function(el){var v=T[lang][el.getAttribute('data-t')];if(v!=null)el.textContent=v;});
+  document.querySelectorAll('[data-t-html]').forEach(function(el){var v=T[lang][el.getAttribute('data-t-html')];if(v!=null)el.innerHTML=v;});
+  document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-lang')===lang);});
+  try{localStorage.setItem('w3d-lang',lang);}catch(e){}
+}
+document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-lang'));});});
+var saved=null;try{saved=localStorage.getItem('w3d-lang');}catch(e){}
+setLang(saved||'de');
+</script>
 </body>
 </html>
