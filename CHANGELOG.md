@@ -1,4 +1,11 @@
 # Wedding 3D 变更记录
+ 
+## 2026-12-12 · 首页装配动画与案例渲染
+
+- 原有平面图难以表现孔深、装配顺序和材质。首页改用同一正交相机下的 PA6-CF 底座、TPU 垫圈与压盖，六孔对齐，分步循环，保留暂停及减少动态效果设置。
+- 六张案例改为 Blender Cycles 示意渲染，统一灯光与背景。保留渲染标识，非实拍或经工程验证的生产图。报价与询价逻辑未改。
+- 在空目录运行 blender -b -P /path/to/tools/studio.py 输出案例，设置 HERO=1 再运行输出首页图层。用 ImageMagick convert 输入.png -quality 87 输出.webp 转换到 assets/。
+- 备份分支 backup/20261212-before-studio-renders。检查了展开与闭合画面。
 
 ## 2026-12-11（本地化防回归：i18n 校验脚本）
 

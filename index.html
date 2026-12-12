@@ -342,10 +342,12 @@ button:disabled{opacity:.6;cursor:progress}
 .motion-toggle::before{content:"";width:6px;height:13px;border-inline:3px solid currentColor}
 .motion-toggle[aria-pressed=true]::before{width:0;height:0;border:7px solid transparent;border-left:11px solid currentColor;transform:translateX(5px)}
 @media(prefers-reduced-motion:no-preference){
- .machine .insert,.machine .callouts,.machine .guides{animation:assembly 5.6s cubic-bezier(.45,0,.2,1) infinite}
+ .machine .insert,.machine .callouts,.machine .guides{animation:assembly 7s cubic-bezier(.45,0,.2,1) infinite}
  .machine .callouts,.machine .guides{animation-name:notes}
  .machine.paused g,.machine.offscreen g{animation-play-state:paused}
- @keyframes assembly{0%,19%,88%,100%{transform:translateY(0)}45%,62%{transform:translateY(52px)}}
+ .machine .insert.cap{animation-name:seatCap}
+ @keyframes assembly{0%,19%,88%,100%{transform:translateY(0)}39%,68%{transform:translateY(57px)}}
+ @keyframes seatCap{0%,27%,80%,100%{transform:translateY(0)}48%,60%{transform:translateY(118px)}}
  @keyframes notes{0%,18%,89%,100%{opacity:1}28%,79%{opacity:0}}
  .sample-art img,.step .n{transition:transform .4s ease}
  .reveal{animation:arrive .48s cubic-bezier(.22,.7,.25,1) both}
@@ -569,6 +571,9 @@ details[open] summary::after{transform:rotate(180deg)}
  #sbSend{flex:none;padding:12px 18px}
 }
 @media(prefers-reduced-motion:reduce){#stickyBar,details summary::after{transition:none}}
+@media(prefers-reduced-motion:reduce){#assembly .motion-toggle{display:none}}
+.sample-art{background:radial-gradient(ellipse at 42% 28%,#354353,#131a21 85%)}
+.sample-art img{filter:drop-shadow(0 13px 10px #05090e77)}
 </style>
 </head>
 <body>
@@ -608,35 +613,18 @@ details[open] summary::after{transform:rotate(180deg)}
 </div>
 <div class="machine" id="assembly">
 
-<svg viewBox="0 0 480 355" width="100%" aria-hidden="true">
-<defs>
-<linearGradient id="steel"><stop stop-color="#39444c"/><stop offset=".24" stop-color="#87929a"/><stop offset=".55" stop-color="#485561"/><stop offset="1" stop-color="#182028"/></linearGradient>
-<linearGradient id="face" x2=".8" y2="1"><stop stop-color="#f0f3f2"/><stop offset=".5" stop-color="#b6c1cb"/><stop offset="1" stop-color="#687985"/></linearGradient>
-<linearGradient id="ring"><stop stop-color="#b14b16"/><stop offset=".3" stop-color="#ffb167"/><stop offset="1" stop-color="#bf460d"/></linearGradient>
-<pattern id="layers" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 0h3" stroke="#111a" stroke-width="1"/></pattern>
-</defs>
-<g fill="none" stroke="#81909c" stroke-dasharray="4 5" opacity=".65">
-<path d="M240 4v347M25 121l430 202M25 323l430-202"/><ellipse cx="240" cy="222" rx="211" ry="99"/>
-</g>
-<g transform="translate(240 220)">
-<ellipse cy="40" rx="174" ry="76" fill="#06090d" opacity=".65"/>
-<path id="base" d="M-180 0v28a180 83 0 0 0 360 0V0Z" fill="url(#steel)"/>
-<path d="M-180 0v28a180 83 0 0 0 360 0V0Z" fill="url(#layers)"/>
-<ellipse rx="180" ry="83" fill="url(#face)" stroke="#d4e0ea"/>
-<ellipse cx="146.00" cy="0.00" rx="13" ry="6.5" fill="#151d26" stroke="#d3d9dd"/><ellipse cx="118.12" cy="39.38" rx="13" ry="6.5" fill="#151d26" stroke="#d3d9dd"/><ellipse cx="45.12" cy="63.72" rx="13" ry="6.5" fill="#151d26" stroke="#d3d9dd"/><ellipse cx="-45.12" cy="63.72" rx="13" ry="6.5" fill="#151d26" stroke="#d3d9dd"/><ellipse cx="-118.12" cy="39.38" rx="13" ry="6.5" fill="#151d26" stroke="#d3d9dd"/><ellipse cx="-146.00" cy="-0.00" rx="13" ry="6.5" fill="#151d26" stroke="#d3d9dd"/><ellipse cx="-118.12" cy="-39.38" rx="13" ry="6.5" fill="#151d26" stroke="#d3d9dd"/><ellipse cx="-45.12" cy="-63.72" rx="13" ry="6.5" fill="#151d26" stroke="#d3d9dd"/><ellipse cx="45.12" cy="-63.72" rx="13" ry="6.5" fill="#151d26" stroke="#d3d9dd"/><ellipse cx="118.12" cy="-39.38" rx="13" ry="6.5" fill="#151d26" stroke="#d3d9dd"/>
-<path d="M-107 0a107 49 0 0 0 214 0v-65h-214Z" fill="url(#steel)"/>
-<path d="M-107 0a107 49 0 0 0 214 0v-65h-214Z" fill="url(#layers)"/>
-<ellipse cy="-65" rx="107" ry="49" fill="url(#face)" stroke="#e1e9ed"/>
-<ellipse cy="-65" rx="65" ry="30" fill="#151e28"/>
-<g class="guides" stroke="#ffa565" stroke-dasharray="3 4"><path d="M-80-143v78M80-143v78"/></g>
-<g class="insert">
-<path d="M-82-142v25a82 38 0 0 0 164 0v-25Z" fill="url(#ring)"/>
-<ellipse cy="-142" rx="82" ry="38" fill="#ffac66" stroke="#ffd0aa"/>
-<ellipse cy="-142" rx="48" ry="22" fill="#68321b"/>
-<path d="M-40-130q40-16 80 0q-40 20-80 0" fill="#151d26"/>
-</g></g>
-<g class="callouts" fill="none" stroke="#ffa565"><path d="M302 70l40-39h106M393 261l32 50h35"/><circle cx="302" cy="70" r="3"/><circle cx="393" cy="261" r="3"/></g>
-<g class="callouts" fill="#e1e7eb" font-family="monospace" font-size="15"><text x="361" y="24">01 / TPU</text><text x="342" y="332">02 / PA6-CF</text></g></svg>
+<svg viewBox="0 0 480 407" width="100%" aria-hidden="true">
+<defs><radialGradient id="contact"><stop stop-opacity=".85"/><stop offset="1" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="240" cy="320" rx="208" ry="85" fill="url(#contact)"/>
+<image href="assets/layer0.webp" y="121" width="480" height="360"/>
+
+<g class="insert"><image href="assets/layer1.webp" y="64" width="480" height="360"/></g>
+<g class="insert cap"><image href="assets/layer2.webp" y="3" width="480" height="360"/></g>
+<g class="guides" stroke="#ffb378" stroke-dasharray="2 4" stroke-width="1.2"><path d="M150 123v66m0 29v39 M242 149v67m0 22v44 M331 123v66m0 29v37"/></g>
+<g class="callouts" fill="#d2dbe3" font-family="monospace" font-size="14">
+<path d="M135 65 102 28H20M358 187l36-36h65M364 323l36 32h54" stroke="#ffac68" fill="none"/>
+<text x="20" y="21">01 / PA6-CF</text><text x="393" y="144">02 / TPU</text><text x="367" y="377">03 / PA6-CF</text></g>
+</svg>
 <button id="motionToggle" class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animation"><span id="motionToggleText">暂停动画</span></button><div class="machine-head"><b>BAMBU LAB X2D</b><span data-t="machineTag"></span></div><div class="spec-grid">
 <div class="spec"><b>AMS 2 Pro + AMS HT</b><span data-t="specAms">HT 85°C 烘干 · PA6-CF / PET-CF 防潮</span></div>
 <div class="spec"><b>0.4 / 0.6 / 0.8 mm</b><span data-t="specNozzle">碳化钨喷嘴 · 纤维材料耐磨</span></div>
@@ -928,27 +916,27 @@ var MAT_ICONS={
 "PLA":'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4Z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg>',
 "ABS":'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 5.5v5c0 4.6 3 8.4 7 10 4-1.6 7-5.4 7-10v-5Z"/></svg>'};
 var SAMPLES=[
-{mat:"PETG",noz:"0.4",w:25,img:"assets/sample-petg-qr-stand.svg",meta:"0.4 mm · ~25 g",
+{mat:"PETG",noz:"0.4",w:25,img:"assets/stand.webp",meta:"0.4 mm · ~25 g",
 alt:{zh:"PETG QR 支架渲染图",de:"Rendering eines PETG QR-Halters",en:"Rendering of a PETG QR stand"},
 t:{zh:"PETG QR / 桌号支架",de:"PETG QR- / Tischnummern-Halter",en:"PETG QR / table-number stand"},
 d:{zh:"背板后倾 12°、2.2 mm 卡槽，桌号牌与二维码卡直接插放。",de:"12° geneigte Rückwand, 2,2-mm-Schlitz für Tischnummern und QR-Karten.",en:"12° tilted backrest with a 2.2 mm slot for table numbers and QR cards."}},
-{mat:"ASA",noz:"0.4",w:35,img:"assets/sample-asa-bike-mount.svg",meta:"0.4 mm · ~35 g",
+{mat:"ASA",noz:"0.4",w:35,img:"assets/clamp.webp",meta:"0.4 mm · ~35 g",
 alt:{zh:"ASA 自行车配件座渲染图",de:"Rendering eines ASA Fahrradhalters",en:"Rendering of an ASA bike mount"},
 t:{zh:"ASA 自行车配件座",de:"ASA Fahrradhalter",en:"ASA bike mount"},
 d:{zh:"户外耐候，抱箍结构与防滑纹理。",de:"Outdoor-tauglich, mit Klemme und Riffelung.",en:"Weatherproof clamp mount with anti-slip texture."}},
-{mat:"PA6-CF",noz:"0.6",w:60,img:"assets/sample-pa6cf-bracket.svg",meta:"0.6 mm · ~60 g",
+{mat:"PA6-CF",noz:"0.6",w:60,img:"assets/bracket.webp",meta:"0.6 mm · ~60 g",
 alt:{zh:"PA6-CF 机械支架渲染图",de:"Rendering eines PA6-CF Mechanikhalters",en:"Rendering of a PA6-CF mechanical bracket"},
 t:{zh:"PA6-CF 机械支架",de:"PA6-CF Mechanikhalter",en:"PA6-CF mechanical bracket"},
 d:{zh:"碳纤尼龙强度件，层纹方向按受力设计。",de:"CF-Nylon Festigkeitsteil, Faserrichtung optimiert.",en:"Carbon-nylon strength part, grain aligned to load."}},
-{mat:"ABS",noz:"0.4",w:80,img:"assets/sample-abs-enclosure.svg",meta:"0.4 mm · ~80 g",
+{mat:"ABS",noz:"0.4",w:80,img:"assets/case.webp",meta:"0.4 mm · ~80 g",
 alt:{zh:"ABS 电子外壳渲染图",de:"Rendering eines ABS Elektronikgehäuses",en:"Rendering of an ABS electronics enclosure"},
 t:{zh:"ABS 电子外壳",de:"ABS Elektronikgehäuse",en:"ABS electronics enclosure"},
 d:{zh:"带卡扣与螺柱的外壳，装配配合可先试装验证。",de:"Gehäuse mit Clips und Schraubdomen, Passung vorab prüfbar.",en:"Enclosure with clips and screw bosses, fit can be test-checked first."}},
-{mat:"TPU",noz:"0.4",w:25,img:"assets/sample-tpu-pad.svg",meta:"0.4 mm · ~25 g",
+{mat:"TPU",noz:"0.4",w:25,img:"assets/foot.webp",meta:"0.4 mm · ~25 g",
 alt:{zh:"TPU 双材料脚垫渲染图",de:"Rendering eines TPU Dual-Material-Fußes",en:"Rendering of a TPU dual-material pad"},
 t:{zh:"TPU 双材料脚垫",de:"TPU Dual-Material-Fuß",en:"TPU dual-material pad"},
 d:{zh:"硬质底座 + 柔性垫面一次成型，减震防滑。",de:"Harte Basis + weiche Auflage in einem Druck.",en:"Rigid base with soft pad printed in one piece."}},
-{mat:"PLA",noz:"0.4",w:40,img:"assets/sample-pla-display.svg",meta:"0.4 mm · ~40 g",
+{mat:"PLA",noz:"0.4",w:40,img:"assets/impeller.webp",meta:"0.4 mm · ~40 g",
 alt:{zh:"PLA 展示原型件渲染图",de:"Rendering eines PLA Anschauungsprototyps",en:"Rendering of a PLA display prototype"},
 t:{zh:"PLA 展示 / 原型件",de:"PLA Anschauungsprototyp",en:"PLA display prototype"},
 d:{zh:"快速验证外形与装配关系，确认后再用功能材料正式打印。",de:"Form und Passung schnell prüfen, danach in Funktionsmaterial drucken.",en:"Check form and fit quickly, then print the final part in a functional material."}}
@@ -1134,7 +1122,7 @@ return '<tr><td>'+m.id+'</td><td>'+m.tag[lang]+'</td><td>'+m.use[lang]+'</td><td
 }).join("")+'</tbody>';
 // samples
 $("sampleGrid").innerHTML=SAMPLES.map(function(s,i){
-return '<div class="card sample"><div class="sample-art"><span class="mat-tag">' + (s.label||s.mat) + '</span><img src="'+s.img+'" alt="'+s.alt[lang]+'" loading="lazy" width="900" height="675"><span class="render-tag">'+d.renderTag+'</span></div>'+
+return '<div class="card sample"><div class="sample-art"><span class="mat-tag">' + (s.label||s.mat) + '</span><img src="'+s.img+'" alt="'+s.alt[lang]+'" loading="lazy" width="720" height="540"><span class="render-tag">'+d.renderTag+'</span></div>'+
 '<div class="sample-body"><h3>'+s.t[lang]+'</h3><p>'+s.d[lang]+'</p>'+
 '<div class="sample-meta"><span>'+s.meta+'</span></div>'+
 '<button type="button" class="btn btn-ghost" data-sample="'+i+'" style="margin-top:14px;color:var(--accent);border-color:var(--line);padding:9px 14px;min-height:42px;font-size:14px">'+d.eGo+'</button></div></div>';
