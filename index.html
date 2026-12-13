@@ -618,7 +618,7 @@ details[open] summary::after{transform:rotate(180deg)}
 <canvas id="gearStage" tabindex="0" role="img"></canvas>
 </div>
 <span id="gearNote"></span>
-<script src="planetary.js?v=20261213c" defer></script>
+<script src="planetary.js?v=20261213d" defer></script>
 <button id="motionToggle" class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animation"><span id="motionToggleText">暂停动画</span></button><div class="machine-head"><b>BAMBU LAB X2D</b><span data-t="machineTag"></span></div><div class="spec-grid">
 <div class="spec"><b>AMS 2 Pro + AMS HT</b><span data-t="specAms">HT 85°C 烘干 · PA6-CF / PET-CF 防潮</span></div>
 <div class="spec"><b>0.4 / 0.6 / 0.8 mm</b><span data-t="specNozzle">碳化钨喷嘴 · 纤维材料耐磨</span></div>
@@ -1095,7 +1095,7 @@ cmpH:"Material comparison",cmpSub:"Positioning and processing in one table. Pric
 typeName:{file:"Print from file",rescue:"Spare-part rescue",batch:"Small-business batch"}}
 };
 let saved;try{saved=localStorage.getItem('w3d-lang')}catch{}
-var lang=[saved,...(navigator.languages||[navigator.language]).map(l=>l.slice(0,2).toLowerCase())].find(l=>['zh','de','en'].includes(l))||'de', nozzle="0.6", lastRange="";
+var lang=[saved,...(navigator.languages||[navigator.language]).map(l=>l.slice(0,2).toLowerCase())].find(l=>['zh','de','en'].includes(l))||'de', nozzle="0.6", lastRange="", lastFirstRange="";
 function $(id){return document.getElementById(id)}
 function eur(v){var t=(Math.round(v*2)/2).toFixed(v%1?2:0).replace(/\.00$/,"");return "€"+(lang==="de"?t.replace(".",","):t)}
 function qtyUnitFor(q){return lang==="en"&&q===1?"pc":T[lang].qtyUnit}
@@ -1153,6 +1153,7 @@ function track(name){try{if(window.goatcounter&&window.goatcounter.count)window.
 var whConfirmed=false,qtyActual=null;
 function estPending(){return !!(selectedFile&&/\.(3mf|step|stp)$/i.test(selectedFile.name)&&!whConfirmed)}
 function estDisplay(){return lastRange+(estPending()?" ("+T[lang].estPendingShort+")":"")}
+function firstEstDisplay(){return lastFirstRange+" "+{zh:"（首单估算，资格在报价时确认）",de:"(Erstauftrag, Berechtigung wird im Angebot geprüft)",en:"(first order, eligibility confirmed in the quote)"}[lang]}
 function qtyShown(){return qtyActual!=null?qtyActual:+$("fQty").value}
 function eurSmall(v){return v!==0&&Math.abs(v)<1?"<€1":eur(v)}
 function calc(){
@@ -1175,7 +1176,8 @@ lastRange=eur(low)+" – "+eur(high);
 if($("rPrice").textContent!==lastRange){$("rPrice").textContent=lastRange;feedback($("rPrice"))}
 $("rPer").textContent=d.perPiece.replace("{p}",eur(total/q))+" · "+q+" "+qtyUnitFor(q)+" · "+m.id;
 var firstLow=Math.max(15,low*0.8),firstHigh=Math.max(firstLow,high*0.8);
-$("rFirst").textContent=d.firstOrder.replace("{p}",firstHigh>firstLow+0.5?eur(firstLow)+" – "+eur(firstHigh):eur(firstLow));
+lastFirstRange=firstHigh>firstLow+0.5?eur(firstLow)+" – "+eur(firstHigh):eur(firstLow);
+$("rFirst").textContent=d.firstOrder.replace("{p}",lastFirstRange);
 var en=$("estNote");if(en){en.hidden=!estPending();en.textContent=estPending()?d.estPending:""}
 var qn=$("qtyNote");if(qn){qn.hidden=qtyActual==null;qn.textContent=qtyActual!=null?d.qtyOver50.replace("{n}",qtyActual):""}
 $("vWeight").textContent=w+" g";
@@ -1201,6 +1203,7 @@ function inquiryData(downloadUrl){
  put("rush",$("fRush").checked?d.yes:d.no);
  put("cad_help",$("fCad").checked?d.yes:d.no);
  put("estimate_eur",estDisplay());
+ put("first_order_estimate_eur",firstEstDisplay());
  var _dt=$("iDate").value;if(_dt&&!datePast(_dt))put("lead_time",_dt);
  put("part_description",$("iDesc").value.trim());
  if(selectedFile){put("file_name",selectedFile.name);put("file_format",ext.toUpperCase())}
@@ -1220,6 +1223,7 @@ function inquiryLines(downloadUrl){
  const lines=[d.sumTitle,
  d.sMat+": "+$("fMat").value+" × "+qtyShown()+" "+qtyUnitFor(qtyShown()),
  d.sEst+": "+estDisplay(),
+ T[lang].firstOrder.replace("{p}",lastFirstRange),
  d.sDim+": "+(size?size.map(f).join(" × ")+" mm":d.sManualFill)];
  if(selectedFile)lines.push(d.sFile+": "+selectedFile.name);
  if(downloadUrl)lines.push(d.sDownload+": "+downloadUrl);
