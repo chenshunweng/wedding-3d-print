@@ -5,14 +5,14 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
-<link rel="icon" href="data:,"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23141619'/%3E%3Cpath d='M12 4 20 8.5v7L12 20l-8-4.5v-7Z' fill='none' stroke='%23e85d04' stroke-width='2'/%3E%3C/svg%3E"/>
 <meta name="description" content="3D-Druck in Berlin-Wedding. Funktionsteile, Ersatzteile und Kleinserien von 1 bis 50 Stück mit Preisrechner und individueller Prüfung."><title>Wedding 3D · 3D-Druck in Berlin-Wedding</title>
 <link rel="canonical" href="https://www.chenshunweng.com/wedding-3d-print/"/>
 <meta property="og:type" content="website"/>
 <meta property="og:title" content="Wedding 3D · 3D-Druck in Berlin-Wedding"/>
 <meta property="og:description" content="Funktionsteile, Ersatzteile und Kleinserien von 1 bis 50 Stück – erst Prüfung durch einen Fertigungsingenieur, dann Druck. Abholung in Wedding / Moabit, Kommunikation auf Deutsch, Chinesisch und Englisch."/>
 <meta property="og:url" content="https://www.chenshunweng.com/wedding-3d-print/"/>
-<meta name="twitter:card" content="summary"/>
+<meta name="twitter:card" content="summary_large_image"/><meta property="og:image" content="https://www.chenshunweng.com/wedding-3d-print/assets/planetary.webp"/><meta name="twitter:image" content="https://www.chenshunweng.com/wedding-3d-print/assets/planetary.webp"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Wedding 3D","description":"Small-batch engineering-material 3D printing in Berlin Wedding: brackets, enclosures, jigs and spare-part rescue, engineer-reviewed before printing.","areaServed":"Berlin","url":"https://www.chenshunweng.com/wedding-3d-print/","priceRange":"€€","knowsLanguage":["de","zh","en"]}</script>
 <style>
 :root{
@@ -764,6 +764,7 @@ details[open] summary::after{transform:rotate(180deg)}
 <span id="okCheck" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg></span><p role="status" id="status"></p>
 <div id="upBar" hidden><div id="upFill"></div></div>
 <button type="button" class="btn btn-ghost" id="btnCopy" data-t="btnCopy">复制询价摘要</button>
+<p class="fine"><span data-t="orEmail"></span> <a href="mailto:chenshunweng.1999@gmail.com?subject=%5BWedding%203D%5D%20Anfrage" style="color:#ffb37a">chenshunweng.1999@gmail.com</a></p>
 <span class="copied" id="copiedMsg" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-t="copied">已复制</span></span>
 </div>
 </div>
@@ -1344,6 +1345,7 @@ const labels={
 pause:["Animation pausieren","暂停动画","Pause animation"],
 play:["Animation fortsetzen","继续动画","Resume animation"],
 renderTag:["Rendering · Druck auf Bestellung","渲染示意 · 实物按需打印","Rendering · printed to order"],
+orEmail:["Lieber direkt per E-Mail:","也可以直接发邮件：","Prefer email? Write to"],
 replyNote:["Antwort innerhalb von 24 Stunden an Werktagen – mit Prüfungsergebnis und Festpreis.","24 小时内回复（工作日），附审图结论与书面报价。","Reply within 24 hours on working days, with review findings and a written quote."],
 payNote:["Zahlung nach bestätigtem Angebot (Überweisung, Rechnung möglich). Gedruckt wird nach Ihrer Bestätigung.","审图确认报价后付款，支持银行转账与发票；确认后开始打印。","Payment after you approve the quote (bank transfer, invoice available). Printing starts after your confirmation."],
 linkLabel:["Freigabelink zur Datei (optional, HTTPS)","文件分享链接（可选，HTTPS）","File sharing link (optional, HTTPS)"],
@@ -1362,7 +1364,7 @@ sentLink:["Anfrage mit Link gesendet. Kein Dateiupload. Antwort innerhalb von 24
 h1:["3D-Druck für<br><em>Funktionsteile.</em>","功能件打印，<br><em>从一件开始。</em>","3D printing for<br><em>functional parts.</em>"],
 lead:["Halter, Gehäuse und Ersatzteile in kleinen Serien von 1 bis 50 Stück. Ich prüfe Wandstärken, Passungen und Material, bevor du den Auftrag bestätigst.","柏林 Wedding 本地制作支架、外壳与替换件，单次 1–50 件。下单前，我会核对壁厚、配合公差和材料。","Brackets, enclosures and replacement parts in runs of 1–50. I check wall thickness, fit and material before you commit."],
 badge:["Berlin-Wedding · Abholung nach Termin","柏林 Wedding · 预约自提","Berlin-Wedding · Pickup by appointment"],
-heroNote:["STL oder STEP vorhanden? Ein Foto mit Maßen reicht für die erste Einschätzung auch.","没有模型？发一张标注尺寸的照片也能初步评估。","No STL or STEP file? A photo with dimensions works for an initial review."],
+heroNote:["Antwort innerhalb von 24 Stunden an Werktagen. Kein Modell? Ein Foto mit Maßen reicht für die erste Einschätzung.","工作日 24 小时内回复。没有模型？发一张标注尺寸的照片也能初步评估。","Reply within 24 hours on working days. No model? A photo with dimensions works for an initial review."],
 priH:["Preisbeispiele","参考价格","Example prices"],
 priSub:["Schätzwerte, keine Umsatzsteuer nach § 19 UStG (Kleinunternehmer). Verbindlich ist das schriftliche Angebot nach der Prüfung.","价格为估算，不另计增值税（小企业豁免，§ 19 UStG），最终以审图后书面报价为准。","Estimates, no VAT charged under § 19 UStG (small-business scheme). The written quote after review is binding."],
 
@@ -2105,10 +2107,10 @@ window.addEventListener("pageshow",function(){update()});
 (function(){
  var bar=$("stickyBar"),send=$("send");
  if(!bar||!send||!("IntersectionObserver" in window))return;
- var estV=false,inqV=false,sendV=false;
+ var estV=false,inqV=false,sendV=false,vis={};
  function sync(){var show=(estV||inqV)&&!sendV;bar.classList.toggle("hide",!show);document.body.classList.toggle("sb-on",show)}
- var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.target.id==="estimator")estV=e.isIntersecting;else if(e.target.id==="inquiry")inqV=e.isIntersecting;else if(e.target.id==="send")sendV=e.isIntersecting});sync()},{threshold:0});
- io.observe($("estimator"));io.observe($("inquiry"));io.observe(send);
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting;sendV=!!vis.send;estV=!!vis.estimator;inqV=["inquiry","samples","materials","pricing","process"].some(function(id){return vis[id]})});sync()},{threshold:0});
+ ["estimator","inquiry","samples","materials","pricing","process"].forEach(function(id){var el=$(id);if(el)io.observe(el)});io.observe(send);
  $("sbSend").onclick=function(){var smooth=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;send.scrollIntoView({behavior:smooth?"smooth":"auto",block:"center"});setTimeout(function(){try{send.focus({preventScroll:true})}catch(e){send.focus()}},smooth?380:0)};
  var navMap={};document.querySelectorAll(".nav a").forEach(function(a){var h=a.getAttribute("href");if(h&&h.charAt(0)==="#")navMap[h.slice(1)]=a});
  var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in navMap)navMap[k].classList.toggle("on",k===e.target.id)}})},{rootMargin:"-40% 0px -55% 0px"});
