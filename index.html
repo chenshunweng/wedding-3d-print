@@ -140,10 +140,7 @@ input[type=range]{width:100%;accent-color:var(--accent);min-height:40px}
 .result .r-tag{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;color:#ffb37a;text-transform:uppercase}
 .result .price{font-size:clamp(30px,4.5vw,42px);font-weight:900;margin:8px 0 2px;line-height:1.1}
 .result .per{color:#b9bec6;font-size:14px;margin-bottom:16px}
-.breakdown{border-top:1px solid #333942;padding-top:14px;display:grid;gap:8px;font-size:14px}
-.breakdown div{display:flex;justify-content:space-between;gap:12px}
-.breakdown span{color:#b9bec6}
-.breakdown b{font-family:"IBM Plex Mono",monospace;font-weight:600}
+.first-order{border-top:1px solid #333942;padding-top:14px;margin:14px 0 0;font-size:15px;font-weight:700;color:#ffb37a}
 .result .fine{font-size:12.5px;color:#9aa1ab;margin-top:16px;line-height:1.6}
 /* process */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
@@ -248,7 +245,6 @@ section{padding:64px 0 24px;border-bottom:1px solid var(--line)}
 #model,select,input[type=text],input[type=date],textarea{font-size:16px;min-width:0;max-width:100%}
 #model{width:100%;font-size:14px}
 #rPrice{font-size:clamp(24px,3vw,36px);font-variant-numeric:tabular-nums;letter-spacing:-.035em}
-.breakdown b{white-space:nowrap}
 #send,#btnCopy{width:100%}
 :focus-visible{outline:3px solid #408dff;outline-offset:3px}
 @media(max-width:1100px){.logo small{display:none}}
@@ -385,7 +381,7 @@ button:disabled{opacity:.6;cursor:progress}
 :root{--bg:#101214; --surface:#1a1d20; --surface2:#23272c; --ink:#f0efe9; --muted:#a7adb5; --faint:#7d848d; --line:#2e3339; --accent:#ff9e59; --accent-ink:#ff9e59; --err:#ff8a7a}
 }
 body{font-family:var(--font-sans)}
-.mono,.entry .num,.sec-head .tag,.result .r-tag,.sample-art .mat-tag,.range-val,.breakdown b,.sample-meta,.spec b,.price-card .amt,.nozzle .mm,#rPrice,.result .price,.step .n,.summary-box pre{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+.mono,.entry .num,.sec-head .tag,.result .r-tag,.sample-art .mat-tag,.range-val,.sample-meta,.spec b,.price-card .amt,.nozzle .mm,#rPrice,.result .price,.step .n,.summary-box pre{font-family:var(--font-num);font-variant-numeric:tabular-nums}
 #rPrice,.result .price,.price-card .amt,.nozzle .mm{letter-spacing:-.02em}
 /* grid + spacing */
 .wrap{max-width:1120px;padding-inline:clamp(var(--space-4),4vw,var(--space-7))}
@@ -622,7 +618,7 @@ details[open] summary::after{transform:rotate(180deg)}
 <canvas id="gearStage" tabindex="0" role="img"></canvas>
 </div>
 <span id="gearNote"></span>
-<script src="planetary.js" defer></script>
+<script src="planetary.js?v=20261213" defer></script>
 <button id="motionToggle" class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animation"><span id="motionToggleText">暂停动画</span></button><div class="machine-head"><b>BAMBU LAB X2D</b><span data-t="machineTag"></span></div><div class="spec-grid">
 <div class="spec"><b>AMS 2 Pro + AMS HT</b><span data-t="specAms">HT 85°C 烘干 · PA6-CF / PET-CF 防潮</span></div>
 <div class="spec"><b>0.4 / 0.6 / 0.8 mm</b><span data-t="specNozzle">碳化钨喷嘴 · 纤维材料耐磨</span></div>
@@ -717,7 +713,7 @@ details[open] summary::after{transform:rotate(180deg)}
 <div class="price" id="rPrice" aria-live="polite">€—</div>
 <div class="per" id="rPer"></div>
 <p class="fine" id="estNote" hidden></p>
-<p class="fine" data-t="tiers"></p><div class="breakdown" id="rBreak"></div>
+<p class="fine" data-t="tiers"></p><p class="first-order" id="rFirst"></p>
 <p class="fine" data-t="rFine">估算仅供粗略参考，最终价格以审图后的书面报价为准；结构风险、公差和材料建议会一并说明。安全关键件只做原型验证，不作承重保证。</p>
 <a class="btn btn-primary" href="#inquiry" style="margin-top:14px;width:100%" data-t-html="rCta">带着这个估算去询价</a>
 </div>
@@ -970,9 +966,9 @@ fType:"需求类型",optFile:"有文件打印（STL / STEP）",optRescue:"坏件
 optFile2:"有文件打印（STL / STEP）",optRescue2:"坏件救援（无文件，需建模）",optBatch2:"小商家小批量",
 fMat:"材料",fWeight:"单件重量",fWeightHint:"不确定就按手掌大小约 30–60 g 估",fHours:"单件打印时长",fHoursHint:"切片软件里能看到；不确定填 3 小时",
 fQty:"数量",fNozzle:"喷嘴",fRush:"急件",fRushHint:"优先排产，约 +40%",fCad:"需要 CAD 帮忙",fCadHint:"估算含 €30 起步价；建模 €60/小时起，审图时报工时上限",
-rTag:"估算区间 · 初步估算",rFine:"估算仅供粗略参考，最终价格以审图后的书面报价为准；结构风险、公差和材料建议会一并说明。安全关键件只做原型验证，不作承重保证。",
+rTag:"估算区间 · 初步估算",rFine:"区间为总价，含审图、材料与后处理；最终价格以审图后的书面报价为准，结构风险、公差和材料建议会一并说明。安全关键件只做原型验证，不作承重保证。",
 rCta:"带着这个估算去询价<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",perPiece:"约 {p} / 件",qtyUnit:"件",
-bMat:"材料（估）",bMachine:"机时与后处理",bSetup:"审图与开机费",bDisc:"批量折扣",bRush:"急件加价",bCad:"CAD 简单改尺寸（起步价）",
+firstOrder:"首单 −20%：{p}（新客户首单，审图报价时确认）",
 proH:"怎么做",proSub:"四步：发文件<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>审图报价<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>打印<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>照片确认后自提或寄送。",
 s1t:"发文件或照片",s1p:"通过询价单发送 STL、STEP 或标注尺寸的照片；进度会通过你留下的联系方式更新。",
 s2t:"工程师审图报价",s2p:"壁厚、公差、方向、材料逐项看过，给书面报价和交期。",
@@ -1019,9 +1015,9 @@ fType:"Anfragetyp",optFile:"Druck aus Datei (STL / STEP)",optRescue:"Ersatzteil-
 optFile2:"Druck aus Datei (STL / STEP)",optRescue2:"Ersatzteil-Rettung (ohne Datei, CAD nötig)",optBatch2:"Kleinserie für Betriebe",
 fMat:"Material",fWeight:"Gewicht pro Stück",fWeightHint:"Handtellergroß ≈ 30–60 g",fHours:"Druckzeit pro Stück",fHoursHint:"Aus dem Slicer; sonst 3 h annehmen",
 fQty:"Stückzahl",fNozzle:"Düse",fRush:"Eilauftrag",fRushHint:"Priorisierte Fertigung, ca. +40 %",fCad:"CAD-Hilfe nötig",fCadHint:"Schätzung inkl. 30 € Startpreis; Modellieren ab 60 €/h, Stundenobergrenze vor Start",
-rTag:"Schätzung · vorläufig",rFine:"Die Schätzung ist nur ein grober Richtwert; der Endpreis steht im schriftlichen Angebot nach der Dateiprüfung. Risiken, Toleranzen und Materialempfehlung inklusive. Sicherheitskritische Teile nur als Prototyp, ohne Festigkeitszusage.",
+rTag:"Schätzung · vorläufig",rFine:"Gesamtpreis inkl. Dateiprüfung, Material und Nacharbeit; der Endpreis steht im schriftlichen Angebot nach der Prüfung. Risiken, Toleranzen und Materialempfehlung inklusive. Sicherheitskritische Teile nur als Prototyp, ohne Festigkeitszusage.",
 rCta:"Mit dieser Schätzung anfragen<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",perPiece:"ca. {p}/Stück",qtyUnit:"Stk.",
-bMat:"Material (geschätzt)",bMachine:"Maschinenzeit & Nacharbeit",bSetup:"Check & Rüsten",bDisc:"Mengenrabatt",bRush:"Eilzuschlag",bCad:"CAD-Startpreis (kleine Änderung)",
+firstOrder:"Erstauftrag −20 %: {p} (für Neukunden, im Angebot bestätigt)",
 proH:"So läuft es",proSub:"Vier Schritte: Datei senden<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>Prüfung und Angebot<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>Druck<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>Foto-Bestätigung, dann Abholung oder Versand.",
 s1t:"Datei oder Foto senden",s1p:"STL, STEP oder Foto mit Hauptmaßen über das Anfrageformular senden. Fortschritt melde ich über den von Ihnen angegebenen Kontaktweg.",
 s2t:"Ingenieur-Check & Angebot",s2p:"Wandstärke, Toleranzen, Ausrichtung, Material – schriftliches Angebot und Termin.",
@@ -1068,9 +1064,9 @@ fType:"Request type",optFile:"Print from file (STL / STEP)",optRescue:"Spare-par
 optFile2:"Print from file (STL / STEP)",optRescue2:"Spare-part rescue (no file, CAD needed)",optBatch2:"Small-business batch",
 fMat:"Material",fWeight:"Weight per piece",fWeightHint:"Palm-sized ≈ 30–60 g",fHours:"Print time per piece",fHoursHint:"From your slicer; otherwise assume 3 h",
 fQty:"Quantity",fNozzle:"Nozzle",fRush:"Rush job",fRushHint:"Priority scheduling, approx. +40%",fCad:"CAD help needed",fCadHint:"Estimate includes €30 starter fee; modelling from €60/h, hour cap agreed first",
-rTag:"Estimated range · preliminary",rFine:"The estimate is a rough guide only; the final price is the written quote after file review. Risks, tolerances and material advice included. Safety-critical parts are prototypes only, with no strength guarantee.",
+rTag:"Estimated range · preliminary",rFine:"Total price incl. file review, material and finishing; the final price is the written quote after review. Risks, tolerances and material advice included. Safety-critical parts are prototypes only, with no strength guarantee.",
 rCta:"Inquire with this estimate<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",perPiece:"approx. {p} / piece",qtyUnit:"pcs",
-bMat:"Material (est.)",bMachine:"Machine time & finishing",bSetup:"Review & setup",bDisc:"Volume discount",bRush:"Rush surcharge",bCad:"CAD starter fee (small edit)",
+firstOrder:"First order −20%: {p} (new customers, confirmed in the quote)",
 proH:"How it works",proSub:"Four steps: send file<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>review and quote<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>print<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>photo confirmation, then pickup or shipping.",
 s1t:"Send file or photo",s1p:"Send an STL, STEP or photo with key dimensions via the inquiry form. I'll update you through the contact you leave.",
 s2t:"Engineer review & quote",s2p:"Walls, tolerances, orientation, material — a written quote and a date.",
@@ -1178,13 +1174,8 @@ var low=Math.max(15,total*0.9), high=total*1.15;
 lastRange=eur(low)+" – "+eur(high);
 if($("rPrice").textContent!==lastRange){$("rPrice").textContent=lastRange;feedback($("rPrice"))}
 $("rPer").textContent=d.perPiece.replace("{p}",eur(total/q))+" · "+q+" "+qtyUnitFor(q)+" · "+m.id;
-var rows=[[d.bMat,matCost],[d.bMachine,machine],[d.bSetup,setup]];
-if(disc>0)rows.push([d.bDisc,-disc]);if(minimum)rows.push([d.minimum,minimum]);
-if(rush>0)rows.push([d.bRush,rush]);
-if(cad>0)rows.push([d.bCad,cad]);
-$("rBreak").innerHTML=rows.map(function(r){
-return "<div><span>"+r[0]+"</span><b>"+(r[1]<0?"−":"")+eurSmall(Math.abs(r[1]))+"</b></div>";
-}).join("");
+var firstLow=Math.max(15,low*0.8),firstHigh=Math.max(firstLow,high*0.8);
+$("rFirst").textContent=d.firstOrder.replace("{p}",firstHigh>firstLow+0.5?eur(firstLow)+" – "+eur(firstHigh):eur(firstLow));
 var en=$("estNote");if(en){en.hidden=!estPending();en.textContent=estPending()?d.estPending:""}
 var qn=$("qtyNote");if(qn){qn.hidden=qtyActual==null;qn.textContent=qtyActual!=null?d.qtyOver50.replace("{n}",qtyActual):""}
 $("vWeight").textContent=w+" g";
