@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-14 — 标题后缀修复：Wedding 3D Print（owner 发现 Google 收录标题带 Photography）
+- 改了什么：index.html 静态 title 改为「3D-Druck in Berlin-Wedding | Wedding 3D Print」；og:title 同步，新增 og:site_name、twitter:title、application-name（均为 Wedding 3D Print）；JSON-LD ProfessionalService name 改 Wedding 3D Print（alternateName Wedding 3D）并新增 WebSite 结构化数据（name Wedding 3D Print）；JS 三语 document.title 改为「<三语标题> | Wedding 3D Print」（de 3D-Druck in Berlin-Wedding / zh 柏林工程件打印 / en 3D printing in Berlin-Wedding）。
+- 为什么：Google 收录标题显示「3D printing in Berlin-Wedding - Chenshun Weng Photography」。核实仓库内无 Photography 字样，原 title 为「Wedding 3D · …」且无 og:site_name，Google 以主域摄影站站名作后缀重写标题。补齐站名信号后后缀应为 Wedding 3D Print。
+- 怎么改：基于最新 main 901cda3，无在开 PR；只动 index.html 与 CHANGELOG.md，纯元数据，不改文案/价格/布局；内联脚本随 index 更新，无版本串。
+- 如何验证：本地断言新 title/og:site_name/twitter:title/WebSite JSON-LD 存在且无 Photography；合并后线上抓取核对。Google 标题需重新抓取后才更新，非即时。
+
 ## 2026-12-14 — 德语长词/贴边整页审计修复（owner 截图）
 - 改了什么：喷嘴指标标签列 52px→80px 且标签 nowrap（Festigkeit 不再断成 Festigkei/t）；材料徽章允许换行居中、max-width 100%、mat-top 加 gap 与 flex-wrap（Standard · Empfehlung 等不再贴边）；整页正文/标题/卡片/表格启用 hyphens:auto（html lang 随语言）+ overflow-wrap:break-word 兜底，覆盖 body 的 overflow-wrap:anywhere 任意断字；卡片/step/entry 内边距统一 24px（移动 18px），流程区长词（Nachbestellungen 等）不再顶边。
 - 为什么：owner 桌面截图三处：Festigkeit 断字、材料徽章贴边、流程卡正文贴边。根因 body overflow-wrap:anywhere + 无连字符断词 + 标签列过窄 + 徽章 nowrap。
