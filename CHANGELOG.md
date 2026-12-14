@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-14 — UI 分析师第一批：语言 URL 化（owner 批准）
+- 改了什么：三语言落到 URL（建议 2.1 参数方案）：启动优先读 ?lang=（其次 localStorage、浏览器语言、默认 de）；切换语言同步地址栏（de 为默认无参数，zh/en 带 ?lang=，保留 selftest/utm 等其他参数）；html lang 与 canonical 随语言更新；head 加 hreflang de/zh-Hans/en/x-default 四条；sitemap.xml 加三语 URL 与 xhtml alternate。gc-opt-out 自测排除逻辑未动。
+- 为什么：此前语言只存 localStorage，中文/英文链接无法分享、Google 只收录一种语言。
+- 怎么改：基于最新 main f0710fd，无在开 PR；GitHub API 文本编辑。无文案/价格变更。
+- 如何验证：语言选择逻辑 stub 4 例全过；sitemap XML 解析通过；合并后线上抓取核对 hreflang 与 ?lang= 代码。未验证：Search Console 抓取（上线后观察）。
+
 ## 2026-12-14 — GoatCounter 自测排除（owner 批准）
 - 改了什么：index.html 内联统计块补统一 opt-out 入口：?selftest=1 或 utm_source=selftest 写入 localStorage 标记（gc-opt-out 及三站旧键，同域共享），当次与此后页面/事件（track/询价事件经 window.goatcounter，未加载即零发送）均不发送；?selftest=0 清除。DNT/GPC 逻辑保留。
 - 为什么：自测流量污染三站统计，3D 站原只有无入口的 gc-optout 检查。

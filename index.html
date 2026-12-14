@@ -8,6 +8,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23141619'/%3E%3Cpath d='M12 4 20 8.5v7L12 20l-8-4.5v-7Z' fill='none' stroke='%23e85d04' stroke-width='2'/%3E%3C/svg%3E"/>
 <meta name="description" content="3D-Druck in Berlin-Wedding. Funktionsteile, Ersatzteile und Kleinserien von 1 bis 50 Stück mit Preisrechner und individueller Prüfung."><title>Wedding 3D · 3D-Druck in Berlin-Wedding</title>
 <link rel="canonical" href="https://www.chenshunweng.com/wedding-3d-print/"/>
+<link rel="alternate" hreflang="de" href="https://www.chenshunweng.com/wedding-3d-print/"/>
+<link rel="alternate" hreflang="zh-Hans" href="https://www.chenshunweng.com/wedding-3d-print/?lang=zh"/>
+<link rel="alternate" hreflang="en" href="https://www.chenshunweng.com/wedding-3d-print/?lang=en"/>
+<link rel="alternate" hreflang="x-default" href="https://www.chenshunweng.com/wedding-3d-print/"/>
 <meta property="og:type" content="website"/>
 <meta property="og:title" content="Wedding 3D · 3D-Druck in Berlin-Wedding"/>
 <meta property="og:description" content="Funktionsteile, Ersatzteile und Kleinserien von 1 bis 50 Stück – erst Prüfung durch einen Fertigungsingenieur, dann Druck. Abholung in Wedding / Moabit, Kommunikation auf Deutsch, Chinesisch und Englisch."/>
@@ -1095,7 +1099,8 @@ cmpH:"Material comparison",cmpSub:"Positioning and processing in one table. Pric
 typeName:{file:"Print from file",rescue:"Spare-part rescue",batch:"Small-business batch"}}
 };
 let saved;try{saved=localStorage.getItem('w3d-lang')}catch{}
-var lang=[saved,...(navigator.languages||[navigator.language]).map(l=>l.slice(0,2).toLowerCase())].find(l=>['zh','de','en'].includes(l))||'de', nozzle="0.6", lastRange="", lastFirstRange="";
+var urlLang=new URLSearchParams(location.search).get('lang');
+var lang=[urlLang,saved,...(navigator.languages||[navigator.language]).map(l=>l.slice(0,2).toLowerCase())].find(l=>['zh','de','en'].includes(l))||'de', nozzle="0.6", lastRange="", lastFirstRange="";
 function $(id){return document.getElementById(id)}
 function eur(v){var t=(Math.round(v*2)/2).toFixed(v%1?2:0).replace(/\.00$/,"");return "€"+(lang==="de"?t.replace(".",","):t)}
 function qtyUnitFor(q){return lang==="en"&&q===1?"pc":T[lang].qtyUnit}
@@ -1104,6 +1109,7 @@ function matById(id){for(var i=0;i<MATERIALS.length;i++)if(MATERIALS[i].id===id)
 function renderStatic(){if(typeof window!=="undefined"){$("motionToggle").setAttribute("aria-label",$("assembly").classList.contains("paused")?T[lang].play:T[lang].pause);$("motionToggleText").textContent=$("assembly").classList.contains("paused")?T[lang].play:T[lang].pause}document.title="Wedding 3D · "+T[lang].title;
 var d=T[lang];
 document.documentElement.lang = lang==="zh"?"zh-CN":lang;
+var canon=document.querySelector('link[rel="canonical"]');if(canon)canon.href="https://www.chenshunweng.com/wedding-3d-print/"+(lang==="de"?"":"?lang="+lang);
 const gearName={zh:"行星减速器",de:"Planetengetriebe",en:"Planetary gearset"}[lang];
 $("gearNote").textContent=gearName+" · 4∶1";
 $("gearStage").setAttribute("aria-label",gearName+" · "+{zh:"拖动或按方向键旋转",de:"Ziehen oder Pfeiltasten zum Drehen",en:"Drag or use arrow keys to rotate"}[lang]);
@@ -1268,7 +1274,7 @@ var dr=$("descReq");if(dr)dr.hidden=$("iType").value!=="rescue";
 function update(){calc();modelInfo();summary();pvText()}
 
 document.querySelectorAll(".lang button").forEach(function(b){
-b.addEventListener("click",function(){lang=b.getAttribute("data-lang");try{localStorage.setItem("w3d-lang",lang)}catch{}renderStatic();update()});
+b.addEventListener("click",function(){lang=b.getAttribute("data-lang");try{localStorage.setItem("w3d-lang",lang)}catch{}var u=new URL(location.href);if(lang==="de")u.searchParams.delete("lang");else u.searchParams.set("lang",lang);history.replaceState(null,"",u);renderStatic();update()});
 });
 function showCarry(text){var c=$("carryNote");if(!c)return;paramRestored=false;if(typeof modelInfo==="function")modelInfo();c.textContent=text;c.hidden=false}
 function flashCad(){var t=$("fCad").closest(".toggle");if(!t)return;t.classList.add("flash");setTimeout(function(){t.classList.remove("flash")},1800)}
