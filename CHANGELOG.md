@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-14 — GoatCounter 自测排除（owner 批准）
+- 改了什么：index.html 内联统计块补统一 opt-out 入口：?selftest=1 或 utm_source=selftest 写入 localStorage 标记（gc-opt-out 及三站旧键，同域共享），当次与此后页面/事件（track/询价事件经 window.goatcounter，未加载即零发送）均不发送；?selftest=0 清除。DNT/GPC 逻辑保留。
+- 为什么：自测流量污染三站统计，3D 站原只有无入口的 gc-optout 检查。
+- 怎么改：基于最新 main fddf48d，无在开 PR；GitHub API 文本编辑。内联脚本随 index.html 更新，无版本串问题。
+- 如何验证：本地 stub 三态断言；合并后线上抓取 index.html 核对 optKeys。无可见 UI/文案变更。
+
 ## 2026-12-13 — 首单区间带入询价摘要与收件字段
 
 - 改了什么：calc() 把首单区间存入全局 lastFirstRange；询价摘要在普通估算行后加首单行（三语 firstOrder 文案）；收件字段新增 first_order_estimate_eur（首单区间+三语资格待核后缀），原 estimate_eur 不变；planetary.js 版本串 bump 至 ?v=20261213d。
