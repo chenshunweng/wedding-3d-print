@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-14 — 德语长词/贴边整页审计修复（owner 截图）
+- 改了什么：喷嘴指标标签列 52px→80px 且标签 nowrap（Festigkeit 不再断成 Festigkei/t）；材料徽章允许换行居中、max-width 100%、mat-top 加 gap 与 flex-wrap（Standard · Empfehlung 等不再贴边）；整页正文/标题/卡片/表格启用 hyphens:auto（html lang 随语言）+ overflow-wrap:break-word 兜底，覆盖 body 的 overflow-wrap:anywhere 任意断字；卡片/step/entry 内边距统一 24px（移动 18px），流程区长词（Nachbestellungen 等）不再顶边。
+- 为什么：owner 桌面截图三处：Festigkeit 断字、材料徽章贴边、流程卡正文贴边。根因 body overflow-wrap:anywhere + 无连字符断词 + 标签列过窄 + 徽章 nowrap。
+- 怎么改：基于最新 main 1048f76（PR #27 后），无在开 PR；index.html 末尾追加覆盖 CSS，纯排版，不改文案/价格；语言 URL 化与 selftest 排除未动；内联 CSS 随 index 更新，无版本串。
+- 如何验证：几何计算（标签列 80px > Festigkeit 约 66px；徽章可换行且卡内边距 24px）；三语标签/徽章文本逐项核对；合并后线上抓取核对新 CSS。未验证：真机截图（owner 刷新确认）。
+
 ## 2026-12-14 — UI 分析师第一批：语言 URL 化（owner 批准）
 - 改了什么：三语言落到 URL（建议 2.1 参数方案）：启动优先读 ?lang=（其次 localStorage、浏览器语言、默认 de）；切换语言同步地址栏（de 为默认无参数，zh/en 带 ?lang=，保留 selftest/utm 等其他参数）；html lang 与 canonical 随语言更新；head 加 hreflang de/zh-Hans/en/x-default 四条；sitemap.xml 加三语 URL 与 xhtml alternate。gc-opt-out 自测排除逻辑未动。
 - 为什么：此前语言只存 localStorage，中文/英文链接无法分享、Google 只收录一种语言。
