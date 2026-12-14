@@ -578,6 +578,20 @@ details[open] summary::after{transform:rotate(180deg)}
 #gearNote{display:block;text-align:right;font:500 12px/36px system-ui;color:#c1ced9}
 #assembly.gearLive #gearNote::after{content:" · ↔"}
 @media(max-width:760px){.gearViewport{max-height:290px}#gearNote{font-size:11px}}
+
+/* German long-word / edge audit (2026-12-14, owner screenshots): body overflow-wrap:anywhere
+   broke Festigkeit mid-word and let long compounds hug card edges. Hyphenate properly
+   (html lang follows UI language), break-word only as overflow fallback. */
+body{overflow-wrap:normal}
+p,li,td,th,summary,.sec-sub,.tier-lab,.card,.step,.entry,h1,h2,h3{hyphens:auto;overflow-wrap:break-word}
+.card,.step,.entry{padding:var(--space-5)}
+.nozzle{padding:22px 20px}
+.bar-row{grid-template-columns:80px minmax(0,1fr)}
+.bar-row>span:first-child{white-space:nowrap}
+.mat-top{gap:10px;flex-wrap:wrap}
+.mat-top .pill{max-width:100%;white-space:normal;text-align:center;line-height:1.35;padding:4px 10px}
+.pill{max-width:100%}
+@media(max-width:860px){.card,.step,.entry{padding:18px}}
 </style>
 </head>
 <body>
