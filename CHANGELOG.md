@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-14 — 服务区文案只写 Wedding，去掉 Moabit（owner 偏好）
+- 改了什么：全站三语文案自提/服务区由「Wedding / Moabit」统一改为只写「Wedding」：index.html 的 meta description、og:description、三语 labels 与静态 hero/流程/页脚、metaDesc 词典、JSON-LD ProfessionalService areaServed 移除 Berlin-Moabit（保留 Berlin-Wedding 与 Berlin）；impressum.html、datenschutz.html 三语 foot1 与 impressum 业务描述同步；tools/check-i18n.mjs 专名白名单移除 Moabit；planetary.js 版本串 bump 至 ?v=20261214d 防缓存混版。摄影站同批核查无 Moabit，未改。nebenan 商家资料包同步去掉 Moabit（不在本仓）。
+- 为什么：owner 2026-12-14 21:40 明确「不要一直加 Moabit，就是 Wedding」，记为长期文案偏好：对外只写 Wedding。
+- 怎么改：基于最新 main 65c4952（PR #33 合并后，无在开 PR）；定点替换三语字符串，未改价格/布局/表单/法务实质内容。
+- 如何验证：本地 grep -i moabit 现行页面与工具 0 处（仅本文件历史条目保留当时记录）；JSON-LD 解析通过；check-i18n 与改动前对比。未验证：合并后线上页面与真机视觉（待 owner 合并后刷新）。
+
 ## 2026-12-14 — 法务页运营者地址更新（待撤回确认后合并）
 - 改了什么：`impressum.html` 与 `datenschutz.html` 的运营者/数据责任方地址由原转交地址服务改为运营者本人确认的私人地址（地址本身只写入两法务页，本记录不重复）；两页三语「更新日期/Stand/Last updated」同步至 2026-12-14；`index.html` 中 planetary.js 版本串 bump 至 ?v=20261214c 防缓存混版（法务页脚本与样式为内联，无外部版本串）。全仓文本复查：旧地址在现行页面已清零，仅本文件历史条目保留当时记录。
 - 为什么：运营者决定法务页改用私人地址、撤回原转交地址服务；本 PR 先备好，待撤回确认后再合并上线，避免法务页地址与实际收信安排脱节。
