@@ -219,7 +219,7 @@ if (html.includes("\uFFFD")) fail("6-漂移", "文件含 U+FFFD 替换字符（�
 const CJK_WHITELIST = ["中文"]; // 语言切换按钮的语言名
 const CJK_RE = /[\u3400-\u4dbf\u4e00-\u9fff]/;
 const LATIN_TOKEN_WHITELIST = new Set([
-"Bambu", "Lab", "X2D", "AMS", "HT", "Wedding", "Moabit", "Berlin", "Café", "Müller",
+"Bambu", "Lab", "X2D", "AMS", "HT", "Wedding", "Berlin", "Café", "Müller",
 "STL", "STEP", "STP", "3MF", "QR", "CAD", "ZIP", "MB", "mm", "PETG", "PLA",
 "PA6-CF", "PET-CF", "ASA", "ABS", "TPU", "Wedding·3D", "3D", "GoatCounter",
 ]);
