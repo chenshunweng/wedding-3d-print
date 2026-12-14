@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-14 — 学竞品优化：关键词标题/FAQ 深化/结构化数据/信任微文案（owner 指令，先分析后执行）
+- 改了什么：title/meta description/og 关键词前置（德语静态值「3D-Druck Berlin-Wedding: Ersatzteile & Kleinserien, Preis schätzen | Wedding 3D Print」，中/英经 labels 词典 title/metaDesc 随语言同步 document.title 与 meta/og）；FAQ 新增两条三语：文件隐私（仅用于审图/报价/打印、未经同意不转交、预览本地解析、留档复购可要求删除，不承诺自动删除）与区间/最低 €15 说明（支撑/方向/后处理审图后定准；€15 覆盖审图/上机准备/后处理）；JSON-LD 改 @graph：ProfessionalService areaServed 细化 Berlin-Wedding/Berlin-Moabit/Berlin + FAQPage 10 条（德语，与页面 FAQ 逐字一致）；估算器结果框加信任微文案（24h 回复/审图后书面报价/出货前照片，hero 已有 24h 不重复加）；估算器副标题明示现有能力：STL 浏览器估算重量/时长并自动填入、区间立即显示（3MF/STEP 仍手动确认，未做半成品）；planetary.js 版本串 bump 至 ?v=20261214a。
+- 为什么：竞品 spree3d.de 实测（2026-12-14 21:02 CET）标题关键词前置+利益点、首屏信任条、价格逻辑透明、FAQ 深（文件隐私/价格绑定等）；我方优势（工程师审图/CF 材料/STEP/三语/价格锚点）此前未在标题与 FAQ 充分呈现。不改价、不公开家庭地址、不抄竞品文案；区间非绑定、审图确认口径不变。
+- 怎么改：基于最新 main 901cda3；推送前复查发现并行 PR #29（标题后缀 Wedding 3D Print），本 PR 已对齐其站名信号（后缀 Wedding 3D Print、og:site_name/twitter:title/application-name、JSON-LD name/alternateName + WebSite 节点），为其超集，合并时二选一或先合 #29 再 rebase，避免覆盖；GitHub API 文本编辑 index.html + CHANGELOG.md，攒批一次推送开一个 PR，不擅自合并。
+- 如何验证：JSON-LD 解析通过且 FAQPage 10 条与德语词典逐字比对一致；新 data-t 键（d9/d10/trustNote）三语 labels 齐全；内联脚本 node --check 通过；无家庭地址字符串。未验证：真机视觉（合并后 owner 刷新确认）、Search Console 富结果（上线后观察）。
+- 后续派单（未并入本 PR）：3MF/STEP 自动估重量/时长——3MF 需 worker 内解析网格体积（含组件变换）并用切片样本校准时长模型，STEP 需确认现有内核能否导出体积；验收为样本文件与 Bambu Studio 重量/时长偏差 ±20% 内、失败回退手动；成本约一个 agent 会话（含测试），无基础设施费用。服务端真实切片绑定价需后端上传/算力/运维与隐私方案，现阶段不建议。
+
 ## 2026-12-14 — 标题后缀修复：Wedding 3D Print（owner 发现 Google 收录标题带 Photography）
 - 改了什么：index.html 静态 title 改为「3D-Druck in Berlin-Wedding | Wedding 3D Print」；og:title 同步，新增 og:site_name、twitter:title、application-name（均为 Wedding 3D Print）；JSON-LD ProfessionalService name 改 Wedding 3D Print（alternateName Wedding 3D）并新增 WebSite 结构化数据（name Wedding 3D Print）；JS 三语 document.title 改为「<三语标题> | Wedding 3D Print」（de 3D-Druck in Berlin-Wedding / zh 柏林工程件打印 / en 3D printing in Berlin-Wedding）。
 - 为什么：Google 收录标题显示「3D printing in Berlin-Wedding - Chenshun Weng Photography」。核实仓库内无 Photography 字样，原 title 为「Wedding 3D · …」且无 og:site_name，Google 以主域摄影站站名作后缀重写标题。补齐站名信号后后缀应为 Wedding 3D Print。
