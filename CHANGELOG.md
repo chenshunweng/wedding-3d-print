@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-14 — Spree3D 审计派单执行：3MF 自动估算/hero 信任条/FAQ 三条（owner 指令）
+- 改了什么：①3MF 浏览器解析自动填估算区间：worker 与主线程回退的 3MF 预览解析在遍历网格时同步累计带符号体积（组件变换后、按网格实例取绝对值），返回总体积 cc；pvShow 对 3MF 按零件数均分单件体积写入 shape 并自动 applyEstimate（重量/时长滑杆自动填、区间立即显示，可一键恢复手动值）；整盘包围盒不触发成型尺寸拦截（plate 标记）；estPending 改为仅 STEP 手动确认；estSub/onlyStl 文案改 STL+3MF，新增 mfEst 三语提示。②hero 信任条：hero-note 下新增四枚胶囊（STL/3MF 本地估算区间、文件不转交第三方、审图后书面报价、我的问题免费重打）三语，移动端两列换行。③FAQ 新增三条三语：超成型尺寸分件拼接（256×256×260）、户外材料（ASA 首选/PETG 次选/PLA 不建议）、文件留存与删除（本地解析不上传、下载链接 7 天失效、留档可随时要求删除）；JSON-LD FAQPage 同步至 13 条（德语逐字一致）。planetary.js 版本串 bump 至 ?v=20261214b。
+- 为什么：Spree3D 全站审计（2026-12-14 21:17 CET 实测）对方胜在即时绑定价、首屏信任条、FAQ 深；我方此前 3MF 只能数零件、重量时长手动填，hero 信任信号埋在长句里，FAQ 缺超尺寸/户外/文件删除。不改价、不公开家庭地址、不抄竞品文案；区间非绑定、审图后书面报价口径不变。
+- 怎么改：基于最新 main 5b57f9b（PR #31 合并后），无在开 PR；GitHub API 文本编辑 index.html + CHANGELOG.md，攒批一次推送开一个 PR，不擅自合并。
+- 如何验证：合成 3MF（60×40×16 mm 盒，deflate）经 worker 解析 cc=38.4 精确、objects=1、size 正确；PETG 估算重量 17.1 g 对竞品同文件真实切片 16.1 g 偏差 6%（±20% 内）；时长沿用 STL 粗估模型（实体体积 35%/18 cm³·h），简单盒估 0.75 h 对切片 0.35 h 偏保守，未校准；JSON-LD 解析通过、FAQPage 13 条与德语词典逐字一致；新 data-t 键（tb1–tb4/d11–d13）三语 labels 齐全；内联脚本 node --check 通过。未验证：真机视觉与真实 Bambu 3MF 多盘文件（合并后 owner 刷新、用真实文件试一次确认）、Search Console 富结果。
+
 ## 2026-12-14 — 学竞品优化：关键词标题/FAQ 深化/结构化数据/信任微文案（owner 指令，先分析后执行）
 - 改了什么：title/meta description/og 关键词前置（德语静态值「3D-Druck Berlin-Wedding: Ersatzteile & Kleinserien, Preis schätzen | Wedding 3D Print」，中/英经 labels 词典 title/metaDesc 随语言同步 document.title 与 meta/og）；FAQ 新增两条三语：文件隐私（仅用于审图/报价/打印、未经同意不转交、预览本地解析、留档复购可要求删除，不承诺自动删除）与区间/最低 €15 说明（支撑/方向/后处理审图后定准；€15 覆盖审图/上机准备/后处理）；JSON-LD 改 @graph：ProfessionalService areaServed 细化 Berlin-Wedding/Berlin-Moabit/Berlin + FAQPage 10 条（德语，与页面 FAQ 逐字一致）；估算器结果框加信任微文案（24h 回复/审图后书面报价/出货前照片，hero 已有 24h 不重复加）；估算器副标题明示现有能力：STL 浏览器估算重量/时长并自动填入、区间立即显示（3MF/STEP 仍手动确认，未做半成品）；planetary.js 版本串 bump 至 ?v=20261214a。
 - 为什么：竞品 spree3d.de 实测（2026-12-14 21:02 CET）标题关键词前置+利益点、首屏信任条、价格逻辑透明、FAQ 深（文件隐私/价格绑定等）；我方优势（工程师审图/CF 材料/STEP/三语/价格锚点）此前未在标题与 FAQ 充分呈现。不改价、不公开家庭地址、不抄竞品文案；区间非绑定、审图确认口径不变。
