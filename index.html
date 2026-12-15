@@ -1457,7 +1457,6 @@ pvStepFail:["STEP-Vorschau nicht verfügbar (Kernel oder Datei). Die Anfrage geh
 pvTooBig:["Modell zu groß für die Vorschau. Die Anfrage geht trotzdem.","模型过大，无法预览，不影响询价。","Model too large to preview. You can still send the inquiry."],
 pvNoGl:["3D-Vorschau wird von diesem Browser nicht unterstützt. Die Anfrage geht trotzdem.","此浏览器不支持 3D 预览，不影响询价。","3D preview is not supported in this browser. You can still send the inquiry."],
 pvInfo:["{x} × {y} × {z} mm · {n} Dreiecke","{x} × {y} × {z} mm · {n} 个三角面","{x} × {y} × {z} mm · {n} triangles"],
-pvInfoLines:["{x} × {y} × {z} mm · {n} Druckbahnen (geschnittene Datei)","{x} × {y} × {z} mm · {n} 条打印路径（切片文件）","{x} × {y} × {z} mm · {n} toolpaths (sliced file)"],
 pvTitleSliced:["Geschnittene Datei","切片文件信息","Sliced file"],
 pvInfoSliced:["{x} × {y} × {z} mm","{x} × {y} × {z} mm","{x} × {y} × {z} mm"],
 pvSlicedVals:["{n} Teile · ca. {w} g und {h} h pro Stück{mat} – Werte aus dem Slicer, keine Pfadvorschau.","{n} 个零件 · 单件约 {w} g / {h} 小时{mat}，为切片软件数值，不显示打印路径。","{n} parts · approx. {w} g and {h} h per piece{mat} — slicer values, no toolpath preview."],
@@ -2048,8 +2047,7 @@ async function pvShow(file,token){
   if(total!=null&&total!==g.tris){g.tris=total;g.down=total>PV_MAX_TRIS}
   if(size&&size.every(Number.isFinite))g.size=size;
   pvState={kind:"ok",size:g.size,tris:g.tris,down:g.down,objects,lines:false};track("3d-preview-ok");
-  if(ext==="3mf"&&sliced&&sliced.weight>0&&sliced.seconds>0){slicedEst={weight:sliced.weight,seconds:sliced.seconds,objects:Math.max(1,objects||1),material:sliced.material};const matAlias={"PA-CF":"PA6-CF","PETG-CF":"PET-CF","PLA-CF":"PLA","ASA-CF":"ASA","ABS-GF":"ABS"};const matId=matAlias[sliced.material]||sliced.material;if(matId&&[...$("fMat").options].some(o=>o.value===matId))$("fMat").value=matId;update();if(estimate&&!appliedEst)applyEstimate(true)}
-  else if(ext==="3mf"&&cc>0&&Number.isFinite(cc)){shape={cc:cc/Math.max(1,objects||1),size:g.size,plate:true};update();if(estimate&&!appliedEst)applyEstimate(true)}
+  if(ext==="3mf"&&cc>0&&Number.isFinite(cc)){shape={cc:cc/Math.max(1,objects||1),size:g.size,plate:true};update();if(estimate&&!appliedEst)applyEstimate(true)}
   if(!pvInitGL()){pvState.nogl=true;pvText();return}
   const gl=pvGL;
   gl.bindBuffer(gl.ARRAY_BUFFER,pvBuf.p);gl.bufferData(gl.ARRAY_BUFFER,g.pos,gl.STATIC_DRAW);
@@ -2068,7 +2066,7 @@ function syncApplyBtn(){var b=$("apply");if(!b)return;if(!estimate){b.hidden=tru
 function applyEstimate(auto){
  if(!estimate)return;
  if(!appliedEst){
-  if(!manualSnapshot)manualSnapshot={w:+$("fWeight").value,h:+$("fHours").value,q:+$("fQty").value};
+  if(!manualSnapshot)manualSnapshot={w:+$("fWeight").value,h:+$("fHours").value,q:+$("fQty").value,mat:$("fMat").value};
   $("fWeight").value=estimate.w;$("fHours").value=estimate.h;appliedVals={w:estimate.w,h:estimate.h};appliedEst=true;whConfirmed=true;
  }else{
   if(manualSnapshot){$("fWeight").value=manualSnapshot.w;$("fHours").value=manualSnapshot.h}
@@ -2120,7 +2118,9 @@ async function chooseFile(input){
  if(input&&!file)return;
  const token=++revision;
  $("status").textContent="";
- shape=null;slicedEst=null;if(input&&file){appliedEst=false;appliedVals=null}selectedFile=null;fileMeta=null;previousUpload=null;pvReset();setPhoto(null);
+ shape=null;slicedEst=null;workerFellBack=false;
+ if(input&&file&&manualSnapshot&&(appliedEst||fileMeta)){$("fWeight").value=manualSnapshot.w;$("fHours").value=manualSnapshot.h;$("fQty").value=manualSnapshot.q;if(manualSnapshot.mat)$("fMat").value=manualSnapshot.mat;manualSnapshot=null}
+ if(input&&file){appliedEst=false;appliedVals=null}selectedFile=null;fileMeta=null;previousUpload=null;pvReset();setPhoto(null);
  whConfirmed=false;qtyActual=null;paramRestored=false;
  if(!file){
   var stillApplied=appliedEst&&appliedVals&&+$("fWeight").value===appliedVals.w&&+$("fHours").value===appliedVals.h;
@@ -2146,7 +2146,7 @@ async function chooseFile(input){
   if(shape&&estimate&&!appliedEst)applyEstimate(true);
  }
  if(selectedFile&&/\.3mf$/i.test(file.name)){
-  try{const meta=await parseViaWorker("mfCount",file,()=>parse3mf(file));if(token!==revision)return;fileMeta=meta;if(!manualSnapshot)manualSnapshot={w:+$("fWeight").value,h:+$("fHours").value,q:+$("fQty").value};$("fQty").value=Math.min(50,Math.max(1,meta.objects));qtyActual=meta.objects>50?meta.objects:null}
+  try{const meta=await parseViaWorker("mfCount",file,()=>parse3mf(file));if(token!==revision)return;fileMeta=meta;if(!manualSnapshot)manualSnapshot={w:+$("fWeight").value,h:+$("fHours").value,q:+$("fQty").value,mat:$("fMat").value};$("fQty").value=Math.min(50,Math.max(1,meta.objects));qtyActual=meta.objects>50?meta.objects:null}
   catch{if(token!==revision)return;fileMeta=null}
   update();
  }
