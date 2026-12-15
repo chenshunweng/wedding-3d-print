@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-15 — gcode.3mf 不画打印路径，只显示信息卡
+- 改了什么：切片文件（.gcode.3mf）不再 WebGL 画挤出路径（此前 166,293 条路径降采样 9 万段不透明橙线全层+填充叠画，糊成碎块）；改为信息卡：标题「Geschnittene Datei / 切片文件信息 / Sliced file」、尺寸、零件数、单件重量/时长、材料三语，隐藏 canvas 与旋转提示。解析器（worker+主线程回退）只累计路径包围盒算尺寸、不再存/传线段数组；slice_info 重量时长自动填估算与材料同步不变；询价摘要仍记 toolpath_count。普通 STL/3MF/STEP 网格预览与全自由旋转不变。planetary.js ?v=20261215b。
+- 为什么：owner 2026-12-15 实测路径预览显示碎/糊，明确「不需要显示路径，只显示尺寸重量时间信息卡」。
+- 怎么改：基于最新 main 768e13b（PR #36 合并后）；只动 index.html + CHANGELOG.md。
+- 如何验证：合成 gcode.3mf（空 model、2 对象、40 g/4800 s PETG）worker 返回 slicedOnly、size 100×50×29.6、objects=2、无 lines 数组；内联脚本 node --check 通过。未验证：owner 真实文件真机信息卡观感（合并后刷新试）。
+
 ## 2026-12-15 — 3D 预览全自由旋转（四元数 trackball）
 - 改了什么：预览拖动由 yaw/pitch 欧拉角（pitch 钳制 ±1.4 rad≈±80°，看不到正上/正下、不能翻面）改为四元数 trackball：任意方向拖动可完整翻转看底面，翻过 90° 后拖动方向不反转；初始视角与旧版逐像素等价（yaw .7/pitch .5），双击复位、自动旋转、捏合/滚轮缩放不变。STL/3MF/gcode 线框预览共用同一逻辑。
 - 为什么：owner 2026-12-15 问旋转角度是否有限制并要求改全自由旋转。
