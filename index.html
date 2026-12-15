@@ -291,7 +291,10 @@ section{padding:40px 0 18px}
 #fileLink{display:block;width:100%;margin-top:8px;padding:12px;border-radius:6px;border:1px solid #78818a;font-size:16px;background:#1a222b;color:white}
 #direct{width:100%;margin-top:10px}#direct[hidden]{display:none}
 #preview{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:10px;background:color-mix(in srgb,var(--dark) 88%,transparent);color:#f5f3ee;max-width:100%;box-sizing:border-box}
-#preview[hidden],#pvCanvas[hidden],.pv-note[hidden]{display:none}
+#preview[hidden],#pvCanvas[hidden],.pv-note[hidden],#pvThumbs[hidden]{display:none}
+#pvThumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+#pvThumbs img{flex:1 1 160px;min-width:0;max-width:100%;height:260px;object-fit:contain;border-radius:8px;background:radial-gradient(120% 120% at 50% 30%,#2a313b,#14181d)}
+@media(max-width:560px){#pvThumbs img{height:210px}}
 .pv-head{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between;font-size:14px}
 .pv-head span{color:#ffb37a;font-size:13px;overflow-wrap:anywhere}
 #pvCanvas{display:block;width:100%;height:260px;max-width:100%;margin-top:8px;border-radius:8px;background:radial-gradient(120% 120% at 50% 30%,#2a313b,#14181d);touch-action:none;cursor:grab}
@@ -595,7 +598,12 @@ p,li,td,th,summary,.sec-sub,.tier-lab,.card,.step,.entry,h1,h2,h3{hyphens:auto;o
 .mat-top{gap:10px;flex-wrap:wrap}
 .mat-top .pill{max-width:100%;white-space:normal;text-align:center;line-height:1.35;padding:4px 10px}
 .pill{max-width:100%}
-@media(max-width:860px){.card,.step,.entry{padding:18px}}
+#matGrid .card{padding:22px;min-width:0;overflow:hidden}
+#matGrid .card p{overflow-wrap:break-word;hyphens:auto}
+.mat-top{align-items:flex-start}
+.mat-name{flex:0 0 auto}
+.mat-top .pill{flex:0 1 auto;min-width:0;overflow-wrap:anywhere;margin-left:auto}
+@media(max-width:860px){.card,.step,.entry{padding:18px}#matGrid .card{padding:20px}}
 </style>
 </head>
 <body>
@@ -641,7 +649,7 @@ p,li,td,th,summary,.sec-sub,.tier-lab,.card,.step,.entry,h1,h2,h3{hyphens:auto;o
 <canvas id="gearStage" tabindex="0" role="img"></canvas>
 </div>
 <span id="gearNote"></span>
-<script src="planetary.js?v=20261215b" defer></script>
+<script src="planetary.js?v=20261215c" defer></script>
 <button id="motionToggle" class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animation"><span id="motionToggleText">暂停动画</span></button><div class="machine-head"><b>BAMBU LAB X2D</b><span data-t="machineTag"></span></div><div class="spec-grid">
 <div class="spec"><b>AMS 2 Pro + AMS HT</b><span data-t="specAms">HT 85°C 烘干 · PA6-CF / PET-CF 防潮</span></div>
 <div class="spec"><b>0.4 / 0.6 / 0.8 mm</b><span data-t="specNozzle">碳化钨喷嘴 · 纤维材料耐磨</span></div>
@@ -686,7 +694,7 @@ p,li,td,th,summary,.sec-sub,.tier-lab,.card,.step,.entry,h1,h2,h3{hyphens:auto;o
 <p class="fine"><span data-t="fmtHint"></span> <a href="#faq" data-t="faqLink"></a></p>
 <div id="preview" hidden>
 <div class="pv-head"><b id="pvTitleEl" data-t="pvTitle"></b><span id="pvInfo"></span></div>
-<canvas id="pvCanvas" aria-label="3D preview" data-aria="previewAria"></canvas>
+<canvas id="pvCanvas" aria-label="3D preview" data-aria="previewAria"></canvas><div id="pvThumbs" hidden></div>
 <p id="pvStatus" role="status"></p>
 <button type="button" id="pvRetry" hidden data-t="pvRetry"></button>
 <p class="pv-note" id="pvHintEl" data-t="pvHint"></p>
@@ -937,9 +945,9 @@ desc:{zh:"韧性好、好打印，支架与外壳的标准选择。不确定选�
 {id:"PLA",rate:0.03,tag:{zh:"快速原型 / 展示件",de:"Prototyp / Anschauung",en:"Prototype / display"},
 desc:{zh:"出件快、表面细，适合外观验证、展示模型与试装件；不耐热、不承重。",de:"Schnell und fein – für Formprüfung, Anschauungsmodelle und Probestücke; nicht hitzebeständig, nicht belastbar.",en:"Fast with a fine finish — for form checks, display models and test fits; not heat-resistant or load-bearing."},use:{zh:"外观原型、展示件、试装件",de:"Formprototypen, Anschauung, Probestücke",en:"Form prototypes, display pieces, test fits"},prep:{zh:"常规处理",de:"Standard",en:"Standard"}},
 {id:"PA6-CF",rate:0.12,tag:{zh:"高强度",de:"Hochfest",en:"High strength"},
-desc:{zh:"碳纤增强尼龙，刚性与韧性均衡，机械支架与受力件主力。85°C 烘干、碳化钨喷嘴打印。",de:"Kohlefaser-Nylon, steif und zäh – Hauptmaterial für mechanische Halter und belastete Teile. Bei 85 °C getrocknet, Hartmetalldüse.",en:"Carbon-fibre nylon, stiff yet tough — the main choice for mechanical brackets and load-bearing parts. Dried at 85 °C, tungsten-carbide nozzle."},use:{zh:"机械支架、受力件、齿轮连杆",de:"Mechanische Halter, belastete Teile, Zahnräder",en:"Mechanical brackets, load-bearing parts, gears"},prep:{zh:"AMS HT 85°C 烘干 · 碳化钨喷嘴",de:"85 °C getrocknet (AMS HT) · Hartmetalldüse",en:"Dried at 85 °C (AMS HT) · tungsten-carbide nozzle"}},
+desc:{zh:"碳纤增强尼龙，刚性与韧性均衡，机械支架与受力件主力。85°C 烘干、碳化钨喷嘴打印。",de:"Kohlefaser-Nylon, steif und zäh – Hauptmaterial für mechanische Halter und belastete Teile. Bei 85 °C getrocknet, Wolframkarbid-Düse.",en:"Carbon-fibre nylon, stiff yet tough — the main choice for mechanical brackets and load-bearing parts. Dried at 85 °C, tungsten carbide nozzle."},use:{zh:"机械支架、受力件、齿轮连杆",de:"Mechanische Halter, belastete Teile, Zahnräder",en:"Mechanical brackets, load-bearing parts, gears"},prep:{zh:"AMS HT 85°C 烘干 · 碳化钨喷嘴",de:"85 °C getrocknet (AMS HT) · Wolframkarbid-Düse",en:"Dried at 85 °C (AMS HT) · tungsten carbide nozzle"}},
 {id:"PET-CF",rate:0.11,tag:{zh:"耐热刚性",de:"Hitzebeständig",en:"Heat resistant"},
-desc:{zh:"耐热、尺寸稳定，适合靠近热源的支架与治具。85°C 烘干、碳化钨喷嘴打印。",de:"Hitzebeständig und formstabil, auch nahe Wärmequellen. Bei 85 °C getrocknet, Hartmetalldüse.",en:"Heat-resistant and dimensionally stable near heat sources. Dried at 85 °C, tungsten-carbide nozzle."},use:{zh:"近热源支架、治具",de:"Halter nahe Wärmequellen, Vorrichtungen",en:"Mounts near heat sources, jigs"},prep:{zh:"AMS HT 85°C 烘干 · 碳化钨喷嘴",de:"85 °C getrocknet (AMS HT) · Hartmetalldüse",en:"Dried at 85 °C (AMS HT) · tungsten-carbide nozzle"}},
+desc:{zh:"耐热、尺寸稳定，适合靠近热源的支架与治具。85°C 烘干、碳化钨喷嘴打印。",de:"Hitzebeständig und formstabil, auch nahe Wärmequellen. Bei 85 °C getrocknet, Wolframkarbid-Düse.",en:"Heat-resistant and dimensionally stable near heat sources. Dried at 85 °C, tungsten carbide nozzle."},use:{zh:"近热源支架、治具",de:"Halter nahe Wärmequellen, Vorrichtungen",en:"Mounts near heat sources, jigs"},prep:{zh:"AMS HT 85°C 烘干 · 碳化钨喷嘴",de:"85 °C getrocknet (AMS HT) · Wolframkarbid-Düse",en:"Dried at 85 °C (AMS HT) · tungsten carbide nozzle"}},
 {id:"ASA",rate:0.055,tag:{zh:"户外耐候",de:"Outdoor",en:"Outdoor"},
 desc:{zh:"抗紫外线，适合自行车配件、户外支架。",de:"UV-beständig, ideal für Fahrradteile und Außenhalter.",en:"UV-resistant, ideal for bike parts and outdoor mounts."},use:{zh:"自行车配件、户外支架",de:"Fahrradteile, Außenhalter",en:"Bike parts, outdoor mounts"},prep:{zh:"常规处理",de:"Standard",en:"Standard"}},
 {id:"ABS",rate:0.05,tag:{zh:"外壳 / 耐热",de:"Gehäuse / hitzebeständig",en:"Enclosures / heat resistant"},
@@ -1042,14 +1050,14 @@ typeName:{file:"有文件打印",rescue:"只有照片、没有模型",batch:"小
 de:{logoSub:"Berlin · Kleinserie & Ersatzteile",menuAria:"Menü",langAria:"Sprache",previewAria:"3D-Vorschau",navMat:"Material",navSamples:"Beispiele",navQuote:"Preisrechner",navPrice:"Preise",navProcess:"Ablauf",navQuote2:"Preisrechner",navSamples2:"Beispiele",
 badge:"Berlin Wedding · Abholung nach Termin · CN / DE / EN",
 h1:"Funktionsteile in Kleinserie –<br>erst <em>Ingenieur-Check</em>,<br>dann Druck.",
-lead:"Kleinserien von 1–50 Stück in technischen Materialien: Halter, Gehäuse, Vorrichtungen und nicht mehr erhältliche Ersatzteile. Bambu Lab X2D (256×256×260 mm), AMS HT mit 85 °C Trocknung, Hartmetalldüsen 0,4 / 0,6 / 0,8 mm. Vor dem Druck prüfe ich Wandstärke, Toleranzen und Lastrichtung; gestartet wird erst nach schriftlichem Angebot.",
+lead:"Kleinserien von 1–50 Stück in technischen Materialien: Halter, Gehäuse, Vorrichtungen und nicht mehr erhältliche Ersatzteile. Bambu Lab X2D (256×256×260 mm), AMS HT mit 85 °C Trocknung, Wolframkarbid-Düsen 0,4 / 0,6 / 0,8 mm. Vor dem Druck prüfe ich Wandstärke, Toleranzen und Lastrichtung; gestartet wird erst nach schriftlichem Angebot.",
 ctaQuote:"Preis schätzen<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",ctaAsk:"Anfrage senden",ctaAsk2:"Anfrage senden",heroNote:"Ingenieur-Check · technische Materialien · Abholung Wedding · Antwort innerhalb von 24 h. Kein Modell? Ein Foto mit Maßen reicht für die erste Einschätzung.",
-machineTag:"Dual-Nozzle · beheizte Kammer",specAms:"AMS HT 85 °C Trocknung · PA6-CF / PET-CF",specNozzle:"Hartmetall-Düsen · faserfest",specVol:"Bauraum Hauptdüse (mm)",specQtyUnit:"Stk.",specQty:"1 Probestück<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>Kleinserie",
+machineTag:"Dual-Nozzle · beheizte Kammer",specAms:"AMS HT 85 °C Trocknung · PA6-CF / PET-CF",specNozzle:"Wolframkarbid-Düsen · faserfest",specVol:"Bauraum Hauptdüse (mm)",specQtyUnit:"Stk.",specQty:"1 Probestück<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>Kleinserie",
 e1t:"Datei vorhanden, direkt drucken",e1p:"STL / STEP hochladen – ich prüfe Wandstärke, Support, Druckausrichtung und Material und erstelle danach ein schriftliches Angebot.",eGo:"Zum Rechner<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",
 e2tag:"Ersatzteil-Rettung",e2t:"Teil defekt, nicht mehr erhältlich",e2p:"Knöpfe, Clips, Halter, Kamera- und Gastro-Kleinteile. Foto + Maße, erst ein Probestück, dann Serie.",eGo2:"Zum Rechner<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",
 e3tag:"Kleinserie für Betriebe",e3t:"Kleinserie / Monatspaket",e3p:"Tischnummern, QR-Halter, Menüklemmen, Mustergehäuse. Staffelpreise ab 10 Stück, Daten archiviert.",eGo3:"Zum Rechner<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",
 matH:"Materialien",matSub:"Sieben Materialien auf Lager, PETG ist das Standardmaterial. PA6-CF und PET-CF werden vor dem Druck im AMS HT bei 85 °C getrocknet. Die Materialwahl richtet sich nach Belastung, Temperatur und Einsatzumgebung und wird bei der Dateiprüfung festgelegt.",
-nozH:"Welche Düse?",nozSub:"Drei Hartmetalldüsen (0,4 / 0,6 / 0,8 mm). Für kohlefaserverstärkte Materialien (PA6-CF / PET-CF) ist 0,6 mm der Standard; im Zweifel entscheide ich bei der Dateiprüfung.",
+nozH:"Welche Düse?",nozSub:"Drei Wolframkarbid-Düsen (0,4 / 0,6 / 0,8 mm). Für kohlefaserverstärkte Materialien (PA6-CF / PET-CF) ist 0,6 mm der Standard; im Zweifel entscheide ich bei der Dateiprüfung.",
 n1t:"Details & Probestücke",n1p:"Kleine Features, Gewinde, Clips. Feinste Oberfläche zur Passungsprüfung.",
 n2t:"CF-Festigkeit",n2p:"Standard für Kohlefaser (PA6-CF / PET-CF): hoher Durchfluss, weniger Verstopfung, stärkere Schichten.",n2pill:"Empfohlen",
 n3t:"Großteile & Vorrichtungen",n3p:"Große, dickwandige Teile oder Eilaufträge. Tempo vor Oberflächenfeinheit.",
@@ -1076,7 +1084,7 @@ d4t:"Wie läuft die Zahlung?",d4p:"Nach der Prüfung erhalten Sie ein schriftlic
 d3t:"Was nehme ich nicht an?",d3p:"Sicherheitskritische Tragteile nur als Formprototyp ohne Festigkeitszusage. Keine Lebensmittelkontakt- oder Implantatteile. SLA/SLS/Metall vermittle ich weiter.",
 truH:"Warum hier?",truSub:"Ein X2D, ein Ingenieur. Die Kapazität ist auf Kleinserien von 1–50 Stück ausgelegt; gedruckt wird erst nach der Dateiprüfung.",
 t1t:"Check durch Fertigungsingenieur",t1p:"Hauptberuf: fertigungsgerechte Konstruktion in der Produktionstechnik. Geprüft werden Wandstärke, Toleranzen, Support und die Lastrichtung der Schichtlinien; Risiken stehen im Angebot.",
-t2t:"Echte Trocknung für Technikmaterial",t2p:"PA6-CF / PET-CF werden im AMS HT bei 85 °C getrocknet. Hartmetalldüsen für kohlefaserverstärkte Materialien verringern Maßdrift durch Düsenverschleiß. Festigkeitsteile werden nicht aus PLA gedruckt.",
+t2t:"Echte Trocknung für Technikmaterial",t2p:"PA6-CF / PET-CF werden im AMS HT bei 85 °C getrocknet. Wolframkarbid-Düsen für kohlefaserverstärkte Materialien verringern Maßdrift durch Düsenverschleiß. Festigkeitsteile werden nicht aus PLA gedruckt.",
 t3t:"Foto-Bestätigung + Neudruck",t3p:"Foto des fertigen Teils vor der Übergabe. Fehler durch meine Parameter oder die Maschine: kostenloser Neudruck. Kommunikation auf Deutsch, Englisch oder Chinesisch.",
 inqH:"Anfrage",inqSub:"Kontaktdaten und Einsatzzweck angeben, Anhang und Schätzung prüfen, dann senden. Antwort innerhalb von 24 Stunden an Werktagen.",
 iName:"Ihr Name / Betrieb",iNamePh:"z. B. Café Müller",iContact:"Kontakt",iContactPh:"E-Mail oder Telefon",iType:"Anfragetyp",iDate:"Wunschtermin",
@@ -1084,21 +1092,21 @@ iDesc:"Teilebeschreibung",iDescPh:"Einsatz, Hauptmaße, Last-/Temperaturanforder
 iNote:"Material, Stückzahl und Schätzung werden aus dem Rechner oben übernommen.",
 sumTag:"Anfrage-Zusammenfassung · kopieren & senden",btnCopy:"Zusammenfassung kopieren",copied:"Kopiert",
 foot1:"Kleinserie in technischen Materialien, Berlin Wedding · Abholung nach Termin (Wedding) · CN / DE / EN",
-foot2:"Gerät: Bambu Lab X2D · AMS 2 Pro · AMS HT (85 °C Trocknung) · Hartmetall-Düsen 0,4 / 0,6 / 0,8 mm",
+foot2:"Gerät: Bambu Lab X2D · AMS 2 Pro · AMS HT (85 °C Trocknung) · Wolframkarbid-Düsen 0,4 / 0,6 / 0,8 mm",
 footProto:"Preise sind Schätzungen, keine Umsatzsteuer nach § 19 UStG (Kleinunternehmer) – verbindlich ist das Angebot nach Datei-Check",footNav:"Schnellzugriff",
 cmpH:"Materialvergleich",cmpSub:"Positionierung und Verarbeitung in einer Tabelle. Der Preis hängt von Material und Druckzeit ab – der Rechner oben gibt die Spanne.",colMat:"Material",colTrait:"Profil",colUse:"Typische Anwendung",colPrep:"Verarbeitung",barDetail:"Detail",barSpeed:"Tempo",barStrength:"Festigkeit",tierH:"Staffelpreise und Lieferzeit",tierSub:"Stückpreis-Spannen im Vergleich (Balken auf 35 € skaliert). Staffelwert: PETG × 50 laut Preisanker.",tierSingle:"Einzelteil",tierBatch:"50 Stück (PETG)",tierLead:"Reguläre Lieferzeit",tierLeadVal:"2–5 Werktage",tierRush:"Eilaufpreis",sumTitle:"[Wedding·3D Anfrage]",sName:"Name",sContact:"Kontakt",sType:"Typ",sMat:"Material",sQty:"Stückzahl",sNozzle:"Düse",sEst:"Schätzung (vorläufig)",sDate:"Wunschtermin",sDesc:"Beschreibung",sNone:"(nicht angegeben)",
 typeName:{file:"Druck aus Datei",rescue:"Nur Foto, kein Modell",batch:"Kleinserie für Betriebe"}},
 en:{logoSub:"Berlin · Small batches & spare parts",menuAria:"Menu",langAria:"Language",previewAria:"3D preview",navMat:"Materials",navSamples:"Examples",navQuote:"Estimator",navPrice:"Prices",navProcess:"Process",navQuote2:"Estimator",navSamples2:"Examples",
 badge:"Berlin Wedding local · pickup by appointment · CN / DE / EN",
 h1:"Small-batch functional parts,<br><em>engineer-reviewed</em> first,<br>then printed.",
-lead:"Small batches of 1–50 pieces in engineering materials: brackets, enclosures, jigs and discontinued spare parts. Bambu Lab X2D (256×256×260 mm), AMS HT drying at 85 °C, tungsten-carbide nozzles 0.4 / 0.6 / 0.8 mm. Every file is reviewed for wall thickness, tolerances and load direction before a written quote.",
+lead:"Small batches of 1–50 pieces in engineering materials: brackets, enclosures, jigs and discontinued spare parts. Bambu Lab X2D (256×256×260 mm), AMS HT drying at 85 °C, tungsten carbide nozzles 0.4 / 0.6 / 0.8 mm. Every file is reviewed for wall thickness, tolerances and load direction before a written quote.",
 ctaQuote:"Estimate price<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",ctaAsk:"Send an inquiry",ctaAsk2:"Send an inquiry",heroNote:"Engineer file review · engineering materials in stock · Wedding pickup · reply within 24 h. No model? A photo with dimensions works for an initial review.",
 machineTag:"Dual nozzle · heated chamber",specAms:"AMS HT 85 °C drying · PA6-CF / PET-CF",specNozzle:"Tungsten carbide nozzles · fibre-proof",specVol:"Main-nozzle build volume (mm)",specQtyUnit:"pcs",specQty:"1 test piece<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>small batch",
 e1t:"Have a file? Print it",e1p:"Upload STL / STEP. I review wall thickness, supports, print orientation and material, then send a written quote.",eGo:"Go to estimator<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",
 e2tag:"Spare-part rescue",e2t:"Part broken, no longer sold",e2p:"Knobs, clips, brackets, camera and restaurant-equipment parts. Photo + measurements, one test piece first.",eGo2:"Go to estimator<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",
 e3tag:"Small-business batches",e3t:"Small batches / monthly plan",e3p:"Table numbers, QR stands, menu clips, sample enclosures. Tiered pricing from 10 pcs, files archived.",eGo3:"Go to estimator<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",
 matH:"Materials",matSub:"Seven materials in stock, with PETG as the standard. PA6-CF and PET-CF are dried in the AMS HT at 85 °C before printing. Material choice follows load, temperature and environment, confirmed during the file review.",
-nozH:"Which nozzle?",nozSub:"Three tungsten-carbide nozzles (0.4 / 0.6 / 0.8 mm). Carbon-fibre materials default to 0.6 mm; if unsure, I'll decide during the file review.",
+nozH:"Which nozzle?",nozSub:"Three tungsten carbide nozzles (0.4 / 0.6 / 0.8 mm). Carbon-fibre materials default to 0.6 mm; if unsure, I'll decide during the file review.",
 n1t:"Detail & test pieces",n1p:"Small features, threads, clips. Finest surface for fit checks.",
 n2t:"CF strength workhorse",n2p:"Default for carbon fibre (PA6-CF / PET-CF): high flow, fewer clogs, stronger layers.",n2pill:"Recommended",
 n3t:"Large parts & jigs",n3p:"Big, thick-walled or rush jobs. Speed over surface finesse.",
@@ -1459,7 +1467,8 @@ pvNoGl:["3D-Vorschau wird von diesem Browser nicht unterstützt. Die Anfrage geh
 pvInfo:["{x} × {y} × {z} mm · {n} Dreiecke","{x} × {y} × {z} mm · {n} 个三角面","{x} × {y} × {z} mm · {n} triangles"],
 pvTitleSliced:["Geschnittene Datei","切片文件信息","Sliced file"],
 pvInfoSliced:["{x} × {y} × {z} mm","{x} × {y} × {z} mm","{x} × {y} × {z} mm"],
-pvSlicedVals:["{n} Teile · ca. {w} g und {h} h pro Stück{mat} – Werte aus dem Slicer, keine Pfadvorschau.","{n} 个零件 · 单件约 {w} g / {h} 小时{mat}，为切片软件数值，不显示打印路径。","{n} parts · approx. {w} g and {h} h per piece{mat} — slicer values, no toolpath preview."],
+pvSlicedVals:["{n} Teile · ca. {w} g und {h} h pro Stück{mat} – Werte aus dem Slicer.","{n} 个零件 · 单件约 {w} g / {h} 小时{mat}，数值为切片结果。","{n} parts · approx. {w} g and {h} h per piece{mat} — slicer values."],
+pvThumbAlt:["Modellansicht aus der geschnittenen Datei","切片文件中的模型样子","Model view from the sliced file"],
 pvSlicedNoVals:["{n} Teile{mat} – Gewicht/Zeit im Slicer ablesen und unten eintragen.","{n} 个零件{mat}，请按切片软件的重量/时间在下方填写。","{n} parts{mat} — please enter slicer weight/time below."],
 pvDown:["Großes Modell: Vorschau vereinfacht dargestellt.","模型较大，预览已降采样显示。","Large model: preview shown simplified."],
 sDim:["Abmessungen","尺寸","Dimensions"],sFile:["Datei","文件","File"],sDownload:["Download (7 Tage)","下载链接（7天）","Download (7 days)"],
@@ -1580,6 +1589,7 @@ function pvText(){
  const slicedCard=pvState.kind==="ok"&&pvState.slicedInfo;
  const cvEl=$("pvCanvas");if(cvEl)cvEl.hidden=!!slicedCard;
  const hintEl=$("pvHintEl");if(hintEl)hintEl.hidden=!!slicedCard;
+ const thEl=$("pvThumbs");if(thEl){if(!slicedCard)thEl.hidden=true;thEl.querySelectorAll("img").forEach(im=>im.alt=d.pvThumbAlt)}
  const titleEl=$("pvTitleEl");if(titleEl)titleEl.textContent=slicedCard?d.pvTitleSliced:d.pvTitle;
  if(pvState.kind==="ok"){
   const f=x=>(Math.round(x*10)/10).toLocaleString(lang);
@@ -1592,7 +1602,9 @@ function pvText(){
   st.textContent=pvState.kind==="loading"?(pvState.step?d.pvStepLoading:d.pvLoading):pvState.kind==="stepfail"?d.pvStepFail:pvState.kind==="toobig"?d.pvTooBig:pvState.kind==="nogl"?d.pvNoGl:d.pvFail;
  }
 }
-function pvReset(){pvState={kind:"hidden"};pvCount=0;if(pvRaf)cancelAnimationFrame(pvRaf);pvRaf=0;pvText()}
+var pvThumbUrls=[];
+function pvClearThumbs(){for(const u of pvThumbUrls)URL.revokeObjectURL(u);pvThumbUrls=[];const t=$("pvThumbs");if(t){t.innerHTML="";t.hidden=true}}
+function pvReset(){pvClearThumbs();pvState={kind:"hidden"};pvCount=0;if(pvRaf)cancelAnimationFrame(pvRaf);pvRaf=0;pvText()}
 $("pvRetry").onclick=function(){if(!selectedFile)return;pvOcct=null;workerFellBack=false;var token=++revision;pvShow(selectedFile,token)};
 function pvGeom(tris){
  // tris: flat number array, 9 values per triangle (mm)
@@ -1613,6 +1625,16 @@ function pvGeom(tris){
   for(const v of [a,b,q]){pos.push((v[0]-c[0])*scale,(v[1]-c[1])*scale,(v[2]-c[2])*scale);nor.push(n[0],n[1],n[2])}
  }
  return {pos:new Float32Array(pos),nor:new Float32Array(nor),size,tris:total,down:stride>1};
+}
+async function pvPlateThumbs(entries,read){
+ const names=Object.keys(entries);const plates=[...new Set(names.map(n=>(n.match(/^Metadata\/plate_(\d+)\.gcode$/i)||[])[1]).filter(Boolean))].sort((a,b)=>a-b);
+ const thumbs=[];
+ for(const n of plates){
+  const cands=["Metadata/plate_"+n+".png","Metadata/plate_"+n+"_no_light.png","Metadata/plate_no_light_"+n+".png","Metadata/top_plate_"+n+".png","Metadata/top_"+n+".png","Metadata/plate_"+n+"_small.png"];
+  for(const c of cands){const hit=names.find(x=>x.toLowerCase()===c.toLowerCase());if(!hit)continue;try{const raw=await read(hit);if(raw&&raw.length>50&&raw.length<=8388608){thumbs.push({plate:n,bytes:new Uint8Array(raw)})}}catch(e){}}
+ }
+ {const aux=names.filter(n=>/^Auxiliaries\/\.thumbnails\/.*\.png$/i.test(n)).sort();for(const a of aux.slice(0,4)){try{const raw=await read(a);if(raw&&raw.length>50&&raw.length<=8388608)thumbs.push({plate:plates[0]||'aux',bytes:new Uint8Array(raw)})}catch(e){}}}
+ return thumbs;
 }
 async function pvSliced3MF(entries,read){
  const gnames=Object.keys(entries).filter(n=>/^Metadata\/plate_\d+\.gcode$/i.test(n)).sort();
@@ -1653,7 +1675,8 @@ async function pvSliced3MF(entries,read){
  }
  if(!weight)weight=gWeight;if(!seconds)seconds=gSeconds;
  if(!totalSegs)return null;
- return {slicedOnly:true,total:totalSegs,size:hi.map((v,k)=>v-lo[k]),objects:objects||1,sliced:{weight,seconds,plates:gnames.length,material}};
+ const thumbs=await pvPlateThumbs(entries,read);
+ return {slicedOnly:true,total:totalSegs,size:hi.map((v,k)=>v-lo[k]),objects:objects||1,thumbs,sliced:{weight,seconds,plates:gnames.length,material}};
 }
 async function pvParseSTL(file){
  const buffer=await file.arrayBuffer(),view=new DataView(buffer);
@@ -1991,7 +2014,14 @@ function pvWorkerMain(){
   }
   if(!weight)weight=gWeight;if(!seconds)seconds=gSeconds;
  if(!totalSegs)return null;
-  return {slicedOnly:true,total:totalSegs,size:hi.map((v,k)=>v-lo[k]),objects:objects||1,sliced:{weight:weight,seconds:seconds,plates:gnames.length,material:material}};
+  const allNames=Object.keys(entries),thumbs=[];
+  const plateNums=[...new Set(gnames.map(nm=>(nm.match(/plate_(\d+)\.gcode$/i)||[])[1]).filter(Boolean))].sort((a,b)=>a-b);
+  for(const n of plateNums){
+   const cands=["Metadata/plate_"+n+".png","Metadata/plate_"+n+"_no_light.png","Metadata/plate_no_light_"+n+".png","Metadata/top_plate_"+n+".png","Metadata/top_"+n+".png","Metadata/plate_"+n+"_small.png"];
+   for(const c of cands){const hit=allNames.find(x=>x.toLowerCase()===c.toLowerCase());if(!hit)continue;try{const raw=await read(hit);if(raw&&raw.length>50&&raw.length<=8388608){thumbs.push({plate:n,bytes:new Uint8Array(raw)})}}catch(e){}}
+  }
+  {const aux=allNames.filter(nm=>/^Auxiliaries\/\.thumbnails\/.*\.png$/i.test(nm)).sort();for(const a of aux.slice(0,4)){try{const raw=await read(a);if(raw&&raw.length>50&&raw.length<=8388608)thumbs.push({plate:plates[0]||'aux',bytes:new Uint8Array(raw)})}catch(e){}}}
+  return {slicedOnly:true,total:totalSegs,size:hi.map((v,k)=>v-lo[k]),objects:objects||1,thumbs:thumbs,sliced:{weight:weight,seconds:seconds,plates:gnames.length,material:material}};
  }
  self.onmessage=async function(e){
   const id=e.data.id,type=e.data.type,buffer=e.data.buffer;
@@ -2002,7 +2032,7 @@ function pvWorkerMain(){
    else if(type==="mfCount")r=await mfCount(buffer);
    else if(type==="mfPreview")r=await mfPreview(buffer);
    else throw Error("badtype");
-   const tr=r&&r.tris?[r.tris.buffer]:[];
+   const tr=[];if(r&&r.tris)tr.push(r.tris.buffer);if(r&&r.thumbs)for(const t of r.thumbs)tr.push((t.bytes||t).buffer);
    self.postMessage({id:id,ok:true,result:r},tr);
   }catch(err){self.postMessage({id:id,ok:false,error:String(err&&err.message||err)})}
  };
@@ -2029,19 +2059,35 @@ async function parseViaWorker(type,file,fallbackFn){
  catch(e){if(rev===revision)workerFellBack=true;return fallbackFn()}
 }
 
+async function pvRenderThumbs(thumbs,token){
+ pvClearThumbs();const box=$("pvThumbs");if(!box||!thumbs||!thumbs.length)return;
+ const shownPlates=new Set();
+ for(const item of thumbs){const bytes=item&&item.bytes?item.bytes:item;const plate=item&&item.plate;if(plate!=null&&shownPlates.has(plate))continue;
+  if(!bytes||bytes.length<50||bytes.length>8388608)continue;
+  if(!(bytes[0]===0x89&&bytes[1]===0x50&&bytes[2]===0x4e&&bytes[3]===0x47))continue;
+  const url=URL.createObjectURL(new Blob([bytes],{type:"image/png"}));pvThumbUrls.push(url);
+  const img=new Image();img.alt=T[lang].pvThumbAlt;img.src=url;
+  try{await img.decode()}catch(e){URL.revokeObjectURL(url);pvThumbUrls=pvThumbUrls.filter(u=>u!==url);continue}
+  // skip blank (headless-sliced) thumbnails: near-uniform pixels
+  try{const c=document.createElement("canvas");c.width=c.height=24;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(img,0,0,24,24);const d=x.getImageData(0,0,24,24).data;let mn=255,mx=0;for(let i=0;i<d.length;i+=4){if(d[i+3]<8)continue;const v=(d[i]+d[i+1]+d[i+2])/3;if(v<mn)mn=v;if(v>mx)mx=v}if(mx-mn<6){URL.revokeObjectURL(url);pvThumbUrls=pvThumbUrls.filter(u=>u!==url);continue}}catch(e){}
+  if(token!==revision)return
+  box.appendChild(img);if(plate!=null)shownPlates.add(plate);
+ }
+ box.hidden=!box.children.length;
+}
 async function pvShow(file,token){
  const ext=(file.name.match(/\.([a-z0-9]+)$/i)||[])[1]?.toLowerCase();
  if(!["stl","3mf","step","stp"].includes(ext)){pvReset();return}
  const isStep=ext==="step"||ext==="stp";
  pvState={kind:"loading",step:isStep};pvText();
  try{
-  let tris,total=null,size=null,objects=null,cc=null,sliced=null;
+  let tris,total=null,size=null,objects=null,cc=null,sliced=null,thumbs=null;
   if(ext==="stl"){const r=await parseViaWorker("stlPreview",file,async()=>{const t=await pvParseSTL(file);return {tris:t,total:t.length/9,size:null,objects:1}});tris=r.tris;total=r.total;size=r.size;objects=r.objects}
-  else if(ext==="3mf"){const r=await parseViaWorker("mfPreview",file,()=>pvParse3MF(file));tris=r.tris;total=r.total;size=r.size;objects=r.objects;cc=r.cc;if(r.slicedOnly){sliced=r.sliced}}
+  else if(ext==="3mf"){const r=await parseViaWorker("mfPreview",file,()=>pvParse3MF(file));tris=r.tris;total=r.total;size=r.size;objects=r.objects;cc=r.cc;if(r.slicedOnly){sliced=r.sliced;thumbs=r.thumbs}}
   else{const r=await pvParseSTEP(file);tris=r.tris;total=r.total;size=r.size;objects=r.objects}
   if(token!==revision)return;
   if(sliced){pvCount=0;if(pvRaf)cancelAnimationFrame(pvRaf);pvRaf=0;
-   pvState={kind:"ok",size:size,tris:total,down:false,objects,lines:true,slicedInfo:{weight:sliced.weight,seconds:sliced.seconds,material:sliced.material,objects:Math.max(1,objects||1)}};track("3d-preview-ok");
+   pvState={kind:"ok",size:size,tris:total,down:false,objects,lines:true,slicedInfo:{weight:sliced.weight,seconds:sliced.seconds,material:sliced.material,objects:Math.max(1,objects||1)}};track("3d-preview-ok");pvRenderThumbs(thumbs,token);
    if(sliced.weight>0&&sliced.seconds>0){slicedEst={weight:sliced.weight,seconds:sliced.seconds,objects:Math.max(1,objects||1),material:sliced.material};const matAlias={"PA-CF":"PA6-CF","PETG-CF":"PET-CF","PLA-CF":"PLA","ASA-CF":"ASA","ABS-GF":"ABS"};const matId=matAlias[sliced.material]||sliced.material;if(matId&&[...$("fMat").options].some(o=>o.value===matId))$("fMat").value=matId;update();if(estimate&&!appliedEst)applyEstimate(true)}
    pvText();return}
   const g=pvGeom(tris);

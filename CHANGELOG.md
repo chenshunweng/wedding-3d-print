@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-15 — gcode.3mf 显示模型样子（内嵌 plate 缩略图），不显示路径
+- 改了什么：切片文件（.gcode.3mf）信息卡上方新增模型图：解析器（worker+主线程回退）按盘提取文件内嵌的 Bambu/Orca 渲染缩略图（优先 Metadata/plate_N.png，依次 plate_N_no_light/plate_no_light_N/top_plate_N/top_N/plate_N_small，回退 Auxiliaries/.thumbnails/*.png），校验 PNG 签名与 ≤8 MB，Blob URL 本地显示、多盘并排；无头切片的空白缩略图经像素均匀度检测自动隐藏、只留信息卡。重量/时长自动填与材料同步不变，普通 STL/3MF/STEP 网格预览与全自由旋转不变。同批：材料卡内边距加大（22px/移动 20px）、徽章 flex 收缩+任意断行防德语长词贴边溢出；全站三语喷嘴术语统一 Wolframkarbid-Düse / 碳化钨喷嘴 / tungsten carbide nozzle（Hartmetall 清零）。planetary.js ?v=20261215c。
+- 为什么：owner 2026-12-15 明确「需要显示这个文件的样子，但是不需要显示路径，模型必须要显示出来」；外轮廓重建需画路径且糊，内嵌缩略图是切片软件渲染的模型原图，可靠且零路径。
+- 怎么改：基于最新 main 7acbcc8（PR #37 合并后，无在开 PR）；只动 index.html + CHANGELOG.md。
+- 如何验证：合成 gcode.3mf（空 model、2 对象、plate_1.png、40 g/4800 s PETG）worker 返回 slicedOnly、thumbs 1 张 PNG 签名正确、size/objects/sliced 不变；内联脚本 node --check 通过。未验证：owner 真实文件真机模型图观感（合并后刷新用原文件试）。
+
 ## 2026-12-15 — gcode.3mf 不画打印路径，只显示信息卡
 - 改了什么：切片文件（.gcode.3mf）不再 WebGL 画挤出路径（此前 166,293 条路径降采样 9 万段不透明橙线全层+填充叠画，糊成碎块）；改为信息卡：标题「Geschnittene Datei / 切片文件信息 / Sliced file」、尺寸、零件数、单件重量/时长、材料三语，隐藏 canvas 与旋转提示。解析器（worker+主线程回退）只累计路径包围盒算尺寸、不再存/传线段数组；slice_info 重量时长自动填估算与材料同步不变；询价摘要仍记 toolpath_count。普通 STL/3MF/STEP 网格预览与全自由旋转不变。planetary.js ?v=20261215b。
 - 为什么：owner 2026-12-15 实测路径预览显示碎/糊，明确「不需要显示路径，只显示尺寸重量时间信息卡」。
