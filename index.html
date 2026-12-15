@@ -512,7 +512,10 @@ details[open] p{animation:fadeSlide var(--dur-base) var(--ease-out)}
 @keyframes drawCheck{to{stroke-dashoffset:0}}
 #okCheck{display:inline-flex;vertical-align:-4px;margin-right:6px;color:var(--accent)}
 #okCheck svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.picker.drag-over{border-color:var(--accent);background:var(--accent-soft);transform:scale(1.01)}
+.picker.drag-over{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent);transform:scale(1.01);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent)}
+#dropOverlay{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:24px;background:color-mix(in srgb,var(--dark) 55%,transparent);pointer-events:none}
+#dropOverlay.on{display:flex}
+#dropOverlay .drop-box{border:3px dashed var(--accent);border-radius:16px;background:var(--dark);color:#f5f3ee;padding:36px 44px;font-size:22px;font-weight:700;text-align:center;max-width:90vw;overflow-wrap:anywhere}
 
 @media(prefers-reduced-motion:reduce){
 .reveal,#preview,.shake,details[open] p{animation:none}
@@ -610,6 +613,7 @@ p,li,td,th,summary,.sec-sub,.tier-lab,.card,.step,.entry,h1,h2,h3{hyphens:auto;o
 </style>
 </head>
 <body>
+<div id="dropOverlay" aria-hidden="true"><div class="drop-box" data-t="dropHint">Datei loslassen zum Übernehmen</div></div>
 
 <header class="topbar">
 <div class="wrap topbar-in">
@@ -652,7 +656,7 @@ p,li,td,th,summary,.sec-sub,.tier-lab,.card,.step,.entry,h1,h2,h3{hyphens:auto;o
 <canvas id="gearStage" tabindex="0" role="img"></canvas>
 </div>
 <span id="gearNote"></span>
-<script src="planetary.js?v=20261215f" defer></script>
+<script src="planetary.js?v=20261215g" defer></script>
 <button id="motionToggle" class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animation"><span id="motionToggleText">暂停动画</span></button><div class="machine-head"><b>BAMBU LAB X2D</b><span data-t="machineTag"></span></div><div class="spec-grid">
 <div class="spec"><b>AMS 2 Pro + AMS HT</b><span data-t="specAms">HT 85°C 烘干 · PA6-CF / PET-CF 防潮</span></div>
 <div class="spec"><b>0.4 / 0.6 / 0.8 mm</b><span data-t="specNozzle">碳化钨喷嘴 · 纤维材料耐磨</span></div>
@@ -1432,7 +1436,7 @@ priSub:["Schätzwerte, keine Umsatzsteuer nach § 19 UStG (Kleinunternehmer). Ve
 
 title:["3D-Druck Berlin-Wedding: Ersatzteile & Kleinserien, Preis schätzen | Wedding 3D Print","柏林 Wedding 3D 打印：坏件救援与小批量，先估价 | Wedding 3D Print","3D Printing Berlin-Wedding: Spare Parts & Small Batches, Estimate Price | Wedding 3D Print"],
 metaDesc:["3D-Druck in Berlin-Wedding: Ersatzteile, Funktionsteile & Kleinserien (1–50 Stück). Preis online schätzen, Prüfung durch Fertigungsingenieur, Abholung Wedding.","柏林 Wedding 3D 打印：坏件救援、功能件与 1–50 件小批量。先在线估价，制造工程师审图，Wedding 预约自提，中/德/英沟通。","3D printing in Berlin-Wedding: spare parts, functional parts & small batches (1–50 pcs). Estimate your price online, engineer file review, Wedding pickup."],
-upload:["Datei wählen · STL, STEP, 3MF, Foto · ≤ 25 MB","选择文件 · STL、STEP、3MF 或照片 · ≤ 25 MB","Choose STL, STEP, 3MF or photo · ≤ 25 MB"],
+upload:["Datei hierher ziehen oder wählen · STL, STEP, 3MF, Foto · ≤ 25 MB","拖拽文件到这里或点击选择 · STL、STEP、3MF 或照片 · ≤ 25 MB","Drag file here or choose · STL, STEP, 3MF or photo · ≤ 25 MB"],dropHint:["Datei loslassen zum Übernehmen","松开鼠标，文件即被接收","Release to load the file"],
 pickFile:["Datei wählen · STL, STEP, 3MF, Foto · ≤ 25 MB","选择文件 · STL、STEP、3MF 或照片 · ≤ 25 MB","Choose STL, STEP, 3MF or photo · ≤ 25 MB"],replaceFile:["Datei wechseln","更换文件","Replace file"],noFileState:["Keine Datei ausgewählt","未选择文件","No file selected"],
 oversize:["Über 25 MB – Datei nicht übernommen. Bitte unten im Anfragefeld den Freigabelink eintragen oder eine kleinere Datei wählen.","文件超过 25 MB，未被接受。请在下方询价区的「文件分享链接」填写分享链接，或压缩后重新选择。","Over 25 MB — file not accepted. Add a sharing link in the inquiry box below, or choose a smaller file."],
 emptyFile:["Leere Datei. Bitte neu auswählen.","文件为空，请重新选择。","Empty file. Choose another file."],
@@ -2530,9 +2534,21 @@ if(typeof window!=="undefined"){
 /* ---- motion helpers ---- */
 function shakeField(el){if(!el||matchMedia("(prefers-reduced-motion: reduce)").matches)return;el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");el.addEventListener("animationend",function(){el.classList.remove("shake")},{once:true})}
 function showOkCheck(){var ok=$("okCheck");if(!ok)return;ok.hidden=true;void ok.offsetWidth;ok.hidden=false}
-(function(){var picker=document.querySelector(".picker");if(!picker)return;
-["dragenter","dragover"].forEach(function(ev){picker.addEventListener(ev,function(e){e.preventDefault();picker.classList.add("drag-over")})});
-["dragleave","drop"].forEach(function(ev){picker.addEventListener(ev,function(){picker.classList.remove("drag-over")})});
+(function(){
+ var picker=document.querySelector(".picker"),overlay=$("dropOverlay"),depth=0;
+ function hasFiles(e){return !!(e.dataTransfer&&Array.prototype.indexOf.call(e.dataTransfer.types||[],"Files")>=0)}
+ function show(on){if(picker)picker.classList.toggle("drag-over",on);if(overlay)overlay.classList.toggle("on",on)}
+ window.addEventListener("dragenter",function(e){if(!hasFiles(e))return;e.preventDefault();depth++;if(!busy)show(true)});
+ window.addEventListener("dragover",function(e){if(!hasFiles(e))return;e.preventDefault();if(e.dataTransfer)e.dataTransfer.dropEffect=busy?"none":"copy";if(!busy)show(true)});
+ window.addEventListener("dragleave",function(e){if(!hasFiles(e))return;if(!e.relatedTarget){depth=0;show(false);return}depth=Math.max(0,depth-1);if(!depth)show(false)});
+ window.addEventListener("drop",function(e){
+  if(!hasFiles(e))return;
+  e.preventDefault();depth=0;show(false);
+  var file=e.dataTransfer.files&&e.dataTransfer.files[0];
+  if(!file||busy)return;
+  chooseFile({files:[file]});
+  var est=$("estimator");if(est)est.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+ });
 })();
 </script>
 </body>
