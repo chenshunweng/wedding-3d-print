@@ -1593,7 +1593,7 @@ function pvText(){
  }
 }
 function pvReset(){pvState={kind:"hidden"};pvCount=0;if(pvRaf)cancelAnimationFrame(pvRaf);pvRaf=0;pvText()}
-$("pvRetry").onclick=function(){if(!selectedFile)return;pvOcct=null;var token=++revision;pvShow(selectedFile,token)};
+$("pvRetry").onclick=function(){if(!selectedFile)return;pvOcct=null;workerFellBack=false;var token=++revision;pvShow(selectedFile,token)};
 function pvGeom(tris){
  // tris: flat number array, 9 values per triangle (mm)
  const total=tris.length/9;
@@ -2024,8 +2024,9 @@ function pvWorkerCall(type,file){
  });
 }
 async function parseViaWorker(type,file,fallbackFn){
+ const rev=revision;
  try{return await pvWorkerCall(type,file)}
- catch(e){workerFellBack=true;return fallbackFn()}
+ catch(e){if(rev===revision)workerFellBack=true;return fallbackFn()}
 }
 
 async function pvShow(file,token){
@@ -2122,9 +2123,10 @@ async function chooseFile(input){
  if(input&&file&&manualSnapshot&&(appliedEst||fileMeta)){$("fWeight").value=manualSnapshot.w;$("fHours").value=manualSnapshot.h;$("fQty").value=manualSnapshot.q;if(manualSnapshot.mat)$("fMat").value=manualSnapshot.mat;manualSnapshot=null}
  if(input&&file){appliedEst=false;appliedVals=null}selectedFile=null;fileMeta=null;previousUpload=null;pvReset();setPhoto(null);
  whConfirmed=false;qtyActual=null;paramRestored=false;
+ if(file)manualSnapshot={w:+$("fWeight").value,h:+$("fHours").value,q:+$("fQty").value,mat:$("fMat").value};
  if(!file){
   var stillApplied=appliedEst&&appliedVals&&+$("fWeight").value===appliedVals.w&&+$("fHours").value===appliedVals.h;
-  if(manualSnapshot&&(stillApplied||appliedEst)){$("fWeight").value=manualSnapshot.w;$("fHours").value=manualSnapshot.h;$("fQty").value=manualSnapshot.q;paramRestored=true}
+  if(manualSnapshot&&(stillApplied||appliedEst)){$("fWeight").value=manualSnapshot.w;$("fHours").value=manualSnapshot.h;$("fQty").value=manualSnapshot.q;if(manualSnapshot.mat)$("fMat").value=manualSnapshot.mat;paramRestored=true}
   else if(!manualSnapshot){$("fWeight").value=45;$("fHours").value=3;$("fQty").value=1}
   manualSnapshot=null;appliedEst=false;appliedVals=null;
  }
