@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-15 — gcode.3mf 切片文件预览/估算修复 + 询价类型文案改清楚
+- 改了什么：①Bambu/Orca 切片文件（.gcode.3mf）此前识别零件数但预览黑屏、重量时长要手动填：根因是切片文件 3D/3dmodel.model 为空（无网格），只有 Metadata/plate_N.gcode + slice_info.config + plate_N.json。worker 与主线程回退解析在网格为空时改走切片路径：解析 plate gcode 挤出路径（M82/M83、G90/G91、按 plate json bbox 过滤 prime/擦拭线，降采样至 9 万段）以 WebGL 线框可旋转预览；slice_info.config 的 prediction/weight 按零件数均分自动填单件重量/时长滑杆并自动应用估算（可一键恢复手动值），材料类型与站内材料匹配时同步选中；新增 mfSliced/pvInfoLines 三语提示。普通项目 3MF 网格路径不变。②询价类型文案改清楚：德语「Nur Foto, kein Modell – ich konstruiere es neu」、中文「只有照片、没有模型——我重新建模」、英文「Photo only, no model — I remodel it for you」（估算器与询价单两处下拉同步）；有文件选项补 3MF。planetary.js 版本串 bump 至 ?v=20261215a。
+- 为什么：owner 2026-12-15 实测上传「4x V2 lang PETG.gcode.3mf」显示 4 Objekte erkannt 但 Vorschau 黑屏报错；且指出「Ersatzteil-Rettung (ohne Datei, CAD nötig)」自相矛盾看不懂。
+- 怎么改：基于最新 main efb8751（PR #34 合并后，无在开 PR）；只动 index.html + CHANGELOG.md；不改价/布局/法务。
+- 如何验证：合成 gcode.3mf（空 model、4 对象 bbox、slice_info 40 g/4800 s、PETG）复现旧版 empty3mf 黑屏，新版 worker 返回 80 段路径、objects=4、size 140×10×4、sliced weight=40/seconds=4800/material=PETG（单件 10 g/0.33 h，滑杆取整 10 g/0.5 h）；普通网格 3MF 立方体回归 cc=1、objects=1 不变；内联脚本语法检查通过；新文案三语 grep 核对、旧矛盾文案 0 处。未验证：owner 真实文件真机预览观感（合并后刷新用原文件试一次）、多盘切片文件。
+
 ## 2026-12-14 — 服务区文案只写 Wedding，去掉 Moabit（owner 偏好）
 - 改了什么：全站三语文案自提/服务区由「Wedding / Moabit」统一改为只写「Wedding」：index.html 的 meta description、og:description、三语 labels 与静态 hero/流程/页脚、metaDesc 词典、JSON-LD ProfessionalService areaServed 移除 Berlin-Moabit（保留 Berlin-Wedding 与 Berlin）；impressum.html、datenschutz.html 三语 foot1 与 impressum 业务描述同步；tools/check-i18n.mjs 专名白名单移除 Moabit；planetary.js 版本串 bump 至 ?v=20261214d 防缓存混版。摄影站同批核查无 Moabit，未改。nebenan 商家资料包同步去掉 Moabit（不在本仓）。
 - 为什么：owner 2026-12-14 21:40 明确「不要一直加 Moabit，就是 Wedding」，记为长期文案偏好：对外只写 Wedding。
