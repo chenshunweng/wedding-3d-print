@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-15 — 3D 预览全自由旋转（四元数 trackball）
+- 改了什么：预览拖动由 yaw/pitch 欧拉角（pitch 钳制 ±1.4 rad≈±80°，看不到正上/正下、不能翻面）改为四元数 trackball：任意方向拖动可完整翻转看底面，翻过 90° 后拖动方向不反转；初始视角与旧版逐像素等价（yaw .7/pitch .5），双击复位、自动旋转、捏合/滚轮缩放不变。STL/3MF/gcode 线框预览共用同一逻辑。
+- 为什么：owner 2026-12-15 问旋转角度是否有限制并要求改全自由旋转。
+- 怎么改：基于最新 main 2d52853（PR #35 合并后，无在开 PR）；只动 index.html + CHANGELOG.md。
+- 如何验证：四元数初始矩阵与旧欧拉矩阵最大差 1e-16；模拟上下拖 180° 可翻面、再拖 180° 回正；10000 次拖动后四元数范数仍为 1（每步归一化）；内联脚本 node --check 通过。未验证：owner 真机拖动手感（合并后刷新试）。
+
 ## 2026-12-15 — gcode.3mf 切片文件预览/估算修复 + 询价类型文案改清楚
 - 改了什么：①Bambu/Orca 切片文件（.gcode.3mf）此前识别零件数但预览黑屏、重量时长要手动填：根因是切片文件 3D/3dmodel.model 为空（无网格），只有 Metadata/plate_N.gcode + slice_info.config + plate_N.json。worker 与主线程回退解析在网格为空时改走切片路径：解析 plate gcode 挤出路径（M82/M83、G90/G91、按 plate json bbox 过滤 prime/擦拭线，降采样至 9 万段）以 WebGL 线框可旋转预览；slice_info.config 的 prediction/weight 按零件数均分自动填单件重量/时长滑杆并自动应用估算（可一键恢复手动值），材料类型与站内材料匹配时同步选中；新增 mfSliced/pvInfoLines 三语提示。普通项目 3MF 网格路径不变。②询价类型文案改清楚：德语「Nur Foto, kein Modell – ich konstruiere es neu」、中文「只有照片、没有模型——我重新建模」、英文「Photo only, no model — I remodel it for you」（估算器与询价单两处下拉同步）；有文件选项补 3MF。planetary.js 版本串 bump 至 ?v=20261215a。
 - 为什么：owner 2026-12-15 实测上传「4x V2 lang PETG.gcode.3mf」显示 4 Objekte erkannt 但 Vorschau 黑屏报错；且指出「Ersatzteil-Rettung (ohne Datei, CAD nötig)」自相矛盾看不懂。
