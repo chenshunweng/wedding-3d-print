@@ -1623,8 +1623,12 @@ function pvGeom(tris){
  for(let i=0;i<tris.length;i+=3)for(let k=0;k<3;k++)norm[i+k]=(tris[i+k]-c[k])*scale;
  let src=norm,srcTotal=total;
  if(total>PV_MAX_TRIS){
-  let cell=2/Math.min(720,Math.max(96,Math.sqrt(total)*1.4));
-  for(let attempt=0;attempt<5;attempt++){
+  // Initial cell from sampled mean edge length: a fixed grid finer than
+  // the mesh step merges nothing and wastes full scans.
+  let edgeSum=0,edgeN=0;const step=Math.max(1,Math.floor(total/2000));
+  for(let t=0;t<total;t+=step){const o=t*9;edgeSum+=Math.hypot(norm[o+3]-norm[o],norm[o+4]-norm[o+1],norm[o+5]-norm[o+2]);edgeN++}
+  let cell=Math.min(.08,Math.max(2/720,(edgeSum/Math.max(1,edgeN))*1.2));
+  for(let attempt=0;attempt<20;attempt++){
    const clusters=new Map(),ids=new Int32Array(total*3);
    for(let i=0;i<total*3;i++){
     const o=i*3,ix=Math.floor((norm[o]+1)/cell),iy=Math.floor((norm[o+1]+1)/cell),iz=Math.floor((norm[o+2]+1)/cell);
@@ -1642,8 +1646,8 @@ function pvGeom(tris){
     kept++;
     if(kept<=PV_MAX_TRIS)for(const id of [a,b,d])out.push(reps[id*3],reps[id*3+1],reps[id*3+2]);
    }
-   if(kept<=PV_MAX_TRIS||attempt===4){src=new Float32Array(out);srcTotal=out.length/9;break}
-   cell*=Math.sqrt(kept/PV_MAX_TRIS)*1.08;
+   if(kept<=PV_MAX_TRIS){src=new Float32Array(out);srcTotal=out.length/9;break} // never truncate by file order: keep coarsening until it fits
+   cell*=Math.max(1.4,Math.sqrt(kept/PV_MAX_TRIS)*1.15);
   }
  }
  const pos=new Float32Array(srcTotal*9),nor=new Float32Array(srcTotal*9);
