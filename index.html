@@ -1563,7 +1563,11 @@ function datePast(v){return v&&v<todayStr()}
 function validContact(c){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)||/^\+?\d{7,15}$/.test(c.replace(/[\s()\/-]/g,""))}
 /* ---- 3D preview: parses STL / 3MF / STEP locally in the browser. Files never leave the device here. ---- */
 const PV_MAX_TRIS=60000,PV_HARD_TRIS=5000000;
-var pvState={kind:"hidden"},pvGL=null,pvProg=null,pvBuf=null,pvCount=0,pvYaw=.7,pvPitch=.5,pvDist=3.2,pvTouched=false,pvRaf=0,pvOcct=null;
+function pvQInit(){const cy=Math.cos(.35),sy=Math.sin(.35),cp=Math.cos(.25),sp=Math.sin(.25);return[cp*cy,sp*cy,cp*sy,-sp*sy]}
+function pvQMul(a,b){return[a[0]*b[0]-a[1]*b[1]-a[2]*b[2]-a[3]*b[3],a[0]*b[1]+a[1]*b[0]+a[2]*b[3]-a[3]*b[2],a[0]*b[2]-a[1]*b[3]+a[2]*b[0]+a[3]*b[1],a[0]*b[3]+a[1]*b[2]-a[2]*b[1]+a[3]*b[0]]}
+function pvQAxis(ax,ang){const h=ang/2,s=Math.sin(h);return[Math.cos(h),ax[0]*s,ax[1]*s,ax[2]*s]}
+function pvRotate(dx,dy){if(!pvQ)pvQ=pvQInit();pvQ=pvQMul(pvQAxis([0,1,0],dx),pvQ);pvQ=pvQMul(pvQAxis([1,0,0],dy),pvQ);const n=Math.hypot(...pvQ);pvQ=pvQ.map(v=>v/n)}
+var pvState={kind:"hidden"},pvGL=null,pvProg=null,pvBuf=null,pvCount=0,pvQ=null,pvDist=3.2,pvTouched=false,pvRaf=0,pvOcct=null;
 function pvText(){
  const d=T[lang],box=$("preview");if(!box)return;
  box.hidden=pvState.kind==="hidden";
@@ -1793,13 +1797,13 @@ function pvInitGL(){
  cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);pvTouched=true});
  cv.addEventListener("pointermove",e=>{
   if(!pointers.has(e.pointerId))return;const prev=pointers.get(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);
-  if(pointers.size===1){pvYaw+=(e.clientX-prev[0])*.01;pvPitch=Math.max(-1.4,Math.min(1.4,pvPitch+(e.clientY-prev[1])*.01))}
+  if(pointers.size===1){pvRotate((e.clientX-prev[0])*.01,(e.clientY-prev[1])*.01)}
   else if(pointers.size===2){const pts=[...pointers.values()],d=Math.hypot(pts[0][0]-pts[1][0],pts[0][1]-pts[1][1]);if(lastPinch)pvDist=Math.max(1.4,Math.min(9,pvDist*lastPinch/d));lastPinch=d}
  });
  const release=e=>{pointers.delete(e.pointerId);if(pointers.size<2)lastPinch=0};
  cv.addEventListener("pointerup",release);cv.addEventListener("pointercancel",release);
  cv.addEventListener("wheel",e=>{e.preventDefault();pvTouched=true;pvDist=Math.max(1.4,Math.min(9,pvDist*(e.deltaY>0?1.1:.9)))},{passive:false});
- cv.addEventListener("dblclick",()=>{pvYaw=.7;pvPitch=.5;pvDist=3.2});
+ cv.addEventListener("dblclick",()=>{pvQ=pvQInit();pvDist=3.2});
  return true;
 }
 function pvDraw(){
@@ -1809,9 +1813,9 @@ function pvDraw(){
  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
  gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  const f=1/Math.tan(.35),asp=w/h,near=.1,far=100;
- const cy=Math.cos(pvYaw),sy=Math.sin(pvYaw),cp=Math.cos(pvPitch),sp=Math.sin(pvPitch);
- // m = P * T(0,0,-dist) * Rx(pitch) * Ry(yaw)
- const r00=cy,r01=sy*sp,r02=sy*cp,r10=0,r11=cp,r12=-sp,r20=-sy,r21=cy*sp,r22=cy*cp;
+ if(!pvQ)pvQ=pvQInit();const[qw,qx,qy,qz]=pvQ;
+ // m = P * T(0,0,-dist) * R(quaternion trackball, full free rotation)
+ const r00=1-2*(qy*qy+qz*qz),r01=2*(qx*qy-qz*qw),r02=2*(qx*qz+qy*qw),r10=2*(qx*qy+qz*qw),r11=1-2*(qx*qx+qz*qz),r12=2*(qy*qz-qx*qw),r20=2*(qx*qz-qy*qw),r21=2*(qy*qz+qx*qw),r22=1-2*(qx*qx+qy*qy);
  const m=new Float32Array([f/asp*r00,f*r10,((far+near)/(near-far))*r20,-r20,f/asp*r01,f*r11,((far+near)/(near-far))*r21,-r21,f/asp*r02,f*r12,((far+near)/(near-far))*r22,-r22,f/asp*0,f*0,((far+near)/(near-far))*(-pvDist)+(2*far*near/(near-far)),pvDist]);
  gl.uniformMatrix4fv(gl.getUniformLocation(pvProg,"m"),false,m);
  gl.uniformMatrix3fv(gl.getUniformLocation(pvProg,"nm"),false,new Float32Array([r00,r10,r20,r01,r11,r21,r02,r12,r22]));
@@ -1822,7 +1826,7 @@ function pvDraw(){
 }
 function pvLoop(){
  if(pvState.kind!=="ok")return;
- if(!pvTouched&&!matchMedia("(prefers-reduced-motion: reduce)").matches)pvYaw+=.005;
+ if(!pvTouched&&!matchMedia("(prefers-reduced-motion: reduce)").matches)pvRotate(.005,0);
  if(!document.hidden)pvDraw();
  pvRaf=requestAnimationFrame(pvLoop);
 }
@@ -2053,7 +2057,7 @@ async function pvShow(file,token){
   const gl=pvGL;
   gl.bindBuffer(gl.ARRAY_BUFFER,pvBuf.p);gl.bufferData(gl.ARRAY_BUFFER,g.pos,gl.STATIC_DRAW);
   gl.bindBuffer(gl.ARRAY_BUFFER,pvBuf.n);gl.bufferData(gl.ARRAY_BUFFER,g.nor,gl.STATIC_DRAW);
-  pvCount=g.pos.length/3;pvYaw=.7;pvPitch=.5;pvDist=3.2;pvTouched=false;
+  pvCount=g.pos.length/3;pvQ=pvQInit();pvDist=3.2;pvTouched=false;
   pvText();pvDraw();
   if(pvRaf)cancelAnimationFrame(pvRaf);pvRaf=requestAnimationFrame(pvLoop);
  }catch(e){
