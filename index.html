@@ -1656,7 +1656,7 @@ function pvGeom(tris){
   const ux=src[o+3]-src[o],uy=src[o+4]-src[o+1],uz=src[o+5]-src[o+2];
   const wx=src[o+6]-src[o],wy=src[o+7]-src[o+1],wz=src[o+8]-src[o+2];
   let nx=uy*wz-uz*wy,ny=uz*wx-ux*wz,nz=ux*wy-uy*wx;
-  const l=Math.hypot(nx,ny,nz)||1;nx/=l;ny/=l;nz/=l;
+  const l=Math.hypot(nx,ny,nz);if(l){nx/=l;ny/=l;nz/=l}else{nx=0;ny=0;nz=1} // degenerate tri: avoid normalize(0) in shader
   for(let v=0;v<3;v++){pos[o+v*3]=src[o+v*3];pos[o+v*3+1]=src[o+v*3+1];pos[o+v*3+2]=src[o+v*3+2];nor[o+v*3]=nx;nor[o+v*3+1]=ny;nor[o+v*3+2]=nz}
  }
  return {pos,nor,size,tris:total,down:total>PV_MAX_TRIS};
