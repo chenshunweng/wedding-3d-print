@@ -301,6 +301,9 @@ section{padding:40px 0 18px}
 #pvCanvas:active{cursor:grabbing}
 #pvStatus{font-size:13.5px;margin:8px 0 0;overflow-wrap:anywhere}
 #pvStatus:empty{display:none}
+#pvFit{font-size:13.5px;margin:8px 0 0;overflow-wrap:anywhere;line-height:1.5}
+#pvFit:empty{display:none}
+#pvFit.ok{color:#37d67a!important}#pvFit.warn{color:#ffb37a!important}#pvFit.bad{color:#ff8a7a!important}
 .pv-note{font-size:12.5px;color:#b9c0c9;margin:6px 0 0}
 @media(max-width:560px){#pvCanvas{height:210px}}
 /* Service flow */
@@ -649,7 +652,7 @@ p,li,td,th,summary,.sec-sub,.tier-lab,.card,.step,.entry,h1,h2,h3{hyphens:auto;o
 <canvas id="gearStage" tabindex="0" role="img"></canvas>
 </div>
 <span id="gearNote"></span>
-<script src="planetary.js?v=20261215e" defer></script>
+<script src="planetary.js?v=20261215f" defer></script>
 <button id="motionToggle" class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animation"><span id="motionToggleText">暂停动画</span></button><div class="machine-head"><b>BAMBU LAB X2D</b><span data-t="machineTag"></span></div><div class="spec-grid">
 <div class="spec"><b>AMS 2 Pro + AMS HT</b><span data-t="specAms">HT 85°C 烘干 · PA6-CF / PET-CF 防潮</span></div>
 <div class="spec"><b>0.4 / 0.6 / 0.8 mm</b><span data-t="specNozzle">碳化钨喷嘴 · 纤维材料耐磨</span></div>
@@ -695,7 +698,7 @@ p,li,td,th,summary,.sec-sub,.tier-lab,.card,.step,.entry,h1,h2,h3{hyphens:auto;o
 <div id="preview" hidden>
 <div class="pv-head"><b id="pvTitleEl" data-t="pvTitle"></b><span id="pvInfo"></span></div>
 <canvas id="pvCanvas" aria-label="3D preview" data-aria="previewAria"></canvas><div id="pvThumbs" hidden></div>
-<p id="pvStatus" role="status"></p>
+<p id="pvStatus" role="status"></p><p id="pvFit" role="status"></p>
 <button type="button" id="pvRetry" hidden data-t="pvRetry"></button>
 <p class="pv-note" id="pvHintEl" data-t="pvHint"></p>
 <p class="pv-note" data-t="pvPrivacy"></p>
@@ -1265,6 +1268,7 @@ function inquiryData(downloadUrl){
  if(parts!=null)put("part_count",parts);
  if(fileMeta)put("plate_count",fileMeta.plates);
  if(size)put("dimensions_mm",size.map(f).join(" × "));
+ if(pvState&&pvState.kind==="ok"&&typeof pvFitResult==="function"){const fr=pvFitResult();if(fr)put("build_volume_fit",fr.text)}
  if(pvState&&pvState.kind==="ok")put(pvState.lines?"toolpath_count":"triangle_count",pvState.tris);
  if(downloadUrl)put("download_7_days",downloadUrl);
  if(link)put("file_link",link);
@@ -1288,6 +1292,7 @@ function inquiryLines(downloadUrl){
  lines.push(d.sType+": "+d.typeName[$("iType").value]);
  lines.push(d.fWeight+": "+$("fWeight").value+" g · "+d.fHours+": "+$("fHours").value+" "+d.hourUnit+" · "+d.sNozzle+": "+nozzle+" mm");
  lines.push(d.fRush+": "+($("fRush").checked?d.yes:d.no)+" · "+d.fCad+": "+($("fCad").checked?d.yes:d.no));
+ if(fields.build_volume_fit)lines.push(d.sFit+": "+fields.build_volume_fit);
  if(fields.part_count)lines.push(d.sParts+": "+fields.part_count+(fields.plate_count?" · "+d.sPlates+": "+fields.plate_count:""));
  if(fields.triangle_count)lines.push(d.sTris+": "+(+fields.triangle_count).toLocaleString(lang));
  if(fields.toolpath_count)lines.push(d.sPaths+": "+(+fields.toolpath_count).toLocaleString(lang));
@@ -1473,6 +1478,15 @@ pvInfoSliced:["{x} × {y} × {z} mm","{x} × {y} × {z} mm","{x} × {y} × {z} m
 pvSlicedVals:["{n} Teile · ca. {w} g und {h} h pro Stück{mat} – Werte aus dem Slicer.","{n} 个零件 · 单件约 {w} g / {h} 小时{mat}，数值为切片结果。","{n} parts · approx. {w} g and {h} h per piece{mat} — slicer values."],
 pvThumbAlt:["Modellansicht aus der geschnittenen Datei","切片文件中的模型样子","Model view from the sliced file"],
 pvSlicedNoVals:["{n} Teile{mat} – Gewicht/Zeit im Slicer ablesen und unten eintragen.","{n} 个零件{mat}，请按切片软件的重量/时间在下方填写。","{n} parts{mat} — please enter slicer weight/time below."],
+pvFitOk:["✓ Passt nach Bauraum-Check in den Bauraum der Hauptdüse (256 × 256 × 260 mm); knappe Maße prüfe ich vor dem Angebot.","✓ 按包围盒检查在主喷嘴成型范围内（256 × 256 × 260 mm）；临界尺寸报价前确认。","✓ Fits the main-nozzle build volume in the bounding-box check (256 × 256 × 260 mm); tight sizes are confirmed before quoting."],
+pvFitDual:[" Für Dual-Düsen-Druck (235,5 × 256 × 256 mm) ist es zu groß – einfarbig / ohne zweiten Düsen-Support druckbar."," 双喷嘴打印范围（235.5 × 256 × 256 mm）放不下，可单色/不用第二喷嘴支撑打印。"," Too large for dual-nozzle printing (235.5 × 256 × 256 mm) — single-colour / no second-nozzle support."],
+pvFitDiag:["△ Passt nur diagonal / schräg in den Bauraum (256 × 256 × 260 mm) – Orientierung und Stützen prüfe ich vor dem Angebot.","△ 只能斜放/对角放进成型范围（256 × 256 × 260 mm），方向与支撑我会在报价前确认。","△ Fits only diagonally / tilted in the build volume (256 × 256 × 260 mm) — I will confirm orientation and supports before quoting."],
+pvFitOver:["✗ Zu groß für den Bauraum (256 × 256 × 260 mm): {size} mm, ca. {over} mm über dem Limit, per Bauraum-Check keine Lage gefunden. In ca. {n} Segmenten drucken und fügen ist möglich – Naht und Festigkeit prüfe ich vor dem Angebot.","✗ 超出成型范围（256 × 256 × 260 mm）：{size} mm，约超 {over} mm，按包围盒检查未找到放法。可分约 {n} 件打印后拼接，接缝与强度我会在报价前评估。","✗ Too large for the build volume (256 × 256 × 260 mm): {size} mm, about {over} mm over the limit, no placement found in the bounding-box check. Printing in about {n} segments and joining them is possible — I will check seams and strength before quoting."],
+pvFitPart:["Einzelteil-Check: ","单件检查：","Per-part check: "],
+pvFitSlicedOk:["✓ Geschnittene Datei liegt im Bauraum der Hauptdüse (256 × 256 × 260 mm).","✓ 切片文件在主喷嘴成型范围内（256 × 256 × 260 mm）。","✓ Sliced file is within the main-nozzle build volume (256 × 256 × 260 mm)."],
+pvFitSlicedOver:["✗ Geschnittene Datei ragt über den Bauraum (256 × 256 × 260 mm) hinaus: {size} mm, ca. {over} mm zu viel – bitte für die X2D neu slicen oder Datei zur Prüfung senden.","✗ 切片文件超出成型范围（256 × 256 × 260 mm）：{size} mm，约超 {over} mm——请按 X2D 重新切片，或发文件给我评估分件。","✗ Sliced file exceeds the build volume (256 × 256 × 260 mm): {size} mm, about {over} mm too much — please re-slice for the X2D or send the file for a split review."],
+pvFitDualDiag:[" Dual-Düsen-Druck ginge nur diagonal."," 双喷嘴打印只能斜放。"," Dual-nozzle printing would only work diagonally."],
+sFit:["Bauraum-Check","成型范围检查","Build-volume check"],
 pvDown:["Großes Modell: Vorschau vereinfacht dargestellt.","模型较大，预览已降采样显示。","Large model: preview shown simplified."],
 sDim:["Abmessungen","尺寸","Dimensions"],sFile:["Datei","文件","File"],sDownload:["Download (7 Tage)","下载链接（7天）","Download (7 days)"],
 sPaths:["Druckbahnen","打印路径","Toolpaths"],sTris:["Dreiecke","三角面","Triangles"],sParts:["Teile","零件数","Parts"],sPlates:["Druckplatten","打印盘","Build plates"],
@@ -1584,6 +1598,64 @@ function pvQInit(){const cy=Math.cos(.35),sy=Math.sin(.35),cp=Math.cos(.25),sp=M
 function pvQMul(a,b){return[a[0]*b[0]-a[1]*b[1]-a[2]*b[2]-a[3]*b[3],a[0]*b[1]+a[1]*b[0]+a[2]*b[3]-a[3]*b[2],a[0]*b[2]-a[1]*b[3]+a[2]*b[0]+a[3]*b[1],a[0]*b[3]+a[1]*b[2]-a[2]*b[1]+a[3]*b[0]]}
 function pvQAxis(ax,ang){const h=ang/2,s=Math.sin(h);return[Math.cos(h),ax[0]*s,ax[1]*s,ax[2]*s]}
 function pvRotate(dx,dy){if(!pvQ)pvQ=pvQInit();pvQ=pvQMul(pvQAxis([0,1,0],dx),pvQ);pvQ=pvQMul(pvQAxis([1,0,0],dy),pvQ);const n=Math.hypot(...pvQ);pvQ=pvQ.map(v=>v/n)}
+const BUILD_MAIN=[256,256,260],BUILD_DUAL=[235.5,256,256];
+function pvRectFit(a,b,W,H){for(let t=0;t<=Math.PI/2;t+=Math.PI/3600){const c=Math.cos(t),sn=Math.sin(t);if(a*c+b*sn<=W+.01&&a*sn+b*c<=H+.01)return true}return false}
+function pvBoxFitSearch(size,env){
+ // Arbitrary-rotation search over the bounding box (Euler grid, 3 deg):
+ // catches long rods along the space diagonal that single-axis tilts miss.
+ const h=size.map(v=>Math.max(v,.01)/2),corners=[];
+ for(const x of[-h[0],h[0]])for(const y of[-h[1],h[1]])for(const z of[-h[2],h[2]])corners.push([x,y,z]);
+ for(let ax=0;ax<=90;ax+=3)for(let ay=0;ay<=90;ay+=3)for(let az=0;az<=90;az+=3){
+  const cx=Math.cos(ax*Math.PI/180),sx=Math.sin(ax*Math.PI/180),cy=Math.cos(ay*Math.PI/180),sy=Math.sin(ay*Math.PI/180),cz=Math.cos(az*Math.PI/180),sz=Math.sin(az*Math.PI/180);
+  const m=[[cy*cz,-cy*sz,sy],[cx*sz+sx*sy*cz,cx*cz-sx*sy*sz,-sx*cy],[sx*sz-cx*sy*cz,sx*cz+cx*sy*sz,cx*cy]];
+  let ok=true;
+  for(let i=0;i<3&&ok;i++){let mx=0;for(const c of corners)mx=Math.max(mx,Math.abs(m[i][0]*c[0]+m[i][1]*c[1]+m[i][2]*c[2]));if(mx*2>env[i]+.05)ok=false}
+  if(ok)return true;
+ }
+ return false;
+}
+function pvBoxFit(size,env){
+ const s=[...size].sort((x,y)=>x-y),e=[...env].sort((x,y)=>x-y);
+ if(s.every((v,i)=>v<=e[i]+.01))return"axis";
+ for(let i=0;i<3;i++)for(let j=0;j<3;j++){
+  if(size[i]>env[j]+.01)continue;
+  const r=size.filter((_,k)=>k!==i),w=env.filter((_,k)=>k!==j);
+  if(pvRectFit(r[0],r[1],w[0],w[1]))return"diag";
+ }
+ return pvBoxFitSearch(size,env)?"diag":"over";
+}
+const pvFitCache={};
+function pvFitCheck(partSizes){
+ const cacheKey=JSON.stringify(partSizes);if(cacheKey in pvFitCache)return pvFitCache[cacheKey];
+ let worst=null;
+ for(const size of partSizes){
+  if(!size||!size.every(v=>Number.isFinite(v)&&v>=0)||!size.some(v=>v>0))continue;
+  const st=pvBoxFit(size,BUILD_MAIN),rank={axis:0,diag:1,over:2}[st];
+  const s=[...size].sort((x,y)=>x-y),e=[...BUILD_MAIN].sort((x,y)=>x-y);
+  const over=Math.max(...s.map((v,i)=>v-e[i]),0);
+  const dualSt=pvBoxFit(size,BUILD_DUAL);
+  const pieces=s.reduce((n,v,i)=>n*Math.max(1,Math.ceil(v/e[i])),1);
+  const cand={status:st,size,over,dual:dualSt,pieces:Math.max(2,pieces),vol:size[0]*size[1]*size[2]};
+  const dualRank={axis:0,diag:1,over:2}[dualSt];
+  if(!worst||rank>worst.rank||(rank===worst.rank&&(dualRank>worst.dualRank||(dualRank===worst.dualRank&&(over>worst.over||(over===worst.over&&cand.vol>worst.vol))))))worst={...cand,rank,dualRank};
+ }
+ pvFitCache[cacheKey]=worst;return worst;
+}
+function pvFitResult(){
+ if(!pvState||pvState.kind!=="ok")return null;
+ const d=T[lang],f=x=>(Math.round(x*10)/10).toLocaleString(lang);
+ if(pvState.slicedInfo){
+  const lo=pvState.slicedLo||[0,0,0],hi=pvState.slicedHi||pvState.size;
+  const over=Math.max(hi[0]-256,hi[1]-256,hi[2]-260,-lo[0],-lo[1],-lo[2],0);
+  return over>0?{cls:"bad",over,text:d.pvFitSlicedOver.replace("{size}",pvState.size.map(f).join(" × ")).replace("{over}",f(over))}:{cls:"ok",over:0,text:d.pvFitSlicedOk};
+ }
+ const parts=(pvState.partSizes&&pvState.partSizes.length)?pvState.partSizes:[pvState.size];
+ const fit=pvFitCheck(parts);if(!fit)return null;
+ const prefix=parts.length>1?d.pvFitPart:"";
+ if(fit.status==="axis")return{cls:"ok",over:0,text:prefix+d.pvFitOk+(fit.dual==="over"?d.pvFitDual:fit.dual==="diag"?d.pvFitDualDiag:"")};
+ if(fit.status==="diag")return{cls:"warn",over:0,text:prefix+d.pvFitDiag};
+ return{cls:"bad",over:fit.over,text:prefix+d.pvFitOver.replace("{size}",fit.size.map(f).join(" × ")).replace("{over}",f(fit.over)).replace("{n}",fit.pieces)};
+}
 var pvState={kind:"hidden"},pvGL=null,pvProg=null,pvBuf=null,pvCount=0,pvQ=null,pvDist=3.2,pvTouched=false,pvRaf=0,pvOcct=null;
 function pvText(){
  const d=T[lang],box=$("preview");if(!box)return;
@@ -1602,8 +1674,9 @@ function pvText(){
   if(slicedCard){const si=pvState.slicedInfo,n=Math.max(1,si.objects||1),mat=si.material?" · "+si.material:"";
    st.textContent=(si.weight>0&&si.seconds>0?d.pvSlicedVals.replace("{w}",f(si.weight/n)).replace("{h}",f(si.seconds/3600/n)):d.pvSlicedNoVals).replace("{n}",n).replace("{mat}",mat)+(workerFellBack?" "+d.workerFallback:"");
   }else st.textContent=(pvState.nogl?d.pvNoGl:(pvState.down?d.pvDown:""))+(workerFellBack?" "+d.workerFallback:"");
+  const fitEl=$("pvFit");if(fitEl){const fr=pvFitResult();fitEl.className=fr?fr.cls:"";fitEl.textContent=fr?fr.text:""}
  }else{
-  info.textContent="";
+  info.textContent="";const fitEl2=$("pvFit");if(fitEl2){fitEl2.textContent="";fitEl2.className=""}
   st.textContent=pvState.kind==="loading"?(pvState.step?d.pvStepLoading:d.pvLoading):pvState.kind==="stepfail"?d.pvStepFail:pvState.kind==="toobig"?d.pvTooBig:pvState.kind==="nogl"?d.pvNoGl:d.pvFail;
  }
 }
@@ -1716,7 +1789,7 @@ async function pvSliced3MF(entries,read){
  if(!weight)weight=gWeight;if(!seconds)seconds=gSeconds;
  if(!totalSegs)return null;
  const thumbs=await pvPlateThumbs(entries,read);
- return {slicedOnly:true,total:totalSegs,size:hi.map((v,k)=>v-lo[k]),objects:objects||1,thumbs,sliced:{weight,seconds,plates:gnames.length,material}};
+ return {slicedOnly:true,total:totalSegs,size:hi.map((v,k)=>v-lo[k]),slicedLo:lo,slicedHi:hi,objects:objects||1,thumbs,sliced:{weight,seconds,plates:gnames.length,material}};
 }
 async function pvParseSTL(file){
  const buffer=await file.arrayBuffer(),view=new DataView(buffer);
@@ -1787,31 +1860,31 @@ async function pvParse3MF(file){
   parts[name]={objs,items};
  }
  const mainName=names.find(n=>/3dmodel\.model$/i.test(n))||names[0];
- const out=[];let triTotal=0,objTotal=0,volTotal=0,areaTotal=0;const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+ const out=[];let triTotal=0,objTotal=0,volTotal=0,areaTotal=0;const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];const partSizes=[];
  function count(part,id,depth){
   if(depth>16)return 0;const o=parts[part]?.objs[id];if(!o)return 0;
   let n=o.tris.length;for(const c of o.comps)n+=count(c.path&&parts[c.path]?c.path:part,c.id,depth+1);return n;
  }
- function emit(part,id,m,depth,stride,state){
+ function emit(part,id,m,depth,stride,state,box){
   if(depth>16)return;const o=parts[part]?.objs[id];if(!o)return;if(o.tris.length)objTotal++;
   let meshVol=0;
   for(const t of o.tris){
    const keep=!(state.i++%stride),ws=[];
-   for(const vi of t){const v=o.verts[vi];if(!v)throw Error("vidx");const w=pvApply(v,m);ws.push(w);for(let k=0;k<3;k++){if(w[k]<lo[k])lo[k]=w[k];if(w[k]>hi[k])hi[k]=w[k]}if(keep)out.push(...w)}
+   for(const vi of t){const v=o.verts[vi];if(!v)throw Error("vidx");const w=pvApply(v,m);ws.push(w);for(let k=0;k<3;k++){if(w[k]<lo[k])lo[k]=w[k];if(w[k]>hi[k])hi[k]=w[k];if(box){if(w[k]<box.lo[k])box.lo[k]=w[k];if(w[k]>box.hi[k])box.hi[k]=w[k]}}if(keep)out.push(...w)}
    meshVol+=ws[0][0]*(ws[1][1]*ws[2][2]-ws[1][2]*ws[2][1])+ws[0][1]*(ws[1][2]*ws[2][0]-ws[1][0]*ws[2][2])+ws[0][2]*(ws[1][0]*ws[2][1]-ws[1][1]*ws[2][0]);
    const ux=ws[1][0]-ws[0][0],uy=ws[1][1]-ws[0][1],uz=ws[1][2]-ws[0][2],vx=ws[2][0]-ws[0][0],vy=ws[2][1]-ws[0][1],vz=ws[2][2]-ws[0][2];
    areaTotal+=0.5*Math.hypot(uy*vz-uz*vy,uz*vx-ux*vz,ux*vy-uy*vx)/100;
   }
   volTotal+=Math.abs(meshVol)/6000;
-  for(const c of o.comps)emit(c.path&&parts[c.path]?c.path:part,c.id,pvMul(c.m,m),depth+1,stride,state);
+  for(const c of o.comps)emit(c.path&&parts[c.path]?c.path:part,c.id,pvMul(c.m,m),depth+1,stride,state,box);
  }
  const items=parts[mainName].items.length?parts[mainName].items:Object.keys(parts[mainName].objs).map(id=>({id,path:null,m:null}));
  for(const it of items)triTotal+=count(it.path&&parts[it.path]?it.path:mainName,it.id,0);
  if(!triTotal){const sl=await pvSliced3MF(entries,read);if(sl)return sl;throw Error("empty3mf")}
  if(triTotal>PV_HARD_TRIS)throw Error("toobig");
  const stride=Math.max(1,Math.ceil(triTotal/PV_PARSE_TRIS)),state={i:0};
- for(const it of items)emit(it.path&&parts[it.path]?it.path:mainName,it.id,it.m,0,stride,state);
- return {tris:out,total:triTotal,size:hi.map((v,k)=>v-lo[k]),objects:objTotal,cc:volTotal,area:areaTotal};
+ for(const it of items){const box={lo:[Infinity,Infinity,Infinity],hi:[-Infinity,-Infinity,-Infinity]};emit(it.path&&parts[it.path]?it.path:mainName,it.id,it.m,0,stride,state,box);if(box.hi[0]>-Infinity)partSizes.push(box.hi.map((v,k)=>v-box.lo[k]))}
+ return {tris:out,total:triTotal,size:hi.map((v,k)=>v-lo[k]),partSizes,objects:objTotal,cc:volTotal,area:areaTotal};
 }
 async function pvLoadOcct(){
  if(pvOcct)return pvOcct;
@@ -1834,8 +1907,9 @@ async function pvParseSTEP(file){
  const stride=Math.max(1,Math.ceil(total/PV_PARSE_TRIS)),tris=[];let ti=0;const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
  for(const m of result.meshes){const pos=m.attributes.position.array;
   for(let i=0;i<pos.length;i+=3)for(let k=0;k<3;k++){const v=pos[i+k];if(v<lo[k])lo[k]=v;if(v>hi[k])hi[k]=v}}
- let vol6=0,area=0;const org=lo.slice();
+ let vol6=0,area=0;const org=lo.slice();const partSizes=[];
  for(const m of result.meshes){
+  {const p=m.attributes.position.array,plo=[Infinity,Infinity,Infinity],phi=[-Infinity,-Infinity,-Infinity];for(let i=0;i<p.length;i+=3)for(let k=0;k<3;k++){if(p[i+k]<plo[k])plo[k]=p[i+k];if(p[i+k]>phi[k])phi[k]=p[i+k]}partSizes.push(phi.map((v,k)=>v-plo[k]))}
   const pos=m.attributes.position.array,idx=m.index.array;let meshVol=0;
   for(let i=0;i<idx.length;i+=3){
    const a=idx[i]*3,b=idx[i+1]*3,c=idx[i+2]*3;
@@ -1850,7 +1924,7 @@ async function pvParseSTEP(file){
  }
  const size=hi.map((v,k)=>v-lo[k]),cc=vol6/6000;
  const ccOk=Number.isFinite(cc)&&cc>0&&cc<=size.reduce((x,y)=>x*y,1)/999&&Number.isFinite(area)&&area>0;
- return {tris,total,size,objects:result.meshes.length,cc:ccOk?cc:null,area:ccOk?area:null};
+ return {tris,total,size,partSizes,objects:result.meshes.length,cc:ccOk?cc:null,area:ccOk?area:null};
 }
 function pvInitGL(){
  if(pvGL)return true;
@@ -2008,31 +2082,31 @@ function pvWorkerMain(){
    parts[name]={objs,items};
   }
   const mainName=names.find(nm=>/3dmodel\.model$/i.test(nm))||names[0];
-  const out=[];let triTotal=0,objTotal=0,volTotal=0,areaTotal=0;const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+  const out=[];let triTotal=0,objTotal=0,volTotal=0,areaTotal=0;const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];const partSizes=[];
   function count(part,id,depth){
    if(depth>16)return 0;const o=parts[part]&&parts[part].objs[id];if(!o)return 0;
    let nn=o.tris.length;for(const c of o.comps)nn+=count(c.path&&parts[c.path]?c.path:part,c.id,depth+1);return nn;
   }
-  function emit(part,id,m,depth,stride,state){
+  function emit(part,id,m,depth,stride,state,box){
    if(depth>16)return;const o=parts[part]&&parts[part].objs[id];if(!o)return;if(o.tris.length)objTotal++;
    let meshVol=0;
    for(const t of o.tris){
     const keep=!(state.i++%stride),ws=[];
-    for(const vi of t){const v=o.verts[vi];if(!v)throw Error("vidx");const w=applyM(v,m);ws.push(w);for(let k=0;k<3;k++){if(w[k]<lo[k])lo[k]=w[k];if(w[k]>hi[k])hi[k]=w[k]}if(keep)out.push(w[0],w[1],w[2])}
+    for(const vi of t){const v=o.verts[vi];if(!v)throw Error("vidx");const w=applyM(v,m);ws.push(w);for(let k=0;k<3;k++){if(w[k]<lo[k])lo[k]=w[k];if(w[k]>hi[k])hi[k]=w[k];if(box){if(w[k]<box.lo[k])box.lo[k]=w[k];if(w[k]>box.hi[k])box.hi[k]=w[k]}}if(keep)out.push(w[0],w[1],w[2])}
     meshVol+=ws[0][0]*(ws[1][1]*ws[2][2]-ws[1][2]*ws[2][1])+ws[0][1]*(ws[1][2]*ws[2][0]-ws[1][0]*ws[2][2])+ws[0][2]*(ws[1][0]*ws[2][1]-ws[1][1]*ws[2][0]);
     const ux=ws[1][0]-ws[0][0],uy=ws[1][1]-ws[0][1],uz=ws[1][2]-ws[0][2],vx=ws[2][0]-ws[0][0],vy=ws[2][1]-ws[0][1],vz=ws[2][2]-ws[0][2];
     areaTotal+=0.5*Math.hypot(uy*vz-uz*vy,uz*vx-ux*vz,ux*vy-uy*vx)/100;
    }
    volTotal+=Math.abs(meshVol)/6000;
-   for(const c of o.comps)emit(c.path&&parts[c.path]?c.path:part,c.id,mulM(c.m,m),depth+1,stride,state);
+   for(const c of o.comps)emit(c.path&&parts[c.path]?c.path:part,c.id,mulM(c.m,m),depth+1,stride,state,box);
   }
   const items=parts[mainName].items.length?parts[mainName].items:Object.keys(parts[mainName].objs).map(id=>({id,path:null,m:null}));
   for(const it of items)triTotal+=count(it.path&&parts[it.path]?it.path:mainName,it.id,0);
   if(!triTotal){const sl=await mfSliced(entries,read);if(sl)return sl;throw Error("empty3mf")}
   if(triTotal>PV_HARD_TRIS)throw Error("toobig");
   const stride=Math.max(1,Math.ceil(triTotal/PV_PARSE_TRIS)),state={i:0};
-  for(const it of items)emit(it.path&&parts[it.path]?it.path:mainName,it.id,it.m,0,stride,state);
-  return {tris:new Float32Array(out),total:triTotal,size:hi.map((v,k)=>v-lo[k]),objects:objTotal,cc:volTotal,area:areaTotal};
+  for(const it of items){const box={lo:[Infinity,Infinity,Infinity],hi:[-Infinity,-Infinity,-Infinity]};emit(it.path&&parts[it.path]?it.path:mainName,it.id,it.m,0,stride,state,box);if(box.hi[0]>-Infinity)partSizes.push(box.hi.map((v,k)=>v-box.lo[k]))}
+  return {tris:new Float32Array(out),total:triTotal,size:hi.map((v,k)=>v-lo[k]),partSizes:partSizes,objects:objTotal,cc:volTotal,area:areaTotal};
  }
 
  async function mfSliced(entries,read){
@@ -2080,8 +2154,8 @@ function pvWorkerMain(){
    const cands=["Metadata/plate_"+n+".png","Metadata/plate_"+n+"_no_light.png","Metadata/plate_no_light_"+n+".png","Metadata/top_plate_"+n+".png","Metadata/top_"+n+".png","Metadata/plate_"+n+"_small.png"];
    for(const c of cands){const hit=allNames.find(x=>x.toLowerCase()===c.toLowerCase());if(!hit)continue;try{const raw=await read(hit);if(raw&&raw.length>50&&raw.length<=8388608){thumbs.push({plate:n,bytes:new Uint8Array(raw)})}}catch(e){}}
   }
-  {const aux=allNames.filter(nm=>/^Auxiliaries\/\.thumbnails\/.*\.png$/i.test(nm)).sort();for(const a of aux.slice(0,4)){try{const raw=await read(a);if(raw&&raw.length>50&&raw.length<=8388608)thumbs.push({plate:plates[0]||'aux',bytes:new Uint8Array(raw)})}catch(e){}}}
-  return {slicedOnly:true,total:totalSegs,size:hi.map((v,k)=>v-lo[k]),objects:objects||1,thumbs:thumbs,sliced:{weight:weight,seconds:seconds,plates:gnames.length,material:material}};
+  {const aux=allNames.filter(nm=>/^Auxiliaries\/\.thumbnails\/.*\.png$/i.test(nm)).sort();for(const a of aux.slice(0,4)){try{const raw=await read(a);if(raw&&raw.length>50&&raw.length<=8388608)thumbs.push({plate:plateNums[0]||'aux',bytes:new Uint8Array(raw)})}catch(e){}}}
+  return {slicedOnly:true,total:totalSegs,size:hi.map((v,k)=>v-lo[k]),slicedLo:lo,slicedHi:hi,objects:objects||1,thumbs:thumbs,sliced:{weight:weight,seconds:seconds,plates:gnames.length,material:material}};
  }
  self.onmessage=async function(e){
   const id=e.data.id,type=e.data.type,buffer=e.data.buffer;
@@ -2141,21 +2215,21 @@ async function pvShow(file,token){
  const isStep=ext==="step"||ext==="stp";
  pvState={kind:"loading",step:isStep};pvText();if(typeof modelInfo==="function")modelInfo();
  try{
-  let tris,total=null,size=null,objects=null,cc=null,area=null,sliced=null,thumbs=null;
+  let tris,total=null,size=null,partSizes=null,slicedLo=null,slicedHi=null,objects=null,cc=null,area=null,sliced=null,thumbs=null;
   if(ext==="stl"){const r=await parseViaWorker("stlPreview",file,async()=>{const t=await pvParseSTL(file);return {tris:t,total:t.length/9,size:null,objects:1}});tris=r.tris;total=r.total;size=r.size;objects=r.objects}
-  else if(ext==="3mf"){const r=await parseViaWorker("mfPreview",file,()=>pvParse3MF(file));tris=r.tris;total=r.total;size=r.size;objects=r.objects;cc=r.cc;area=r.area;if(r.slicedOnly){sliced=r.sliced;thumbs=r.thumbs}}
-  else{const r=await pvParseSTEP(file);tris=r.tris;total=r.total;size=r.size;objects=r.objects;cc=r.cc;area=r.area}
+  else if(ext==="3mf"){const r=await parseViaWorker("mfPreview",file,()=>pvParse3MF(file));tris=r.tris;total=r.total;size=r.size;partSizes=r.partSizes;objects=r.objects;cc=r.cc;area=r.area;if(r.slicedOnly){sliced=r.sliced;thumbs=r.thumbs;slicedLo=r.slicedLo;slicedHi=r.slicedHi}}
+  else{const r=await pvParseSTEP(file);tris=r.tris;total=r.total;size=r.size;partSizes=r.partSizes;objects=r.objects;cc=r.cc;area=r.area}
   if(token!==revision)return;
   if(sliced){pvCount=0;if(pvRaf)cancelAnimationFrame(pvRaf);pvRaf=0;
-   pvState={kind:"ok",size:size,tris:total,down:false,objects,lines:true,slicedInfo:{weight:sliced.weight,seconds:sliced.seconds,material:sliced.material,objects:Math.max(1,objects||1)}};track("3d-preview-ok");pvRenderThumbs(thumbs,token);
+   pvState={kind:"ok",size:size,slicedLo,slicedHi,tris:total,down:false,objects,lines:true,slicedInfo:{weight:sliced.weight,seconds:sliced.seconds,material:sliced.material,objects:Math.max(1,objects||1)}};track("3d-preview-ok");pvRenderThumbs(thumbs,token);
    if(sliced.weight>0&&sliced.seconds>0){slicedEst={weight:sliced.weight,seconds:sliced.seconds,objects:Math.max(1,objects||1),material:sliced.material};const matAlias={"PA-CF":"PA6-CF","PETG-CF":"PET-CF","PLA-CF":"PLA","ASA-CF":"ASA","ABS-GF":"ABS"};const matId=matAlias[sliced.material]||sliced.material;if(matId&&[...$("fMat").options].some(o=>o.value===matId))$("fMat").value=matId;update();if(estimate&&!appliedEst&&!whConfirmed)applyEstimate(true)}
    pvText();return}
   const g=pvGeom(tris);
   if(total!=null&&total!==g.tris){g.tris=total;g.down=total>PV_MAX_TRIS}
   if(size&&size.every(Number.isFinite))g.size=size;
-  pvState={kind:"ok",size:g.size,tris:g.tris,down:g.down,objects,lines:false};track("3d-preview-ok");
-  if(ext==="3mf"&&cc>0&&Number.isFinite(cc)){shape={cc,area:area>0?area:null,size:g.size,plate:true,objects:Math.max(1,objects||1)};update();if(estimate&&!appliedEst&&!whConfirmed)applyEstimate(true)}
-  if(isStep&&cc>0&&Number.isFinite(cc)){const n=Math.max(1,objects||1);shape={cc,area:area>0?area:null,size:g.size,step:true,objects:n};if(n>1){$("fQty").value=Math.min(50,n);qtyActual=n>50?n:null}update();if(estimate&&!appliedEst&&!whConfirmed)applyEstimate(true)}
+  pvState={kind:"ok",size:g.size,partSizes:(partSizes&&partSizes.length)?partSizes:[g.size],tris:g.tris,down:g.down,objects,lines:false};track("3d-preview-ok");
+  if(ext==="3mf"&&cc>0&&Number.isFinite(cc)){shape={cc,area:area>0?area:null,size:g.size,partSizes:pvState.partSizes,plate:true,objects:Math.max(1,objects||1)};update();if(estimate&&!appliedEst&&!whConfirmed)applyEstimate(true)}
+  if(isStep&&cc>0&&Number.isFinite(cc)){const n=Math.max(1,objects||1);shape={cc,area:area>0?area:null,size:g.size,partSizes:pvState.partSizes,step:true,objects:n};if(n>1){$("fQty").value=Math.min(50,n);qtyActual=n>50?n:null}update();if(estimate&&!appliedEst&&!whConfirmed)applyEstimate(true)}
   if(!shape)update(); // cc invalid: leave loading text, fall back to manual hint
   if(!pvInitGL()){pvState.nogl=true;pvText();return}
   const gl=pvGL;
@@ -2190,7 +2264,7 @@ function modelInfo(){
  if(slicedEst){
   const n=Math.max(1,slicedEst.objects),wRaw=slicedEst.weight/n,hRaw=slicedEst.seconds/3600/n;
   const w=Math.min(400,Math.max(5,Math.round(wRaw/5)*5)),h=Math.min(24,Math.max(.5,Math.round(hRaw*2)/2));
-  shapeOutside=wRaw>400||hRaw>24;if(wRaw>0&&hRaw>0&&!shapeOutside)estimate={w,h};
+  const fr=typeof pvFitResult==="function"?pvFitResult():null;shapeOutside=wRaw>400||hRaw>24||(fr&&fr.cls==="bad");if(wRaw>0&&hRaw>0&&!shapeOutside)estimate={w,h};
   $("analysis").textContent=d.mfSliced.replace("{n}",n).replace("{w}",w).replace("{h}",h)+(slicedEst.material?" · "+slicedEst.material:"")+((wRaw>400||hRaw>24)?" · "+d.outside:"");
   syncApplyBtn();return;
  }
@@ -2214,7 +2288,7 @@ function modelInfo(){
  const material=shell!=null?shell+(ccEach-shell)*0.15:ccEach*.35;
  const flow=nozzle==="0.4"?12:(nozzle==="0.8"?34:22); // cm3/h by nozzle, calibrated vs slicer
  const grams=material*density,hours=material/flow;
- const outside=grams>400||hours>24||(!shape.plate&&div<=1&&shape.size.some((x,i)=>x>[256,256,260][i]));
+ const fitWorst=pvFitCheck(shape.partSizes&&shape.partSizes.length?shape.partSizes:[shape.size]);const outside=grams>400||hours>24||(fitWorst&&fitWorst.status==="over");
  shapeOutside=outside;
  const w=Math.max(5,Math.round(grams/5)*5),h=Math.max(.5,Math.round(hours*2)/2);
  const nf=x=>x.toLocaleString(lang,{maximumFractionDigits:2});
