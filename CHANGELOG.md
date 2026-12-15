@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-15 — 大模型预览不碎：全量渲染 + 顶点聚类简化 + 双面光照
+- 改了什么：①渲染上限 PV_MAX_TRIS 60,000→300,000，解析保留上限 PV_PARSE_TRIS=1,500,000（worker 与主线程回退的 STL/3MF/STEP 同步）；owner 的 198,244 三角 3MF 此前每 4 个三角只画 1 个（stride 抽面），表面全是洞、内部背面透出来成碎块，现全量绘制。②超过 300,000 三角不再抽面，改顶点聚类（网格量化合并邻近顶点、丢退化面、法线重算），表面保持闭合的实体感；pvGeom 改预分配 Float32Array。③双面光照：片元着色器用 gl_FrontFacing 翻转背面法线，开口壳/镜像件/内部面不再近黑碎片；故意不做背面剔除（开口/反向绕序壳体旋转时会消失），深度测试 LEQUAL 保留。④深度范围收紧：near/far 由 0.1/100 改为随距离 pvDist-2.1/pvDist+2.6（模型半径≈1.73），消除共面 z-fighting 碎闪。planetary.js ?v=20261215d。
+- 为什么：owner 2026-12-15 实测大 3MF（18 对象、198,244 Dreiecke）预览「还是会碎」。
+- 怎么改：基于最新 main 4ad7516（PR #38 合并后，无在开 PR）；只动 index.html + CHANGELOG.md；不改价/文案/布局。
+- 如何验证：合成 18 盒 194,400 三角全量输出 583,200 顶点、down=false（约 70 ms）；653,400 三角聚类输出 157,680 三角 ≤300,000 上限、down=true（约 370 ms）；立方体回归 12 三角不变；内联脚本语法解析通过。未验证：owner 真实文件真机观感与低端手机帧率（合并后刷新用原文件试）。
+
 ## 2026-12-15 — gcode.3mf 显示模型样子（内嵌 plate 缩略图），不显示路径
 - 改了什么：切片文件（.gcode.3mf）信息卡上方新增模型图：解析器（worker+主线程回退）按盘提取文件内嵌的 Bambu/Orca 渲染缩略图（优先 Metadata/plate_N.png，依次 plate_N_no_light/plate_no_light_N/top_plate_N/top_N/plate_N_small，回退 Auxiliaries/.thumbnails/*.png），校验 PNG 签名与 ≤8 MB，Blob URL 本地显示、多盘并排；无头切片的空白缩略图经像素均匀度检测自动隐藏、只留信息卡。重量/时长自动填与材料同步不变，普通 STL/3MF/STEP 网格预览与全自由旋转不变。同批：材料卡内边距加大（22px/移动 20px）、徽章 flex 收缩+任意断行防德语长词贴边溢出；全站三语喷嘴术语统一 Wolframkarbid-Düse / 碳化钨喷嘴 / tungsten carbide nozzle（Hartmetall 清零）。planetary.js ?v=20261215c。
 - 为什么：owner 2026-12-15 明确「需要显示这个文件的样子，但是不需要显示路径，模型必须要显示出来」；外轮廓重建需画路径且糊，内嵌缩略图是切片软件渲染的模型原图，可靠且零路径。

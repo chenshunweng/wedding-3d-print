@@ -649,7 +649,7 @@ p,li,td,th,summary,.sec-sub,.tier-lab,.card,.step,.entry,h1,h2,h3{hyphens:auto;o
 <canvas id="gearStage" tabindex="0" role="img"></canvas>
 </div>
 <span id="gearNote"></span>
-<script src="planetary.js?v=20261215c" defer></script>
+<script src="planetary.js?v=20261215d" defer></script>
 <button id="motionToggle" class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animation"><span id="motionToggleText">暂停动画</span></button><div class="machine-head"><b>BAMBU LAB X2D</b><span data-t="machineTag"></span></div><div class="spec-grid">
 <div class="spec"><b>AMS 2 Pro + AMS HT</b><span data-t="specAms">HT 85°C 烘干 · PA6-CF / PET-CF 防潮</span></div>
 <div class="spec"><b>0.4 / 0.6 / 0.8 mm</b><span data-t="specNozzle">碳化钨喷嘴 · 纤维材料耐磨</span></div>
@@ -1574,7 +1574,7 @@ function todayStr(){var t=new Date();return t.getFullYear()+"-"+String(t.getMont
 function datePast(v){return v&&v<todayStr()}
 function validContact(c){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)||/^\+?\d{7,15}$/.test(c.replace(/[\s()\/-]/g,""))}
 /* ---- 3D preview: parses STL / 3MF / STEP locally in the browser. Files never leave the device here. ---- */
-const PV_MAX_TRIS=60000,PV_HARD_TRIS=5000000;
+const PV_MAX_TRIS=300000,PV_PARSE_TRIS=1500000,PV_HARD_TRIS=5000000;
 function pvQInit(){const cy=Math.cos(.35),sy=Math.sin(.35),cp=Math.cos(.25),sp=Math.sin(.25);return[cp*cy,sp*cy,cp*sy,-sp*sy]}
 function pvQMul(a,b){return[a[0]*b[0]-a[1]*b[1]-a[2]*b[2]-a[3]*b[3],a[0]*b[1]+a[1]*b[0]+a[2]*b[3]-a[3]*b[2],a[0]*b[2]-a[1]*b[3]+a[2]*b[0]+a[3]*b[1],a[0]*b[3]+a[1]*b[2]-a[2]*b[1]+a[3]*b[0]]}
 function pvQAxis(ax,ang){const h=ang/2,s=Math.sin(h);return[Math.cos(h),ax[0]*s,ax[1]*s,ax[2]*s]}
@@ -1607,24 +1607,55 @@ function pvClearThumbs(){for(const u of pvThumbUrls)URL.revokeObjectURL(u);pvThu
 function pvReset(){pvClearThumbs();pvState={kind:"hidden"};pvCount=0;if(pvRaf)cancelAnimationFrame(pvRaf);pvRaf=0;pvText()}
 $("pvRetry").onclick=function(){if(!selectedFile)return;pvOcct=null;workerFellBack=false;var token=++revision;pvShow(selectedFile,token)};
 function pvGeom(tris){
- // tris: flat number array, 9 values per triangle (mm)
+ // tris: flat array, 9 values per triangle (mm). Render up to PV_MAX_TRIS
+ // triangles whole: dropping every Nth triangle (old stride decimation)
+ // punched holes in the surface and the interior showed through as shards.
+ // Above the cap, vertex clustering collapses nearby vertices onto a grid
+ // so the surface stays closed instead of Swiss cheese.
  const total=tris.length/9;
  if(!total||!Number.isFinite(total))throw Error("empty");
  if(total>PV_HARD_TRIS)throw Error("toobig");
- const stride=Math.max(1,Math.ceil(total/PV_MAX_TRIS));
  const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
  for(let i=0;i<tris.length;i+=3){for(let k=0;k<3;k++){const v=tris[i+k];if(!Number.isFinite(v))throw Error("nan");if(v<lo[k])lo[k]=v;if(v>hi[k])hi[k]=v}}
  const size=hi.map((v,k)=>v-lo[k]),c=lo.map((v,k)=>v+size[k]/2);
  const scale=2/Math.max(size[0],size[1],size[2],1e-9);
- const pos=[],nor=[];
- for(let t=0;t<total;t+=stride){
-  const o=t*9,a=[tris[o],tris[o+1],tris[o+2]],b=[tris[o+3],tris[o+4],tris[o+5]],q=[tris[o+6],tris[o+7],tris[o+8]];
-  const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],w=[q[0]-a[0],q[1]-a[1],q[2]-a[2]];
-  let n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];
-  const l=Math.hypot(n[0],n[1],n[2])||1;n=n.map(v=>v/l);
-  for(const v of [a,b,q]){pos.push((v[0]-c[0])*scale,(v[1]-c[1])*scale,(v[2]-c[2])*scale);nor.push(n[0],n[1],n[2])}
+ const norm=new Float32Array(tris.length);
+ for(let i=0;i<tris.length;i+=3)for(let k=0;k<3;k++)norm[i+k]=(tris[i+k]-c[k])*scale;
+ let src=norm,srcTotal=total;
+ if(total>PV_MAX_TRIS){
+  let cell=2/Math.min(720,Math.max(96,Math.sqrt(total)*1.4));
+  for(let attempt=0;attempt<5;attempt++){
+   const clusters=new Map(),ids=new Int32Array(total*3);
+   for(let i=0;i<total*3;i++){
+    const o=i*3,ix=Math.floor((norm[o]+1)/cell),iy=Math.floor((norm[o+1]+1)/cell),iz=Math.floor((norm[o+2]+1)/cell);
+    const key=(ix*4096+iy)*4096+iz;
+    let cl=clusters.get(key);
+    if(!cl){cl={id:clusters.size,sx:0,sy:0,sz:0,n:0};clusters.set(key,cl)}
+    cl.sx+=norm[o];cl.sy+=norm[o+1];cl.sz+=norm[o+2];cl.n++;ids[i]=cl.id;
+   }
+   const reps=new Float32Array(clusters.size*3);
+   for(const cl of clusters.values()){reps[cl.id*3]=cl.sx/cl.n;reps[cl.id*3+1]=cl.sy/cl.n;reps[cl.id*3+2]=cl.sz/cl.n}
+   const out=[];let kept=0;
+   for(let t=0;t<total;t++){
+    const a=ids[t*3],b=ids[t*3+1],d=ids[t*3+2];
+    if(a===b||b===d||a===d)continue;
+    kept++;
+    if(kept<=PV_MAX_TRIS)for(const id of [a,b,d])out.push(reps[id*3],reps[id*3+1],reps[id*3+2]);
+   }
+   if(kept<=PV_MAX_TRIS||attempt===4){src=new Float32Array(out);srcTotal=out.length/9;break}
+   cell*=Math.sqrt(kept/PV_MAX_TRIS)*1.08;
+  }
  }
- return {pos:new Float32Array(pos),nor:new Float32Array(nor),size,tris:total,down:stride>1};
+ const pos=new Float32Array(srcTotal*9),nor=new Float32Array(srcTotal*9);
+ for(let t=0;t<srcTotal;t++){
+  const o=t*9;
+  const ux=src[o+3]-src[o],uy=src[o+4]-src[o+1],uz=src[o+5]-src[o+2];
+  const wx=src[o+6]-src[o],wy=src[o+7]-src[o+1],wz=src[o+8]-src[o+2];
+  let nx=uy*wz-uz*wy,ny=uz*wx-ux*wz,nz=ux*wy-uy*wx;
+  const l=Math.hypot(nx,ny,nz)||1;nx/=l;ny/=l;nz/=l;
+  for(let v=0;v<3;v++){pos[o+v*3]=src[o+v*3];pos[o+v*3+1]=src[o+v*3+1];pos[o+v*3+2]=src[o+v*3+2];nor[o+v*3]=nx;nor[o+v*3+1]=ny;nor[o+v*3+2]=nz}
+ }
+ return {pos,nor,size,tris:total,down:total>PV_MAX_TRIS};
 }
 async function pvPlateThumbs(entries,read){
  const names=Object.keys(entries);const plates=[...new Set(names.map(n=>(n.match(/^Metadata\/plate_(\d+)\.gcode$/i)||[])[1]).filter(Boolean))].sort((a,b)=>a-b);
@@ -1767,7 +1798,7 @@ async function pvParse3MF(file){
  for(const it of items)triTotal+=count(it.path&&parts[it.path]?it.path:mainName,it.id,0);
  if(!triTotal){const sl=await pvSliced3MF(entries,read);if(sl)return sl;throw Error("empty3mf")}
  if(triTotal>PV_HARD_TRIS)throw Error("toobig");
- const stride=Math.max(1,Math.ceil(triTotal/PV_MAX_TRIS)),state={i:0};
+ const stride=Math.max(1,Math.ceil(triTotal/PV_PARSE_TRIS)),state={i:0};
  for(const it of items)emit(it.path&&parts[it.path]?it.path:mainName,it.id,it.m,0,stride,state);
  return {tris:out,total:triTotal,size:hi.map((v,k)=>v-lo[k]),objects:objTotal,cc:volTotal};
 }
@@ -1789,7 +1820,7 @@ async function pvParseSTEP(file){
  let total=0;for(const m of result.meshes)total+=(m.index?.array?.length||0)/3;
  if(!total)throw Error("step");
  if(total>PV_HARD_TRIS)throw Error("toobig");
- const stride=Math.max(1,Math.ceil(total/PV_MAX_TRIS)),tris=[];let ti=0;const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+ const stride=Math.max(1,Math.ceil(total/PV_PARSE_TRIS)),tris=[];let ti=0;const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
  for(const m of result.meshes){
   const pos=m.attributes.position.array,idx=m.index.array;
   for(let i=0;i<pos.length;i+=3)for(let k=0;k<3;k++){const v=pos[i+k];if(v<lo[k])lo[k]=v;if(v>hi[k])hi[k]=v}
@@ -1807,10 +1838,14 @@ function pvInitGL(){
  const gl=pvGL;
  function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error("shader");return s}
  pvProg=gl.createProgram();
- gl.attachShader(pvProg,sh(gl.VERTEX_SHADER,"attribute vec3 p;attribute vec3 n;uniform mat4 m;uniform mat3 nm;varying float v;void main(){gl_Position=m*vec4(p,1.0);v=0.35+0.65*max(dot(normalize(nm*n),normalize(vec3(0.4,0.7,0.6))),0.0);}"));
- gl.attachShader(pvProg,sh(gl.FRAGMENT_SHADER,"precision mediump float;varying float v;void main(){gl_FragColor=vec4(mix(vec3(0.36,0.32,0.28),vec3(1.0,0.62,0.3),v),1.0);}"));
+ gl.attachShader(pvProg,sh(gl.VERTEX_SHADER,"attribute vec3 p;attribute vec3 n;uniform mat4 m;uniform mat3 nm;varying vec3 vn;void main(){gl_Position=m*vec4(p,1.0);vn=nm*n;}"));
+ // Two-sided lighting: back faces (open shells, mirrored parts, interior
+ // seen through openings) are lit with the flipped normal instead of
+ // rendering near-black shards. No backface culling for the same reason:
+ // culling would make open/inverted shells vanish when rotated.
+ gl.attachShader(pvProg,sh(gl.FRAGMENT_SHADER,"precision mediump float;varying vec3 vn;void main(){vec3 n=normalize(vn);if(!gl_FrontFacing)n=-n;float d=max(dot(n,normalize(vec3(0.4,0.7,0.6))),0.0);float v=0.32+0.68*d;gl_FragColor=vec4(mix(vec3(0.34,0.30,0.26),vec3(1.0,0.62,0.3),v),1.0);}"));
  gl.linkProgram(pvProg);if(!gl.getProgramParameter(pvProg,gl.LINK_STATUS))throw Error("link");
- gl.useProgram(pvProg);gl.enable(gl.DEPTH_TEST);
+ gl.useProgram(pvProg);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.clearDepth(1);
  pvBuf={p:gl.createBuffer(),n:gl.createBuffer()};
  const pointers=new Map();let lastPinch=0;
  cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);pvTouched=true});
@@ -1831,7 +1866,7 @@ function pvDraw(){
  const w=Math.max(50,Math.round(cv.clientWidth*dpr)),h=Math.max(50,Math.round(cv.clientHeight*dpr));
  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
  gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
- const f=1/Math.tan(.35),asp=w/h,near=.1,far=100;
+ const f=1/Math.tan(.35),asp=w/h,near=Math.max(.08,pvDist-2.1),far=pvDist+2.6; // tight depth range: model radius ~1.73, avoids z-fighting shards
  if(!pvQ)pvQ=pvQInit();const[qw,qx,qy,qz]=pvQ;
  // m = P * T(0,0,-dist) * R(quaternion trackball, full free rotation)
  const r00=1-2*(qy*qy+qz*qz),r01=2*(qx*qy-qz*qw),r02=2*(qx*qz+qy*qw),r10=2*(qx*qy+qz*qw),r11=1-2*(qx*qx+qz*qz),r12=2*(qy*qz-qx*qw),r20=2*(qx*qz-qy*qw),r21=2*(qy*qz+qx*qw),r22=1-2*(qx*qx+qy*qy);
@@ -1852,7 +1887,7 @@ function pvLoop(){
 /* ---- Parse worker: STL/3MF parsing off the main thread (Blob worker, single-file). Falls back to main thread. ---- */
 var pvWorker=null,pvWorkerSeq=0,pvWorkerPending={},workerFellBack=false;
 function pvWorkerMain(){
- const PV_MAX_TRIS=60000,PV_HARD_TRIS=5000000;
+ const PV_MAX_TRIS=300000,PV_PARSE_TRIS=1500000,PV_HARD_TRIS=5000000;
  async function inflateRaw(bytes){if(typeof DecompressionStream==="undefined")throw Error("nods");const ds=new DecompressionStream("deflate-raw");return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(ds)).arrayBuffer())}
  async function zipRead(buffer){
   const buf=new Uint8Array(buffer),view=new DataView(buf.buffer,buf.byteOffset,buf.byteLength);
@@ -1893,7 +1928,7 @@ function pvWorkerMain(){
   if(n&&84+n*50===buffer.byteLength){
    if(n>PV_HARD_TRIS)throw Error("toobig");
    total=n;
-   const stride=Math.max(1,Math.ceil(total/PV_MAX_TRIS)),out=[];
+   const stride=Math.max(1,Math.ceil(total/PV_PARSE_TRIS)),out=[];
    for(let j=0;j<n;j++){
     const keep=j%stride===0;
     for(let i=0;i<9;i++){const v=view.getFloat32(96+j*50+4*i,true);if(i%3===0)bbox([v,view.getFloat32(96+j*50+4*(i+1),true),view.getFloat32(96+j*50+4*(i+2),true)]);if(keep)out.push(v)}
@@ -1906,7 +1941,7 @@ function pvWorkerMain(){
    if(cur.length===9){all.push(cur[0],cur[1],cur[2],cur[3],cur[4],cur[5],cur[6],cur[7],cur[8]);cur=[];total++;if(total>PV_HARD_TRIS)throw Error("toobig")}
   }
   if(cur.length||!total)throw Error("ascii");
-  const stride=Math.max(1,Math.ceil(total/PV_MAX_TRIS)),out=[];
+  const stride=Math.max(1,Math.ceil(total/PV_PARSE_TRIS)),out=[];
   for(let t=0;t<total;t+=stride)for(let i=0;i<9;i++)out.push(all[t*9+i]);
   return {tris:new Float32Array(out),total,size:hi.map((v,k)=>v-lo[k]),objects:1};
  }
@@ -1970,7 +2005,7 @@ function pvWorkerMain(){
   for(const it of items)triTotal+=count(it.path&&parts[it.path]?it.path:mainName,it.id,0);
   if(!triTotal){const sl=await mfSliced(entries,read);if(sl)return sl;throw Error("empty3mf")}
   if(triTotal>PV_HARD_TRIS)throw Error("toobig");
-  const stride=Math.max(1,Math.ceil(triTotal/PV_MAX_TRIS)),state={i:0};
+  const stride=Math.max(1,Math.ceil(triTotal/PV_PARSE_TRIS)),state={i:0};
   for(const it of items)emit(it.path&&parts[it.path]?it.path:mainName,it.id,it.m,0,stride,state);
   return {tris:new Float32Array(out),total:triTotal,size:hi.map((v,k)=>v-lo[k]),objects:objTotal,cc:volTotal};
  }
