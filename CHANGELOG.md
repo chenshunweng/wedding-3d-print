@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-15 — 分享图 og:image 补全 alt/type
+
+- 改了什么：index.html 现行 og:image（assets/planetary.webp）补 og:image:type 与 og:image:alt、twitter:image:alt。
+- 为什么：IG bio 链接列表要显示缩略图；本页已有 og:image/twitter:image，缺类型与替代文本，补全后抓取更稳。
+- 怎么改：基于 main 3ee3cc9、无在开 PR；只动 index.html head 与本文件，不改可见文案/价格/布局，无 JS/CSS 改动故不 bump 版本串。
+- 如何验证：og:image/twitter:image/type/alt 各一份；合并后线上抓取 head 复核，IG 缩略图由平台缓存刷新后显示（owner 手机确认）。
+
 ## 2026-12-15 — 估算器结果区加示例锚点（转化）
 - 改了什么：估算结果区首单行下方加一行三语示例「PETG 支架约 45 g / 3 h → 约 €25–32，首单约 €20–26。没有文件？照片 + 尺寸即可审图。」（de/en 同步 rExample 词典）。planetary.js ?v=20261215i。
 - 为什么：竞品（2026-12-15 检索 3ddruckberlin.org / 3dbaeckerei.de）上传即出价并列示例价（如 45 g PETG 支架 €18.15 含税）；我方默认滑杆最低时结果区无具体量级，访客不知 €15–35 锚点对应什么件。示例把溢价（工程师审图+首单 −20%）讲清，不改价。
