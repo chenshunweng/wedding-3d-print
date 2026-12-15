@@ -423,6 +423,8 @@ section{padding:var(--space-8) 0 var(--space-7);border-bottom:1px solid var(--li
 .form-grid{gap:0 var(--space-4)}
 .hero-in{gap:var(--space-6);padding-block:var(--space-8)}
 .hero-cta{gap:var(--space-3)}
+.hero-cta .btn{white-space:nowrap;text-align:center}
+@media(max-width:400px){.hero-cta .btn{font-size:13px;padding-inline:4px}}
 footer{margin-top:var(--space-8);padding:var(--space-7) 0 calc(var(--space-7) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 @media(max-width:860px){section{padding:var(--space-7) 0 var(--space-6)}.hero-in{padding-block:var(--space-6)}.card,.entry{padding:var(--space-4)}}
 /* declutter: no card borders, hierarchy by surface + spacing */
@@ -435,8 +437,8 @@ footer{margin-top:var(--space-8);padding:var(--space-7) 0 calc(var(--space-7) + 
 .badge{border:0;background:none;padding:0}
 .badge i{background:var(--accent);border-radius:1px}
 .btn{border-radius:var(--radius-s);padding:var(--space-3) var(--space-5);border:0}
-.btn-primary{background:var(--accent);color:#fff}
-.btn-primary:hover{background:var(--accent-ink);color:#fff}
+.btn-primary{background:#b94709;color:#fff}
+.btn-primary:hover{background:#b94709;color:#fff;filter:brightness(.92)}
 .btn-ghost{background:transparent;color:var(--on-dark);border:1px solid #454c56}
 details{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:0}
 summary{padding:var(--space-4) 0}
@@ -1123,7 +1125,7 @@ cmpH:"Materialvergleich",cmpSub:"Positionierung und Verarbeitung in einer Tabell
 typeName:{file:"Druck aus Datei",rescue:"Nur Foto, kein Modell",batch:"Kleinserie für Betriebe"}},
 en:{logoSub:"Berlin · Small batches & spare parts",menuAria:"Menu",langAria:"Language",previewAria:"3D preview",navMat:"Materials",navSamples:"Examples",navQuote:"Estimator",navPrice:"Prices",navProcess:"Process",navQuote2:"Estimator",navSamples2:"Examples",
 badge:"Berlin Wedding local · pickup by appointment · CN / DE / EN",
-offerPrice:"€9.90",offerTitle:"Your first printed part",offerDetails:"Up to 50 g · New customers · Pickup in Wedding",offerConditions:"For one simple PLA or PETG part from a print-ready file. Modelling, rush service and shipping are excluded. Subject to file review.",offerCta:"Request first-part offer",offerCheck:"Request the €9.90 first-part offer",offerSeparate:"The estimator shows regular prices. I confirm the first-part offer separately after the file review.",offerSummary:"First-part offer",
+offerPrice:"€9.90",offerTitle:"Your first printed part",offerDetails:"Up to 50 g · New customers · Pickup in Wedding",offerConditions:"For one simple PLA or PETG part from a print-ready file. Modelling, rush service and shipping are excluded. Subject to file review.",offerCta:"Request first part",offerCheck:"Request the €9.90 first-part offer",offerSeparate:"The estimator shows regular prices. I confirm the first-part offer separately after the file review.",offerSummary:"First-part offer",
 h1:"Small-batch functional parts,<br><em>engineer-reviewed</em> first,<br>then printed.",
 lead:"Small batches of 1–50 pieces in engineering materials: brackets, enclosures, jigs and discontinued spare parts. Bambu Lab X2D (256×256×260 mm), AMS HT drying at 85 °C, tungsten carbide nozzles 0.4 / 0.6 / 0.8 mm. Every file is reviewed for wall thickness, tolerances and load direction before a written quote.",
 ctaQuote:"Estimate price<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",ctaAsk:"Send an inquiry",ctaAsk2:"Send an inquiry",heroNote:"Engineer file review · engineering materials in stock · Wedding pickup · reply within 24 h. No model? A photo with dimensions works for an initial review.",
