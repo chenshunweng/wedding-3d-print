@@ -640,7 +640,7 @@ p,li,td,th,summary,.sec-sub,.tier-lab,.card,.step,.entry,h1,h2,h3{hyphens:auto;o
 <a class="btn btn-ghost" href="#inquiry" data-t="ctaAsk">发询价单</a>
 </div>
 <p class="hero-note" data-t="heroNote">工程师审图 · 工程材料齐全 · Wedding 预约自提 · 24 小时内回复</p>
-<ul class="trust-bar"><li data-t="tb1">STL / 3MF 本地估算区间</li><li data-t="tb2">文件不转交第三方</li><li data-t="tb3">审图后书面报价</li><li data-t="tb4">我的问题免费重打</li></ul>
+<ul class="trust-bar"><li data-t="tb1">STL / 3MF / STEP 本地估算区间</li><li data-t="tb2">文件不转交第三方</li><li data-t="tb3">审图后书面报价</li><li data-t="tb4">我的问题免费重打</li></ul>
 </div>
 <div class="machine" id="assembly">
 
@@ -649,7 +649,7 @@ p,li,td,th,summary,.sec-sub,.tier-lab,.card,.step,.entry,h1,h2,h3{hyphens:auto;o
 <canvas id="gearStage" tabindex="0" role="img"></canvas>
 </div>
 <span id="gearNote"></span>
-<script src="planetary.js?v=20261215d" defer></script>
+<script src="planetary.js?v=20261215e" defer></script>
 <button id="motionToggle" class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animation"><span id="motionToggleText">暂停动画</span></button><div class="machine-head"><b>BAMBU LAB X2D</b><span data-t="machineTag"></span></div><div class="spec-grid">
 <div class="spec"><b>AMS 2 Pro + AMS HT</b><span data-t="specAms">HT 85°C 烘干 · PA6-CF / PET-CF 防潮</span></div>
 <div class="spec"><b>0.4 / 0.6 / 0.8 mm</b><span data-t="specNozzle">碳化钨喷嘴 · 纤维材料耐磨</span></div>
@@ -1184,7 +1184,7 @@ b.addEventListener("click",function(){
 var s=SAMPLES[+b.getAttribute("data-sample")];
 $("fMat").value=s.mat;
 if(s.noz){nozzle=s.noz;document.querySelectorAll("#segNozzle button").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-nozzle")===nozzle)})}
-if(s.w!=null){$("fWeight").value=s.w;whConfirmed=true}
+if(s.w!=null){$("fWeight").value=s.w;whConfirmed=true;appliedEst=false;appliedVals=null}
 paramRestored=false;
 update();
 showCarry(s.w!=null?T[lang].carrySample.replace("{m}",s.mat).replace("{n}",s.noz).replace("{w}",s.w):T[lang].carrySampleNoW.replace("{m}",s.mat).replace("{n}",s.noz));
@@ -1204,7 +1204,8 @@ function feedback(el){
 }
 function track(name){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:name,event:true})}catch(e){}}
 var whConfirmed=false,qtyActual=null;
-function estPending(){return !!(selectedFile&&/\.(step|stp|3mf)$/i.test(selectedFile.name)&&!whConfirmed&&!shape&&!(slicedEst&&slicedEst.weight>0&&slicedEst.seconds>0))}
+var shapeOutside=false;
+function estPending(){return !!(selectedFile&&/\.(stl|step|stp|3mf)$/i.test(selectedFile.name)&&!whConfirmed&&(!shape||shapeOutside)&&!(slicedEst&&slicedEst.weight>0&&slicedEst.seconds>0&&!shapeOutside))}
 function estDisplay(){return lastRange+(estPending()?" ("+T[lang].estPendingShort+")":"")}
 function firstEstDisplay(){return lastFirstRange+" "+{zh:"（首单估算，资格在报价时确认）",de:"(Erstauftrag, Berechtigung wird im Angebot geprüft)",en:"(first order, eligibility confirmed in the quote)"}[lang]}
 function qtyShown(){return qtyActual!=null?qtyActual:+$("fQty").value}
@@ -1301,7 +1302,7 @@ $("direct").hidden=!selectedFile;
 $("directNote").hidden=!selectedFile;
 if(sentDone){$("send").textContent=T[lang].sentBtn;$("send").disabled=true;$("direct").disabled=true}
 else{$("send").disabled=false;$("direct").disabled=false;$("send").textContent=selectedFile?T[lang].sendFile:T[lang].send}
-const note=selectedFile ? selectedFile.name+" · "+Math.ceil(selectedFile.size/1024)+" KB · "+T[lang].local+(/\.stl$/i.test(selectedFile.name)||fileMeta?"":" "+T[lang].onlyStl) : (T[lang][modelState]||"");
+const note=selectedFile ? selectedFile.name+" · "+Math.ceil(selectedFile.size/1024)+" KB · "+T[lang].local+(/\.(stl|3mf|step|stp)$/i.test(selectedFile.name)||fileMeta?"":" "+T[lang].onlyStl) : (T[lang][modelState]||"");
 $("fileNote").textContent=note;
 $("attachment").textContent=selectedFile?note:(note||T[lang].noFileState);
 $("pickFile").textContent=selectedFile?T[lang].replaceFile:T[lang].pickFile;
@@ -1344,6 +1345,7 @@ nozzle=b.getAttribute("data-nozzle");
 document.querySelectorAll("#segNozzle button").forEach(function(x){x.classList.toggle("on",x===b)});
 resetSent();
 update();
+if(typeof reapplyIfApplied==="function")reapplyIfApplied();
 saveDraft();
 });
 });
@@ -1355,6 +1357,7 @@ if(id==="fType"){$("iType").value=$("fType").value;$("fCad").checked=$("fType").
 if(id==="fCad"&&$("fCad").checked)flashCad();
 resetSent();
 update();
+if(id==="fMat"&&typeof reapplyIfApplied==="function")reapplyIfApplied();
 saveDraft();
 });
 });
@@ -1407,7 +1410,7 @@ uploading:["Datei wird übertragen …","正在上传文件…","Uploading file�
 complete:["Datei hochgeladen und Anfrage übermittelt. Der Download ist 7 Tage gültig. Antwort innerhalb von 24 Stunden an Werktagen.","文件已上传，询价已提交。下载链接有效期为 7 天。24 小时内回复（工作日）。","File uploaded and inquiry submitted. The download link expires in 7 days. Reply within 24 hours on working days."],
 ctaQuote:["Preis schätzen<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>","立即估算<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>","Estimate price<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>"],
 ctaAsk:["Anfrage stellen","直接询价","Request a quote"],
-estSub:["STL- oder 3MF-Datei wählen: Gewicht und Druckzeit werden im Browser geschätzt und automatisch eingetragen – die Preisspanne erscheint sofort. Oder Werte von Hand eingeben. Verbindlich ist das Angebot nach Prüfung.","选择 STL 或 3MF 文件：重量与打印时长在浏览器内估算并自动填入，价格区间立即显示；也可以手动填写。最终以审图后书面报价为准。","Choose an STL or 3MF file: weight and print time are estimated in your browser and filled in automatically — the price range appears instantly. Or enter values manually. The written quote after review is binding."],
+estSub:["STL-, 3MF- oder STEP-Datei wählen: Gewicht und Druckzeit werden im Browser geschätzt und automatisch eingetragen – die Preisspanne erscheint sofort. Oder Werte von Hand eingeben. Verbindlich ist das Angebot nach Prüfung.","选择 STL、3MF 或 STEP 文件：重量与打印时长在浏览器内估算并自动填入，价格区间立即显示；也可以手动填写。最终以审图后书面报价为准。","Choose an STL, 3MF or STEP file: weight and print time are estimated in your browser and filled in automatically — the price range appears instantly. Or enter values manually. The written quote after review is binding."],
 noFile:["Datei nicht angehängt","未附原文件","File not attached"],
 sentPlain:["Anfrage gesendet. Die Datei wurde nicht hochgeladen. Antwort innerhalb von 24 Stunden an Werktagen.","询价已发送，原文件未上传。24 小时内回复（工作日）。","Inquiry sent. File not uploaded. Reply within 24 hours on working days."],
 sentLink:["Anfrage mit Link gesendet. Kein Dateiupload. Antwort innerhalb von 24 Stunden an Werktagen.","询价和分享链接已发送，原文件未上传。24 小时内回复（工作日）。","Inquiry and link sent. File not uploaded. Reply within 24 hours on working days."],
@@ -1415,7 +1418,7 @@ h1:["3D-Druck für<br><em>Funktionsteile.</em>","功能件打印，<br><em>从�
 lead:["Halter, Gehäuse und Ersatzteile in kleinen Serien von 1 bis 50 Stück. Ich prüfe Wandstärken, Passungen und Material, bevor du den Auftrag bestätigst.","柏林 Wedding 本地制作支架、外壳与替换件，单次 1–50 件。下单前，我会核对壁厚、配合公差和材料。","Brackets, enclosures and replacement parts in runs of 1–50. I check wall thickness, fit and material before you commit."],
 badge:["Berlin-Wedding · Abholung nach Termin","柏林 Wedding · 预约自提","Berlin-Wedding · Pickup by appointment"],
 heroNote:["Ingenieur-Check · technische Materialien · Abholung Wedding · Antwort innerhalb von 24 h. Kein Modell? Ein Foto mit Maßen reicht für die erste Einschätzung.","工程师审图 · 工程材料齐全 · Wedding 预约自提 · 24 小时内回复。没有模型？发一张标注尺寸的照片也能初步评估。","Engineer file review · engineering materials in stock · Wedding pickup · reply within 24 h. No model? A photo with dimensions works for an initial review."],
-tb1:["STL / 3MF: Preisspanne lokal im Browser","STL / 3MF 本地估算区间","STL / 3MF range estimated locally"],
+tb1:["STL / 3MF / STEP: Preisspanne lokal im Browser","STL / 3MF / STEP 本地估算区间","STL / 3MF / STEP range estimated locally"],
 tb2:["Datei wird nicht an Dritte weitergegeben","文件不转交第三方","Your file is not passed to third parties"],
 tb3:["Schriftliches Angebot nach Prüfung","审图后书面报价","Written quote after file review"],
 tb4:["Kostenloser Neudruck bei meinem Fehler","我的问题免费重打","Free reprint if the fault is mine"],
@@ -1428,7 +1431,7 @@ upload:["Datei wählen · STL, STEP, 3MF, Foto · ≤ 25 MB","选择文件 · ST
 pickFile:["Datei wählen · STL, STEP, 3MF, Foto · ≤ 25 MB","选择文件 · STL、STEP、3MF 或照片 · ≤ 25 MB","Choose STL, STEP, 3MF or photo · ≤ 25 MB"],replaceFile:["Datei wechseln","更换文件","Replace file"],noFileState:["Keine Datei ausgewählt","未选择文件","No file selected"],
 oversize:["Über 25 MB – Datei nicht übernommen. Bitte unten im Anfragefeld den Freigabelink eintragen oder eine kleinere Datei wählen.","文件超过 25 MB，未被接受。请在下方询价区的「文件分享链接」填写分享链接，或压缩后重新选择。","Over 25 MB — file not accepted. Add a sharing link in the inquiry box below, or choose a smaller file."],
 emptyFile:["Leere Datei. Bitte neu auswählen.","文件为空，请重新选择。","Empty file. Choose another file."],
-onlyStl:["Automatische Berechnung für STL und 3MF.","STL 与 3MF 支持自动估算。","Automatic estimates for STL and 3MF."],
+onlyStl:["Automatische Berechnung für STL, 3MF und STEP.","STL、3MF 与 STEP 支持自动估算。","Automatic estimates for STL, 3MF and STEP."],
 mfFound:["{n} Objekte auf {p} Druckplatten erkannt. Stückzahl angepasst – bitte Gewicht und Zeit pro Stück aus dem Slicer eintragen.","已识别 {p} 个打印盘共 {n} 个零件，数量已自动调整。请按切片结果填写单件重量和单件时长。","{n} objects on {p} plates detected. Quantity adjusted – enter per-piece weight and time from your slicer."],
 mfEst:["{n} Objekte erkannt – Gewicht und Zeit pro Stück automatisch geschätzt.","已识别 {n} 个零件，单件重量与时长已自动估算。","{n} objects detected — per-piece weight and time estimated automatically."],
 mfSliced:["Geschnittene Datei erkannt: {n} Objekte, Slicer-Werte übernommen – ca. {w} g und {h} h pro Stück.","已识别切片文件：{n} 个零件，已带入切片值，单件约 {w} g / {h} 小时。","Sliced file detected: {n} objects, slicer values applied — approx. {w} g and {h} h per piece."],
@@ -1450,7 +1453,7 @@ required:["Bitte die markierten Pflichtfelder ausfüllen.","请补全标红的�
 invalid:["Dateityp oder Größe prüfen.","请检查文件格式和大小。","Check file type and size."],
 local:["Bereit zum Senden","已选好，发送时上传","Ready to send"],
 bad:["Keine sichere STL-Schätzung. Werte manuell eingeben.","无法可靠估算，请手动填写。","No reliable STL estimate. Enter values manually."],
-rough:["Grobe Näherung für geschlossene Modelle in mm, 35 % des Vollvolumens, ohne Stützen. Slicerwerte bevorzugen.","粗估仅适用于毫米单位的封闭模型，按实体体积的 35% 计，不含支撑。以切片结果为准。","Rough estimate for closed meshes in mm at 35% of solid volume, excluding supports. Prefer slicer values."],
+rough:["Grobe Näherung für geschlossene Modelle in mm: Wand + 15 % Füllung, ohne Stützen. Slicerwerte bevorzugen.","粗估仅适用于毫米单位的封闭模型：壁厚 + 15% 填充，不含支撑。以切片结果为准。","Rough estimate for closed meshes in mm: walls + 15% infill, excluding supports. Prefer slicer values."],
 outside:["Außerhalb des Rechnerbereichs. Bitte manuell anfragen.","超出估算范围，请联系人工报价。","Outside calculator limits. Request a manual quote."],
 samH:["Anwendungsbeispiele","应用示例","Applications"],
 samSub:["Beispiel wählen, um das Material zu übernehmen. Abbildungen sind Renderings – gedruckt wird nach Bestellung.","点选示例可带入材料。图片为渲染示意，实物按需打印。","Select an example to use its material. Images are renderings — parts are printed to order."],
@@ -1474,7 +1477,7 @@ pvDown:["Großes Modell: Vorschau vereinfacht dargestellt.","模型较大，预�
 sDim:["Abmessungen","尺寸","Dimensions"],sFile:["Datei","文件","File"],sDownload:["Download (7 Tage)","下载链接（7天）","Download (7 days)"],
 sPaths:["Druckbahnen","打印路径","Toolpaths"],sTris:["Dreiecke","三角面","Triangles"],sParts:["Teile","零件数","Parts"],sPlates:["Druckplatten","打印盘","Build plates"],
 sManualFill:["bitte in der Beschreibung angeben","请在零件描述中写明","please state in the description"],sAfterSend:["wird beim Senden erstellt (7 Tage gültig)","发送时生成（7天有效）","created when sending (valid 7 days)"],
-estPending:["Gewicht/Zeit pro Stück noch nicht bestätigt – Schätzung nur zur Orientierung, bitte Slicerwerte eintragen.","单件重量/时长待确认，估算仅供参考，请按切片结果填写。","Per-piece weight/time not yet confirmed — estimate is indicative only, please enter slicer values."],
+estPending:["Gewicht/Zeit pro Stück noch nicht bestätigt – Schätzung nur zur Orientierung.","单件重量/时长待确认，估算仅供参考。","Per-piece weight/time not yet confirmed — estimate is indicative only."],
 estPendingShort:["Werte ausstehend","待切片确认","pending slicer values"],
 qtyOver50:["{n} Stück erkannt – über 50 Stück bitte Mengenpreis anfragen; die Stückzahl wird in der Anfrage vermerkt.","已识别 {n} 件，超过 50 件请询价确认批量价，实际数量会写入询价。","{n} pieces detected — over 50, please ask for batch pricing; the actual quantity is noted in your inquiry."],
 pastDate:["Bitte ein Datum ab heute wählen.","请选择今天或之后的日期。","Please choose today or a later date."],
@@ -1534,12 +1537,14 @@ document.addEventListener("click",e=>{if(!menu.contains(e.target))toggleMenu(fal
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&menu.getAttribute("aria-expanded")==="true"){toggleMenu(false);menu.focus()}});
 function mesh(buffer){
  const view=new DataView(buffer), n=buffer.byteLength>=84?view.getUint32(80,true):0;
- let count=0,volume=0,lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity],origin;
+ let count=0,volume=0,area=0,lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity],origin;
  function triangle(v){
   if(v.length!==9||!v.every(Number.isFinite))throw Error();
   origin??=v.slice(0,3);
   const [a,b,c,d,e,f,g,h,i]=v.map((x,j)=>{let k=j%3;lo[k]=Math.min(lo[k],x);hi[k]=Math.max(hi[k],x);return x-origin[k]});
   volume+=a*(e*i-f*h)+b*(f*g-d*i)+c*(d*h-e*g);count++;
+  const ux=d-a,uy=e-b,uz=f-c,vx=g-a,vy=h-b,vz=i-c;
+  area+=0.5*Math.hypot(uy*vz-uz*vy,uz*vx-ux*vz,ux*vy-uy*vx)/100; // cm2
  }
  if(n&&84+n*50===buffer.byteLength){
   for(let j=0;j<n;j++)triangle(Array.from({length:9},(_,i)=>view.getFloat32(96+j*50+4*i,true)));
@@ -1552,7 +1557,7 @@ function mesh(buffer){
  }
  const size=hi.map((x,k)=>x-lo[k]),cc=Math.abs(volume)/6000;
  if(count<4||!Number.isFinite(cc)||!cc||cc>size.reduce((x,y)=>x*y,1)/999)throw Error();
- return {cc,size};
+ return {cc,area,size};
 }
 
 async function inflateRaw(bytes){if(typeof DecompressionStream==="undefined")throw Error();const ds=new DecompressionStream("deflate-raw");return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(ds)).arrayBuffer())}
@@ -1782,7 +1787,7 @@ async function pvParse3MF(file){
   parts[name]={objs,items};
  }
  const mainName=names.find(n=>/3dmodel\.model$/i.test(n))||names[0];
- const out=[];let triTotal=0,objTotal=0,volTotal=0;const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+ const out=[];let triTotal=0,objTotal=0,volTotal=0,areaTotal=0;const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
  function count(part,id,depth){
   if(depth>16)return 0;const o=parts[part]?.objs[id];if(!o)return 0;
   let n=o.tris.length;for(const c of o.comps)n+=count(c.path&&parts[c.path]?c.path:part,c.id,depth+1);return n;
@@ -1794,6 +1799,8 @@ async function pvParse3MF(file){
    const keep=!(state.i++%stride),ws=[];
    for(const vi of t){const v=o.verts[vi];if(!v)throw Error("vidx");const w=pvApply(v,m);ws.push(w);for(let k=0;k<3;k++){if(w[k]<lo[k])lo[k]=w[k];if(w[k]>hi[k])hi[k]=w[k]}if(keep)out.push(...w)}
    meshVol+=ws[0][0]*(ws[1][1]*ws[2][2]-ws[1][2]*ws[2][1])+ws[0][1]*(ws[1][2]*ws[2][0]-ws[1][0]*ws[2][2])+ws[0][2]*(ws[1][0]*ws[2][1]-ws[1][1]*ws[2][0]);
+   const ux=ws[1][0]-ws[0][0],uy=ws[1][1]-ws[0][1],uz=ws[1][2]-ws[0][2],vx=ws[2][0]-ws[0][0],vy=ws[2][1]-ws[0][1],vz=ws[2][2]-ws[0][2];
+   areaTotal+=0.5*Math.hypot(uy*vz-uz*vy,uz*vx-ux*vz,ux*vy-uy*vx)/100;
   }
   volTotal+=Math.abs(meshVol)/6000;
   for(const c of o.comps)emit(c.path&&parts[c.path]?c.path:part,c.id,pvMul(c.m,m),depth+1,stride,state);
@@ -1804,7 +1811,7 @@ async function pvParse3MF(file){
  if(triTotal>PV_HARD_TRIS)throw Error("toobig");
  const stride=Math.max(1,Math.ceil(triTotal/PV_PARSE_TRIS)),state={i:0};
  for(const it of items)emit(it.path&&parts[it.path]?it.path:mainName,it.id,it.m,0,stride,state);
- return {tris:out,total:triTotal,size:hi.map((v,k)=>v-lo[k]),objects:objTotal,cc:volTotal};
+ return {tris:out,total:triTotal,size:hi.map((v,k)=>v-lo[k]),objects:objTotal,cc:volTotal,area:areaTotal};
 }
 async function pvLoadOcct(){
  if(pvOcct)return pvOcct;
@@ -1825,15 +1832,25 @@ async function pvParseSTEP(file){
  if(!total)throw Error("step");
  if(total>PV_HARD_TRIS)throw Error("toobig");
  const stride=Math.max(1,Math.ceil(total/PV_PARSE_TRIS)),tris=[];let ti=0;const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+ for(const m of result.meshes){const pos=m.attributes.position.array;
+  for(let i=0;i<pos.length;i+=3)for(let k=0;k<3;k++){const v=pos[i+k];if(v<lo[k])lo[k]=v;if(v>hi[k])hi[k]=v}}
+ let vol6=0,area=0;const org=lo.slice();
  for(const m of result.meshes){
-  const pos=m.attributes.position.array,idx=m.index.array;
-  for(let i=0;i<pos.length;i+=3)for(let k=0;k<3;k++){const v=pos[i+k];if(v<lo[k])lo[k]=v;if(v>hi[k])hi[k]=v}
+  const pos=m.attributes.position.array,idx=m.index.array;let meshVol=0;
   for(let i=0;i<idx.length;i+=3){
+   const a=idx[i]*3,b=idx[i+1]*3,c=idx[i+2]*3;
+   const ax=pos[a]-org[0],ay=pos[a+1]-org[1],az=pos[a+2]-org[2],bx=pos[b]-org[0],by=pos[b+1]-org[1],bz=pos[b+2]-org[2],cx=pos[c]-org[0],cy=pos[c+1]-org[1],cz=pos[c+2]-org[2];
+   meshVol+=ax*(by*cz-bz*cy)+ay*(bz*cx-bx*cz)+az*(bx*cy-by*cx);
+   const ux=pos[b]-pos[a],uy=pos[b+1]-pos[a+1],uz=pos[b+2]-pos[a+2],vx=pos[c]-pos[a],vy=pos[c+1]-pos[a+1],vz=pos[c+2]-pos[a+2];
+   area+=0.5*Math.hypot(uy*vz-uz*vy,uz*vx-ux*vz,ux*vy-uy*vx)/100; // cm2, full mesh
    if(ti++%stride)continue;
    for(let k=0;k<3;k++){const o=idx[i+k]*3;tris.push(pos[o],pos[o+1],pos[o+2])}
   }
+  vol6+=Math.abs(meshVol); // per-solid abs: mirrored winding must not cancel
  }
- return {tris,total,size:hi.map((v,k)=>v-lo[k]),objects:result.meshes.length};
+ const size=hi.map((v,k)=>v-lo[k]),cc=vol6/6000;
+ const ccOk=Number.isFinite(cc)&&cc>0&&cc<=size.reduce((x,y)=>x*y,1)/999&&Number.isFinite(area)&&area>0;
+ return {tris,total,size,objects:result.meshes.length,cc:ccOk?cc:null,area:ccOk?area:null};
 }
 function pvInitGL(){
  if(pvGL)return true;
@@ -1904,12 +1921,14 @@ function pvWorkerMain(){
  }
  function stlEstimate(buffer){
   const view=new DataView(buffer),n=buffer.byteLength>=84?view.getUint32(80,true):0;
-  let count=0,volume=0,lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity],origin;
+  let count=0,volume=0,area=0,lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity],origin;
   function triangle(v){
    if(v.length!==9||!v.every(Number.isFinite))throw Error("tri");
    if(!origin)origin=v.slice(0,3);
    const m=v.map((x,j)=>{let k=j%3;lo[k]=Math.min(lo[k],x);hi[k]=Math.max(hi[k],x);return x-origin[k]});
    volume+=m[0]*(m[4]*m[8]-m[5]*m[7])+m[1]*(m[5]*m[6]-m[3]*m[8])+m[2]*(m[3]*m[7]-m[4]*m[6]);count++;
+   const ux=m[3]-m[0],uy=m[4]-m[1],uz=m[5]-m[2],vx=m[6]-m[0],vy=m[7]-m[1],vz=m[8]-m[2];
+   area+=0.5*Math.hypot(uy*vz-uz*vy,uz*vx-ux*vz,ux*vy-uy*vx)/100;
   }
   if(n&&84+n*50===buffer.byteLength){
    for(let j=0;j<n;j++)triangle(Array.from({length:9},(_,i)=>view.getFloat32(96+j*50+4*i,true)));
@@ -1922,7 +1941,7 @@ function pvWorkerMain(){
   }
   const size=hi.map((x,k)=>x-lo[k]),cc=Math.abs(volume)/6000;
   if(count<4||!Number.isFinite(cc)||!cc||cc>size.reduce((x,y)=>x*y,1)/999)throw Error("mesh");
-  return {cc,size};
+  return {cc,area,size};
  }
  function stlPreview(buffer){
   const view=new DataView(buffer),n=buffer.byteLength>=84?view.getUint32(80,true):0;
@@ -1989,7 +2008,7 @@ function pvWorkerMain(){
    parts[name]={objs,items};
   }
   const mainName=names.find(nm=>/3dmodel\.model$/i.test(nm))||names[0];
-  const out=[];let triTotal=0,objTotal=0,volTotal=0;const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+  const out=[];let triTotal=0,objTotal=0,volTotal=0,areaTotal=0;const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
   function count(part,id,depth){
    if(depth>16)return 0;const o=parts[part]&&parts[part].objs[id];if(!o)return 0;
    let nn=o.tris.length;for(const c of o.comps)nn+=count(c.path&&parts[c.path]?c.path:part,c.id,depth+1);return nn;
@@ -2001,6 +2020,8 @@ function pvWorkerMain(){
     const keep=!(state.i++%stride),ws=[];
     for(const vi of t){const v=o.verts[vi];if(!v)throw Error("vidx");const w=applyM(v,m);ws.push(w);for(let k=0;k<3;k++){if(w[k]<lo[k])lo[k]=w[k];if(w[k]>hi[k])hi[k]=w[k]}if(keep)out.push(w[0],w[1],w[2])}
     meshVol+=ws[0][0]*(ws[1][1]*ws[2][2]-ws[1][2]*ws[2][1])+ws[0][1]*(ws[1][2]*ws[2][0]-ws[1][0]*ws[2][2])+ws[0][2]*(ws[1][0]*ws[2][1]-ws[1][1]*ws[2][0]);
+    const ux=ws[1][0]-ws[0][0],uy=ws[1][1]-ws[0][1],uz=ws[1][2]-ws[0][2],vx=ws[2][0]-ws[0][0],vy=ws[2][1]-ws[0][1],vz=ws[2][2]-ws[0][2];
+    areaTotal+=0.5*Math.hypot(uy*vz-uz*vy,uz*vx-ux*vz,ux*vy-uy*vx)/100;
    }
    volTotal+=Math.abs(meshVol)/6000;
    for(const c of o.comps)emit(c.path&&parts[c.path]?c.path:part,c.id,mulM(c.m,m),depth+1,stride,state);
@@ -2011,7 +2032,7 @@ function pvWorkerMain(){
   if(triTotal>PV_HARD_TRIS)throw Error("toobig");
   const stride=Math.max(1,Math.ceil(triTotal/PV_PARSE_TRIS)),state={i:0};
   for(const it of items)emit(it.path&&parts[it.path]?it.path:mainName,it.id,it.m,0,stride,state);
-  return {tris:new Float32Array(out),total:triTotal,size:hi.map((v,k)=>v-lo[k]),objects:objTotal,cc:volTotal};
+  return {tris:new Float32Array(out),total:triTotal,size:hi.map((v,k)=>v-lo[k]),objects:objTotal,cc:volTotal,area:areaTotal};
  }
 
  async function mfSliced(entries,read){
@@ -2118,22 +2139,24 @@ async function pvShow(file,token){
  const ext=(file.name.match(/\.([a-z0-9]+)$/i)||[])[1]?.toLowerCase();
  if(!["stl","3mf","step","stp"].includes(ext)){pvReset();return}
  const isStep=ext==="step"||ext==="stp";
- pvState={kind:"loading",step:isStep};pvText();
+ pvState={kind:"loading",step:isStep};pvText();if(typeof modelInfo==="function")modelInfo();
  try{
-  let tris,total=null,size=null,objects=null,cc=null,sliced=null,thumbs=null;
+  let tris,total=null,size=null,objects=null,cc=null,area=null,sliced=null,thumbs=null;
   if(ext==="stl"){const r=await parseViaWorker("stlPreview",file,async()=>{const t=await pvParseSTL(file);return {tris:t,total:t.length/9,size:null,objects:1}});tris=r.tris;total=r.total;size=r.size;objects=r.objects}
-  else if(ext==="3mf"){const r=await parseViaWorker("mfPreview",file,()=>pvParse3MF(file));tris=r.tris;total=r.total;size=r.size;objects=r.objects;cc=r.cc;if(r.slicedOnly){sliced=r.sliced;thumbs=r.thumbs}}
-  else{const r=await pvParseSTEP(file);tris=r.tris;total=r.total;size=r.size;objects=r.objects}
+  else if(ext==="3mf"){const r=await parseViaWorker("mfPreview",file,()=>pvParse3MF(file));tris=r.tris;total=r.total;size=r.size;objects=r.objects;cc=r.cc;area=r.area;if(r.slicedOnly){sliced=r.sliced;thumbs=r.thumbs}}
+  else{const r=await pvParseSTEP(file);tris=r.tris;total=r.total;size=r.size;objects=r.objects;cc=r.cc;area=r.area}
   if(token!==revision)return;
   if(sliced){pvCount=0;if(pvRaf)cancelAnimationFrame(pvRaf);pvRaf=0;
    pvState={kind:"ok",size:size,tris:total,down:false,objects,lines:true,slicedInfo:{weight:sliced.weight,seconds:sliced.seconds,material:sliced.material,objects:Math.max(1,objects||1)}};track("3d-preview-ok");pvRenderThumbs(thumbs,token);
-   if(sliced.weight>0&&sliced.seconds>0){slicedEst={weight:sliced.weight,seconds:sliced.seconds,objects:Math.max(1,objects||1),material:sliced.material};const matAlias={"PA-CF":"PA6-CF","PETG-CF":"PET-CF","PLA-CF":"PLA","ASA-CF":"ASA","ABS-GF":"ABS"};const matId=matAlias[sliced.material]||sliced.material;if(matId&&[...$("fMat").options].some(o=>o.value===matId))$("fMat").value=matId;update();if(estimate&&!appliedEst)applyEstimate(true)}
+   if(sliced.weight>0&&sliced.seconds>0){slicedEst={weight:sliced.weight,seconds:sliced.seconds,objects:Math.max(1,objects||1),material:sliced.material};const matAlias={"PA-CF":"PA6-CF","PETG-CF":"PET-CF","PLA-CF":"PLA","ASA-CF":"ASA","ABS-GF":"ABS"};const matId=matAlias[sliced.material]||sliced.material;if(matId&&[...$("fMat").options].some(o=>o.value===matId))$("fMat").value=matId;update();if(estimate&&!appliedEst&&!whConfirmed)applyEstimate(true)}
    pvText();return}
   const g=pvGeom(tris);
   if(total!=null&&total!==g.tris){g.tris=total;g.down=total>PV_MAX_TRIS}
   if(size&&size.every(Number.isFinite))g.size=size;
   pvState={kind:"ok",size:g.size,tris:g.tris,down:g.down,objects,lines:false};track("3d-preview-ok");
-  if(ext==="3mf"&&cc>0&&Number.isFinite(cc)){shape={cc:cc/Math.max(1,objects||1),size:g.size,plate:true};update();if(estimate&&!appliedEst)applyEstimate(true)}
+  if(ext==="3mf"&&cc>0&&Number.isFinite(cc)){shape={cc,area:area>0?area:null,size:g.size,plate:true,objects:Math.max(1,objects||1)};update();if(estimate&&!appliedEst&&!whConfirmed)applyEstimate(true)}
+  if(isStep&&cc>0&&Number.isFinite(cc)){const n=Math.max(1,objects||1);shape={cc,area:area>0?area:null,size:g.size,step:true,objects:n};if(n>1){$("fQty").value=Math.min(50,n);qtyActual=n>50?n:null}update();if(estimate&&!appliedEst&&!whConfirmed)applyEstimate(true)}
+  if(!shape)update(); // cc invalid: leave loading text, fall back to manual hint
   if(!pvInitGL()){pvState.nogl=true;pvText();return}
   const gl=pvGL;
   gl.bindBuffer(gl.ARRAY_BUFFER,pvBuf.p);gl.bufferData(gl.ARRAY_BUFFER,g.pos,gl.STATIC_DRAW);
@@ -2143,12 +2166,13 @@ async function pvShow(file,token){
   if(pvRaf)cancelAnimationFrame(pvRaf);pvRaf=requestAnimationFrame(pvLoop);
  }catch(e){
   if(token!==revision)return;
-  pvState={kind:e&&e.message==="toobig"?"toobig":isStep?"stepfail":"fail"};track("3d-preview-fail");pvText();
+  pvState={kind:e&&e.message==="toobig"?"toobig":isStep?"stepfail":"fail"};track("3d-preview-fail");pvText();update();
  }
 }
 
 let shape=null,slicedEst=null,modelState="",estimate=null,manualSnapshot=null,appliedEst=false,appliedVals=null,paramRestored=false;
 function syncApplyBtn(){var b=$("apply");if(!b)return;if(!estimate){b.hidden=true;return}b.hidden=false;b.textContent=appliedEst?(T[lang].appliedBtn+" · "+T[lang].restoreBtn):T[lang].apply;b.setAttribute("aria-pressed",String(appliedEst))}
+function reapplyIfApplied(){if(!appliedEst||(!shape&&!slicedEst))return;if(estimate){$("fWeight").value=estimate.w;$("fHours").value=estimate.h;appliedVals={w:estimate.w,h:estimate.h}}else{if(manualSnapshot){$("fWeight").value=manualSnapshot.w;$("fHours").value=manualSnapshot.h}appliedEst=false;appliedVals=null;whConfirmed=false}update();saveDraft()}
 function applyEstimate(auto){
  if(!estimate)return;
  if(!appliedEst){
@@ -2162,27 +2186,39 @@ function applyEstimate(auto){
  update();saveDraft();
 }
 function modelInfo(){
- const d=T[lang];estimate=null;
+ const d=T[lang];estimate=null;shapeOutside=false;
  if(slicedEst){
   const n=Math.max(1,slicedEst.objects),wRaw=slicedEst.weight/n,hRaw=slicedEst.seconds/3600/n;
   const w=Math.min(400,Math.max(5,Math.round(wRaw/5)*5)),h=Math.min(24,Math.max(.5,Math.round(hRaw*2)/2));
-  if(wRaw>0&&hRaw>0)estimate={w,h};
+  shapeOutside=wRaw>400||hRaw>24;if(wRaw>0&&hRaw>0&&!shapeOutside)estimate={w,h};
   $("analysis").textContent=d.mfSliced.replace("{n}",n).replace("{w}",w).replace("{h}",h)+(slicedEst.material?" · "+slicedEst.material:"")+((wRaw>400||hRaw>24)?" · "+d.outside:"");
   syncApplyBtn();return;
  }
  $("analysis").textContent=modelState==="bad"?d.bad:"";
  if(!shape){
-  if(fileMeta)$("analysis").textContent=d.mfFound.replace("{n}",fileMeta.objects).replace("{p}",fileMeta.plates)+(fileMeta.objects>50?" · "+d.outside:"");
+  if(pvState&&pvState.kind==="loading")$("analysis").textContent=pvState.step?d.pvStepLoading:d.pvLoading;
+  else if(fileMeta)$("analysis").textContent=d.mfFound.replace("{n}",fileMeta.objects).replace("{p}",fileMeta.plates)+(fileMeta.objects>50?" · "+d.outside:"");
   else if(selectedFile&&/\.(step|stp|3mf)$/i.test(selectedFile.name))$("analysis").textContent=d.mfManual;
   else if(paramRestored)$("analysis").textContent=d.restoredNote;
   syncApplyBtn();
   return;
  }
- const density={PLA:1.24,PETG:1.27,ASA:1.07,ABS:1.05,TPU:1.21,"PA6-CF":1.09,"PET-CF":1.29}[$("fMat").value];
- const material=shape.cc*.35, grams=material*density,hours=material/18;
- const outside=grams>400||hours>24||(!shape.plate&&shape.size.some((x,i)=>x>[256,256,260][i]));
+ const density={PLA:1.24,PETG:1.27,ASA:1.07,ABS:1.05,TPU:1.21,"PA6-CF":1.09,"PET-CF":1.29}[$("fMat").value]||1.27;
+ // Wall + infill model: shell = surface area x wall thickness (1.2 mm,
+ // 1.6 mm on the 0.8 nozzle), interior at 15% infill. Falls back to the
+ // old 35%-of-solid rule when no surface area is available.
+ const div=shape.plate?(fileMeta?fileMeta.objects:(shape.objects||1)):(shape.step?(shape.objects||1):1);
+ const ccEach=shape.cc/Math.max(1,div),areaEach=shape.area>0?shape.area/Math.max(1,div):null;
+ const wallCm=(nozzle==="0.8"?1.6:1.2)/10;
+ const shell=areaEach!=null?Math.min(ccEach,areaEach*wallCm):null;
+ const material=shell!=null?shell+(ccEach-shell)*0.15:ccEach*.35;
+ const flow=nozzle==="0.4"?12:(nozzle==="0.8"?34:22); // cm3/h by nozzle, calibrated vs slicer
+ const grams=material*density,hours=material/flow;
+ const outside=grams>400||hours>24||(!shape.plate&&div<=1&&shape.size.some((x,i)=>x>[256,256,260][i]));
+ shapeOutside=outside;
  const w=Math.max(5,Math.round(grams/5)*5),h=Math.max(.5,Math.round(hours*2)/2);
- $("analysis").textContent=(shape.plate?d.mfEst.replace("{n}",fileMeta?fileMeta.objects:(pvState.objects||1))+" ":"")+shape.size.map(x=>+x.toFixed(2)).join(" × ")+" mm · "+shape.cc.toFixed(2)+" cm³ · "+(outside?d.outside:"≈ "+w+" g / "+h+" "+d.hourUnit+" · "+d.rough);
+ const nf=x=>x.toLocaleString(lang,{maximumFractionDigits:2});
+ $("analysis").textContent=((shape.plate||div>1)?d.mfEst.replace("{n}",div)+" ":shape.step?"STEP · ":"")+shape.size.map(nf).join(" × ")+" mm · "+nf(ccEach)+" cm³ · "+(outside?d.outside:"≈ "+w+" g / "+h+" "+d.hourUnit+" · "+d.rough);
  if(!outside){estimate={w,h}}
  syncApplyBtn();
 }
@@ -2230,12 +2266,12 @@ async function chooseFile(input){
  if(selectedFile&&/\.stl$/i.test(file.name)){
   try{const est=await parseViaWorker("stlEstimate",file,async()=>mesh(await file.arrayBuffer()));if(token!==revision)return;shape=est}
   catch{if(token!==revision)return;modelState="bad"}update();
-  if(shape&&estimate&&!appliedEst)applyEstimate(true);
+  if(shape&&estimate&&!appliedEst&&!whConfirmed)applyEstimate(true);
  }
  if(selectedFile&&/\.3mf$/i.test(file.name)){
   try{const meta=await parseViaWorker("mfCount",file,()=>parse3mf(file));if(token!==revision)return;fileMeta=meta;if(!manualSnapshot)manualSnapshot={w:+$("fWeight").value,h:+$("fHours").value,q:+$("fQty").value,mat:$("fMat").value};$("fQty").value=Math.min(50,Math.max(1,meta.objects));qtyActual=meta.objects>50?meta.objects:null}
   catch{if(token!==revision)return;fileMeta=null}
-  update();
+  update();if(typeof reapplyIfApplied==="function")reapplyIfApplied();
  }
  saveDraft();
 }
