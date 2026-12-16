@@ -249,6 +249,9 @@ details p{color:var(--text-secondary);font-size:14px;margin:0 0 var(--space-4)}
 .form-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px}
 @media(max-width:640px){.form-grid{grid-template-columns:minmax(0,1fr)}}
 .summary-box{background:var(--surface-dark);color:var(--text-on-dark);border-radius:var(--radius);padding:20px}
+.rescue-guide{margin:0 0 var(--space-4);padding:var(--space-4);border:1px solid var(--border-accent);border-radius:var(--radius-s);background:var(--accent-soft);color:var(--text-primary)}
+.rescue-guide b{display:block;margin-bottom:6px;font-size:15px}
+.rescue-guide p{margin:0;color:var(--text-primary);font-size:14px;line-height:1.55}
 .summary-box pre{white-space:pre-wrap;word-break:break-word;font-family:"IBM Plex Mono",monospace;font-size:13.5px;line-height:1.7;margin:0 0 16px;min-height:120px}
 .copied{color:var(--text-success-on-dark);font-weight:700;font-size:14px;margin-left:10px}
 footer{margin-top:64px;background:var(--surface-dark);color:var(--text-on-dark-2);padding:36px 0 calc(36px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -690,9 +693,9 @@ p,li,td,th,summary,.sec-sub,.tier-lab,.card,.step,.entry,h1,h2,h3{hyphens:auto;o
 </button>
 <button type="button" class="entry" data-entry="rescue">
 <span class="eic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.6l-3 3 1 2.6 2.6 1a4 4 0 0 1-5.2 4.7L8 21.6a2.1 2.1 0 0 1-3-3l7.4-7.5a4 4 0 0 1 2.1-4.6Z"/></svg></span><span class="num">02 · <span data-t="e2tag">坏件救援</span></span>
-<h3 data-t="e2t">零件坏了，买不到</h3>
-<p data-t="e2p">旋钮、卡扣、支架、相机配件、餐馆设备小件。拍照 + 量尺寸，先试装一件再批量。</p>
-<div class="go" data-t-html="eGo2">去估算</div>
+<h3 data-t="e2t">没有文件？发照片询价</h3>
+<p data-t="e2p">坏掉的旋钮、卡扣和支架都能先看。发照片，写关键尺寸和装在哪台设备上，我先判断能不能复刻。</p>
+<div class="go" data-t-html="eGo2">照片询价</div>
 </button>
 <button type="button" class="entry" data-entry="batch">
 <span class="eic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="num">03 · <span data-t="e3tag">小商家批量</span></span>
@@ -792,6 +795,7 @@ p,li,td,th,summary,.sec-sub,.tier-lab,.card,.step,.entry,h1,h2,h3{hyphens:auto;o
 </select></div>
 <div class="field"><label for="iDate" data-t="iDate">期望交期</label><div class="date-wrap"><input type="date" id="iDate"></div><p class="fine" data-t="dateHint"></p><p class="field-err" id="dateErr" role="alert" hidden></p></div>
 </div>
+<div class="rescue-guide" id="rescueGuide" hidden><b data-t="rescueGuideTitle">发照片时请写清三件事</b><p data-t="rescueGuideBody">零件装在哪台设备上，关键尺寸是多少，需要几件。照片可在本页添加。先判断能不能复刻，再报建模工时上限和总价。</p></div>
 <div class="field"><label for="iDesc"><span data-t="iDesc">零件描述</span> <span class="req" id="descReq" hidden aria-hidden="true">*</span></label>
 <textarea id="iDesc" maxlength="4000" data-ph="iDescPh" placeholder="用途、关键尺寸、受力 / 耐温要求、颜色……坏件救援请写明原零件装在哪台设备上。"></textarea><p class="field-err" id="descErr" role="alert" hidden></p></div>
 <p style="margin:0;color:var(--text-secondary);font-size:13px" data-t="iNote">材料、数量和估算区间会自动带入询价摘要（来自上方估算器）。</p>
@@ -1032,7 +1036,7 @@ lead:"1–50 件工程材料小批量：支架、外壳、治具与停产坏件�
 ctaQuote:"立即估算<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",ctaAsk:"发询价单",ctaAsk2:"发询价单",heroNote:"工程师审图 · 工程材料齐全 · Wedding 预约自提 · 24 小时内回复。没有模型？发一张标注尺寸的照片也能初步评估。",
 machineTag:"双喷嘴 · 主动腔温",specAms:"HT 85°C 烘干 · PA6-CF / PET-CF 防潮",specNozzle:"碳化钨喷嘴 · 纤维材料耐磨",specVol:"主喷嘴成型尺寸 (mm)",specQtyUnit:"件",specQty:"试装 1 件<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>小批量复购",
 e1t:"有文件，直接打印",e1p:"上传 STL / STEP 后先审图：壁厚、支撑、打印方向与材料，确认后给书面报价。",eGo:"去估算<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",
-e2tag:"坏件救援",e2t:"零件坏了，买不到",e2p:"旋钮、卡扣、支架、相机配件、餐馆设备小件。拍照 + 量尺寸，先试装一件再批量。",eGo2:"去估算<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",
+e2tag:"坏件救援",e2t:"没有文件？发照片询价",e2p:"坏掉的旋钮、卡扣和支架都能先看。发照片，写关键尺寸和装在哪台设备上，我先判断能不能复刻。",eGo2:"照片询价<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",
 e3tag:"小商家批量",e3t:"小批量 / 月度额度",e3p:"桌号牌、QR 支架、菜单夹、样品外壳、维修小件。10–50 件阶梯价，档案留存方便复购。",eGo3:"去估算<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",
 matH:"材料菜单",matSub:"7 种常备材料，PETG 为标准材料。PA6-CF、PET-CF 打印前经 AMS HT 85°C 烘干。选材按受力、温度与使用环境定，审图时确认。",
 nozH:"喷嘴怎么选",nozSub:"三支碳化钨喷嘴（0.4 / 0.6 / 0.8 mm）。碳纤材料默认 0.6 mm；选不准没关系，审图时定。",
@@ -1082,7 +1086,7 @@ lead:"Kleinserien von 1–50 Stück in technischen Materialien: Halter, Gehäuse
 ctaQuote:"Preis schätzen<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",ctaAsk:"Anfrage senden",ctaAsk2:"Anfrage senden",heroNote:"Ingenieur-Check · technische Materialien · Abholung Wedding · Antwort innerhalb von 24 h. Kein Modell? Ein Foto mit Maßen reicht für die erste Einschätzung.",
 machineTag:"Dual-Nozzle · beheizte Kammer",specAms:"AMS HT 85 °C Trocknung · PA6-CF / PET-CF",specNozzle:"Wolframkarbid-Düsen · faserfest",specVol:"Bauraum Hauptdüse (mm)",specQtyUnit:"Stk.",specQty:"1 Probestück<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>Kleinserie",
 e1t:"Datei vorhanden, direkt drucken",e1p:"STL / STEP hochladen – ich prüfe Wandstärke, Support, Druckausrichtung und Material und erstelle danach ein schriftliches Angebot.",eGo:"Zum Rechner<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",
-e2tag:"Ersatzteil-Rettung",e2t:"Teil defekt, nicht mehr erhältlich",e2p:"Knöpfe, Clips, Halter, Kamera- und Gastro-Kleinteile. Foto + Maße, erst ein Probestück, dann Serie.",eGo2:"Zum Rechner<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",
+e2tag:"Ersatzteil-Rettung",e2t:"Keine Datei? Foto senden",e2p:"Defekte Knöpfe, Clips und Halter schaue ich mir an. Foto senden, Hauptmaße und Gerät angeben. Ich prüfe zuerst die Machbarkeit.",eGo2:"Mit Foto anfragen<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",
 e3tag:"Kleinserie für Betriebe",e3t:"Kleinserie / Monatspaket",e3p:"Tischnummern, QR-Halter, Menüklemmen, Mustergehäuse. Staffelpreise ab 10 Stück, Daten archiviert.",eGo3:"Zum Rechner<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",
 matH:"Materialien",matSub:"Sieben Materialien auf Lager, PETG ist das Standardmaterial. PA6-CF und PET-CF werden vor dem Druck im AMS HT bei 85 °C getrocknet. Die Materialwahl richtet sich nach Belastung, Temperatur und Einsatzumgebung und wird bei der Dateiprüfung festgelegt.",
 nozH:"Welche Düse?",nozSub:"Drei Wolframkarbid-Düsen (0,4 / 0,6 / 0,8 mm). Für kohlefaserverstärkte Materialien (PA6-CF / PET-CF) ist 0,6 mm der Standard; im Zweifel entscheide ich bei der Dateiprüfung.",
@@ -1132,7 +1136,7 @@ lead:"Small batches of 1–50 pieces in engineering materials: brackets, enclosu
 ctaQuote:"Estimate price<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",ctaAsk:"Send an inquiry",ctaAsk2:"Send an inquiry",heroNote:"Engineer file review · engineering materials in stock · Wedding pickup · reply within 24 h. No model? A photo with dimensions works for an initial review.",
 machineTag:"Dual nozzle · heated chamber",specAms:"AMS HT 85 °C drying · PA6-CF / PET-CF",specNozzle:"Tungsten carbide nozzles · fibre-proof",specVol:"Main-nozzle build volume (mm)",specQtyUnit:"pcs",specQty:"1 test piece<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>small batch",
 e1t:"Have a file? Print it",e1p:"Upload STL / STEP. I review wall thickness, supports, print orientation and material, then send a written quote.",eGo:"Go to estimator<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",
-e2tag:"Spare-part rescue",e2t:"Part broken, no longer sold",e2p:"Knobs, clips, brackets, camera and restaurant-equipment parts. Photo + measurements, one test piece first.",eGo2:"Go to estimator<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",
+e2tag:"Spare-part rescue",e2t:"No file? Send a photo",e2p:"Broken knobs, clips and brackets are welcome. Send a photo with key dimensions and the device it fits. I check feasibility first.",eGo2:"Ask with a photo<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",
 e3tag:"Small-business batches",e3t:"Small batches / monthly plan",e3p:"Table numbers, QR stands, menu clips, sample enclosures. Tiered pricing from 10 pcs, files archived.",eGo3:"Go to estimator<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",
 matH:"Materials",matSub:"Seven materials in stock, with PETG as the standard. PA6-CF and PET-CF are dried in the AMS HT at 85 °C before printing. Material choice follows load, temperature and environment, confirmed during the file review.",
 nozH:"Which nozzle?",nozSub:"Three tungsten carbide nozzles (0.4 / 0.6 / 0.8 mm). Carbon-fibre materials default to 0.6 mm; if unsure, I'll decide during the file review.",
@@ -1278,12 +1282,10 @@ function inquiryData(downloadUrl){
  put("inquiry_type",d.typeName[$("iType").value]);
  put("material",$("fMat").value);
  put("quantity",qtyShown());
- put("unit_weight_g",$("fWeight").value);
- put("print_hours_each",$("fHours").value);
- put("nozzle_mm",nozzle);
+ if($("iType").value!=="rescue"){put("unit_weight_g",$("fWeight").value);put("print_hours_each",$("fHours").value);put("nozzle_mm",nozzle)}
  put("rush",$("fRush").checked?d.yes:d.no);
  put("cad_help",$("fCad").checked?d.yes:d.no);
- put("estimate_eur",estDisplay());
+ put("estimate_eur",$("iType").value==="rescue"?d.rescueEstimate:estDisplay());
  if($("iFirstPartOffer").checked)put("first_part_offer_requested","EUR 9.90; eligibility pending file review");
  var _dt=$("iDate").value;if(_dt&&!datePast(_dt))put("lead_time",_dt);
  put("part_description",$("iDesc").value.trim());
@@ -1304,7 +1306,7 @@ function inquiryLines(downloadUrl){
  const f=x=>(Math.round(x*10)/10).toLocaleString(lang);
  const lines=[d.sumTitle,
  d.sMat+": "+$("fMat").value+" × "+qtyShown()+" "+qtyUnitFor(qtyShown()),
- d.sEst+": "+estDisplay(),
+ d.sEst+": "+($("iType").value==="rescue"?d.rescueEstimate:estDisplay()),
  d.sDim+": "+(size?size.map(f).join(" × ")+" mm":d.sManualFill)];
  if(fields.first_part_offer_requested)lines.push(d.offerSummary+": "+d.offerPrice);
  if(selectedFile)lines.push(d.sFile+": "+selectedFile.name);
@@ -1314,7 +1316,7 @@ function inquiryLines(downloadUrl){
  lines.push(d.sContact+": "+($("iContact").value.trim()||d.sNone));
  if(fields.customer_name)lines.push(d.sName+": "+fields.customer_name);
  lines.push(d.sType+": "+d.typeName[$("iType").value]);
- lines.push(d.fWeight+": "+$("fWeight").value+" g · "+d.fHours+": "+$("fHours").value+" "+d.hourUnit+" · "+d.sNozzle+": "+nozzle+" mm");
+ if($("iType").value!=="rescue")lines.push(d.fWeight+": "+$("fWeight").value+" g · "+d.fHours+": "+$("fHours").value+" "+d.hourUnit+" · "+d.sNozzle+": "+nozzle+" mm");
  lines.push(d.fRush+": "+($("fRush").checked?d.yes:d.no)+" · "+d.fCad+": "+($("fCad").checked?d.yes:d.no));
  if(fields.build_volume_fit)lines.push(d.sFit+": "+fields.build_volume_fit);
  if(fields.part_count)lines.push(d.sParts+": "+fields.part_count+(fields.plate_count?" · "+d.sPlates+": "+fields.plate_count:""));
@@ -1345,9 +1347,10 @@ $("summary").innerHTML=lines.map(function(l,i){
  if(p<0)return '<div class="sum-row"><span class="sum-k"></span><span class="sum-v">'+escHtml(l)+'</span></div>';
  return '<div class="sum-row"><span class="sum-k">'+escHtml(l.slice(0,p))+'</span><span class="sum-v">'+escHtml(l.slice(p+2))+'</span></div>';
 }).join("");
-var sb=$("sbPrice");if(sb)sb.textContent=estDisplay();
+var sb=$("sbPrice");if(sb)sb.textContent=$("iType").value==="rescue"?T[lang].rescueEstimate:estDisplay();
 var sf=$("sbFile");if(sf)sf.textContent=selectedFile?selectedFile.name:T[lang].noFileState;
 var dr=$("descReq");if(dr)dr.hidden=$("iType").value!=="rescue";
+ var rg=$("rescueGuide");if(rg)rg.hidden=$("iType").value!=="rescue";
 }
 function update(){calc();modelInfo();summary();pvText()}
 
@@ -1368,9 +1371,9 @@ b.addEventListener("click",function(){
 var t=b.getAttribute("data-entry");
 $("fType").value=t; $("iType").value=t;
 $("fCad").checked=t==="rescue";$("fQty").value=t==="batch"?20:1;qtyActual=null;
+if(t==="rescue"){$("iFirstPartOffer").checked=false;update();saveDraft();track("3d_no_file_entry");document.getElementById("inquiry").scrollIntoView();setTimeout(function(){$("iDesc").focus({preventScroll:true})},450);return}
 update();
-showCarry(t==="rescue"?T[lang].carryRescue:t==="batch"?T[lang].carryBatch:T[lang].carryFile);
-if(t==="rescue")flashCad();
+showCarry(t==="batch"?T[lang].carryBatch:T[lang].carryFile);
 saveDraft();
 document.getElementById("estimator").scrollIntoView();
 });
@@ -1526,6 +1529,9 @@ estPending:["Gewicht/Zeit pro Stück noch nicht bestätigt – Schätzung nur zu
 estPendingShort:["Werte ausstehend","待切片确认","pending slicer values"],
 qtyOver50:["{n} Stück erkannt – über 50 Stück bitte Mengenpreis anfragen; die Stückzahl wird in der Anfrage vermerkt.","已识别 {n} 件，超过 50 件请询价确认批量价，实际数量会写入询价。","{n} pieces detected — over 50, please ask for batch pricing; the actual quantity is noted in your inquiry."],
 pastDate:["Bitte ein Datum ab heute wählen.","请选择今天或之后的日期。","Please choose today or a later date."],
+rescueGuideTitle:["Drei Angaben helfen mir weiter","发照片时请写清三件事","Three details help me assess it"],
+rescueGuideBody:["An welchem Gerät sitzt das Teil, welche Hauptmaße hat es und wie viele Stück benötigen Sie? Das Foto können Sie auf dieser Seite hinzufügen. Ich prüfe zuerst die Machbarkeit und nenne dann Stundenobergrenze und Gesamtpreis.","零件装在哪台设备上，关键尺寸是多少，需要几件。照片可在本页添加。先判断能不能复刻，再报建模工时上限和总价。","Which device does the part fit, what are its key dimensions and how many do you need? Add the photo on this page. I check feasibility first, then quote an hour cap and total price."],
+rescueEstimate:["Angebot nach Fotoprüfung","照片审图后报价","Quote after photo review"],
 noFileOk:["Keine Datei? Die Anfrage geht auch ohne – Maße und Einsatzzweck in die Beschreibung schreiben.","没有文件也可以直接发送询价，在零件描述里写明尺寸和用途即可。","No file? You can still send the inquiry — just add dimensions and intended use in the description."],
 photoNote:["Foto ausgewählt – nur Vorschau im Browser, hochgeladen wird erst beim Senden.","已选照片，仅在浏览器里预览，发送时才会上传。","Photo selected — previewed locally only, uploaded when you send."],
 uploadingPct:["Datei wird hochgeladen … {p} %","正在上传文件… {p}%","Uploading file… {p}%"],
