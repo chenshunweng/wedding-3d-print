@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-16 Mobile hierarchy, inquiry paths and planetary assembly
+
+**Why:** Photo-only and batch requests could follow the wrong estimate path. The hero repeated reassurance copy while the estimator needed it; the animation did unnecessary work when it could not be seen.
+
+**What and how:** Kept the €9.90 first-piece offer and normal prices unchanged. Clarified when quotes need a drawing or description, protected the customer's form data across attachment retries, and moved reassurance near the relevant decision. Refined the 4:1 planetary assembly sequence and framing, retained continuous replay in view, preserved a static fallback and keyboard-operable pause, and stopped active rendering offscreen or with reduced motion. Corrected localized canonical/alternate tags and made anonymous inquiry attribution recognize the separate neighborhood and flyer sources. Upload providers, send endpoints and legal-page indexing rules are unchanged.
+
+**Verification:** Chromium at 320, 390 and 1440 px with German, English and Chinese; 144 mocked form assertions; 5,430 model camera samples plus WebGL rendering, pause/resume and fallback checks. No real inquiry, file transfer or payment was made.
+
 ## 2026年12月16日 三疑虑答案前置到询价区
 
 改了什么：询价区顶部新增三格安心条，三语同步。第一格写询价不是下单，先审图给书面报价，确认并付款后才打印，不确认就不打印。第二格写参数或机器问题免费重打，文件配合风险报价前说明，需要时先做试装件。第三格写自提或寄送前发实物照片，超尺寸或需异材先评估分件或转介，文件只用于审图报价与打印且可要求删除。流程区四步下方补一句确认门，确认前不打印。

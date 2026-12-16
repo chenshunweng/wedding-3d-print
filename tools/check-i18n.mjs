@@ -198,7 +198,27 @@ const alt = get("alt");
 if (alt!== undefined && alt.trim() &&!ATTR_WHITELIST.has(alt))
 fail("5-属性", `<${m[1]} id=${id}> 静态 alt="${alt}" 无键覆盖（样品图 alt 由 SAMPLES 内联三语生成，不应写死）`);
 }
-if (!/document\.title\s*=.*T\[lang\]\.title/.test(script)) fail("5-属性", "document.title 未绑定 T[lang].title");
+// Guard the real route binding, not merely the presence of a title assignment.
+// The browser's chosen UI language may differ from the URL's canonical locale.
+const routeBinding = script.match(/function syncRouteMetadata\(\)\s*\{[\s\S]*?\n\}/)?.[0];
+if (!routeBinding || !/function renderStatic\(\)\s*\{[^]*?\bsyncRouteMetadata\(\);/.test(script)) {
+  fail("5-属性", "renderStatic 未绑定 syncRouteMetadata");
+} else {
+  const base = "https://www.chenshunweng.com/wedding-3d-print/";
+  for (const [search, expected] of [["", "de"], ["?lang=de", "de"], ["?utm_source=test&lang=en", "en"], ["?lang=zh", "zh"], ["?lang=unknown", "de"]]) {
+    const nodes = new Map();
+    const select = k => { if (!nodes.has(k)) nodes.set(k, {}); return nodes.get(k); };
+    const document = { querySelector: select, querySelectorAll: s => s.split(",").map(k => select(k.trim())) };
+    try {
+      vm.runInNewContext(routeBinding + "\nsyncRouteMetadata();", { T, URLSearchParams, document, location: { search }, lang: expected === "de" ? "zh" : "de" }, { timeout: 500 });
+      const url = base + (expected === "de" ? "" : "?lang=" + expected);
+      if (document.title !== T[expected].title || select('link[rel="canonical"]').href !== url ||
+          select('meta[property="og:url"]').content !== url || select('meta[property="og:title"]').content !== T[expected].title ||
+          select('meta[name="twitter:title"]').content !== T[expected].title || select('meta[name="description"]').content !== T[expected].metaDesc)
+        fail("5-属性", (search || "/") + " 页面标题、描述、分享卡片或规范地址与 URL 语言不符");
+    } catch (e) { fail("5-属性", (search || "/") + " 语言元数据校验异常: " + e.message); }
+  }
+}
 
 // ---------- 6. 防漂移 ----------
 const placeholders = (s) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(",");

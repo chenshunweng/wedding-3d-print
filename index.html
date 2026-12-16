@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-type="service">
+<html lang="de" data-type="service">
 <head>
 <meta name="page-type" content="service"><meta name="site-kind" content="other">
 <meta charset="utf-8"/>
@@ -13,6 +13,9 @@
 <link rel="alternate" hreflang="en" href="https://www.chenshunweng.com/wedding-3d-print/?lang=en"/>
 <link rel="alternate" hreflang="x-default" href="https://www.chenshunweng.com/wedding-3d-print/"/>
 <meta property="og:type" content="website"/>
+<meta property="og:locale" content="de_DE"/>
+<meta property="og:image:width" content="1080"/><meta property="og:image:height" content="900"/>
+<meta name="twitter:description" content="3D-Druck in Berlin-Wedding: Ersatzteile, Funktionsteile &amp; Kleinserien (1–50 Stück). Preis online schätzen, Prüfung durch Fertigungsingenieur, Abholung Wedding."/>
 <meta property="og:site_name" content="Wedding 3D Print"/><meta name="twitter:title" content="3D-Druck Berlin-Wedding: Ersatzteile & Kleinserien, Preis schätzen | Wedding 3D Print"/><meta name="application-name" content="Wedding 3D Print"/>
 <meta property="og:title" content="3D-Druck Berlin-Wedding: Ersatzteile & Kleinserien, Preis schätzen | Wedding 3D Print"/>
 <meta property="og:description" content="3D-Druck in Berlin-Wedding: Ersatzteile, Funktionsteile & Kleinserien (1–50 Stück). Preis online schätzen, Prüfung durch Fertigungsingenieur, Abholung Wedding."/>
@@ -136,7 +139,10 @@ h1 em{font-style:normal;color:var(--accent-on-dark)}
 .hero-note{margin-top:16px;font-size:13px;color:var(--text-on-dark-3)}
 .trust-bar{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
 .trust-bar li{font-size:12.5px;line-height:1.35;color:var(--text-on-dark-2);border:1px solid color-mix(in srgb,var(--text-on-dark) 18%,transparent);border-radius:999px;padding:6px 11px;overflow-wrap:anywhere}
-@media(max-width:560px){.trust-bar li{flex:1 1 42%;text-align:center}}
+#estimator .trust-bar { margin:0 0 16px; }
+#estimator .trust-bar li { color:var(--text-secondary); border-color:var(--border); background:var(--surface); }
+@media(max-width:560px){#estimator .trust-bar li{flex:1 1 42%;text-align:center}}
+
 /* printer visual */
 .machine{background:none;border:0;border-radius:20px;padding:0;box-shadow:none}
 .machine-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-on-dark-3);margin-bottom:10px}
@@ -640,16 +646,16 @@ p,li,td,th,summary,.sec-sub,.tier-lab,.card,.step,.entry,h1,h2,h3{hyphens:auto;o
 <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 35 11.5v17L20 37 5 28.5v-17Z" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent-on-dark)"/><path d="M5 11.5 20 20l15-8.5M20 20v17" fill="none" style="stroke:var(--text-on-dark)" stroke-width="2"/></svg>
 <span>WEDDING·3D<small data-t="logoSub">Berlin · Kleinserie &amp; Ersatzteile</small></span>
 </div>
-<button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menu" data-aria="menuAria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="nav" id="links">
-<a href="#estimator" data-t="navQuote">估算</a>
-<a href="#inquiry" data-t="inqH">询价单</a>
-<a href="#samples" data-t="navSamples">应用示例</a>
-<a href="#materials" data-t="navMat">材料</a>
-<a href="#pricing" data-t="navPrice">价格</a>
-<a href="#process" data-t="navProcess">流程</a></nav>
-<div class="lang" role="group" aria-label="Language" data-aria="langAria">
-<button type="button" data-lang="zh" class="on">中文</button>
-<button type="button" data-lang="de">DE</button>
+<button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menü" data-aria="menuAria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="nav" id="links">
+<a href="#estimator" data-t="navQuote">Preisrechner</a>
+<a href="#inquiry" data-t="inqH">Anfrage</a>
+<a href="#samples" data-t="navSamples">Beispiele</a>
+<a href="#materials" data-t="navMat">Material</a>
+<a href="#pricing" data-t="navPrice">Preise</a>
+<a href="#process" data-t="navProcess">Ablauf</a></nav>
+<div class="lang" role="group" aria-label="Sprache" data-aria="langAria">
+<button type="button" data-lang="zh">中文</button>
+<button type="button" data-lang="de" class="on">DE</button>
 <button type="button" data-lang="en">EN</button>
 </div>
 </div>
@@ -658,20 +664,19 @@ p,li,td,th,summary,.sec-sub,.tier-lab,.card,.step,.entry,h1,h2,h3{hyphens:auto;o
 <div class="hero">
 <div class="wrap hero-in">
 <div>
-<span class="badge"><i></i><span data-t="badge">柏林 Wedding 本地 · 预约自提 · 中 / 德 / 英沟通</span></span>
-<h1 data-t-html="h1">小批量功能件，<br>先经<em>工程师审图</em>，<br>再上机打印。</h1>
+<span class="badge"><i></i><span data-t="badge">Berlin-Wedding · Abholung nach Termin</span></span>
+<h1 data-t-html="h1">3D-Druck für<br><em>Funktionsteile.</em></h1>
 <div class="hero-offer" id="first-part-offer">
 <strong class="offer-amount" data-t="offerPrice">9,90&nbsp;€</strong>
 <div><p class="offer-title" data-t="offerTitle">Dein erstes Druckteil</p><p class="offer-details" data-t="offerDetails">Bis 50 g · Neukunden · Abholung im Wedding</p></div>
 <p class="offer-conditions" data-t="offerConditions">Für ein einfaches Teil in PLA oder PETG mit druckfertiger Datei. Ohne Modellierung, Eilauftrag oder Versand. Nach Dateiprüfung.</p>
 </div>
-<p class="lead" data-t="lead">不是摆件打印店。专注 1–50 件的工程材料小批量：支架、外壳、治具和买不到的坏件救援。打印前先看壁厚、公差和受力方向，报价讲清再开工。</p>
+<p class="lead" data-t="lead">Halter, Gehäuse und Ersatzteile in kleinen Serien von 1 bis 50 Stück. Ich prüfe Wandstärken, Passungen und Material, bevor du den Auftrag bestätigst.</p>
 <div class="hero-cta">
 <a class="btn btn-primary" id="offerCta" href="#estimator" data-t="offerCta">Erstteil anfragen</a>
 <a class="btn btn-ghost" href="#estimator" data-t-html="ctaQuote">Preis schätzen</a>
 </div>
-<p class="hero-note" data-t="heroNote">工程师审图 · 工程材料齐全 · Wedding 预约自提 · 24 小时内回复</p>
-<ul class="trust-bar"><li data-t="tb1">STL / 3MF / STEP 本地估算区间</li><li data-t="tb2">文件不转交第三方</li><li data-t="tb3">审图后书面报价</li><li data-t="tb4">我的问题免费重打</li></ul>
+<p class="hero-note" data-t="heroNote">Kein Modell? Ein Foto mit Maßen reicht für die erste Einschätzung.</p>
 </div>
 <div class="machine" id="assembly">
 
@@ -680,7 +685,7 @@ p,li,td,th,summary,.sec-sub,.tier-lab,.card,.step,.entry,h1,h2,h3{hyphens:auto;o
 <canvas id="gearStage" tabindex="0" role="img"></canvas>
 </div>
 <span id="gearNote"></span>
-<script src="planetary.js?v=20261216c" defer></script>
+<script src="planetary.js?v=20261216d" defer></script>
 <button id="motionToggle" class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animation"><span id="motionToggleText">暂停动画</span></button><div class="machine-head"><b>BAMBU LAB X2D</b><span data-t="machineTag"></span></div><div class="spec-grid">
 <div class="spec"><b>AMS 2 Pro + AMS HT</b><span data-t="specAms">HT 85°C 烘干 · PA6-CF / PET-CF 防潮</span></div>
 <div class="spec"><b>0.4 / 0.6 / 0.8 mm</b><span data-t="specNozzle">碳化钨喷嘴 · 纤维材料耐磨</span></div>
@@ -692,29 +697,30 @@ p,li,td,th,summary,.sec-sub,.tier-lab,.card,.step,.entry,h1,h2,h3{hyphens:auto;o
 <div class="wrap entries">
 <button type="button" class="entry" data-entry="file">
 <span class="eic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4"/></svg></span><span class="num">01 · STL / STEP</span>
-<h3 data-t="e1t">有文件，直接打印</h3>
-<p data-t="e1p">发 STL / STEP，我先审图：壁厚、支撑、方向和材料是否合适，再给书面报价。</p>
-<div class="go" data-t-html="eGo">去估算</div>
+<h3 data-t="e1t">Datei vorhanden, direkt drucken</h3>
+<p data-t="e1p">STL / STEP hochladen – ich prüfe Wandstärke, Support, Druckausrichtung und Material und erstelle danach ein schriftliches Angebot.</p>
+<div class="go" data-t-html="eGo">Zum Rechner<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg></div>
 </button>
 <button type="button" class="entry" data-entry="rescue">
-<span class="eic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.6l-3 3 1 2.6 2.6 1a4 4 0 0 1-5.2 4.7L8 21.6a2.1 2.1 0 0 1-3-3l7.4-7.5a4 4 0 0 1 2.1-4.6Z"/></svg></span><span class="num">02 · <span data-t="e2tag">坏件救援</span></span>
-<h3 data-t="e2t">没有文件？发照片询价</h3>
-<p data-t="e2p">坏掉的旋钮、卡扣和支架都能先看。发照片，写关键尺寸和装在哪台设备上，我先判断能不能复刻。</p>
-<div class="go" data-t-html="eGo2">照片询价</div>
+<span class="eic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.6l-3 3 1 2.6 2.6 1a4 4 0 0 1-5.2 4.7L8 21.6a2.1 2.1 0 0 1-3-3l7.4-7.5a4 4 0 0 1 2.1-4.6Z"/></svg></span><span class="num">02 · <span data-t="e2tag">Ersatzteil-Rettung</span></span>
+<h3 data-t="e2t">Keine Datei? Foto senden</h3>
+<p data-t="e2p">Defekte Knöpfe, Clips und Halter schaue ich mir an. Foto senden, Hauptmaße und Gerät angeben. Ich prüfe zuerst die Machbarkeit.</p>
+<div class="go" data-t-html="eGo2">Mit Foto anfragen<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg></div>
 </button>
 <button type="button" class="entry" data-entry="batch">
-<span class="eic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="num">03 · <span data-t="e3tag">小商家批量</span></span>
-<h3 data-t="e3t">小批量 / 月度额度</h3>
-<p data-t="e3p">桌号牌、QR 支架、菜单夹、样品外壳、维修小件。10–50 件阶梯价，档案留存方便复购。</p>
-<div class="go" data-t-html="eGo3">去估算</div>
+<span class="eic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="num">03 · <span data-t="e3tag">Kleinserie für Betriebe</span></span>
+<h3 data-t="e3t">Kleinserie / Monatspaket</h3>
+<p data-t="e3p">Tischnummern, QR-Halter, Menüklemmen, Mustergehäuse. Staffelpreise ab 10 Stück, Daten archiviert.</p>
+<div class="go" data-t-html="eGo3">Zum Rechner<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg></div>
 </button>
 </div>
 </div>
 
 <main class="wrap">
 <section id="estimator">
-<div class="sec-head"><span class="tag">01 / START</span><h2 data-t="estH">报价估算器</h2></div>
-<p class="sec-sub" data-t="estSub">价格为估算，不另计增值税（小企业豁免，§ 19 UStG），最终以审图后书面报价为准——结构有问题我会先说，不会闷头打印。</p>
+<div class="sec-head"><span class="tag">01 / START</span><h2 data-t="estH">Preisrechner</h2></div>
+<p class="sec-sub" data-t="estSub">STL-, 3MF- oder STEP-Datei wählen: Gewicht und Druckzeit werden im Browser geschätzt und automatisch eingetragen – die Preisspanne erscheint sofort. Oder Werte von Hand eingeben. Verbindlich ist das Angebot nach Prüfung.</p>
+<ul class="trust-bar"><li data-t="tb1">STL / 3MF / STEP: Preisspanne lokal im Browser</li><li data-t="tb2">Datei-Upload erst beim Senden</li><li data-t="tb3">Schriftliches Angebot nach Prüfung</li><li data-t="tb4">Kostenloser Neudruck bei meinem Fehler</li></ul>
 <div class="est">
 <div class="card">
 <p class="carry" id="carryNote" hidden></p>
@@ -725,40 +731,40 @@ p,li,td,th,summary,.sec-sub,.tier-lab,.card,.step,.entry,h1,h2,h3{hyphens:auto;o
 <p class="fine"><span data-t="fmtHint"></span> <a href="#faq" data-t="faqLink"></a></p>
 <div id="preview" hidden>
 <div class="pv-head"><b id="pvTitleEl" data-t="pvTitle"></b><span id="pvInfo"></span></div>
-<canvas id="pvCanvas" aria-label="3D preview" data-aria="previewAria"></canvas><div id="pvThumbs" hidden></div>
+<canvas id="pvCanvas" aria-label="3D-Vorschau" data-aria="previewAria"></canvas><div id="pvThumbs" hidden></div>
 <p id="pvStatus" role="status"></p><p id="pvFit" role="status"></p>
 <button type="button" id="pvRetry" hidden data-t="pvRetry"></button>
 <p class="pv-note" id="pvHintEl" data-t="pvHint"></p>
 <p class="pv-note" data-t="pvPrivacy"></p>
 </div>
 <div id="photoBox" hidden><img id="photoImg" alt=""><p class="fine" data-t="photoNote"></p></div>
-</div><div class="field"><label for="fType" data-t="fType">需求类型</label>
+</div><div class="field"><label for="fType" data-t="fType">Anfragetyp</label>
 <select id="fType">
-<option value="file" data-t="optFile">有文件打印（STL / 3MF / STEP）</option>
-<option value="rescue" data-t="optRescue">只有照片、没有模型——我重新建模</option>
-<option value="batch" data-t="optBatch">小商家小批量</option>
+<option value="file" data-t="optFile">Druck aus Datei (STL / 3MF / STEP)</option>
+<option value="rescue" data-t="optRescue">Nur Foto, kein Modell – ich konstruiere es neu</option>
+<option value="batch" data-t="optBatch">Kleinserie für Betriebe</option>
 </select>
 </div>
 <div class="field">
-<label for="fMat" data-t="fMat">材料</label>
+<label for="fMat" data-t="fMat">Material</label>
 <select id="fMat"></select>
 <p class="fine" data-t="matHint"></p>
 </div>
 <div class="field">
-<label for="fWeight"><span data-t="fWeight">单件重量</span> <span class="hint" data-t="fWeightHint">上传文件自动估算</span></label>
+<label for="fWeight"><span data-t="fWeight">Gewicht pro Stück</span> <span class="hint" data-t="fWeightHint">Wird aus der Datei geschätzt</span></label>
 <div class="range-row"><input type="range" id="fWeight" min="5" max="400" step="5" value="5"><span class="range-val" id="vWeight">5 g</span></div>
 </div>
 <div class="field">
-<label for="fHours"><span data-t="fHours">单件打印时长</span> <span class="hint" data-t="fHoursHint">上传文件自动估算</span></label>
+<label for="fHours"><span data-t="fHours">Druckzeit pro Stück</span> <span class="hint" data-t="fHoursHint">Wird aus der Datei geschätzt</span></label>
 <div class="range-row"><input type="range" id="fHours" min="0.5" max="24" step="0.5" value="0.5"><span class="range-val" id="vHours">0.5 h</span></div>
 </div>
 <div class="field">
-<label for="fQty"><span data-t="fQty">数量</span></label>
+<label for="fQty"><span data-t="fQty">Stückzahl</span></label>
 <div class="range-row"><input type="range" id="fQty" min="1" max="50" step="1" value="1"><span class="range-val" id="vQty">1</span></div>
 <p class="fine" id="qtyNote" hidden></p>
 </div>
 <div class="field">
-<label data-t="fNozzle">喷嘴</label>
+<label data-t="fNozzle">Düse</label>
 <div class="seg" id="segNozzle">
 <button type="button" data-nozzle="0.4">0.4 mm</button>
 <button type="button" data-nozzle="0.6" class="on">0.6 mm</button>
@@ -766,56 +772,56 @@ p,li,td,th,summary,.sec-sub,.tier-lab,.card,.step,.entry,h1,h2,h3{hyphens:auto;o
 </div>
 </div>
 <div class="toggles">
-<label class="toggle"><input type="checkbox" id="fRush"><span><b data-t="fRush">急件</b><span data-t="fRushHint">优先排产，约 +40%</span></span></label>
-<label class="toggle"><input type="checkbox" id="fCad"><span><b data-t="fCad">需要 CAD 帮忙</b><span data-t="fCadHint">估算含 €30 起步价；建模 €60/h 起，审图时报工时上限</span></span></label>
+<label class="toggle"><input type="checkbox" id="fRush"><span><b data-t="fRush">Eilauftrag</b><span data-t="fRushHint">Priorisierte Fertigung, ca. +40 %</span></span></label>
+<label class="toggle"><input type="checkbox" id="fCad"><span><b data-t="fCad">CAD-Hilfe nötig</b><span data-t="fCadHint">Schätzung inkl. 30 € Startpreis; Modellieren ab 60 €/h, Stundenobergrenze vor Start</span></span></label>
 </div>
 </div>
 <div class="result" aria-live="polite">
-<div class="r-tag" data-t="rTag">估算区间 · 初步估算</div>
+<div class="r-tag" data-t="rTag">Schätzung · vorläufig</div>
 <div class="price" id="rPrice" aria-live="polite">€—</div>
 <div class="per" id="rPer"></div>
 <p class="fine" id="estNote" hidden></p>
 <p class="fine" data-t="tiers"></p>
 <p class="fine offer-hint" data-t="offerSeparate">Die Schätzung zeigt reguläre Preise. Das Erstteil-Angebot wird separat nach Dateiprüfung bestätigt.</p>
-<p class="fine" data-t="rExample">示例：PETG 支架约 45 g / 3 h → 约 €25–€32。没有文件？照片 + 尺寸即可审图。</p>
-<p class="fine" data-t="rFine">估算仅供粗略参考，最终价格以审图后的书面报价为准；结构风险、公差和材料建议会一并说明。安全关键件只做原型验证，不作承重保证。</p>
-<p class="fine" data-t="trustNote">24 小时内回复（工作日）· 审图后书面报价 · 自提/寄送前发实物照片</p>
-<a class="btn btn-primary" href="#inquiry" style="margin-top:14px;width:100%" data-t-html="rCta">带着这个估算去询价</a>
+<p class="fine" data-t="rExample">Beispiel: PETG-Halter, ca. 45 g / 3 h → ca. 25 € bis 32 €. Kein File? Foto + Maße reichen für die Prüfung.</p>
+<p class="fine" data-t="rFine">Gesamtpreis inkl. Dateiprüfung, Material und Nacharbeit; der Endpreis steht im schriftlichen Angebot nach der Prüfung. Risiken, Toleranzen und Materialempfehlung inklusive. Sicherheitskritische Teile nur als Prototyp, ohne Festigkeitszusage.</p>
+<p class="fine" data-t="trustNote">Antwort innerhalb von 24 h (Werktage) · schriftliches Angebot nach Prüfung · Foto vor Abholung/Versand</p>
+<a class="btn btn-primary" href="#inquiry" style="margin-top:14px;width:100%" data-t-html="rCta">Mit dieser Schätzung anfragen<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg></a>
 </div>
 </div>
 </section>
 <section id="inquiry" style="padding-bottom:8px">
-<div class="sec-head"><span class="tag">02 / CONTACT</span><h2 data-t="inqH">询价单</h2></div>
-<p class="sec-sub" data-t="inqSub">请填写联系方式和用途，核对附件与估算后发送。</p>
+<div class="sec-head"><span class="tag">02 / CONTACT</span><h2 data-t="inqH">Anfrage</h2></div>
+<p class="sec-sub" data-t="inqSub">Kontaktdaten und Einsatzzweck angeben. Datei und Vorschau unten prüfen, dann senden. Antwort innerhalb von 24 Stunden an Werktagen.</p>
 <div class="trust assure">
-<div class="card"><h3 data-t="assureExitT">询价不是下单</h3><p data-t="assureExitP">询价与审图报价不收费。先审图并给书面报价，报价 14 天有效。你确认并付款后才开始打印，不确认就不打印。</p></div>
-<div class="card"><h3 data-t="assureRiskT">出问题怎么办</h3><p data-t="assureRiskP">我的参数或机器导致失败，同一问题免费重打一次，寄送费用我承担。文件有配合风险，报价前先说明，需要时建议先做试装件。</p></div>
-<div class="card"><h3 data-t="assureFallbackT">退路先说清</h3><p data-t="assureFallbackP">自提或寄送前先发实物照片。超尺寸或需异材时，先评估分件或转介，不闷头打印。文件只用于审图报价与打印，可要求删除，7 天内办结并回复确认。</p></div>
+<div class="card"><h3 data-t="assureExitT">Anfrage ist keine Bestellung</h3><p data-t="assureExitP">Anfrage und Prüfung mit Angebot sind kostenlos. Sie erhalten zuerst Prüfung und schriftliches Angebot, gültig für 14 Tage. Gedruckt wird erst nach Ihrer Bestätigung und Zahlung. Ohne Bestätigung drucke ich nicht.</p></div>
+<div class="card"><h3 data-t="assureRiskT">Wenn etwas schiefgeht</h3><p data-t="assureRiskP">Fehler durch meine Parameter oder die Maschine: ein kostenloser Neudruck für dasselbe Problem, Versandkosten trage ich. Passt die Datei nicht, sage ich es vor dem Angebot und empfehle bei Bedarf ein Probestück.</p></div>
+<div class="card"><h3 data-t="assureFallbackT">Sie behalten die Wahl</h3><p data-t="assureFallbackP">Vor Abholung oder Versand erhalten Sie ein Foto des fertigen Teils. Zu groß oder anderes Material nötig: Ich prüfe Teilen oder vermittle weiter, statt einfach zu drucken. Ihre Datei wird nur für Prüfung, Angebot und Druck genutzt und auf Wunsch innerhalb von 7 Tagen gelöscht, mit Bestätigung.</p></div>
 </div>
-<p class="fine" data-t="assureFine">付款后开工前取消，全额退款。预计延期会至少提前一个工作日告知。细节见常见问题。</p>
+<p class="fine" data-t="assureFine">Nach Zahlung und vor Arbeitsbeginn: Storno mit voller Rückerstattung. Bei absehbarer Verzögerung melde ich mich mindestens einen Werktag vorher. Details in den häufigen Fragen.</p>
 <div class="est">
 <div class="card">
 <div class="form-grid">
-<div class="field"><label for="iName" data-t="iName">你的称呼</label><input type="text" id="iName" data-ph="iNamePh" placeholder="如：王先生 / Café Müller"></div>
-<div class="field"><label for="iContact"><span data-t="iContact">联系方式</span> <span class="req" aria-hidden="true">*</span></label><input type="text" id="iContact" required data-ph="iContactPh" placeholder="邮箱或电话"><p class="field-err" id="contactErr" role="alert" hidden></p></div>
-<div class="field"><label for="iType" data-t="iType">需求类型</label>
+<div class="field"><label for="iName" data-t="iName">Ihr Name / Betrieb</label><input type="text" id="iName" data-ph="iNamePh" placeholder="z. B. Café Müller"></div>
+<div class="field"><label for="iContact"><span data-t="iContact">Kontakt</span> <span class="req" aria-hidden="true">*</span></label><input type="text" id="iContact" required data-ph="iContactPh" placeholder="E-Mail oder Telefon"><p class="field-err" id="contactErr" role="alert" hidden></p></div>
+<div class="field"><label for="iType" data-t="iType">Anfragetyp</label>
 <select id="iType">
-<option value="file" data-t="optFile2">有文件打印（STL / 3MF / STEP）</option>
-<option value="rescue" data-t="optRescue2">只有照片、没有模型——我重新建模</option>
-<option value="batch" data-t="optBatch2">小商家小批量</option>
+<option value="file" data-t="optFile2">Druck aus Datei (STL / 3MF / STEP)</option>
+<option value="rescue" data-t="optRescue2">Nur Foto, kein Modell – ich konstruiere es neu</option>
+<option value="batch" data-t="optBatch2">Kleinserie für Betriebe</option>
 </select></div>
-<div class="field"><label for="iDate" data-t="iDate">期望交期</label><div class="date-wrap"><input type="date" id="iDate"></div><p class="fine" data-t="dateHint"></p><p class="field-err" id="dateErr" role="alert" hidden></p></div>
+<div class="field"><label for="iDate" data-t="iDate">Wunschtermin</label><div class="date-wrap"><input type="date" id="iDate"></div><p class="fine" data-t="dateHint"></p><p class="field-err" id="dateErr" role="alert" hidden></p></div>
 </div>
-<div class="rescue-guide" id="rescueGuide" hidden><b data-t="rescueGuideTitle">发照片时请写清三件事</b><p data-t="rescueGuideBody">零件装在哪台设备上，关键尺寸是多少，需要几件。照片可在本页添加。先判断能不能复刻，再报建模工时上限和总价。</p></div>
-<div class="field"><label for="iDesc"><span data-t="iDesc">零件描述</span> <span class="req" id="descReq" hidden aria-hidden="true">*</span></label>
-<textarea id="iDesc" maxlength="4000" data-ph="iDescPh" placeholder="用途、关键尺寸、受力 / 耐温要求、颜色……坏件救援请写明原零件装在哪台设备上。"></textarea><p class="field-err" id="descErr" role="alert" hidden></p></div>
-<p style="margin:0;color:var(--text-secondary);font-size:13px" data-t="iNote">材料、数量和估算区间会自动带入询价摘要（来自上方估算器）。</p>
+<div class="rescue-guide" id="rescueGuide" hidden><b data-t="rescueGuideTitle">Drei Angaben helfen mir weiter</b><p data-t="rescueGuideBody">An welchem Gerät sitzt das Teil, welche Hauptmaße hat es und wie viele Stück benötigen Sie? Das Foto können Sie auf dieser Seite hinzufügen. Ich prüfe zuerst die Machbarkeit und nenne dann Stundenobergrenze und Gesamtpreis.</p></div>
+<div class="field"><label for="iDesc"><span data-t="iDesc">Teilebeschreibung</span> <span class="req" id="descReq" hidden aria-hidden="true">*</span></label>
+<textarea id="iDesc" maxlength="4000" data-ph="iDescPh" placeholder="Einsatz, Hauptmaße, Last-/Temperaturanforderungen, Farbe … Bei Ersatzteilen: an welchem Gerät sitzt das Teil?"></textarea><p class="field-err" id="descErr" role="alert" hidden></p></div>
+<p style="margin:0;color:var(--text-secondary);font-size:13px" data-t="iNote">Material, Stückzahl und Schätzung werden aus dem Rechner oben übernommen.</p>
 <p class="fine"><span data-t="draftNote"></span> <a href="#faq" data-t="faqLink"></a></p>
 <p class="fine" data-t="replyNote"></p>
 </div>
 <div class="summary-box">
 <label class="toggle"><input type="checkbox" id="iFirstPartOffer"><span><b data-t="offerCheck">Erstteil-Angebot anfragen (9,90 €)</b><span data-t="offerSeparate">Die Schätzung zeigt reguläre Preise. Das Erstteil-Angebot wird separat nach Dateiprüfung bestätigt.</span></span></label>
-<div class="r-tag mono" style="font-size:11.5px;letter-spacing:.14em;color:var(--accent-on-dark)" data-t="sumTag">询价摘要 · 复制发送</div>
+<div class="r-tag mono" style="font-size:11.5px;letter-spacing:.14em;color:var(--accent-on-dark)" data-t="sumTag">Anfrage prüfen</div>
 <div class="sum-rows" id="summary"></div>
 <div id="photoThumb" hidden><img id="photoImg2" alt=""></div>
 <button type="button" id="pickFile" class="pickerBtn" data-t="pickFile"></button>
@@ -832,52 +838,52 @@ p,li,td,th,summary,.sec-sub,.tier-lab,.card,.step,.entry,h1,h2,h3{hyphens:auto;o
 <p class="fine" id="directNote" hidden data-t="directNote"></p>
 <span id="okCheck" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg></span><p role="status" id="status"></p>
 <div id="upBar" hidden><div id="upFill"></div></div>
-<button type="button" class="btn btn-ghost" id="btnCopy" data-t="btnCopy">复制询价摘要</button>
+<button type="button" class="btn btn-ghost" id="btnCopy" data-t="btnCopy">Zusammenfassung kopieren</button>
 <p class="fine"><span data-t="orEmail"></span> <a href="mailto:chenshunweng.1999@gmail.com?subject=%5BWedding%203D%5D%20Anfrage" style="color:var(--accent-on-dark)">chenshunweng.1999@gmail.com</a></p>
-<span class="copied" id="copiedMsg" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-t="copied">已复制</span></span>
+<span class="copied" id="copiedMsg" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-t="copied">Kopiert</span></span>
 </div>
 </div>
 </section>
 <section id="samples">
-<div class="sec-head"><span class="tag">SAMPLES</span><h2 data-t="samH">应用示例</h2></div>
-<p class="sec-sub" data-t="samSub">点选示例可带入材料。图片为渲染示意，实物按需打印。</p>
+<div class="sec-head"><span class="tag">SAMPLES</span><h2 data-t="samH">Anwendungsbeispiele</h2></div>
+<p class="sec-sub" data-t="samSub">Beispiel wählen, um das Material zu übernehmen. Abbildungen sind Renderings – gedruckt wird nach Bestellung.</p>
 <div class="grid3" id="sampleGrid"></div>
 </section>
 <section id="materials">
-<div class="sec-head"><span class="tag">MATERIALS</span><h2 data-t="matH">材料菜单</h2></div>
-<p class="sec-sub" data-t="matSub">常备工程材料，打印前按烘干规范处理。不确定选哪种？把用途告诉我，我按强度、温度和预算推荐。</p>
+<div class="sec-head"><span class="tag">MATERIALS</span><h2 data-t="matH">Materialien</h2></div>
+<p class="sec-sub" data-t="matSub">Sieben Materialien auf Lager, PETG ist das Standardmaterial. PA6-CF und PET-CF werden vor dem Druck im AMS HT bei 85 °C getrocknet. Die Materialwahl richtet sich nach Belastung, Temperatur und Einsatzumgebung und wird bei der Dateiprüfung festgelegt.</p>
 <div class="grid3" id="matGrid"></div><div class="cmp-wrap"><h3 data-t="cmpH"></h3><p class="cmp-sub" data-t="cmpSub"></p><div class="cmp-scroll"><table class="cmp" id="matTable"></table></div></div>
 </section>
 <section id="nozzles">
-<div class="sec-head"><span class="tag">NOZZLES</span><h2 data-t="nozH">喷嘴怎么选</h2></div>
-<p class="sec-sub" data-t="nozSub">三支碳化钨喷嘴全套齐备，碳纤材料也不怕磨。估算时选不准没关系，审图时会帮你定。</p>
+<div class="sec-head"><span class="tag">NOZZLES</span><h2 data-t="nozH">Welche Düse?</h2></div>
+<p class="sec-sub" data-t="nozSub">Drei Wolframkarbid-Düsen (0,4 / 0,6 / 0,8 mm). Für kohlefaserverstärkte Materialien (PA6-CF / PET-CF) ist 0,6 mm der Standard; im Zweifel entscheide ich bei der Dateiprüfung.</p>
 <div class="grid3">
 <div class="card nozzle">
 <svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><path d="M14 8h26v14l-8 18h-10l-8-18Z" fill="none" stroke="var(--accent)" stroke-width="2.4"/><circle cx="27" cy="46" r="2.4" fill="var(--accent)"/></svg>
-<div class="mm">0.4 <small>mm</small></div><h3 data-t="n1t">细节与试装</h3>
-<p data-t="n1p">小特征、螺纹孔、卡扣试装件。表面最细，适合先验证配合。</p><div class="bars"><div class="bar-row"><span data-t="barDetail"></span><span class="segs"><span class="seg-i on"></span><span class="seg-i on"></span><span class="seg-i on"></span></span></div><div class="bar-row"><span data-t="barSpeed"></span><span class="segs"><span class="seg-i on"></span><span class="seg-i"></span><span class="seg-i"></span></span></div><div class="bar-row"><span data-t="barStrength"></span><span class="segs"><span class="seg-i on"></span><span class="seg-i on"></span><span class="seg-i"></span></span></div></div>
+<div class="mm">0.4 <small>mm</small></div><h3 data-t="n1t">Details &amp; Probestücke</h3>
+<p data-t="n1p">Kleine Features, Gewinde, Clips. Feinste Oberfläche zur Passungsprüfung.</p><div class="bars"><div class="bar-row"><span data-t="barDetail"></span><span class="segs"><span class="seg-i on"></span><span class="seg-i on"></span><span class="seg-i on"></span></span></div><div class="bar-row"><span data-t="barSpeed"></span><span class="segs"><span class="seg-i on"></span><span class="seg-i"></span><span class="seg-i"></span></span></div><div class="bar-row"><span data-t="barStrength"></span><span class="segs"><span class="seg-i on"></span><span class="seg-i on"></span><span class="seg-i"></span></span></div></div>
 </div>
 <div class="card nozzle best">
 <svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><path d="M12 8h30v14l-9 18H21l-9-18Z" fill="none" stroke="var(--accent)" stroke-width="2.4"/><circle cx="27" cy="46" r="3.6" fill="var(--accent)"/></svg>
-<div class="mm">0.6 <small>mm</small></div><h3 data-t="n2t">CF 强度主力</h3>
-<p data-t="n2p">碳纤材料（PA6-CF / PET-CF）默认选择：流量高、不易堵、层间结合更强。</p>
-<p style="margin-top:10px"><span class="pill" data-t="n2pill">推荐默认</span></p><div class="bars"><div class="bar-row"><span data-t="barDetail"></span><span class="segs"><span class="seg-i on"></span><span class="seg-i on"></span><span class="seg-i"></span></span></div><div class="bar-row"><span data-t="barSpeed"></span><span class="segs"><span class="seg-i on"></span><span class="seg-i on"></span><span class="seg-i"></span></span></div><div class="bar-row"><span data-t="barStrength"></span><span class="segs"><span class="seg-i on"></span><span class="seg-i on"></span><span class="seg-i on"></span></span></div></div>
+<div class="mm">0.6 <small>mm</small></div><h3 data-t="n2t">CF-Festigkeit</h3>
+<p data-t="n2p">Standard für Kohlefaser (PA6-CF / PET-CF): hoher Durchfluss, weniger Verstopfung, stärkere Schichten.</p>
+<p style="margin-top:10px"><span class="pill" data-t="n2pill">Empfohlen</span></p><div class="bars"><div class="bar-row"><span data-t="barDetail"></span><span class="segs"><span class="seg-i on"></span><span class="seg-i on"></span><span class="seg-i"></span></span></div><div class="bar-row"><span data-t="barSpeed"></span><span class="segs"><span class="seg-i on"></span><span class="seg-i on"></span><span class="seg-i"></span></span></div><div class="bar-row"><span data-t="barStrength"></span><span class="segs"><span class="seg-i on"></span><span class="seg-i on"></span><span class="seg-i on"></span></span></div></div>
 </div>
 <div class="card nozzle">
 <svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><path d="M10 8h34v14l-10 18H20L10 22Z" fill="none" stroke="var(--accent)" stroke-width="2.4"/><circle cx="27" cy="46" r="5" fill="var(--accent)"/></svg>
-<div class="mm">0.8 <small>mm</small></div><h3 data-t="n3t">大件与治具</h3>
-<p data-t="n3p">大尺寸、厚壁、赶工期。速度优先，表面纹理更明显。</p><div class="bars"><div class="bar-row"><span data-t="barDetail"></span><span class="segs"><span class="seg-i on"></span><span class="seg-i"></span><span class="seg-i"></span></span></div><div class="bar-row"><span data-t="barSpeed"></span><span class="segs"><span class="seg-i on"></span><span class="seg-i on"></span><span class="seg-i on"></span></span></div><div class="bar-row"><span data-t="barStrength"></span><span class="segs"><span class="seg-i on"></span><span class="seg-i on"></span><span class="seg-i"></span></span></div></div>
+<div class="mm">0.8 <small>mm</small></div><h3 data-t="n3t">Großteile &amp; Vorrichtungen</h3>
+<p data-t="n3p">Große, dickwandige Teile oder Eilaufträge. Tempo vor Oberflächenfeinheit.</p><div class="bars"><div class="bar-row"><span data-t="barDetail"></span><span class="segs"><span class="seg-i on"></span><span class="seg-i"></span><span class="seg-i"></span></span></div><div class="bar-row"><span data-t="barSpeed"></span><span class="segs"><span class="seg-i on"></span><span class="seg-i on"></span><span class="seg-i on"></span></span></div><div class="bar-row"><span data-t="barStrength"></span><span class="segs"><span class="seg-i on"></span><span class="seg-i on"></span><span class="seg-i"></span></span></div></div>
 </div>
 </div>
 </section>
 <section id="pricing">
-<div class="sec-head"><span class="tag">PRICING</span><h2 data-t="priH">价格锚点</h2></div>
-<p class="sec-sub" data-t="priSub">先给你一个量级感，免得询价像开盲盒。价格为估算，不另计增值税（小企业豁免，§ 19 UStG），最终以审图后书面报价为准。</p>
+<div class="sec-head"><span class="tag">PRICING</span><h2 data-t="priH">Preisbeispiele</h2></div>
+<p class="sec-sub" data-t="priSub">Schätzwerte, keine Umsatzsteuer nach § 19 UStG (Kleinunternehmer). Verbindlich ist das schriftliche Angebot nach der Prüfung.</p>
 <div class="price-grid" id="priceGrid">
-<div class="card price-card"><span class="pill grey" data-t="p1tag">单件功能件</span><div class="amt"><span data-eur-min="15" data-eur-max="35">€15–35</span></div><p data-t="p1p">PETG / ASA 支架、外壳类，含审图与出货前照片。</p></div>
-<div class="card price-card"><span class="pill grey">PETG × 50</span><div class="amt"><span data-eur-min="6" data-eur-max="10">€6–10</span><small data-t="pPer"> / 件</small></div><p data-t="p2p">标准材料小批量，阶梯价已含。</p></div>
-<div class="card price-card"><span class="pill grey">CAD</span><div class="amt"><span data-eur-min="60">€60</span><small data-t="pHour"> / 小时</small></div><p data-t="p3p">坏件测绘建模、改图优化。先报工时上限，再开工。</p></div>
-<div class="card price-card"><span class="pill grey" data-t="p4tag">小商家月包</span><div class="amt"><span data-eur-min="199">€199</span><small data-t="pMonth"> 起 / 月</small></div><p data-t="p4p">每月含 12 件小批量额度，超出按批量价 8 折；优先排产 + 出货前照片确认，适合咖啡馆与工作室。</p></div>
+<div class="card price-card"><span class="pill grey" data-t="p1tag">Einzelnes Funktionsteil</span><div class="amt"><span data-eur-min="15" data-eur-max="35">€15–35</span></div><p data-t="p1p">PETG-/ASA-Halter oder Gehäuse, inkl. Check und Foto.</p></div>
+<div class="card price-card"><span class="pill grey">PETG × 50</span><div class="amt"><span data-eur-min="6" data-eur-max="10">€6–10</span><small data-t="pPer">/Stück</small></div><p data-t="p2p">Kleinserie im Standardmaterial; Staffelpreise inklusive.</p></div>
+<div class="card price-card"><span class="pill grey">CAD</span><div class="amt"><span data-eur-min="60">€60</span><small data-t="pHour"> /h</small></div><p data-t="p3p">Kleine Änderungen ab 30 €, Ersatzteil-Modellierung ab 60 €/h. Stundenobergrenze vor Start.</p></div>
+<div class="card price-card"><span class="pill grey" data-t="p4tag">Monatspaket Betriebe</span><div class="amt"><span data-eur-min="199">€199</span><small data-t="pMonth"> / Monat (ab)</small></div><p data-t="p4p">12 Kleinteile pro Monat inklusive, darüber 20 % Rabatt auf Staffelpreise; Priorität + Foto vor Versand, für Cafés und Studios.</p></div>
 </div>
 <div class="tier"><h3 data-t="tierH"></h3><p class="tier-sub" data-t="tierSub"></p>
 <div class="tier-row"><span class="tier-lab" data-t="tierSingle"></span><span class="tier-track"><span class="tier-fill" style="left:43%;width:57%"></span></span><span class="tier-val"><span data-eur-min="15" data-eur-max="35">€15–35</span></span></div>
@@ -885,87 +891,87 @@ p,li,td,th,summary,.sec-sub,.tier-lab,.card,.step,.entry,h1,h2,h3{hyphens:auto;o
 <div class="tier-row"><span class="tier-lab" data-t="tierLead"></span><span class="tier-track"><span class="tier-fill soft" style="left:0;width:40%"></span></span><span class="tier-val" data-t="tierLeadVal"></span></div>
 <div class="tier-row"><span class="tier-lab" data-t="tierRush"></span><span class="tier-track"><span class="tier-fill soft" style="left:0;width:56%"></span></span><span class="tier-val">+40%</span></div>
 </div>
-<h3 id="faq" data-t="faqH">常见问题</h3>
+<h3 id="faq" data-t="faqH">Häufige Fragen</h3>
 <details>
-<summary data-t="d5t">支持哪些文件格式？</summary>
-<p data-t="d5p">STL、3MF、STEP / STP 都可以，选好后浏览器里就能预览。坏件救援没有文件也没关系，发照片加尺寸即可。</p>
+<summary data-t="d5t">Welche Dateiformate werden unterstützt?</summary>
+<p data-t="d5p">STL, 3MF und STEP/STP – die Vorschau läuft direkt im Browser. Ohne Datei geht es auch: Foto plus Maße genügen für die Ersatzteil-Rettung.</p>
 </details>
 <details>
-<summary data-t="d6t">没有文件怎么办？</summary>
-<p data-t="d6p">选「只有照片、没有模型」，在描述里写清原零件装在哪台设备上、关键尺寸和照片说明，我先评估能不能建模复刻，再报工时上限。</p>
+<summary data-t="d6t">Ich habe keine Datei – was dann?</summary>
+<p data-t="d6p">„Nur Foto, kein Modell“ wählen und in der Beschreibung angeben, wo das Teil eingebaut war, plus Hauptmaße. Ich prüfe zuerst, ob sich das Teil nachmodellieren lässt, und nenne eine Stundenobergrenze.</p>
 </details>
 <details>
-<summary data-t="d7t">价格怎么定？</summary>
-<p data-t="d7p">询价与审图报价不收费。最终报价按打印时长、材料用量、后处理与审图综合核定，审图后书面确认；需要建模时另行报价，先报工时上限。报价 14 天有效，过期重新确认材料与排期。10 件起有批量折扣，急件约 +40%。页面估算只是初步量级，最终以审图后的书面报价为准。</p>
+<summary data-t="d7t">Wie setzt sich der Preis zusammen?</summary>
+<p data-t="d7p">Anfrage, Prüfung und Angebot sind kostenlos. Der Endpreis wird nach Druckzeit, Materialverbrauch, Nachbearbeitung und Dateiprüfung kalkuliert und nach der Prüfung schriftlich bestätigt. Modellierung wird gesondert angeboten, mit Stundenobergrenze vorab. Das Angebot gilt 14 Tage, danach bestätige ich Material und Termin neu. Ab 10 Stück gibt es Staffelrabatt, Eilaufträge ca. +40 %. Die Schätzung ist ein Richtwert – verbindlich ist das schriftliche Angebot nach der Dateiprüfung.</p>
 </details>
 <details>
-<summary data-t="d10t">为什么估算是区间？最低 €15 是什么意思？</summary>
-<p data-t="d10p">区间反映的是审图后才能定准的部分：支撑结构、打印方向与后处理。常规 €15 起，包含审图、上机准备与后处理。符合条件的新客户首件另按 €9.90 报价。最终以审图后的书面报价为准。</p>
+<summary data-t="d10t">Warum zeigt der Estimator eine Spanne – und was bedeutet der Mindestpreis von 15 €?</summary>
+<p data-t="d10p">Die Spanne bildet ab, was sich erst nach der Dateiprüfung genau sagen lässt: Stützstruktur, Druckorientierung und Nachbearbeitung. Der reguläre Mindestpreis von 15 € deckt Prüfung, Maschineneinrichtung und Nachbearbeitung. Für ein erstes passendes Druckteil gibt es das separate Angebot für 9,90 €. Verbindlich ist das schriftliche Angebot nach der Prüfung.</p>
 </details>
 <details>
-<summary data-t="d8t">文件太大怎么办？</summary>
-<p data-t="d8p">单文件上限 25 MB。太大的话先压缩（zip），或把文件传到网盘后在询价区贴分享链接，我照样能审图。</p>
+<summary data-t="d8t">Meine Datei ist zu groß – was tun?</summary>
+<p data-t="d8p">Maximal 25 MB pro Datei. Größere Dateien bitte als ZIP komprimieren oder über einen Freigabelink (Cloud) im Anfragefeld bereitstellen.</p>
 </details>
 <details>
-<summary data-t="d9t">我的文件会被如何处理？隐私有保障吗？</summary>
-<p data-t="d9p">文件仅用于审图、报价与打印，未经你同意不转交第三方。估算器里的预览只在你的浏览器本地解析，只有发送询价时才会传输。为方便复购，文件与打印参数会留档；你随时可以要求删除。</p>
+<summary data-t="d9t">Was passiert mit meiner Datei – bleibt sie privat?</summary>
+<p data-t="d9p">Ihre Datei wird nur für Prüfung, Angebot und Druck verwendet und nicht ohne Ihre Zustimmung an Dritte weitergegeben. Die Vorschau im Estimator läuft lokal in Ihrem Browser; übertragen wird die Datei erst, wenn Sie die Anfrage absenden. Für Nachbestellungen bleiben Datei und Druckparameter archiviert – auf Wunsch lösche ich sie jederzeit.</p>
 </details>
 <details>
-<summary data-t="d1t">交期与急件怎么算？</summary>
-<p data-t="d1p">常规 2–5 个工作日，视排产和材料烘干时间。急件先问档期，确认能做再收急件费（约 +40%）；做不到会直说，不接了再拖。预计晚于承诺交期时，至少提前一个工作日主动告知，你可选继续等待或取消。</p>
+<summary data-t="d1t">Lieferzeit und Eilaufträge?</summary>
+<p data-t="d1p">Regulär 2–5 Werktage inklusive Trocknung und Einplanung. Eilaufträge nur nach Terminbestätigung, Aufpreis ca. +40 %; wenn kein Slot frei ist, sage ich das direkt. Ist eine Verzögerung absehbar, melde ich mich mindestens einen Werktag vor dem zugesagten Termin; Sie können dann warten oder stornieren.</p>
 </details>
 <details>
-<summary data-t="d2t">打印失败 / 尺寸不对怎么办？</summary>
-<p data-t="d2p">我的参数或机器问题导致失败，同一问题免费重打一次，寄送费用我承担；仍失败则退款或协商解决。因文件本身尺寸错误导致的配合问题，审图时我会尽量提前指出；试装件就是为了先花小钱验证。</p>
+<summary data-t="d2t">Fehldruck oder Maßabweichung?</summary>
+<p data-t="d2p">Fehler durch meine Parameter oder die Maschine: ein kostenloser Neudruck für dasselbe Problem, Versandkosten trage ich. Gelingt es dann immer noch nicht, erstatte ich den Betrag oder wir finden eine andere Lösung. Maßfehler in der Datei spreche ich bei der Prüfung an und empfehle ein Probestück zur Passungskontrolle.</p>
 </details>
 <details>
-<summary data-t="d4t">怎么付款？</summary>
-<p data-t="d4p">审图后先收到书面报价，确认并付款后开始打印；支持银行转账，可开具发票。</p>
+<summary data-t="d4t">Wie läuft die Zahlung?</summary>
+<p data-t="d4p">Nach der Prüfung erhalten Sie ein schriftliches Angebot; nach Bestätigung und Zahlung beginnt der Druck. Überweisung möglich, Rechnung auf Wunsch.</p>
 </details>
 <details>
-<summary data-t="d3t">哪些件不接？</summary>
-<p data-t="d3p">安全关键承重件（刹车、吊挂人身等）只做外形原型，不作强度保证。食品直接接触件、医疗植入相关不接。SLA / SLS / 金属件可帮你转介合作方。</p>
+<summary data-t="d3t">Was nehme ich nicht an?</summary>
+<p data-t="d3p">Sicherheitskritische Tragteile nur als Formprototyp ohne Festigkeitszusage. Keine Lebensmittelkontakt- oder Implantatteile. SLA/SLS/Metall vermittle ich weiter.</p>
 </details>
 <details>
-<summary data-t="d11t">零件超过成型尺寸怎么办？</summary>
-<p data-t="d11p">主喷嘴成型尺寸 256 × 256 × 260 mm。超出时可分件打印再拼接（定位销 / 胶接），审图时评估接缝位置与强度；不适合分件的会直说并帮你转介大尺寸打印。先发文件，我评估后再报价。</p>
+<summary data-t="d11t">Mein Teil ist größer als der Bauraum – was dann?</summary>
+<p data-t="d11p">Der Bauraum der Hauptdüse beträgt 256 × 256 × 260 mm. Größere Teile drucke ich in Segmenten und füge sie mit Passstiften / Klebung zusammen; Nahtlage und Festigkeit prüfe ich vorab. Passt das nicht, sage ich es direkt und vermittle einen Großformat-Druck. Datei senden – ich prüfe zuerst, dann das Angebot.</p>
 </details>
 <details>
-<summary data-t="d12t">户外 / 日晒环境用什么材料？</summary>
-<p data-t="d12p">户外首选 ASA，抗紫外线；PETG 可作次选。PLA 不耐热、不建议户外。靠近热源选 PET-CF，高强度受力选 PA6-CF。审图时会按使用环境推荐材料，不会用错料凑数。</p>
+<summary data-t="d12t">Welches Material für draußen / Sonne?</summary>
+<p data-t="d12p">Für draußen ist ASA die erste Wahl (UV-beständig), PETG die zweite. PLA ist nicht hitzebeständig und für draußen nicht zu empfehlen. Nahe Wärmequellen PET-CF, für hohe Belastung PA6-CF. Bei der Prüfung empfehle ich das Material passend zur Umgebung.</p>
 </details>
 <details>
-<summary data-t="d13t">文件留多久？可以要求删除吗？</summary>
-<p data-t="d13p">估算与预览只在你的浏览器本地解析，不上传。发送询价后，文件仅用于审图、报价与打印，下载链接 7 天后失效；为方便复购会留档，你随时可以要求删除，收到要求后 7 天内删除留档并回复确认，法定保存义务除外。删除后复购需重新发文件。</p>
+<summary data-t="d13t">Wie lange bleibt meine Datei gespeichert – kann ich sie löschen lassen?</summary>
+<p data-t="d13p">Schätzung und Vorschau laufen lokal in Ihrem Browser, ohne Upload. Nach dem Absenden der Anfrage wird die Datei nur für Prüfung, Angebot und Druck verwendet; der Download-Link läuft nach 7 Tagen ab. Für Nachbestellungen bleibt sie archiviert – auf Wunsch lösche ich die Archivierung innerhalb von 7 Tagen und bestätige die Löschung, gesetzliche Aufbewahrungspflichten ausgenommen. Danach ist für eine Nachbestellung ein erneuter Upload nötig.</p>
 </details>
 <details>
-<summary data-t="d14t">取消与退款怎么算？</summary>
-<p data-t="d14p">确认报价并付款后，开工前取消全额退款。开工后取消，按已发生的材料与机时结算，余款退回。你的法定权利不受影响。</p>
+<summary data-t="d14t">Storno und Rückerstattung?</summary>
+<p data-t="d14p">Nach Bestätigung und Zahlung: Storno vor Arbeitsbeginn mit voller Rückerstattung. Nach Arbeitsbeginn rechne ich bereits angefallenes Material und Maschinenzeit ab und erstatte den Rest. Ihre gesetzlichen Rechte bleiben unberührt.</p>
 </details>
 <details>
-<summary data-t="d15t">照片确认不满意怎么办？</summary>
-<p data-t="d15p">实物明显偏离报价规格时，免费重打。属于审美差异的，先协商改版方案与报价，你确认后再改。</p>
+<summary data-t="d15t">Foto erhalten, aber nicht zufrieden?</summary>
+<p data-t="d15p">Weicht das Teil deutlich von der Angebotsbeschreibung ab, drucke ich kostenlos neu. Geht es um Geschmack oder Aussehen, besprechen wir zuerst Änderung und Preis; geändert wird erst nach Ihrer Bestätigung.</p>
 </details>
 </section>
 <section id="process">
-<div class="sec-head"><span class="tag">PROCESS</span><h2 data-t="proH">怎么做</h2></div>
-<p class="sec-sub" data-t-html="proSub">四步：发文件<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>审图报价<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>打印<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>照片确认后自提或寄送。</p>
+<div class="sec-head"><span class="tag">PROCESS</span><h2 data-t="proH">So läuft es</h2></div>
+<p class="sec-sub" data-t-html="proSub">Vier Schritte: Datei senden<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>Prüfung und Angebot<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>Druck<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>Foto-Bestätigung, dann Abholung oder Versand.</p>
 <p class="fine" data-t="replyNote"></p>
 <div class="steps">
-<div class="step"><div class="n">1</div><h3 data-t="s1t">发文件或照片</h3><p data-t="s1p">通过询价单发送 STL、STEP 或标注尺寸的照片；进度会通过你留下的联系方式更新。</p></div>
-<div class="step"><div class="n">2</div><h3 data-t="s2t">工程师审图报价</h3><p data-t="s2p">壁厚、公差、方向、材料逐项看过，给书面报价和交期。</p></div>
-<div class="step"><div class="n">3</div><h3 data-t="s3t">打印 + 出货前照片</h3><p data-t="s3p">烘干、打印、去支撑、简单后处理；发货 / 自提前发实物照片确认。</p></div>
-<div class="step"><div class="n">4</div><h3 data-t="s4t">自提或寄送 · 档案留存</h3><p data-t="s4p">Wedding 预约自提或同城寄送。文件与参数留档，复购一句话。</p></div>
+<div class="step"><div class="n">1</div><h3 data-t="s1t">Datei oder Foto senden</h3><p data-t="s1p">STL, STEP oder Foto mit Hauptmaßen über das Anfrageformular senden. Fortschritt melde ich über den von Ihnen angegebenen Kontaktweg.</p></div>
+<div class="step"><div class="n">2</div><h3 data-t="s2t">Ingenieur-Check &amp; Angebot</h3><p data-t="s2p">Wandstärke, Toleranzen, Ausrichtung, Material – schriftliches Angebot und Termin.</p></div>
+<div class="step"><div class="n">3</div><h3 data-t="s3t">Druck + Foto vor Versand</h3><p data-t="s3p">Trocknen, drucken, Support entfernen, leichte Nacharbeit; Foto vor Abholung/Versand.</p></div>
+<div class="step"><div class="n">4</div><h3 data-t="s4t">Abholung oder Versand</h3><p data-t="s4p">Abholung in Wedding nach Termin oder Versand. Datei und Druckparameter werden archiviert und bei Nachbestellungen wiederverwendet.</p></div>
 </div>
-<p class="fine process-gate" data-t="processGate">确认报价是决定点：确认前不打印，确认并付款后才开工。</p>
+<p class="fine process-gate" data-t="processGate">Die Angebotsbestätigung ist der Entscheidungspunkt: Vorher wird nichts gedruckt, gearbeitet wird erst nach Bestätigung und Zahlung.</p>
 </section>
 <section id="trust">
-<div class="sec-head"><span class="tag">QUALITY</span><h2 data-t="truH">为什么找我</h2></div>
-<p class="sec-sub" data-t="truSub">一台机器的产能有限，所以更要把每一件做对。</p>
+<div class="sec-head"><span class="tag">QUALITY</span><h2 data-t="truH">Warum hier?</h2></div>
+<p class="sec-sub" data-t="truSub">Ein X2D, ein Ingenieur. Die Kapazität ist auf Kleinserien von 1–50 Stück ausgelegt; gedruckt wird erst nach der Dateiprüfung.</p>
 <div class="trust">
-<div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16M4 4h13l-2 4H6"/><path d="M8 8v4M11 8v3M14 8v4"/><path d="M4 20h9"/></svg></div><div><h3 data-t="t1t">制造工程师审图</h3><p data-t="t1p">本职是生产工程方向的制造设计。壁厚、公差、受力方向，打印前先把坑填上。</p></div></div>
-<div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a2 2 0 0 1 4 0v9.3a4.5 4.5 0 1 1-4 0Z"/><path d="M12 9v7"/><circle cx="12" cy="17.5" r="1.6"/></svg></div><div><h3 data-t="t2t">工程材料真烘干</h3><p data-t="t2p">PA6-CF / PET-CF 经 AMS HT 85°C 烘干，碳化钨喷嘴打碳纤材料。强度件不用 PLA 凑数。</p></div></div>
-<div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 5.5v5c0 4.6 3 8.4 7 10 4-1.6 7-5.4 7-10v-5Z"/><path d="m9 11.5 2 2 4-4.5"/></svg></div><div><h3 data-t="t3t">照片确认 + 失败重打</h3><p data-t="t3p">出货前发实物照片；我的问题免费重打。中文把材料和公差讲清楚，不用猜。</p></div></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16M4 4h13l-2 4H6"/><path d="M8 8v4M11 8v3M14 8v4"/><path d="M4 20h9"/></svg></div><div><h3 data-t="t1t">Check durch Fertigungsingenieur</h3><p data-t="t1p">Hauptberuf: fertigungsgerechte Konstruktion in der Produktionstechnik. Geprüft werden Wandstärke, Toleranzen, Support und die Lastrichtung der Schichtlinien; Risiken stehen im Angebot.</p></div></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a2 2 0 0 1 4 0v9.3a4.5 4.5 0 1 1-4 0Z"/><path d="M12 9v7"/><circle cx="12" cy="17.5" r="1.6"/></svg></div><div><h3 data-t="t2t">Echte Trocknung für Technikmaterial</h3><p data-t="t2p">PA6-CF / PET-CF werden im AMS HT bei 85 °C getrocknet. Wolframkarbid-Düsen für kohlefaserverstärkte Materialien verringern Maßdrift durch Düsenverschleiß. Festigkeitsteile werden nicht aus PLA gedruckt.</p></div></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 5.5v5c0 4.6 3 8.4 7 10 4-1.6 7-5.4 7-10v-5Z"/><path d="m9 11.5 2 2 4-4.5"/></svg></div><div><h3 data-t="t3t">Foto-Bestätigung + Neudruck</h3><p data-t="t3p">Foto des fertigen Teils vor der Übergabe. Fehler durch meine Parameter oder die Maschine: kostenloser Neudruck. Kommunikation auf Deutsch, Englisch oder Chinesisch.</p></div></div>
 </div>
 </section>
 </main>
@@ -976,13 +982,13 @@ p,li,td,th,summary,.sec-sub,.tier-lab,.card,.step,.entry,h1,h2,h3{hyphens:auto;o
 <div class="wrap f-in">
 <div>
 <b>WEDDING·3D</b>
-<p data-t="foot1">柏林 Wedding 本地小批量工程材料 3D 打印 · 预约自提（Wedding）· 中 / 德 / 英沟通</p>
-<p data-t="foot2">设备：Bambu Lab X2D · AMS 2 Pro · AMS HT（85°C 烘干）· 碳化钨喷嘴 0.4 / 0.6 / 0.8 mm</p>
-<span class="proto" data-t="footProto">价格为估算，不另计增值税（小企业豁免，§ 19 UStG），最终以审图后书面报价为准</span>
+<p data-t="foot1">Kleinserie in technischen Materialien, Berlin Wedding · Abholung nach Termin (Wedding) · CN / DE / EN</p>
+<p data-t="foot2">Gerät: Bambu Lab X2D · AMS 2 Pro · AMS HT (85 °C Trocknung) · Wolframkarbid-Düsen 0,4 / 0,6 / 0,8 mm</p>
+<span class="proto" data-t="footProto">Preise sind Schätzungen, keine Umsatzsteuer nach § 19 UStG (Kleinunternehmer) – verbindlich ist das Angebot nach Datei-Check</span>
 </div>
 <div>
-<p><b data-t="footNav">快速入口</b></p>
-<p><a href="#estimator" data-t="navQuote2">报价估算</a> · <a href="#inquiry" data-t="ctaAsk2">发询价单</a> · <a href="#samples" data-t="navSamples2">应用示例</a> · <a href="#materials" data-t="navMat">材料</a> · <a href="#process" data-t="navProcess">流程</a></p>
+<p><b data-t="footNav">Schnellzugriff</b></p>
+<p><a href="#estimator" data-t="navQuote2">Preisrechner</a> · <a href="#inquiry" data-t="ctaAsk2">Anfrage senden</a> · <a href="#samples" data-t="navSamples2">Beispiele</a> · <a href="#materials" data-t="navMat">Material</a> · <a href="#process" data-t="navProcess">Ablauf</a></p>
 <p><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
 </div>
 </div>
@@ -1053,7 +1059,7 @@ badge:"柏林 Wedding 本地 · 预约自提 · 中 / 德 / 英沟通",
 offerPrice:"€9.90",offerTitle:"新客户首件",offerDetails:"50 g 及以下 · Wedding 自提",offerConditions:"限已有可直接打印文件的简单 PLA 或 PETG 小件，不含建模、加急或邮寄。审图后确认。",offerCta:"咨询首件优惠",offerCheck:"申请 €9.90 首件优惠",offerSeparate:"估价器显示常规价格。符合首件优惠条件的，审图后单独确认。",offerSummary:"首件优惠",
 h1:"小批量功能件，<br>先经<em>工程师审图</em>，<br>再上机打印。",
 lead:"1–50 件工程材料小批量：支架、外壳、治具与停产坏件。设备 Bambu Lab X2D（256×256×260 mm），AMS HT 85°C 烘干，碳化钨喷嘴 0.4 / 0.6 / 0.8 mm。打印前审图：壁厚、公差、受力方向，书面报价确认后再开工。",
-ctaQuote:"立即估算<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",ctaAsk:"发询价单",ctaAsk2:"发询价单",heroNote:"工程师审图 · 工程材料齐全 · Wedding 预约自提 · 24 小时内回复。没有模型？发一张标注尺寸的照片也能初步评估。",
+ctaQuote:"立即估算<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",ctaAsk:"发询价单",ctaAsk2:"发询价单",heroNote:"没有模型？发一张标注尺寸的照片也能初步评估。",
 machineTag:"双喷嘴 · 主动腔温",specAms:"HT 85°C 烘干 · PA6-CF / PET-CF 防潮",specNozzle:"碳化钨喷嘴 · 纤维材料耐磨",specVol:"主喷嘴成型尺寸 (mm)",specQtyUnit:"件",specQty:"试装 1 件<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>小批量复购",
 e1t:"有文件，直接打印",e1p:"上传 STL / STEP 后先审图：壁厚、支撑、打印方向与材料，确认后给书面报价。",eGo:"去估算<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",
 e2tag:"坏件救援",e2t:"没有文件？发照片询价",e2p:"坏掉的旋钮、卡扣和支架都能先看。发照片，写关键尺寸和装在哪台设备上，我先判断能不能复刻。",eGo2:"照片询价<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",
@@ -1103,7 +1109,7 @@ badge:"Berlin Wedding · Abholung nach Termin · CN / DE / EN",
 offerPrice:"9,90 €",offerTitle:"Dein erstes Druckteil",offerDetails:"Bis 50 g · Neukunden · Abholung im Wedding",offerConditions:"Für ein einfaches Teil in PLA oder PETG mit druckfertiger Datei. Ohne Modellierung, Eilauftrag oder Versand. Nach Dateiprüfung.",offerCta:"Erstteil anfragen",offerCheck:"Erstteil-Angebot anfragen (9,90 €)",offerSeparate:"Die Schätzung zeigt reguläre Preise. Das Erstteil-Angebot wird separat nach Dateiprüfung bestätigt.",offerSummary:"Erstteil-Angebot",
 h1:"Funktionsteile in Kleinserie –<br>erst <em>Ingenieur-Check</em>,<br>dann Druck.",
 lead:"Kleinserien von 1–50 Stück in technischen Materialien: Halter, Gehäuse, Vorrichtungen und nicht mehr erhältliche Ersatzteile. Bambu Lab X2D (256×256×260 mm), AMS HT mit 85 °C Trocknung, Wolframkarbid-Düsen 0,4 / 0,6 / 0,8 mm. Vor dem Druck prüfe ich Wandstärke, Toleranzen und Lastrichtung; gestartet wird erst nach schriftlichem Angebot.",
-ctaQuote:"Preis schätzen<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",ctaAsk:"Anfrage senden",ctaAsk2:"Anfrage senden",heroNote:"Ingenieur-Check · technische Materialien · Abholung Wedding · Antwort innerhalb von 24 h. Kein Modell? Ein Foto mit Maßen reicht für die erste Einschätzung.",
+ctaQuote:"Preis schätzen<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",ctaAsk:"Anfrage senden",ctaAsk2:"Anfrage senden",heroNote:"Kein Modell? Ein Foto mit Maßen reicht für die erste Einschätzung.",
 machineTag:"Dual-Nozzle · beheizte Kammer",specAms:"AMS HT 85 °C Trocknung · PA6-CF / PET-CF",specNozzle:"Wolframkarbid-Düsen · faserfest",specVol:"Bauraum Hauptdüse (mm)",specQtyUnit:"Stk.",specQty:"1 Probestück<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>Kleinserie",
 e1t:"Datei vorhanden, direkt drucken",e1p:"STL / STEP hochladen – ich prüfe Wandstärke, Support, Druckausrichtung und Material und erstelle danach ein schriftliches Angebot.",eGo:"Zum Rechner<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",
 e2tag:"Ersatzteil-Rettung",e2t:"Keine Datei? Foto senden",e2p:"Defekte Knöpfe, Clips und Halter schaue ich mir an. Foto senden, Hauptmaße und Gerät angeben. Ich prüfe zuerst die Machbarkeit.",eGo2:"Mit Foto anfragen<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",
@@ -1153,7 +1159,7 @@ badge:"Berlin Wedding local · pickup by appointment · CN / DE / EN",
 offerPrice:"€9.90",offerTitle:"Your first printed part",offerDetails:"Up to 50 g · New customers · Pickup in Wedding",offerConditions:"For one simple PLA or PETG part from a print-ready file. Modelling, rush service and shipping are excluded. Subject to file review.",offerCta:"Request first part",offerCheck:"Request the €9.90 first-part offer",offerSeparate:"The estimator shows regular prices. I confirm the first-part offer separately after the file review.",offerSummary:"First-part offer",
 h1:"Small-batch functional parts,<br><em>engineer-reviewed</em> first,<br>then printed.",
 lead:"Small batches of 1–50 pieces in engineering materials: brackets, enclosures, jigs and discontinued spare parts. Bambu Lab X2D (256×256×260 mm), AMS HT drying at 85 °C, tungsten carbide nozzles 0.4 / 0.6 / 0.8 mm. Every file is reviewed for wall thickness, tolerances and load direction before a written quote.",
-ctaQuote:"Estimate price<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",ctaAsk:"Send an inquiry",ctaAsk2:"Send an inquiry",heroNote:"Engineer file review · engineering materials in stock · Wedding pickup · reply within 24 h. No model? A photo with dimensions works for an initial review.",
+ctaQuote:"Estimate price<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",ctaAsk:"Send an inquiry",ctaAsk2:"Send an inquiry",heroNote:"No model? A photo with dimensions is enough for an initial review.",
 machineTag:"Dual nozzle · heated chamber",specAms:"AMS HT 85 °C drying · PA6-CF / PET-CF",specNozzle:"Tungsten carbide nozzles · fibre-proof",specVol:"Main-nozzle build volume (mm)",specQtyUnit:"pcs",specQty:"1 test piece<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>small batch",
 e1t:"Have a file? Print it",e1p:"Upload STL / STEP. I review wall thickness, supports, print orientation and material, then send a written quote.",eGo:"Go to estimator<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",
 e2tag:"Spare-part rescue",e2t:"No file? Send a photo",e2p:"Broken knobs, clips and brackets are welcome. Send a photo with key dimensions and the device it fits. I check feasibility first.",eGo2:"Ask with a photo<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",
@@ -1209,9 +1215,20 @@ function eurRange(low,high){return lang==="de"?eurNumber(low)+"–"+eur(high):eu
 function qtyUnitFor(q){return lang==="en"&&q===1?"pc":T[lang].qtyUnit}
 function matById(id){for(var i=0;i<MATERIALS.length;i++)if(MATERIALS[i].id===id)return MATERIALS[i];return MATERIALS[0]}
 
-function renderStatic(){if(typeof window!=="undefined"){$("motionToggle").setAttribute("aria-label",$("assembly").classList.contains("paused")?T[lang].play:T[lang].pause);$("motionToggleText").textContent=$("assembly").classList.contains("paused")?T[lang].play:T[lang].pause}var d=T[lang];document.title=T[lang].title;document.querySelectorAll("[data-eur-min]").forEach(function(el){var a=+el.dataset.eurMin,b=el.dataset.eurMax;el.textContent=b==null?eur(a):eurRange(a,+b)});var md=document.querySelector('meta[name="description"]');if(md&&d.metaDesc)md.content=d.metaDesc;var ogt=document.querySelector('meta[property="og:title"]');if(ogt)ogt.content=d.title;var ogd=document.querySelector('meta[property="og:description"]');if(ogd&&d.metaDesc)ogd.content=d.metaDesc;
+// A visitor’s saved/browser language controls the UI, never the canonical URL.
+function syncRouteMetadata(){
+  const code=new URLSearchParams(location.search).get("lang");
+  const lang=(code==="en"||code==="zh")?code:"de";
+  const href="https://www.chenshunweng.com/wedding-3d-print/"+(lang==="de"?"":"?lang="+lang);
+  document.title=T[lang].title;
+  document.querySelector('link[rel="canonical"]').href=href;
+  document.querySelector('meta[property="og:url"]').content=href;
+  document.querySelector('meta[property="og:locale"]').content={de:"de_DE",en:"en_GB",zh:"zh_CN"}[lang];
+  document.querySelectorAll('meta[property="og:title"],meta[name="twitter:title"]').forEach(el=>el.content=T[lang].title);
+  document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]').forEach(el=>el.content=T[lang].metaDesc);
+}
+function renderStatic(){if(typeof window!=="undefined"){$("motionToggle").setAttribute("aria-label",$("assembly").classList.contains("paused")?T[lang].play:T[lang].pause);$("motionToggleText").textContent=$("assembly").classList.contains("paused")?T[lang].play:T[lang].pause}var d=T[lang];syncRouteMetadata();document.querySelectorAll("[data-eur-min]").forEach(function(el){var a=+el.dataset.eurMin,b=el.dataset.eurMax;el.textContent=b==null?eur(a):eurRange(a,+b)});
 document.documentElement.lang = lang==="zh"?"zh-CN":lang;
-var canon=document.querySelector('link[rel="canonical"]');if(canon)canon.href="https://www.chenshunweng.com/wedding-3d-print/"+(lang==="de"?"":"?lang="+lang);
 const gearName={zh:"行星减速器",de:"Planetengetriebe",en:"Planetary gearset"}[lang];
 $("gearNote").textContent=gearName+" · 4∶1";
 $("gearStage").setAttribute("aria-label",gearName+" · "+{zh:"拖动或按方向键旋转",de:"Ziehen oder Pfeiltasten zum Drehen",en:"Drag or use arrow keys to rotate"}[lang]);
@@ -1290,6 +1307,25 @@ $("vHours").textContent=h+" "+d.hourUnit;
 $("vQty").textContent=q+" "+qtyUnitFor(q);
 }
 
+function photoSelected(){return !!(selectedFile&&/\.(png|jpe?g|webp|heic|heif)$/i.test(selectedFile.name))}
+function offerConflict(){
+ const d=T[lang];
+ if(photoSelected()||$("iType").value==="rescue")return d.offerNeedsModel;
+ if($("iType").value==="batch"||qtyShown()!==1)return d.offerSingle;
+ if(!["PLA","PETG"].includes($("fMat").value))return d.offerMaterial;
+ if($("fRush").checked||$("fCad").checked)return d.offerExtras;
+ if(+$("fWeight").value>50||(slicedEst&&slicedEst.weight/Math.max(1,slicedEst.objects)>50))return d.offerWeight;
+ if(shapeOutside)return d.offerConditions;
+ return "";
+}
+function syncOffer(){
+ const input=$("iFirstPartOffer"),reason=offerConflict(),note=document.querySelector('[data-t="offerSeparate"]');
+ if(reason)input.checked=false;
+ input.disabled=busy||!!reason;
+ note.textContent=reason||T[lang].offerSeparate;
+ const carry=$("carryNote");
+ if(carry.dataset.offerWarning){carry.hidden=!reason;carry.textContent=reason;if(!reason)delete carry.dataset.offerWarning}
+}
 function inquiryData(downloadUrl){
  const d=T[lang],link=$("fileLink").value.trim();
  const ext=selectedFile?(selectedFile.name.match(/\.([a-z0-9]+)$/i)||[])[1]?.toLowerCase():"";
@@ -1306,7 +1342,7 @@ function inquiryData(downloadUrl){
  put("rush",$("fRush").checked?d.yes:d.no);
  put("cad_help",$("fCad").checked?d.yes:d.no);
  put("estimate_eur",$("iType").value==="rescue"?d.rescueEstimate:estDisplay());
- if($("iFirstPartOffer").checked)put("first_part_offer_requested","EUR 9.90; eligibility pending file review");
+ if($("iFirstPartOffer").checked&&!offerConflict())put("first_part_offer_requested","EUR 9.90; eligibility pending file review");
  var _dt=$("iDate").value;if(_dt&&!datePast(_dt))put("lead_time",_dt);
  put("part_description",$("iDesc").value.trim());
  if(selectedFile){put("file_name",selectedFile.name);put("file_format",ext.toUpperCase())}
@@ -1321,7 +1357,7 @@ function inquiryData(downloadUrl){
  put("language",lang);
  return {fields,size,ext,link};
 }
-function inquiryLines(downloadUrl){
+function inquiryLines(downloadUrl,forSending=false){
  const d=T[lang],{fields,size,link}=inquiryData(downloadUrl);
  const f=x=>(Math.round(x*10)/10).toLocaleString(lang);
  const lines=[d.sumTitle,
@@ -1332,7 +1368,7 @@ function inquiryLines(downloadUrl){
  if(selectedFile)lines.push(d.sFile+": "+selectedFile.name);
  if(downloadUrl)lines.push(d.sDownload+": "+downloadUrl);
  else if(link)lines.push(d.sDownload+": "+link);
- else if(selectedFile)lines.push(d.sDownload+": "+d.sAfterSend);
+ else if(selectedFile&&!forSending)lines.push(d.sDownload+": "+d.sAfterSend);
  lines.push(d.sContact+": "+($("iContact").value.trim()||d.sNone));
  if(fields.customer_name)lines.push(d.sName+": "+fields.customer_name);
  lines.push(d.sType+": "+d.typeName[$("iType").value]);
@@ -1349,10 +1385,11 @@ function inquiryLines(downloadUrl){
 var lastSummaryText="",sentDone=false;
 function escHtml(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function summary(){
+syncOffer();
 $("direct").hidden=!selectedFile;
 $("directNote").hidden=!selectedFile;
 if(sentDone){$("send").textContent=T[lang].sentBtn;$("send").disabled=true;$("direct").disabled=true}
-else{$("send").disabled=false;$("direct").disabled=false;$("send").textContent=selectedFile?T[lang].sendFile:T[lang].send}
+else{$("send").disabled=busy;$("direct").disabled=busy;$("send").textContent=selectedFile?T[lang].sendFile:T[lang].send}
 const note=selectedFile ? selectedFile.name+" · "+Math.ceil(selectedFile.size/1024)+" KB · "+T[lang].local+(/\.(stl|3mf|step|stp)$/i.test(selectedFile.name)||fileMeta?"":" "+T[lang].onlyStl) : (T[lang][modelState]||"");
 $("fileNote").textContent=note;
 $("attachment").textContent=selectedFile?note:(note||T[lang].noFileState);
@@ -1375,23 +1412,39 @@ var dr=$("descReq");if(dr)dr.hidden=$("iType").value!=="rescue";
 function update(){calc();modelInfo();summary();pvText()}
 
 $("offerCta").addEventListener("click",function(){
+ if(busy)return;
+ resetSent();
+ // An explicit switch from photo help must never relabel an attached photo as a model.
+ if($("iType").value==="rescue"&&!photoSelected()){
+  $("fType").value=$("iType").value="file";
+  $("fCad").checked=false;
+  if(descTouched)checkDesc();
+  saveDraft();
+ }
  $("iFirstPartOffer").checked=true;
  update();
+ if(offerConflict()){showCarry(offerConflict());$("carryNote").dataset.offerWarning="1"}
  track("3d-first-part-offer-click");
 });
-$("iFirstPartOffer").addEventListener("change",summary);
+$("iFirstPartOffer").addEventListener("change",function(){resetSent();summary()});
 
 document.querySelectorAll(".lang button").forEach(function(b){
 b.addEventListener("click",function(){lang=b.getAttribute("data-lang");try{localStorage.setItem("w3d-lang",lang)}catch{}var u=new URL(location.href);if(lang==="de")u.searchParams.delete("lang");else u.searchParams.set("lang",lang);history.replaceState(null,"",u);renderStatic();update()});
 });
-function showCarry(text){var c=$("carryNote");if(!c)return;paramRestored=false;if(typeof modelInfo==="function")modelInfo();c.textContent=text;c.hidden=false}
+function showCarry(text){var c=$("carryNote");if(!c)return;delete c.dataset.offerWarning;paramRestored=false;if(typeof modelInfo==="function")modelInfo();c.textContent=text;c.hidden=false}
 function flashCad(){var t=$("fCad").closest(".toggle");if(!t)return;t.classList.add("flash");setTimeout(function(){t.classList.remove("flash")},1800)}
 document.querySelectorAll(".entry").forEach(function(b){
 b.addEventListener("click",function(){
 var t=b.getAttribute("data-entry");
 $("fType").value=t; $("iType").value=t;
 $("fCad").checked=t==="rescue";$("fQty").value=t==="batch"?20:1;qtyActual=null;
-if(t==="rescue"){$("iFirstPartOffer").checked=false;update();saveDraft();track("3d_no_file_entry");document.getElementById("inquiry").scrollIntoView();setTimeout(function(){$("iDesc").focus({preventScroll:true})},450);return}
+if(t==="rescue"){
+ $("iFirstPartOffer").checked=false;update();saveDraft();track("3d_no_file_entry");
+ const field=$("iDesc");
+ field.focus({preventScroll:true});
+ field.scrollIntoView({block:"center"});
+ return;
+}
 update();
 showCarry(t==="batch"?T[lang].carryBatch:T[lang].carryFile);
 saveDraft();
@@ -1413,6 +1466,7 @@ $(id).addEventListener("input",function(){
 if(id==="fWeight"||id==="fHours"){whConfirmed=true;if(appliedEst){appliedEst=false;syncApplyBtn()}paramRestored=false}
 if(id==="fQty")qtyActual=null;
 if(id==="fType"){$("iType").value=$("fType").value;$("fCad").checked=$("fType").value==="rescue";if($("fType").value==="rescue")flashCad()}
+if(id==="fType"&&descTouched)checkDesc();
 if(id==="fCad"&&$("fCad").checked)flashCad();
 resetSent();
 update();
@@ -1425,7 +1479,7 @@ $(id).addEventListener("input",function(){
 if(id==="iType"){$("fType").value=$("iType").value;$("fCad").checked=$("iType").value==="rescue";if($("iType").value==="rescue")flashCad();update()}
 if(id==="iContact"&&contactTouched)validateContact(false);
 if(id==="iDate")checkDate();
-if(id==="iDesc"&&descTouched)checkDesc();
+if((id==="iDesc"||id==="iType")&&descTouched)checkDesc();
 resetSent();
 summary();
 saveDraft();
@@ -1453,6 +1507,11 @@ ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}ta.remove
 }
 });
 const labels={
+offerNeedsModel:["Für das Angebot ist eine druckfertige Datei nötig. Fotos prüfe ich separat.","首件优惠需可直接打印的模型，照片建模单独报价。","This offer requires a print-ready model. Photos are quoted separately."],
+offerSingle:["Das Angebot gilt für ein einzelnes Teil, nicht für Serien.","首件优惠限单件，不适用于批量询价。","This offer is for one part, not a batch."],
+offerMaterial:["Das Angebot gilt nur für PLA oder PETG.","首件优惠仅适用于 PLA 或 PETG。","Only PLA and PETG qualify for this offer."],
+offerExtras:["Das Angebot gilt ohne Modellierung oder Eilauftrag.","首件优惠不含建模或加急。","This offer excludes modelling and rush service."],
+offerWeight:["Das Angebot gilt bis einschließlich 50 g.","首件优惠限 50 g 及以下。","This offer applies up to and including 50 g."],
 assureExitT:["Anfrage ist keine Bestellung","询价不是下单","An inquiry is not an order"],
 assureExitP:["Anfrage und Prüfung mit Angebot sind kostenlos. Sie erhalten zuerst Prüfung und schriftliches Angebot, gültig für 14 Tage. Gedruckt wird erst nach Ihrer Bestätigung und Zahlung. Ohne Bestätigung drucke ich nicht.","询价与审图报价不收费。先审图并给书面报价，报价 14 天有效。你确认并付款后才开始打印，不确认就不打印。","Inquiry, review and quote are free. You first get a review and a written quote, valid for 14 days. Printing starts only after you confirm and pay. No confirmation, no print."],
 assureRiskT:["Wenn etwas schiefgeht","出问题怎么办","If something goes wrong"],
@@ -1484,9 +1543,9 @@ sentLink:["Anfrage mit Link gesendet. Kein Dateiupload. Antwort innerhalb von 24
 h1:["3D-Druck für<br><em>Funktionsteile.</em>","功能件打印，<br><em>从一件开始。</em>","3D printing for<br><em>functional parts.</em>"],
 lead:["Halter, Gehäuse und Ersatzteile in kleinen Serien von 1 bis 50 Stück. Ich prüfe Wandstärken, Passungen und Material, bevor du den Auftrag bestätigst.","柏林 Wedding 本地制作支架、外壳与替换件，单次 1–50 件。下单前，我会核对壁厚、配合公差和材料。","Brackets, enclosures and replacement parts in runs of 1–50. I check wall thickness, fit and material before you commit."],
 badge:["Berlin-Wedding · Abholung nach Termin","柏林 Wedding · 预约自提","Berlin-Wedding · Pickup by appointment"],
-heroNote:["Ingenieur-Check · technische Materialien · Abholung Wedding · Antwort innerhalb von 24 h. Kein Modell? Ein Foto mit Maßen reicht für die erste Einschätzung.","工程师审图 · 工程材料齐全 · Wedding 预约自提 · 24 小时内回复。没有模型？发一张标注尺寸的照片也能初步评估。","Engineer file review · engineering materials in stock · Wedding pickup · reply within 24 h. No model? A photo with dimensions works for an initial review."],
+heroNote:["Kein Modell? Ein Foto mit Maßen reicht für die erste Einschätzung.","没有模型？发一张标注尺寸的照片也能初步评估。","No model? A photo with dimensions is enough for an initial review."],
 tb1:["STL / 3MF / STEP: Preisspanne lokal im Browser","STL / 3MF / STEP 本地估算区间","STL / 3MF / STEP range estimated locally"],
-tb2:["Datei wird nicht an Dritte weitergegeben","文件不转交第三方","Your file is not passed to third parties"],
+tb2:["Datei-Upload erst beim Senden","仅在发送询价时上传附件","Attachments upload only when you send an inquiry"],
 tb3:["Schriftliches Angebot nach Prüfung","审图后书面报价","Written quote after file review"],
 tb4:["Kostenloser Neudruck bei meinem Fehler","我的问题免费重打","Free reprint if the fault is mine"],
 priH:["Preisbeispiele","参考价格","Example prices"],
@@ -2379,6 +2438,7 @@ function setPhoto(file){
  img.alt=file.name;img2.alt=file.name;
 }
 async function chooseFile(input){
+ if(busy)return;
  const file=input?.files[0];
  if(input&&!file)return;
  const token=++revision;
@@ -2402,7 +2462,14 @@ async function chooseFile(input){
   else if(!/[.](stl|step|stp|3mf|png|jpe?g|webp|heic|heif)$/i.test(file.name))modelState="invalid";
   else {selectedFile=file;modelState="local";track("3d-file-selected")}
  }
- if(selectedFile&&/\.(stl|3mf|step|stp)$/i.test(selectedFile.name)){$("fType").value="file";$("iType").value="file";$("fCad").checked=false}
+ if(photoSelected()){
+  $("fType").value=$("iType").value="rescue";
+  $("fCad").checked=true;
+ }else if(selectedFile&&$("iType").value==="rescue"){
+  $("fType").value=$("iType").value="file";
+  $("fCad").checked=false;
+ }
+ if(selectedFile&&descTouched)checkDesc();
  resetSent();
  update();
  if(selectedFile){feedback($("fileNote"));feedback($("attachment"));setPhoto(file);pvShow(file,token)}
@@ -2412,7 +2479,7 @@ async function chooseFile(input){
   if(shape&&estimate&&!appliedEst&&!whConfirmed)applyEstimate(true);
  }
  if(selectedFile&&/\.3mf$/i.test(file.name)){
-  try{const meta=await parseViaWorker("mfCount",file,()=>parse3mf(file));if(token!==revision)return;fileMeta=meta;if(!manualSnapshot)manualSnapshot={w:+$("fWeight").value,h:+$("fHours").value,q:+$("fQty").value,mat:$("fMat").value};$("fQty").value=Math.min(50,Math.max(1,meta.objects));qtyActual=meta.objects>50?meta.objects:null}
+  try{const meta=await parseViaWorker("mfCount",file,()=>parse3mf(file));if(token!==revision)return;fileMeta=meta;if(!manualSnapshot)manualSnapshot={w:+$("fWeight").value,h:+$("fHours").value,q:+$("fQty").value,mat:$("fMat").value};if($("iType").value!=="batch"||meta.objects>1){$("fQty").value=Math.min(50,Math.max(1,meta.objects));qtyActual=meta.objects>50?meta.objects:null}}
   catch{if(token!==revision)return;fileMeta=null}
   update();if(typeof reapplyIfApplied==="function")reapplyIfApplied();
  }
@@ -2421,7 +2488,7 @@ async function chooseFile(input){
 $("model").onchange=()=>chooseFile($("model"));
 $("pickFile").onclick=()=>$("model").click();
 $("clear").onclick=$("removeFile").onclick=()=>chooseFile(null);
-$("fileLink").oninput=()=>{summary()};
+$("fileLink").oninput=()=>{$("linkErr").hidden=true;resetSent();summary()};
 const fileService="https://wedding-3d-files.softpaste2.chatgpt.site";
 let previousUpload=null;
 function setUpProgress(p){
@@ -2486,21 +2553,26 @@ async function submitInquiry(withFile){
  }
  summary();
  const data=new FormData();
- const subject="[Wedding 3D] 询价 · "+$("fMat").value+" × "+qtyShown()+" · "+estDisplay();
+ // Snapshot exactly what was confirmed, before waiting for a potentially slow upload.
+ const {fields}=inquiryData(null),lines=inquiryLines(null,true),d=T[lang],file=selectedFile;
+ const subject="[Wedding 3D] 询价 · "+fields.material+" × "+fields.quantity+" · "+fields.estimate_eur;
  data.set("_subject",subject);data.set("subject",subject);
- const fillFields=url=>{const {fields}=inquiryData(url);for(const [k,v] of Object.entries(fields))data.set(k,v);data.set("message",inquiryLines(url).join("\n")+(hasFile&&!withFile?"\n"+T[lang].noFile:""))};
- fillFields(null);
+ for(const [k,v] of Object.entries(fields))data.set(k,v);
+ if(hasFile&&!withFile)lines.push(d.noFile);
  if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact))data.set("email",contact);
  let transferring=withFile;
- busy=true;for(const id of ["send","direct","fileLink","pickFile","model","clear","removeFile"])$(id).disabled=true;status.textContent=T[lang].pending;
+ const controls=[...document.querySelectorAll("#estimator input,#estimator select,#segNozzle button,#inquiry input,#inquiry select,#inquiry textarea,[data-entry],[data-sample],#send,#direct,#pickFile,#removeFile,#clear,#apply")].filter(el=>!el.disabled);
+ busy=true;for(const el of controls)el.disabled=true;status.textContent=d.pending;
  try{
   if(withFile){
    setUpProgress(0);
-   const url=await transfer(selectedFile);
+   const url=await transfer(file);
    setUpProgress(null);
-   fillFields(url);
+   data.set("download_7_days",url);
+   lines.push(d.sDownload+": "+url);
    transferring=false;status.textContent=T[lang].pending;
   }
+  data.set("message",lines.join("\n"));
   const res=await fetch("https://formspree.io/f/meogvvze",{method:"POST",headers:{Accept:"application/json"},body:data});
   const result=await res.json().catch(()=>({}));
   if(!res.ok||result.ok===false||(!result.ok&&!result.next)||result.errors?.length){
@@ -2509,9 +2581,9 @@ async function submitInquiry(withFile){
    return;
   }
   status.textContent=(withFile?T[lang].complete:link&&!withFile?T[lang].sentLink:hasFile&&!withFile?T[lang].sentPlain:T[lang].sent)+" "+T[lang].correctNote;$("consent").checked=false;sentDone=true;clearDraft();showOkCheck();
-  if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"3d-inquiry-sent",title:"3D inquiry sent",event:true});
+  if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"3d-inquiry-sent",title:"3D inquiry sent",event:true,referrer:window.goatcounter.referrer||""});
  }catch(err){setUpProgress(null);if(transferring)track("3d-upload-fail");status.textContent=transferring?errText(err,T[lang]):((err instanceof TypeError||(err&&err.name==="TypeError"))?T[lang].netError:T[lang].failed)}
- finally{busy=false;for(const id of ["send","direct","fileLink","pickFile","model","clear","removeFile"])$(id).disabled=false;summary()}
+ finally{busy=false;for(const el of controls)el.disabled=false;summary()}
 };
 
 var DRAFT_KEY="w3d-draft",CONTACT_KEY="w3d-contact";
@@ -2591,14 +2663,26 @@ if(typeof window!=="undefined"){
       history.replaceState(null,"",location.pathname+(rest?"?"+rest:"")+location.hash);
     }
   }catch(e){}
-  if(navigator.webdriver===true||/HeadlessChrome|Playwright|Puppeteer/i.test(navigator.userAgent||""))return;
+  if(marking||navigator.webdriver===true||/HeadlessChrome|Playwright|Puppeteer/i.test(navigator.userAgent||""))return;
   if(["www.chenshunweng.com","chenshunweng.com"].indexOf(location.hostname)<0)return;
   if(navigator.doNotTrack==="1"||window.doNotTrack==="1"||navigator.globalPrivacyControl)return;
   try{if(optKeys.some(function(k){return localStorage.getItem(k)==="1"}))return}catch(e){}
-  window.goatcounter={no_onload:true,path:function(){return location.pathname}};
+  const allowed3DSources={nebenan:"nebenan.de",qr:"Wedding flyer QR",kleinanzeigen:"Kleinanzeigen",google:"Google",bing:"Bing",instagram:"Instagram",facebook:"Facebook",linkedin:"LinkedIn",reddit:"Reddit"};
+  const sourceKey3D="cw-wedding-source";
+  let source3D=new URLSearchParams(location.search).get("utm_source")?.toLowerCase();
+  try{
+    if(source3D&&Object.hasOwn(allowed3DSources,source3D))sessionStorage.setItem(sourceKey3D,source3D);
+    else source3D=sessionStorage.getItem(sourceKey3D);
+  }catch(e){}
+  let referrer=Object.hasOwn(allowed3DSources,source3D)?allowed3DSources[source3D]:"";
+  if(!referrer&&document.referrer){
+    try{const r=new URL(document.referrer);if(r.origin!==location.origin&&["http:","https:"].includes(r.protocol))referrer=r.origin;}catch(e){}
+  }
+  window.goatcounter={no_onload:true,path:function(){return location.pathname},referrer};
+
   var sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";sc.referrerPolicy="no-referrer";
   sc.setAttribute("data-goatcounter","https://chenshunweng.goatcounter.com/count");
-  sc.addEventListener("load",function(){if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:location.pathname,title:document.title})});
+  sc.addEventListener("load",function(){if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:location.pathname,title:document.title,referrer})});
   document.head.appendChild(sc);
 })();
 
