@@ -252,6 +252,11 @@ details p{color:var(--text-secondary);font-size:14px;margin:0 0 var(--space-4)}
 .rescue-guide{margin:0 0 var(--space-4);padding:var(--space-4);border:1px solid var(--border-accent);border-radius:var(--radius-s);background:var(--accent-soft);color:var(--text-primary)}
 .rescue-guide b{display:block;margin-bottom:6px;font-size:15px}
 .rescue-guide p{margin:0;color:var(--text-primary);font-size:14px;line-height:1.55}
+.assure{margin:0 0 var(--space-5)}
+.assure .card{display:block}
+.assure h3{margin:0 0 6px;font-size:15px}
+.assure p{margin:0;color:var(--text-secondary);font-size:14px;line-height:1.55}
+.process-gate{margin-top:var(--space-4)}
 .summary-box pre{white-space:pre-wrap;word-break:break-word;font-family:"IBM Plex Mono",monospace;font-size:13.5px;line-height:1.7;margin:0 0 16px;min-height:120px}
 .copied{color:var(--text-success-on-dark);font-weight:700;font-size:14px;margin-left:10px}
 footer{margin-top:64px;background:var(--surface-dark);color:var(--text-on-dark-2);padding:36px 0 calc(36px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -675,7 +680,7 @@ p,li,td,th,summary,.sec-sub,.tier-lab,.card,.step,.entry,h1,h2,h3{hyphens:auto;o
 <canvas id="gearStage" tabindex="0" role="img"></canvas>
 </div>
 <span id="gearNote"></span>
-<script src="planetary.js?v=20261215j" defer></script>
+<script src="planetary.js?v=20261216a" defer></script>
 <button id="motionToggle" class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animation"><span id="motionToggleText">暂停动画</span></button><div class="machine-head"><b>BAMBU LAB X2D</b><span data-t="machineTag"></span></div><div class="spec-grid">
 <div class="spec"><b>AMS 2 Pro + AMS HT</b><span data-t="specAms">HT 85°C 烘干 · PA6-CF / PET-CF 防潮</span></div>
 <div class="spec"><b>0.4 / 0.6 / 0.8 mm</b><span data-t="specNozzle">碳化钨喷嘴 · 纤维材料耐磨</span></div>
@@ -782,6 +787,11 @@ p,li,td,th,summary,.sec-sub,.tier-lab,.card,.step,.entry,h1,h2,h3{hyphens:auto;o
 <section id="inquiry" style="padding-bottom:8px">
 <div class="sec-head"><span class="tag">02 / CONTACT</span><h2 data-t="inqH">询价单</h2></div>
 <p class="sec-sub" data-t="inqSub">请填写联系方式和用途，核对附件与估算后发送。</p>
+<div class="trust assure">
+<div class="card"><h3 data-t="assureExitT">询价不是下单</h3><p data-t="assureExitP">先审图并给书面报价。你确认并付款后才开始打印，不确认就不打印。</p></div>
+<div class="card"><h3 data-t="assureRiskT">出问题怎么办</h3><p data-t="assureRiskP">我的参数或机器导致失败，免费重打。文件有配合风险，报价前先说明，需要时建议先做试装件。</p></div>
+<div class="card"><h3 data-t="assureFallbackT">退路先说清</h3><p data-t="assureFallbackP">自提或寄送前先发实物照片。超尺寸或需异材时，先评估分件或转介，不闷头打印。文件只用于审图报价与打印，可要求删除。</p></div>
+</div>
 <div class="est">
 <div class="card">
 <div class="form-grid">
@@ -938,6 +948,7 @@ p,li,td,th,summary,.sec-sub,.tier-lab,.card,.step,.entry,h1,h2,h3{hyphens:auto;o
 <div class="step"><div class="n">3</div><h3 data-t="s3t">打印 + 出货前照片</h3><p data-t="s3p">烘干、打印、去支撑、简单后处理；发货 / 自提前发实物照片确认。</p></div>
 <div class="step"><div class="n">4</div><h3 data-t="s4t">自提或寄送 · 档案留存</h3><p data-t="s4p">Wedding 预约自提或同城寄送。文件与参数留档，复购一句话。</p></div>
 </div>
+<p class="fine process-gate" data-t="processGate">确认报价是决定点：确认前不打印，确认并付款后才开工。</p>
 </section>
 <section id="trust">
 <div class="sec-head"><span class="tag">QUALITY</span><h2 data-t="truH">为什么找我</h2></div>
@@ -1433,6 +1444,13 @@ ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}ta.remove
 }
 });
 const labels={
+assureExitT:["Anfrage ist keine Bestellung","询价不是下单","An inquiry is not an order"],
+assureExitP:["Sie erhalten zuerst Prüfung und schriftliches Angebot. Gedruckt wird erst nach Ihrer Bestätigung und Zahlung. Ohne Bestätigung drucke ich nicht.","先审图并给书面报价。你确认并付款后才开始打印，不确认就不打印。","You first get a review and a written quote. Printing starts only after you confirm and pay. No confirmation, no print."],
+assureRiskT:["Wenn etwas schiefgeht","出问题怎么办","If something goes wrong"],
+assureRiskP:["Fehler durch meine Parameter oder die Maschine: kostenloser Neudruck. Passt die Datei nicht, sage ich es vor dem Angebot und empfehle bei Bedarf ein Probestück.","我的参数或机器导致失败，免费重打。文件有配合风险，报价前先说明，需要时建议先做试装件。","If my settings or machine cause a failure, I reprint free. If the file looks risky for fit, I flag it before quoting and suggest a test piece when needed."],
+assureFallbackT:["Sie behalten die Wahl","退路先说清","You keep a way out"],
+assureFallbackP:["Vor Abholung oder Versand erhalten Sie ein Foto des fertigen Teils. Zu groß oder anderes Material nötig: Ich prüfe Teilen oder vermittle weiter, statt einfach zu drucken. Ihre Datei wird nur für Prüfung, Angebot und Druck genutzt und auf Wunsch gelöscht.","自提或寄送前先发实物照片。超尺寸或需异材时，先评估分件或转介，不闷头打印。文件只用于审图报价与打印，可要求删除。","You get a photo of the finished part before pickup or shipping. Oversize or a different material needed: I check splitting or refer you on instead of just printing. Your file is used only for review, quoting and printing, and deleted on request."],
+processGate:["Die Angebotsbestätigung ist der Entscheidungspunkt: Vorher wird nichts gedruckt, gearbeitet wird erst nach Bestätigung und Zahlung.","确认报价是决定点：确认前不打印，确认并付款后才开工。","Approving the quote is the decision point: nothing is printed before that, work starts after approval and payment."],
 pause:["Animation pausieren","暂停动画","Pause animation"],
 play:["Animation fortsetzen","继续动画","Resume animation"],
 renderTag:["Rendering · Druck auf Bestellung","渲染示意 · 实物按需打印","Rendering · printed to order"],
