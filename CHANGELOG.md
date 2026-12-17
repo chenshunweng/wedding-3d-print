@@ -1,3 +1,7 @@
+## 2026-12-17 -- German guide for small plastic spares without a model
+
+Explain photo-only inquiries and what details to send. Link the guide from the homepage and the STL guide; preserve saved drafts, existing pricing and the current submission route.
+
 ## 2026-12-17 — STL printing guide for Berlin-Wedding
 
 - Add a dedicated German search landing page linked from the site's footer and sitemap. Reuse the current estimator, first-item offer and inquiry flow without changing pricing.
