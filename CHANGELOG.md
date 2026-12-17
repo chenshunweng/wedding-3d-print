@@ -1,3 +1,11 @@
+## 2026-12-17 First part offer in the price grid
+
+**Why:** The price examples are where visitors compare against other Berlin print services, but the grid only showed regular prices from 15 €. The 9,90 € first part offer for new customers was only visible in the hero and the inquiry form, so a visitor who scrolled straight to prices never saw the lowest entry price.
+
+**What and how:** Added the first part offer as the first card of the price grid in German, Chinese and English, reusing the existing offer price string and conditions (up to 50 g, simple PLA or PETG part, print-ready file, pickup in Wedding, confirmed after file review). No price, condition or inquiry logic changed.
+
+**Verification:** Rebuilt on current main 854c97f; the diff is one card plus two locale keys per language. Checked all three locale entries exist exactly once and the card reuses the existing offerPrice key. Live and phone checks still to run after merge.
+
 ## 2026-12-17 Search Console indexing audit
 
 Set the canonical link to the matching language URL immediately in the document head when the lang parameter is en or zh, instead of only after the main script renders. The hreflang alternates already declare those language URLs, and a canonical pointing at the German root made search engines report the language pages as alternate pages with a proper canonical. German root canonical is unchanged.
