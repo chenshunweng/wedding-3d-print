@@ -1,3 +1,7 @@
+## 2026-12-17 Crawlable language navigation
+
+Use standard links for the existing DE/EN/ZH language entry points. Keep automatic language and in-page switching, including form drafts; leave the canonical, offer and inquiry logic unchanged. Verify URLs, keyboard operation and three viewport widths. Raw HTML is still shared, not three static translations.
+
 ## 2026-12-17 First part offer in the price grid
 
 **Why:** The price examples are where visitors compare against other Berlin print services, but the grid only showed regular prices from 15 €. The 9,90 € first part offer for new customers was only visible in the hero and the inquiry form, so a visitor who scrolled straight to prices never saw the lowest entry price.

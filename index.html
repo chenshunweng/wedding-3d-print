@@ -115,8 +115,8 @@ a{color:inherit}
 .nav a{padding:9px 10px;border-radius:9px;text-decoration:none;font-size:14px;font-weight:600;color:var(--text-on-dark-2)}
 .nav a:hover{background:var(--surface-dark-hover);color:var(--text-on-dark)}
 .lang{display:flex;background:var(--surface-dark-hover);border:0;border-radius:999px;padding:3px;gap:2px}
-.lang button{border:0;background:transparent;color:var(--text-on-dark-2);font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;cursor:pointer;min-height:44px}
-.lang button.on{background:var(--btn-primary-bg);color:var(--btn-primary-text)}
+.lang a[data-lang]{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:0;background:transparent;color:var(--text-on-dark-2);font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;cursor:pointer;min-height:44px}
+.lang a[data-lang].on{background:var(--btn-primary-bg);color:var(--btn-primary-text)}
 @media(max-width:760px){.nav{display:none}.logo small{display:none}}
 /* hero */
 .hero{background:var(--surface-dark);color:var(--text-on-dark);position:relative;overflow:hidden}
@@ -293,11 +293,11 @@ input[aria-invalid="true"]{border-color:var(--border-error)}
 .topbar-in{gap:6px;padding-inline:12px}
 .nav.open{display:grid;position:absolute;top:100%;left:0;right:0;background:var(--surface-dark);padding:10px 16px}
 .nav a{padding:13px}
-.lang button{padding:6px 8px}
+.lang a[data-lang]{padding:6px 8px}
 .logo{font-size:14px;gap:4px}
 .logo-mark{width:26px;height:26px;flex-basis:26px}
 }
-@media(max-width:360px){.logo-mark{display:none}.lang button{padding:5px}}
+@media(max-width:360px){.logo-mark{display:none}.lang a[data-lang]{padding:5px}}
 /* Workshop layout */
 body{font-family:system-ui,-apple-system,"PingFang SC",sans-serif;overflow-wrap:anywhere}
 html{scroll-padding-top:72px}
@@ -521,7 +521,7 @@ table.cmp tr:last-child td{border-bottom:0}
 
 
 /* ===== Motion ===== */
-.btn,.entry,.seg button,.lang button,.nav a,.picker,.pickerBtn,.sample{transition:transform var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),box-shadow var(--dur-base) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
+.btn,.entry,.seg button,.lang a[data-lang],.nav a,.picker,.pickerBtn,.sample{transition:transform var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),box-shadow var(--dur-base) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
 .btn:active,.entry:active,.seg button:active,.pickerBtn:active{transform:scale(.97)}
 @media(hover:hover){
 .sample:hover{transform:translateY(-2px);box-shadow:0 12px 32px color-mix(in srgb,var(--surface-dark) 18%,transparent)}
@@ -655,9 +655,9 @@ p,li,td,th,summary,.sec-sub,.tier-lab,.card,.step,.entry,h1,h2,h3{hyphens:auto;o
 <a href="#pricing" data-t="navPrice">Preise</a>
 <a href="#process" data-t="navProcess">Ablauf</a></nav>
 <div class="lang" role="group" aria-label="Sprache" data-aria="langAria">
-<button type="button" data-lang="zh">中文</button>
-<button type="button" data-lang="de" class="on">DE</button>
-<button type="button" data-lang="en">EN</button>
+<a href="/wedding-3d-print/?lang=zh" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh">中文</a>
+<a href="/wedding-3d-print/?lang=de" lang="de" hreflang="de" data-lang="de" class="on" aria-current="page">DE</a>
+<a href="/wedding-3d-print/?lang=en" lang="en" hreflang="en" data-lang="en">EN</a>
 </div>
 </div>
 </header>
@@ -1238,7 +1238,12 @@ document.querySelectorAll("[data-t]").forEach(function(el){var k=el.getAttribute
 document.querySelectorAll("[data-t-html]").forEach(function(el){var k=el.getAttribute("data-t-html");if(d[k]!=null)el.innerHTML=d[k]});
 document.querySelectorAll("[data-ph]").forEach(function(el){var k=el.getAttribute("data-ph");if(d[k]!=null)el.placeholder=d[k]});
 document.querySelectorAll("[data-aria]").forEach(function(el){var k=el.getAttribute("data-aria");if(d[k]!=null)el.setAttribute("aria-label",d[k])});
-document.querySelectorAll(".lang button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-lang")===lang)});
+document.querySelectorAll(".lang a[data-lang]").forEach(function(a){
+ const current=a.dataset.lang===lang;
+ a.classList.toggle("on",current);
+ if(current)a.setAttribute("aria-current","page");
+ else a.removeAttribute("aria-current");
+});
 // materials
 $("matGrid").innerHTML=MATERIALS.map(function(m){
 return '<div class="card"><div class="mat-top"><span class="mat-name"><span class="mat-ic">'+(MAT_ICONS[m.id]||"")+'</span>'+m.id+'</span><span class="pill">'+m.tag[lang]+'</span></div><p>'+m.desc[lang]+'</p></div>';
@@ -1430,8 +1435,19 @@ $("offerCta").addEventListener("click",function(){
 });
 $("iFirstPartOffer").addEventListener("change",function(){resetSent();summary()});
 
-document.querySelectorAll(".lang button").forEach(function(b){
-b.addEventListener("click",function(){lang=b.getAttribute("data-lang");try{localStorage.setItem("w3d-lang",lang)}catch{}var u=new URL(location.href);if(lang==="de")u.searchParams.delete("lang");else u.searchParams.set("lang",lang);history.replaceState(null,"",u);renderStatic();update()});
+document.querySelectorAll(".lang a[data-lang]").forEach(function(a){
+ a.addEventListener("click",function(e){
+  if(e.defaultPrevented||e.button!==0||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  // Keep the current form and file when switching in place. Modified clicks still follow the link.
+  e.preventDefault();
+  lang=a.dataset.lang;
+  try{localStorage.setItem("w3d-lang",lang)}catch{}
+  const u=new URL(location.href);
+  if(lang==="de")u.searchParams.delete("lang");
+  else u.searchParams.set("lang",lang);
+  history.replaceState(null,"",u);
+  renderStatic();update();
+ });
 });
 function showCarry(text){var c=$("carryNote");if(!c)return;delete c.dataset.offerWarning;paramRestored=false;if(typeof modelInfo==="function")modelInfo();c.textContent=text;c.hidden=false}
 function flashCad(){var t=$("fCad").closest(".toggle");if(!t)return;t.classList.add("flash");setTimeout(function(){t.classList.remove("flash")},1800)}
