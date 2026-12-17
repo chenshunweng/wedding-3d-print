@@ -1,3 +1,9 @@
+## 2026-12-17 Search Console indexing audit
+
+Set the canonical link to the matching language URL immediately in the document head when the lang parameter is en or zh, instead of only after the main script renders. The hreflang alternates already declare those language URLs, and a canonical pointing at the German root made search engines report the language pages as alternate pages with a proper canonical. German root canonical is unchanged.
+
+Verification: audited all 825 sitemap URLs across the three sites on 2026-12-17; the two language URLs were the only canonical mismatches. Checked the edited head markup parses and the script only rewrites the canonical for en and zh.
+
 # Changelog
 
 ## 2026-12-16 Mobile hierarchy, inquiry paths and planetary assembly
