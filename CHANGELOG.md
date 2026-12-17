@@ -1,3 +1,7 @@
+## 2026-12-17 — Link the right printing guide from the FAQ
+
+- Add standard links below the supported-format and photo-only answers, so visitors can find the next step from the question they came to answer. Use the existing DE/ZH/EN text table, and label the guides as German in English and Chinese. Existing prices, inquiry flow, sitemap and canonical tags are unchanged. Verified eight browser cases, including keyboard navigation and German with scripts disabled.
+
 ## 2026-12-17 -- German guide for small plastic spares without a model
 
 Explain photo-only inquiries and what details to send. Link the guide from the homepage and the STL guide; preserve saved drafts, existing pricing and the current submission route.
