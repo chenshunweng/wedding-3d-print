@@ -561,3 +561,8 @@ PR #7 合并后真机移动端验证发现三处残留，本批小修复。基�
 | 2baa98b | 两处文件选择、支持 3MF | 原询价入口仅跳转，部分文件无法选择 | 使用两个原生选择器共享文件状态，校验扩展名、大小和错误提示。线上确认两处入口。 |
 | 15710d1 | 报价、三语、手机导航、STL 粗估与页面调整 | 整单折扣导致总价倒挂，原表单只能复制 | 分段计价，浏览器内计算模型体积，接入 Formspree，补全询价参数。7200 组报价测试及在线语言、折扣边界检查通过。 |
 
+
+## 2026-12-17 · Print discovery and studio renders
+- Clarified German model-printing and photo-based replacement-part inquiry routes; kept prices, payment, and form handling unchanged.
+- Re-rendered six samples and the planetary poster from existing geometry. Added responsive WebP sources and kept the render label and reduced-motion fallback.
+- Checked image decoding, responsive selection, inquiry focus and mobile overflow in cloud Chromium before release.

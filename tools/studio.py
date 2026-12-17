@@ -3,14 +3,18 @@ from math import *
 b.ops.wm.read_factory_settings(use_empty=True)
 s=b.context.scene
 s.render.engine='CYCLES'
-s.cycles.samples=12
-s.cycles.max_bounces=3
+s.cycles.samples=48
+s.cycles.max_bounces=5
 s.cycles.use_denoising=False
 s.render.film_transparent=True
+s.view_settings.view_transform='AgX'
+s.view_settings.look='AgX - Medium High Contrast'
+s.render.threads_mode='FIXED'
+s.render.threads=5
 s.world=b.data.worlds.new('Studio')
 s.world.color=(.32,.37,.45)
 def aim(o):o.rotation_euler=(-o.location).to_track_quat('-Z','Y').to_euler()
-for p,w,size,c in [((-4,-5,7),950,5,(1,.94,.86)),((2,4,4),1250,3,(.72,.84,1)),((5,-2,2),350,4,(.85,.92,1))]:
+for p,w,size,c in [((-4,-5,7),1150,5,(1,.98,.93)),((2,4,5),1500,3.8,(.86,.94,1)),((5,-2,3),470,5,(.91,.96,1))]:
  b.ops.object.light_add(type='AREA',location=p)
  o=b.context.object;o.data.energy=w;o.data.shape='DISK';o.data.size=size;o.data.color=c;aim(o)
 b.ops.object.camera_add(location=(5,-9,6))
@@ -20,8 +24,15 @@ def mat(rgb,metal=0):
  n=a.node_tree.nodes;pr=n['Principled BSDF'];pr.inputs['Base Color'].default_value=(*rgb,1);pr.inputs['Metallic'].default_value=metal;pr.inputs['Roughness'].default_value=.31 if metal else .48
  if not metal:
   t=n.new('ShaderNodeTexNoise');t.inputs['Scale'].default_value=165
-  u=n.new('ShaderNodeBump');u.inputs['Strength'].default_value=.32;u.inputs['Distance'].default_value=.008
-  a.node_tree.links.new(t.outputs[0],u.inputs['Height']);a.node_tree.links.new(u.outputs[0],pr.inputs['Normal'])
+  links=a.node_tree.links
+  wave=n.new('ShaderNodeTexWave');wave.wave_type='BANDS';wave.bands_direction='Z';wave.inputs['Scale'].default_value=38;wave.inputs['Distortion'].default_value=.055
+  geo=n.new('ShaderNodeNewGeometry');links.new(geo.outputs['Position'],wave.inputs['Vector'])
+  grain=n.new('ShaderNodeBump');grain.inputs['Strength'].default_value=.13;grain.inputs['Distance'].default_value=.003
+  links.new(t.outputs['Fac'],grain.inputs['Height'])
+  layer=n.new('ShaderNodeBump');layer.inputs['Strength'].default_value=.15;layer.inputs['Distance'].default_value=.002
+  links.new(grain.outputs['Normal'],layer.inputs['Normal']);links.new(wave.outputs['Color'],layer.inputs['Height']);links.new(layer.outputs['Normal'],pr.inputs['Normal'])
+  pr.inputs['Specular IOR Level'].default_value=.37
+  pr.inputs['Roughness'].default_value=.42 if rgb[0]>.6 else .49
  return a
 D=mat((.037,.048,.062));A=mat((.97,.145,.012));W=mat((.64,.63,.54));M=mat((.43,.46,.5),.91);B=mat((.08,.22,.28));G=mat((.058,.075,.096))
 def finish(a):
@@ -43,9 +54,10 @@ def bevel(o,r=.035):
  mod(o,'WEIGHTED_NORMAL',keep_sharp=True);return o
 def ring(r,i,h,z,a=D):return cut(C(r,h,z,a=a),C(i,h+1,z))
 def render(name,scale,cz=0,hero=False):
- cam.location=(5,-9,6+cz);cam.data.ortho_scale=scale
- s.render.resolution_x,s.render.resolution_y=(1080,810) if hero else (720,540)
- s.render.filepath=os.path.abspath(name+'.png');b.ops.render.render(write_still=True)
+ cam.location=(5,-9,6+cz);cam.data.ortho_scale=scale*(1.12 if name=='bracket' else (1.04 if name=='stand' else .91))
+ s.render.resolution_x,s.render.resolution_y=(1080,810)
+ if not os.getenv('ONLY') or name in os.getenv('ONLY').split(','):
+  s.render.filepath=os.path.abspath(name+'.png');b.ops.render.render(write_still=True)
  for o in list(s.objects):
   if o.type=='MESH':b.data.objects.remove(o,do_unlink=True)
 def points(n,r):
@@ -75,7 +87,7 @@ else:
   o=bevel(R(0,y+h*.104,.19+h/2,2.45,w,h,B),.055);o.rotation_euler.x=-.209
  o=bevel(R(0,.255,1.58,2.24,.056,2.66,W),.022);o.rotation_euler.x=-.209
  b.ops.object.text_add(location=(0,.246,1.85),rotation=(pi/2-.209,0,0));o=finish(D);o.data.body='07';o.data.align_x='CENTER';o.data.align_y='CENTER';o.data.size=1.28;o.data.extrude=.004;b.ops.object.convert(target='MESH')
- render('stand',5.7,1.4)
+ render('stand',5.7,1.32)
  for i in [-1,1]:
   o=ring(1.24,.92,.93,0);cut(o,R(-i*1.52,0,0,3,4,2));bevel(o,.035)
   for j in [-1,1]:
@@ -95,7 +107,7 @@ else:
   verts=[(x+d,y,z) for d in [-.12,.12] for y,z in [(-1,.11),(.93,.11),(.93,2.25)]]
   mesh=b.data.meshes.new('rib');mesh.from_pydata(verts,[],[(2,1,0),(3,4,5),(0,1,4,3),(1,2,5,4),(2,0,3,5)])
   o=b.data.objects.new('rib',mesh);s.collection.objects.link(o);mesh.materials.append(D);bevel(cut(o,C(.29,1,.75,x,.33,rot=(0,pi/2,0))),.036)
- render('bracket',5.6,1)
+ render('bracket',5.6,1.22)
  o=bevel(R(0,0,0,3.4,2.35,1.3,G),.16);cut(o,bevel(R(0,0,.25,3.14,2.09,1.5),.09))
  for i in range(-4,5):cut(o,R(i*.22,-1.1,0,.105,.5,.61))
  l=bevel(R(0,0,1.32,3.4,2.35,.17,W),.079)

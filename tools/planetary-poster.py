@@ -3,7 +3,11 @@
 # blender -b -P tools/planetary-poster.py && convert poster.png -quality 88 assets/planetary.webp
 import bpy as b,json,math,os
 b.ops.wm.read_factory_settings(use_empty=True)
-s=b.context.scene;s.render.engine='CYCLES';s.cycles.samples=20;s.cycles.use_denoising=False;s.render.film_transparent=True
+s=b.context.scene;s.render.engine='CYCLES';s.cycles.samples=48;s.cycles.use_denoising=False;s.render.film_transparent=True
+s.view_settings.view_transform='AgX'
+s.view_settings.look='AgX - Medium High Contrast'
+s.render.threads_mode='FIXED'
+s.render.threads=5
 s.world=b.data.worlds.new('Studio');s.world.color=(.56,.62,.75)
 def aim(o):o.rotation_euler=(-o.location).to_track_quat('-Z','Y').to_euler()
 for p,w,size,c in [((-6,-6,9),1700,6,(1,.94,.86)),((2,4,7),2100,4,(.72,.84,1)),((6,-4,2),740,5,(.85,.92,1))]:
