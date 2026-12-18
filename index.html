@@ -1602,6 +1602,7 @@ invalid:["Dateityp oder Größe prüfen.","请检查文件格式和大小。","C
 local:["Bereit zum Senden","已选好，发送时上传","Ready to send"],
 bad:["Keine sichere STL-Schätzung. Werte manuell eingeben.","无法可靠估算，请手动填写。","No reliable STL estimate. Enter values manually."],
 rough:["Grobe Schätzung: {wall} mm Wand (rechnerisch ca. {loops} Wandlinien bei Düsenbreite), 15 % Füllung, ohne Stützen. Keine Slicer-Einstellungen ausgelesen.","粗估假设：壁厚 {wall} mm（按喷嘴直径折算约 {loops} 圈）、15% 填充、不含支撑。未读取切片参数。","Rough estimate assumes a {wall} mm wall (about {loops} wall loops at nozzle-width extrusion), 15% infill and no supports. No slicer settings read."],
+roughProfile:["Referenzprofil X2D · 0,30 mm Schichthöhe · Orientierung und Stützen können die Werte ändern.","X2D 参考配置 · 0.30 mm 层高 · 摆放方向和支撑会影响结果。","X2D reference profile · 0.30 mm layer height · orientation and supports can change these values."],
 roughSolid:["Grobe Schätzung: pauschal 35 % des Vollvolumens, ohne Stützen. Wandlinien wurden nicht berechnet.","粗估按实心体积的 35% 折算，不含支撑；未计算壁圈。","Rough estimate uses 35% of the solid volume, excluding supports. Wall loops were not calculated."],
 outside:["Außerhalb des Rechnerbereichs. Bitte manuell anfragen.","超出估算范围，请联系人工报价。","Outside calculator limits. Request a manual quote."],
 samH:["Anwendungsbeispiele","应用示例","Applications"],
@@ -2452,12 +2453,22 @@ function modelInfo(){
  const shell=areaEach!=null?Math.min(ccEach,areaEach*wallCm):null;
  const material=shell!=null?shell+(ccEach-shell)*0.15:ccEach*.35;
  const flow=nozzle==="0.4"?12:(nozzle==="0.8"?34:22); // cm3/h by nozzle, calibrated vs slicer
- const grams=material*density,hours=material/flow;
+ // Profile calibration from synthetic Bambu X2D PETG / 0.6 mm / 0.30 mm
+ // slices (2 wall loops, 15% infill, no supports). Keep other profiles unchanged.
+ const height=shape.size[2],calibrated=$("fMat").value==="PETG"&&nozzle==="0.6"&&shell!=null&&(!shape.plate||(fileMeta&&fileMeta.objects===1))&&Number.isFinite(height)&&height>=4&&height<=240&&material>=2&&material<=260&&height/Math.max(3,material)<=6;
+ const seconds=calibrated?Math.max(60,75+98.5*material-20.5*height+9.1*height*height/Math.max(material,3)):null;
+ const grams=material*density*(calibrated ? 0.93 : 1),hours=calibrated?seconds/3600:material/flow;
  const fitWorst=pvFitCheck(shape.partSizes&&shape.partSizes.length?shape.partSizes:[shape.size]);const outside=grams>400||hours>24||(fitWorst&&fitWorst.status==="over");
  shapeOutside=outside;
  const w=Math.max(5,Math.round(grams/5)*5),h=Math.max(.5,Math.round(hours*2)/2);
  const nf=x=>x.toLocaleString(lang,{maximumFractionDigits:2});
  $("analysis").textContent=(shape.plate?(fileMeta?d.mfEst.replace("{n}",div)+" ":"3MF · "):shape.step?"STEP · ":"")+shape.size.map(nf).join(" × ")+" mm · "+nf(ccEach)+" cm³ · "+(outside?d.outside:"≈ "+w+" g / "+h+" "+d.hourUnit+" · "+(shell==null?d.roughSolid:d.rough.replace("{wall}",nf(wallCm*10)).replace("{loops}",Math.round(wallCm*10/Number(nozzle)))));
+ if(!outside&&calibrated){
+  const gMin=Math.max(1,Math.floor(grams*.8)),gMax=Math.ceil(grams*1.2);
+  const tMin=Math.max(5,Math.floor((seconds-Math.max(600,seconds*.25))/300)*5),tMax=Math.ceil((seconds+Math.max(600,seconds*.25))/300)*5;
+  const timeStr=m=>{const h=Math.floor(m/60),r=m%60;return lang==="zh"?((h?h+" 小时":"")+(r?" "+r+" 分":"")).trim():((h?h+" h":"")+(r?" "+r+" min":"")).trim()};
+  $("analysis").textContent=shape.size.map(nf).join(" × ")+" mm · "+gMin+"–"+gMax+" g / "+timeStr(tMin)+"–"+timeStr(tMax)+" · "+d.rough.replace("{wall}",nf(wallCm*10)).replace("{loops}",2)+" "+d.roughProfile;
+ }
  if(!outside){estimate={w,h}}
  syncApplyBtn();
 }
