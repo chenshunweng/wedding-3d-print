@@ -1601,7 +1601,8 @@ required:["Bitte die markierten Pflichtfelder ausfüllen.","请补全标红的�
 invalid:["Dateityp oder Größe prüfen.","请检查文件格式和大小。","Check file type and size."],
 local:["Bereit zum Senden","已选好，发送时上传","Ready to send"],
 bad:["Keine sichere STL-Schätzung. Werte manuell eingeben.","无法可靠估算，请手动填写。","No reliable STL estimate. Enter values manually."],
-rough:["Grobe Näherung für geschlossene Modelle in mm: Wand + 15 % Füllung, ohne Stützen. Slicerwerte bevorzugen.","粗估仅适用于毫米单位的封闭模型：壁厚 + 15% 填充，不含支撑。以切片结果为准。","Rough estimate for closed meshes in mm: walls + 15% infill, excluding supports. Prefer slicer values."],
+rough:["Grobe Schätzung: {wall} mm Wand (rechnerisch ca. {loops} Wandlinien bei Düsenbreite), 15 % Füllung, ohne Stützen. Keine Slicer-Einstellungen ausgelesen.","粗估假设：壁厚 {wall} mm（按喷嘴直径折算约 {loops} 圈）、15% 填充、不含支撑。未读取切片参数。","Rough estimate assumes a {wall} mm wall (about {loops} wall loops at nozzle-width extrusion), 15% infill and no supports. No slicer settings read."],
+roughSolid:["Grobe Schätzung: pauschal 35 % des Vollvolumens, ohne Stützen. Wandlinien wurden nicht berechnet.","粗估按实心体积的 35% 折算，不含支撑；未计算壁圈。","Rough estimate uses 35% of the solid volume, excluding supports. Wall loops were not calculated."],
 outside:["Außerhalb des Rechnerbereichs. Bitte manuell anfragen.","超出估算范围，请联系人工报价。","Outside calculator limits. Request a manual quote."],
 samH:["Anwendungsbeispiele","应用示例","Applications"],
 samSub:["Beispiel wählen, um das Material zu übernehmen. Abbildungen sind Renderings – gedruckt wird nach Bestellung.","点选示例可带入材料。图片为渲染示意，实物按需打印。","Select an example to use its material. Images are renderings — parts are printed to order."],
@@ -2456,7 +2457,7 @@ function modelInfo(){
  shapeOutside=outside;
  const w=Math.max(5,Math.round(grams/5)*5),h=Math.max(.5,Math.round(hours*2)/2);
  const nf=x=>x.toLocaleString(lang,{maximumFractionDigits:2});
- $("analysis").textContent=(shape.plate?(fileMeta?d.mfEst.replace("{n}",div)+" ":"3MF · "):shape.step?"STEP · ":"")+shape.size.map(nf).join(" × ")+" mm · "+nf(ccEach)+" cm³ · "+(outside?d.outside:"≈ "+w+" g / "+h+" "+d.hourUnit+" · "+d.rough);
+ $("analysis").textContent=(shape.plate?(fileMeta?d.mfEst.replace("{n}",div)+" ":"3MF · "):shape.step?"STEP · ":"")+shape.size.map(nf).join(" × ")+" mm · "+nf(ccEach)+" cm³ · "+(outside?d.outside:"≈ "+w+" g / "+h+" "+d.hourUnit+" · "+(shell==null?d.roughSolid:d.rough.replace("{wall}",nf(wallCm*10)).replace("{loops}",Math.round(wallCm*10/Number(nozzle)))));
  if(!outside){estimate={w,h}}
  syncApplyBtn();
 }
