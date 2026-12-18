@@ -1286,7 +1286,7 @@ function feedback(el){
  el.animate([{transform:"translateY(2px)",opacity:.78},{transform:"translateY(0)",opacity:1}],{duration:200,easing:"cubic-bezier(0.22,1,0.36,1)"});
 }
 function track(name){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:name,event:true})}catch(e){}}
-var whConfirmed=false,qtyActual=null;
+var whConfirmed=false,qtyActual=null,qtyEditRevision=0;
 var shapeOutside=false;
 function estPending(){return !!(selectedFile&&/\.(stl|step|stp|3mf)$/i.test(selectedFile.name)&&!whConfirmed&&(!shape||shapeOutside)&&!(slicedEst&&slicedEst.weight>0&&slicedEst.seconds>0&&!shapeOutside))}
 function estDisplay(){return lastRange+(estPending()?" ("+T[lang].estPendingShort+")":"")}
@@ -1325,7 +1325,7 @@ function offerConflict(){
  if($("iType").value==="batch"||qtyShown()!==1)return d.offerSingle;
  if(!["PLA","PETG"].includes($("fMat").value))return d.offerMaterial;
  if($("fRush").checked||$("fCad").checked)return d.offerExtras;
- if(+$("fWeight").value>50||(slicedEst&&slicedEst.weight/Math.max(1,slicedEst.objects)>50))return d.offerWeight;
+ if(+$("fWeight").value>50||(slicedEst&&slicedEst.weight/Math.max(1,fileMeta?.objects||1)>50))return d.offerWeight;
  if(shapeOutside)return d.offerConditions;
  return "";
 }
@@ -1459,7 +1459,7 @@ document.querySelectorAll(".entry").forEach(function(b){
 b.addEventListener("click",function(){
 var t=b.getAttribute("data-entry");
 $("fType").value=t; $("iType").value=t;
-$("fCad").checked=t==="rescue";$("fQty").value=t==="batch"?20:1;qtyActual=null;
+$("fCad").checked=t==="rescue";$("fQty").value=t==="batch"?20:1;qtyActual=null;qtyEditRevision++;
 if(t==="rescue"){
  $("iFirstPartOffer").checked=false;update();saveDraft();track("3d_no_file_entry");
  const field=$("iDesc");
@@ -1486,7 +1486,7 @@ saveDraft();
 ["fType","fMat","fWeight","fHours","fQty","fRush","fCad"].forEach(function(id){
 $(id).addEventListener("input",function(){
 if(id==="fWeight"||id==="fHours"){whConfirmed=true;if(appliedEst){appliedEst=false;syncApplyBtn()}paramRestored=false}
-if(id==="fQty")qtyActual=null;
+if(id==="fQty"){qtyActual=null;qtyEditRevision++}
 if(id==="fType"){$("iType").value=$("fType").value;$("fCad").checked=$("fType").value==="rescue";if($("fType").value==="rescue")flashCad()}
 if(id==="fType"&&descTouched)checkDesc();
 if(id==="fCad"&&$("fCad").checked)flashCad();
@@ -1580,7 +1580,7 @@ pickFile:["Datei wählen · STL, STEP, 3MF, Foto · ≤ 25 MB","选择文件 · 
 oversize:["Über 25 MB – Datei nicht übernommen. Bitte unten im Anfragefeld den Freigabelink eintragen oder eine kleinere Datei wählen.","文件超过 25 MB，未被接受。请在下方询价区的「文件分享链接」填写分享链接，或压缩后重新选择。","Over 25 MB — file not accepted. Add a sharing link in the inquiry box below, or choose a smaller file."],
 emptyFile:["Leere Datei. Bitte neu auswählen.","文件为空，请重新选择。","Empty file. Choose another file."],
 onlyStl:["Automatische Berechnung für STL, 3MF und STEP.","STL、3MF 与 STEP 支持自动估算。","Automatic estimates for STL, 3MF and STEP."],
-mfFound:["{n} Objekte auf {p} Druckplatten erkannt. Stückzahl angepasst – bitte Gewicht und Zeit pro Stück aus dem Slicer eintragen.","已识别 {p} 个打印盘共 {n} 个零件，数量已自动调整。请按切片结果填写单件重量和单件时长。","{n} objects on {p} plates detected. Quantity adjusted – enter per-piece weight and time from your slicer."],
+mfFound:["{n} Objekte auf {p} Druckplatten erkannt. bitte Stückzahl prüfen und Gewicht und Zeit pro Stück aus dem Slicer eintragen.","已识别 {p} 个打印盘共 {n} 个零件。请核对数量，并按切片结果填写单件重量和单件时长。","{n} objects on {p} plates detected. Check the quantity and enter per-piece weight and time from your slicer."],
 mfEst:["{n} Objekte erkannt – Gewicht und Zeit pro Stück automatisch geschätzt.","已识别 {n} 个零件，单件重量与时长已自动估算。","{n} objects detected — per-piece weight and time estimated automatically."],
 mfSliced:["Geschnittene Datei erkannt: {n} Objekte, Slicer-Werte übernommen – ca. {w} g und {h} h pro Stück.","已识别切片文件：{n} 个零件，已带入切片值，单件约 {w} g / {h} 小时。","Sliced file detected: {n} objects, slicer values applied — approx. {w} g and {h} h per piece."],
 mfManual:["Für diese Datei gibt es keine automatische Schätzung. Bitte Stückzahl, Gewicht und Zeit pro Stück aus dem Slicer eintragen.","该文件无法自动估算，请按切片结果填写数量、单件重量和单件时长。","No automatic estimate for this file. Enter quantity, per-piece weight and time from your slicer."],
@@ -1727,6 +1727,28 @@ function mesh(buffer){
 }
 
 async function inflateRaw(bytes){if(typeof DecompressionStream==="undefined")throw Error();const ds=new DecompressionStream("deflate-raw");return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(ds)).arrayBuffer())}
+// Only count confirmed printable instances, never CAD components or resource definitions.
+async function slicedPieceCount(entries,read){
+ const names=Object.keys(entries),plates=new Map(),reports=new Map();
+ for(const name of names){
+  const m=name.match(/^Metadata\/plate_(\d+)\.(gcode|json)$/i);if(!m)continue;
+  const target=m[2].toLowerCase()==="gcode"?plates:reports,id=Number(m[1]);
+  if(target.has(id))return null;
+  target.set(id,name);
+ }
+ if(!plates.size)return null;
+ let objects=0;
+ for(const [id,gcode] of plates){
+  if(!entries[gcode].csize||!reports.has(id))return null;
+  const raw=await read(reports.get(id));if(!raw)return null;
+  const list=JSON.parse(new TextDecoder().decode(raw)).bbox_objects;
+  if(!Array.isArray(list)||list.some(o=>!o||typeof o.name!=="string"))return null;
+  const pieces=list.filter(o=>!/^wipe[\s_-]*tower$/i.test(o.name));
+  if(!pieces.length||pieces.some(o=>!Array.isArray(o.bbox)||o.bbox.length<4||!o.bbox.slice(0,4).every(Number.isFinite)))return null;
+  objects+=pieces.length;
+ }
+ return {objects,plates:plates.size};
+}
 async function parse3mf(file){
  const buf=new Uint8Array(await file.arrayBuffer()),view=new DataView(buf.buffer,buf.byteOffset,buf.byteLength);
  let eocd=-1;for(let i=buf.length-22;i>=Math.max(0,buf.length-65557);i--){if(view.getUint32(i,true)===0x06054b50){eocd=i;break}}
@@ -1734,12 +1756,7 @@ async function parse3mf(file){
  const total=view.getUint16(eocd+10,true);let off=view.getUint32(eocd+16,true);const entries={};
  for(let k=0;k<total;k++){if(view.getUint32(off,true)!==0x02014b50)break;const nlen=view.getUint16(off+28,true),elen=view.getUint16(off+30,true),clen=view.getUint16(off+32,true);entries[new TextDecoder().decode(buf.subarray(off+46,off+46+nlen))]={method:view.getUint16(off+10,true),csize:view.getUint32(off+20,true),lho:view.getUint32(off+42,true)};off+=46+nlen+elen+clen}
  async function read(name){const e=entries[name];if(!e)return null;const start=e.lho+30+view.getUint16(e.lho+26,true)+view.getUint16(e.lho+28,true),data=buf.subarray(start,start+e.csize);if(e.method===0)return data;if(e.method===8)return inflateRaw(data);throw Error()}
- let objects=0,plates=0;
- for(const name of Object.keys(entries)){if(!/^Metadata\/plate_\d+\.json$/i.test(name))continue;const raw=await read(name);if(!raw)continue;try{const objs=(JSON.parse(new TextDecoder().decode(raw)).bbox_objects||[]).filter(o=>o.name!=="wipe_tower");if(objs.length){plates++;objects+=objs.length}}catch{}}
- if(!objects){const raw=await read("Metadata/model_settings.config");if(raw){const n=(new TextDecoder().decode(raw).match(/<object id=/g)||[]).length;if(n)objects=n}}
- if(!objects){const raw=await read("3D/3dmodel.model");if(raw){const n=(new TextDecoder().decode(raw).match(/<item\s[^>]*objectid=/g)||[]).length;if(n)objects=n}}
- if(!objects)throw Error();
- return {objects,plates:plates||1};
+ return slicedPieceCount(entries,read);
 }
 function todayStr(){var t=new Date();return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")}
 function datePast(v){return v&&v<todayStr()}
@@ -2196,12 +2213,7 @@ function pvWorkerMain(){
  }
  async function mfCount(buffer){
   const {entries,read}=await zipRead(buffer);
-  let objects=0,plates=0;
-  for(const name of Object.keys(entries)){if(!/^Metadata\/plate_\d+\.json$/i.test(name))continue;const raw=await read(name);if(!raw)continue;try{const objs=(JSON.parse(new TextDecoder().decode(raw)).bbox_objects||[]).filter(o=>o.name!=="wipe_tower");if(objs.length){plates++;objects+=objs.length}}catch(e){}}
-  if(!objects){const raw=await read("Metadata/model_settings.config");if(raw){const nn=(new TextDecoder().decode(raw).match(/<object id=/g)||[]).length;if(nn)objects=nn}}
-  if(!objects){const raw=await read("3D/3dmodel.model");if(raw){const nn=(new TextDecoder().decode(raw).match(/<item\s[^>]*objectid=/g)||[]).length;if(nn)objects=nn}}
-  if(!objects)throw Error("empty3mf");
-  return {objects,plates:plates||1};
+  return slicedPieceCount(entries,read);
  }
  function attr(tag,name){const m=tag.match(new RegExp("(?:^|\\s)(?:[\\w-]+:)?"+name+'="([^"]*)"'));return m?m[1]:null}
  function xform(a){if(!a)return null;const v=a.trim().split(/\s+/).map(Number);return v.length===12&&v.every(Number.isFinite)?v:null}
@@ -2328,7 +2340,7 @@ function pvWorkerCall(type,file){
   return new Promise(function(resolve,reject){
    try{
     if(!pvWorker){
-     pvWorker=new Worker(URL.createObjectURL(new Blob(["("+pvWorkerMain.toString()+")()"],{type:"text/javascript"})));
+     pvWorker=new Worker(URL.createObjectURL(new Blob([slicedPieceCount.toString()+"\n("+pvWorkerMain.toString()+")()"],{type:"text/javascript"})));
      pvWorker.onmessage=function(e){var d=e.data,p=pvWorkerPending[d.id];if(!p)return;delete pvWorkerPending[d.id];if(d.ok)p.resolve(d.result);else p.reject(Error(d.error))};
      pvWorker.onerror=function(){for(var k in pvWorkerPending){pvWorkerPending[k].reject(Error("worker"));delete pvWorkerPending[k]}pvWorker=null};
     }
@@ -2374,14 +2386,14 @@ async function pvShow(file,token){
   if(token!==revision)return;
   if(sliced){pvCount=0;if(pvRaf)cancelAnimationFrame(pvRaf);pvRaf=0;
    pvState={kind:"ok",size:size,slicedLo,slicedHi,tris:total,down:false,objects,lines:true,slicedInfo:{weight:sliced.weight,seconds:sliced.seconds,material:sliced.material,objects:Math.max(1,objects||1)}};track("3d-preview-ok");pvRenderThumbs(thumbs,token);
-   if(sliced.weight>0&&sliced.seconds>0){slicedEst={weight:sliced.weight,seconds:sliced.seconds,objects:Math.max(1,objects||1),material:sliced.material};const matAlias={"PA-CF":"PA6-CF","PETG-CF":"PET-CF","PLA-CF":"PLA","ASA-CF":"ASA","ABS-GF":"ABS"};const matId=matAlias[sliced.material]||sliced.material;if(matId&&[...$("fMat").options].some(o=>o.value===matId))$("fMat").value=matId;update();if(estimate&&!appliedEst&&!whConfirmed)applyEstimate(true)}
-   pvText();return}
+   if(sliced.weight>0&&sliced.seconds>0){slicedEst={weight:sliced.weight,seconds:sliced.seconds,objects:Math.max(1,objects||1),material:sliced.material};const matAlias={"PA-CF":"PA6-CF","PETG-CF":"PET-CF","PLA-CF":"PLA","ASA-CF":"ASA","ABS-GF":"ABS"};const matId=matAlias[sliced.material]||sliced.material;if(matId&&[...$("fMat").options].some(o=>o.value===matId))$("fMat").value=matId}
+   update();if(estimate&&!appliedEst&&!whConfirmed)applyEstimate(true);pvText();return}
   const g=pvGeom(tris);
   if(total!=null&&total!==g.tris){g.tris=total;g.down=total>PV_MAX_TRIS}
   if(size&&size.every(Number.isFinite))g.size=size;
   pvState={kind:"ok",size:g.size,partSizes:(partSizes&&partSizes.length)?partSizes:[g.size],tris:g.tris,down:g.down,objects,lines:false};track("3d-preview-ok");
   if(ext==="3mf"&&cc>0&&Number.isFinite(cc)){shape={cc,area:area>0?area:null,size:g.size,partSizes:pvState.partSizes,plate:true,objects:Math.max(1,objects||1)};update();if(estimate&&!appliedEst&&!whConfirmed)applyEstimate(true)}
-  if(isStep&&cc>0&&Number.isFinite(cc)){const n=Math.max(1,objects||1);shape={cc,area:area>0?area:null,size:g.size,partSizes:pvState.partSizes,step:true,objects:n};if(n>1){$("fQty").value=Math.min(50,n);qtyActual=n>50?n:null}update();if(estimate&&!appliedEst&&!whConfirmed)applyEstimate(true)}
+  if(isStep&&cc>0&&Number.isFinite(cc)){const n=Math.max(1,objects||1);shape={cc,area:area>0?area:null,size:g.size,partSizes:pvState.partSizes,step:true,objects:n};update();if(estimate&&!appliedEst&&!whConfirmed)applyEstimate(true)}
   if(!shape)update(); // cc invalid: leave loading text, fall back to manual hint
   if(!pvInitGL()){pvState.nogl=true;pvText();return}
   const gl=pvGL;
@@ -2413,8 +2425,8 @@ function applyEstimate(auto){
 }
 function modelInfo(){
  const d=T[lang];estimate=null;shapeOutside=false;
- if(slicedEst){
-  const n=Math.max(1,slicedEst.objects),wRaw=slicedEst.weight/n,hRaw=slicedEst.seconds/3600/n;
+ if(slicedEst&&fileMeta){
+  const n=fileMeta.objects,wRaw=slicedEst.weight/n,hRaw=slicedEst.seconds/3600/n;
   const w=Math.min(400,Math.max(5,Math.round(wRaw/5)*5)),h=Math.min(24,Math.max(.5,Math.round(hRaw*2)/2));
   const fr=typeof pvFitResult==="function"?pvFitResult():null;shapeOutside=wRaw>400||hRaw>24||(fr&&fr.cls==="bad");if(wRaw>0&&hRaw>0&&!shapeOutside)estimate={w,h};
   $("analysis").textContent=d.mfSliced.replace("{n}",n).replace("{w}",w).replace("{h}",h)+(slicedEst.material?" · "+slicedEst.material:"")+((wRaw>400||hRaw>24)?" · "+d.outside:"");
@@ -2433,7 +2445,7 @@ function modelInfo(){
  // Wall + infill model: shell = surface area x wall thickness (1.2 mm,
  // 1.6 mm on the 0.8 nozzle), interior at 15% infill. Falls back to the
  // old 35%-of-solid rule when no surface area is available.
- const div=shape.plate?(fileMeta?fileMeta.objects:(shape.objects||1)):(shape.step?(shape.objects||1):1);
+ const div=shape.plate&&fileMeta?fileMeta.objects:1;
  const ccEach=shape.cc/Math.max(1,div),areaEach=shape.area>0?shape.area/Math.max(1,div):null;
  const wallCm=(nozzle==="0.8"?1.6:1.2)/10;
  const shell=areaEach!=null?Math.min(ccEach,areaEach*wallCm):null;
@@ -2444,7 +2456,7 @@ function modelInfo(){
  shapeOutside=outside;
  const w=Math.max(5,Math.round(grams/5)*5),h=Math.max(.5,Math.round(hours*2)/2);
  const nf=x=>x.toLocaleString(lang,{maximumFractionDigits:2});
- $("analysis").textContent=((shape.plate||div>1)?d.mfEst.replace("{n}",div)+" ":shape.step?"STEP · ":"")+shape.size.map(nf).join(" × ")+" mm · "+nf(ccEach)+" cm³ · "+(outside?d.outside:"≈ "+w+" g / "+h+" "+d.hourUnit+" · "+d.rough);
+ $("analysis").textContent=(shape.plate?(fileMeta?d.mfEst.replace("{n}",div)+" ":"3MF · "):shape.step?"STEP · ":"")+shape.size.map(nf).join(" × ")+" mm · "+nf(ccEach)+" cm³ · "+(outside?d.outside:"≈ "+w+" g / "+h+" "+d.hourUnit+" · "+d.rough);
  if(!outside){estimate={w,h}}
  syncApplyBtn();
 }
@@ -2465,12 +2477,13 @@ async function chooseFile(input){
  if(busy)return;
  const file=input?.files[0];
  if(input&&!file)return;
- const token=++revision;
+ const token=++revision,qtyEditAtSelection=qtyEditRevision;
  $("status").textContent="";
  shape=null;slicedEst=null;workerFellBack=false;
  if(input&&file&&manualSnapshot&&(appliedEst||fileMeta)){$("fWeight").value=manualSnapshot.w;$("fHours").value=manualSnapshot.h;$("fQty").value=manualSnapshot.q;if(manualSnapshot.mat)$("fMat").value=manualSnapshot.mat;manualSnapshot=null}
  if(input&&file){appliedEst=false;appliedVals=null}selectedFile=null;fileMeta=null;previousUpload=null;pvReset();setPhoto(null);
  whConfirmed=false;qtyActual=null;paramRestored=false;
+ if(file)$("fQty").value=1;
  if(file)manualSnapshot={w:+$("fWeight").value,h:+$("fHours").value,q:+$("fQty").value,mat:$("fMat").value};
  if(!file){
   var stillApplied=appliedEst&&appliedVals&&+$("fWeight").value===appliedVals.w&&+$("fHours").value===appliedVals.h;
@@ -2503,9 +2516,9 @@ async function chooseFile(input){
   if(shape&&estimate&&!appliedEst&&!whConfirmed)applyEstimate(true);
  }
  if(selectedFile&&/\.3mf$/i.test(file.name)){
-  try{const meta=await parseViaWorker("mfCount",file,()=>parse3mf(file));if(token!==revision)return;fileMeta=meta;if(!manualSnapshot)manualSnapshot={w:+$("fWeight").value,h:+$("fHours").value,q:+$("fQty").value,mat:$("fMat").value};if($("iType").value!=="batch"||meta.objects>1){$("fQty").value=Math.min(50,Math.max(1,meta.objects));qtyActual=meta.objects>50?meta.objects:null}}
+  try{const meta=await parseViaWorker("mfCount",file,()=>parse3mf(file));if(token!==revision)return;fileMeta=meta;if(!manualSnapshot)manualSnapshot={w:+$("fWeight").value,h:+$("fHours").value,q:+$("fQty").value,mat:$("fMat").value};if(meta&&qtyEditAtSelection===qtyEditRevision){$("fQty").value=Math.min(50,meta.objects);qtyActual=meta.objects>50?meta.objects:null}}
   catch{if(token!==revision)return;fileMeta=null}
-  update();if(typeof reapplyIfApplied==="function")reapplyIfApplied();
+  update();if(appliedEst)reapplyIfApplied();else if(estimate&&!whConfirmed)applyEstimate(true);
  }
  saveDraft();
 }
