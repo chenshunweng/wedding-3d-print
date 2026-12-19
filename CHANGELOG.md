@@ -1,3 +1,10 @@
+## 2026年12月19日 三站入口互链
+
+改了什么。页脚快速入口下加回链摄影站与 SparKüche，中德英三语同步，链接带 wedding3d 来源标记。
+为什么改。三站互相导流，三维访客能发现摄影作品与超市优惠。
+怎么改。复用页脚现有链接行与 data-t 词典机制，不改价格与询价流程。
+如何验证。本地手机视口核对三语页脚，合并后线上复查链接。
+
 ## 2026-12-17 — Link the right printing guide from the FAQ
 
 - Add standard links below the supported-format and photo-only answers, so visitors can find the next step from the question they came to answer. Use the existing DE/ZH/EN text table, and label the guides as German in English and Chinese. Existing prices, inquiry flow, sitemap and canonical tags are unchanged. Verified eight browser cases, including keyboard navigation and German with scripts disabled.
