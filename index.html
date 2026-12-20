@@ -645,6 +645,8 @@ p,li,td,th,summary,.sec-sub,.tier-lab,.card,.step,.entry,h1,h2,h3{hyphens:auto;o
 #partList small{display:block;margin-top:3px;line-height:1.5}
 #batchWarning,#attachment,#fileNote{overflow-wrap:anywhere}
 #layerBox select{width:100%}
+#priceHeading{white-space:normal;line-height:1.55;overflow-wrap:anywhere}
+.summary-box label.toggle[hidden],.result .fine[hidden]{display:none!important}
 </style></head>
 <body>
 <div id="dropOverlay" aria-hidden="true"><div class="drop-box" data-t="dropHint">Datei loslassen zum Übernehmen</div></div>
@@ -788,7 +790,7 @@ p,li,td,th,summary,.sec-sub,.tier-lab,.card,.step,.entry,h1,h2,h3{hyphens:auto;o
 </div>
 </div>
 <div class="result" aria-live="polite">
-<div class="r-tag" data-t="rTag">Schätzung · vorläufig</div>
+<div class="r-tag" id="priceHeading" data-t="rTag">Schätzung · vorläufig</div>
 <div class="price" id="rPrice" aria-live="polite">€—</div>
 <div class="per" id="rPer"></div>
 <p class="fine" id="estNote" hidden></p>
@@ -2594,12 +2596,17 @@ function drawParts(){
   edit.onclick=()=>openPart(p);remove.onclick=()=>removePart(p);
   edit.disabled=remove.disabled=reading||busy;
  });
+ const n=partsList.length;
+ $("priceHeading").textContent=many?({de:"Gesamtpreis · Unverbindliche Schätzung",en:"Total price · Non-binding estimate",zh:"全部文件预估总价"})[lang]:T[lang].rTag;
+ document.querySelector(".offer-hint").hidden=many;
+ document.querySelector('[data-t="rExample"]').hidden=many;
+ $("iFirstPartOffer").closest("label").hidden=many;
  totalLabel="";
  if(many){
   let cost=8+partsList.reduce((s,p)=>s+(p.mat?partCost(p):0),0);
   totalLabel=reading||partsList.some(p=>!p.mat||p.pending)||$("iType").value==="rescue"?t[5]:rangeFor(cost*($("fRush").checked?1.4:1)+($("fCad").checked?30:0));
   $("rPrice").textContent=totalLabel;
-  $("rPer").textContent=t[4]+" · "+partsList.length+" "+T[lang].sFile+" · "+({de:"Einzelpreise separat kalkuliert",en:"Individual prices shown separately",zh:"各项为单独下单估价"})[lang];
+  $("rPer").textContent=({de:"Für alle "+n+" Dateien zusammen",en:"For all "+n+" files combined",zh:"共 "+n+" 个文件，已按所选数量合计"})[lang];
   $("attachment").textContent=partsList.map(p=>p.file.name).join(" · ");
  }
  $("send").disabled=$("direct").disabled=busy||reading||sentDone;
