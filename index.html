@@ -637,7 +637,15 @@ p,li,td,th,summary,.sec-sub,.tier-lab,.card,.step,.entry,h1,h2,h3{hyphens:auto;o
 .mat-top .pill{flex:0 1 auto;min-width:0;overflow-wrap:anywhere;margin-left:auto}
 @media(max-width:860px){.card,.step,.entry{padding:18px}#matGrid .card{padding:20px}}
 </style>
-</head>
+<style>
+#partList>div{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px;margin:6px 0}
+#partList button{font:inherit;font-size:14px;color:inherit;background:transparent;border:1px solid currentColor;border-radius:10px;min-height:44px;padding:9px;overflow-wrap:anywhere}
+#partList button:first-child{text-align:left}
+#partList button[aria-pressed=true]{box-shadow:inset 0 0 0 1px currentColor;background:color-mix(in srgb,currentColor 7%,transparent)}
+#partList small{display:block;margin-top:3px;line-height:1.5}
+#batchWarning,#attachment,#fileNote{overflow-wrap:anywhere}
+#layerBox select{width:100%}
+</style></head>
 <body>
 <div id="dropOverlay" aria-hidden="true"><div class="drop-box" data-t="dropHint">Datei loslassen zum Übernehmen</div></div>
 
@@ -726,8 +734,10 @@ p,li,td,th,summary,.sec-sub,.tier-lab,.card,.step,.entry,h1,h2,h3{hyphens:auto;o
 <div class="card">
 <p class="carry" id="carryNote" hidden></p>
 <div class="field">
-<label class="picker" for="model"><svg class="up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span data-t="upload"></span><input id="model" type="file" accept=".stl,.3mf,.step,.stp,.png,.jpg,.jpeg,.webp,.heic,.heif"></label>
+<label class="picker" for="model"><svg class="up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span data-t="upload"></span><input id="model" type="file" multiple accept=".stl,.3mf,.step,.stp,.png,.jpg,.jpeg,.webp,.heic,.heif"></label>
 <button type="button" id="clear" hidden data-t="remove"></button>
+<p class="fine" id="batchHelp" role="status"></p><div id="partList"></div><p id="batchWarning" role="alert"></p>
+<div id="layerBox" hidden><label for="partLayer" id="layerTitle"></label><select id="partLayer"><option value=""></option><option value="0.08">0.08 mm</option><option value="0.10">0.10 mm</option><option value="0.12">0.12 mm</option><option value="0.16">0.16 mm</option><option value="0.20">0.20 mm</option><option value="0.24">0.24 mm</option><option value="0.28">0.28 mm</option></select><p class="fine" id="layerHint"></p></div>
 <p id="fileNote" role="status"></p><p id="analysis" role="status"></p><button id="apply" type="button" hidden data-t="apply"></button>
 <p class="fine"><span data-t="fmtHint"></span> <a href="#faq" data-t="faqLink"></a></p>
 <div id="preview" hidden>
@@ -1290,7 +1300,7 @@ function track(name){try{if(window.goatcounter&&window.goatcounter.count)window.
 var whConfirmed=false,qtyActual=null,qtyEditRevision=0;
 var shapeOutside=false;
 function estPending(){return !!(selectedFile&&/\.(stl|step|stp|3mf)$/i.test(selectedFile.name)&&!whConfirmed&&(!shape||shapeOutside)&&!(slicedEst&&slicedEst.weight>0&&slicedEst.seconds>0&&!shapeOutside))}
-function estDisplay(){return lastRange+(estPending()?" ("+T[lang].estPendingShort+")":"")}
+function estDisplay(){if(totalLabel)return totalLabel;return lastRange+(estPending()?" ("+T[lang].estPendingShort+")":"")}
 function qtyShown(){return qtyActual!=null?qtyActual:+$("fQty").value}
 function eurSmall(v){return v!==0&&Math.abs(v)<1?"<"+eur(1):eur(v)}
 function calc(){
@@ -1323,7 +1333,7 @@ function photoSelected(){return !!(selectedFile&&/\.(png|jpe?g|webp|heic|heif)$/
 function offerConflict(){
  const d=T[lang];
  if(photoSelected()||$("iType").value==="rescue")return d.offerNeedsModel;
- if($("iType").value==="batch"||qtyShown()!==1)return d.offerSingle;
+ if(partsList.length>1||$("iType").value==="batch"||qtyShown()!==1)return d.offerSingle;
  if(!["PLA","PETG"].includes($("fMat").value))return d.offerMaterial;
  if($("fRush").checked||$("fCad").checked)return d.offerExtras;
  if(+$("fWeight").value>50||(slicedEst&&slicedEst.weight/Math.max(1,fileMeta?.objects||1)>50))return d.offerWeight;
@@ -1367,6 +1377,13 @@ function inquiryData(downloadUrl){
  if(downloadUrl)put("download_7_days",downloadUrl);
  if(link)put("file_link",link);
  put("language",lang);
+ if(partsList.length===1&&$("partLayer").value)put("layer_mm",$("partLayer").value);
+ if(partsList.length>1){
+  for(const key of ["unit_weight_g","print_hours_each","nozzle_mm","part_count","plate_count","dimensions_mm","build_volume_fit","toolpath_count","triangle_count","file_format"])delete fields[key];
+  put("material",[...new Set(partsList.map(p=>p.mat))].join(" / "));
+  put("quantity",partsList.reduce((n,p)=>n+(p.q||1),0));
+  put("file_name",partsList.map(p=>p.file.name).join(" | "));
+ }
  return {fields,size,ext,link};
 }
 function inquiryLines(downloadUrl,forSending=false){
@@ -1376,15 +1393,17 @@ function inquiryLines(downloadUrl,forSending=false){
  d.sMat+": "+$("fMat").value+" × "+qtyShown()+" "+qtyUnitFor(qtyShown()),
  d.sEst+": "+($("iType").value==="rescue"?d.rescueEstimate:estDisplay()),
  d.sDim+": "+(size?size.map(f).join(" × ")+" mm":d.sManualFill)];
+ if(partsList.length>1)lines.splice(1,3,d.sEst+": "+fields.estimate_eur,...partsList.map((p,i)=>(i+1)+": "+p.file.name+" · "+partText(p)+(p.mat?" · Ø "+p.nozzle+" mm"+(p.pending?"":" · "+p.w+" g · "+p.h+" h"):"")));
+ else if(fields.layer_mm)lines.push(batchLabels()[2]+": "+fields.layer_mm+" mm");
  if(fields.first_part_offer_requested)lines.push(d.offerSummary+": "+d.offerPrice);
- if(selectedFile)lines.push(d.sFile+": "+selectedFile.name);
+ if(selectedFile&&partsList.length<2)lines.push(d.sFile+": "+selectedFile.name);
  if(downloadUrl)lines.push(d.sDownload+": "+downloadUrl);
  else if(link)lines.push(d.sDownload+": "+link);
  else if(selectedFile&&!forSending)lines.push(d.sDownload+": "+d.sAfterSend);
  lines.push(d.sContact+": "+($("iContact").value.trim()||d.sNone));
  if(fields.customer_name)lines.push(d.sName+": "+fields.customer_name);
  lines.push(d.sType+": "+d.typeName[$("iType").value]);
- if($("iType").value!=="rescue")lines.push(d.fWeight+": "+$("fWeight").value+" g · "+d.fHours+": "+$("fHours").value+" "+d.hourUnit+" · "+d.sNozzle+": "+nozzle+" mm");
+ if(partsList.length<2&&$("iType").value!=="rescue")lines.push(d.fWeight+": "+$("fWeight").value+" g · "+d.fHours+": "+$("fHours").value+" "+d.hourUnit+" · "+d.sNozzle+": "+nozzle+" mm");
  lines.push(d.fRush+": "+($("fRush").checked?d.yes:d.no)+" · "+d.fCad+": "+($("fCad").checked?d.yes:d.no));
  if(fields.build_volume_fit)lines.push(d.sFit+": "+fields.build_volume_fit);
  if(fields.part_count)lines.push(d.sParts+": "+fields.part_count+(fields.plate_count?" · "+d.sPlates+": "+fields.plate_count:""));
@@ -1409,7 +1428,7 @@ $("pickFile").textContent=selectedFile?T[lang].replaceFile:T[lang].pickFile;
 $("removeFile").hidden=$("clear").hidden=!selectedFile;
 $("fileNote").classList.toggle("warn",modelState==="oversize");$("attachment").classList.toggle("warn",modelState==="oversize");
 $("noFileNote").hidden=!!selectedFile;
-var lines=inquiryLines(null);lastSummaryText=lines.join("\n");
+rememberPart();drawParts();var lines=inquiryLines(null);lastSummaryText=lines.join("\n");
 $("summary").innerHTML=lines.map(function(l,i){
  if(i===0)return '<div class="sum-title">'+escHtml(l)+'</div>';
  var p=l.indexOf(": ");
@@ -2389,7 +2408,7 @@ async function pvShow(file,token){
   if(token!==revision)return;
   if(sliced){pvCount=0;if(pvRaf)cancelAnimationFrame(pvRaf);pvRaf=0;
    pvState={kind:"ok",size:size,slicedLo,slicedHi,tris:total,down:false,objects,lines:true,slicedInfo:{weight:sliced.weight,seconds:sliced.seconds,material:sliced.material,objects:Math.max(1,objects||1)}};track("3d-preview-ok");pvRenderThumbs(thumbs,token);
-   if(sliced.weight>0&&sliced.seconds>0){slicedEst={weight:sliced.weight,seconds:sliced.seconds,objects:Math.max(1,objects||1),material:sliced.material};const matAlias={"PA-CF":"PA6-CF","PETG-CF":"PET-CF","PLA-CF":"PLA","ASA-CF":"ASA","ABS-GF":"ABS"};const matId=matAlias[sliced.material]||sliced.material;if(matId&&[...$("fMat").options].some(o=>o.value===matId))$("fMat").value=matId}
+   if(sliced.weight>0&&sliced.seconds>0){slicedEst={weight:sliced.weight,seconds:sliced.seconds,objects:Math.max(1,objects||1),material:sliced.material};const matAlias={"PA-CF":"PA6-CF","PETG-CF":"PET-CF","PLA-CF":"PLA","ASA-CF":"ASA","ABS-GF":"ABS"};const matId=matAlias[sliced.material]||sliced.material;if(reading&&matId&&[...$("fMat").options].some(o=>o.value===matId))$("fMat").value=matId}
    update();if(estimate&&!appliedEst&&!whConfirmed)applyEstimate(true);pvText();return}
   const g=pvGeom(tris);
   if(total!=null&&total!==g.tris){g.tris=total;g.down=total>PV_MAX_TRIS}
@@ -2512,17 +2531,17 @@ async function chooseFile(input){
   else if(!/[.](stl|step|stp|3mf|png|jpe?g|webp|heic|heif)$/i.test(file.name))modelState="invalid";
   else {selectedFile=file;modelState="local";track("3d-file-selected")}
  }
- if(photoSelected()){
+ if(photoSelected()&&partsList.every(p=>/\.(png|jpe?g|webp|heic|heif)$/i.test(p.file.name))){
   $("fType").value=$("iType").value="rescue";
   $("fCad").checked=true;
- }else if(selectedFile&&$("iType").value==="rescue"){
+ }else if(selectedFile&&!photoSelected()&&$("iType").value==="rescue"){
   $("fType").value=$("iType").value="file";
   $("fCad").checked=false;
  }
  if(selectedFile&&descTouched)checkDesc();
  resetSent();
  update();
- if(selectedFile){feedback($("fileNote"));feedback($("attachment"));setPhoto(file);pvShow(file,token)}
+ if(selectedFile){feedback($("fileNote"));feedback($("attachment"));setPhoto(file);previewTask=pvShow(file,token)}
  if(selectedFile&&/\.stl$/i.test(file.name)){
   try{const est=await parseViaWorker("stlEstimate",file,async()=>mesh(await file.arrayBuffer()));if(token!==revision)return;shape=est}
   catch{if(token!==revision)return;modelState="bad"}update();
@@ -2535,9 +2554,93 @@ async function chooseFile(input){
  }
  saveDraft();
 }
-$("model").onchange=()=>chooseFile($("model"));
+let partsList=[], reading=false, totalLabel="", previewTask;
+const batchLabels=()=>({
+ de:["Dateien hinzufügen","Mehrfachauswahl · bis 25 MB je Datei. Datei zum Bearbeiten auswählen.","Schichthöhe","Standard","Gesamt","Prüfung nötig","Entfernen","Nicht hinzugefügt (Format, Größe oder Duplikat)","Schichthöhe als Wunsch, Preis nach Prüfung.","Dateien werden geprüft …"],
+ en:["Add files","Select multiple files · 25 MB each. Select a file to edit.","Layer height","Default","Total","Review needed","Remove","Skipped (format, size or duplicate)","Layer height is a request. Price subject to review.","Checking files …"],
+ zh:["添加文件","支持多选，每份最多 25 MB。点击文件切换预览和参数。","层高","默认","合计","待核算","移除","未添加（格式、大小或重复）","层高为客户要求，价格需复核。","正在检查文件…"]
+})[lang];
+function currentItem(){return partsList.find(p=>p.file===selectedFile)}
+function rememberPart(){
+ const p=currentItem();if(!p)return;
+ Object.assign(p,{mat:$("fMat").value,q:qtyShown(),w:+$("fWeight").value,h:+$("fHours").value,layer:$("partLayer").value,nozzle,
+ shape,slicedEst,fileMeta,modelState,whConfirmed,qtyActual,appliedEst,appliedVals,manualSnapshot,
+ pending:photoSelected()||qtyActual!=null||shapeOutside||(!whConfirmed&&!appliedEst)});
+}
+function partCost(p){
+ const q=p.q,unit=matById(p.mat).rate*p.w+5.25*p.h*(p.nozzle==="0.4"?1.12:p.nozzle==="0.8" ? 0.85 : 1)+2;
+ return unit*(q-Math.max(0,Math.min(q,24)-9)*.1-Math.max(0,Math.min(q,49)-24)*.18-Math.max(0,q-49)*.25);
+}
+function rangeFor(v){v=Math.max(15,v);return eurRange(Math.max(15,v*.9),v*1.15)}
+function partText(p){
+ if(!p.mat)return batchLabels()[9];
+ const layer=p.layer?p.layer+" mm":batchLabels()[3];
+ return p.mat+" × "+p.q+" · "+batchLabels()[2]+" "+layer+" · "+(p.pending||$("iType").value==="rescue"?batchLabels()[5]:rangeFor(partCost(p)+8));
+}
+function drawParts(){
+ const t=batchLabels(), many=partsList.length>1;
+ $("batchHelp").textContent=reading?t[9]:t[1];
+ $("layerTitle").textContent=t[2];$("partLayer").options[0].textContent=t[3];
+ $("layerBox").hidden=!selectedFile||photoSelected();$("layerHint").textContent=t[8];
+ $("pickFile").textContent=t[0];document.querySelector('label[for=model] span').textContent=t[0];
+ const box=$("partList");
+ while(box.children.length>partsList.length)box.lastElementChild.remove();
+ partsList.forEach((p,i)=>{
+  let row=box.children[i];
+  if(!row){row=document.createElement("div");row.innerHTML='<button type="button"><strong></strong><small></small></button><button type="button">×</button>';box.append(row)}
+  const [edit,remove]=row.children;
+  edit.firstChild.textContent=(i+1)+". "+p.file.name;edit.lastChild.textContent=partText(p);
+  edit.setAttribute("aria-pressed",String(p===currentItem()));remove.setAttribute("aria-label",t[6]+" "+p.file.name);
+  edit.onclick=()=>openPart(p);remove.onclick=()=>removePart(p);
+  edit.disabled=remove.disabled=reading||busy;
+ });
+ totalLabel="";
+ if(many){
+  let cost=8+partsList.reduce((s,p)=>s+(p.mat?partCost(p):0),0);
+  totalLabel=reading||partsList.some(p=>!p.mat||p.pending)||$("iType").value==="rescue"?t[5]:rangeFor(cost*($("fRush").checked?1.4:1)+($("fCad").checked?30:0));
+  $("rPrice").textContent=totalLabel;
+  $("rPer").textContent=t[4]+" · "+partsList.length+" "+T[lang].sFile+" · "+({de:"Einzelpreise separat kalkuliert",en:"Individual prices shown separately",zh:"各项为单独下单估价"})[lang];
+  $("attachment").textContent=partsList.map(p=>p.file.name).join(" · ");
+ }
+ $("send").disabled=$("direct").disabled=busy||reading||sentDone;
+}
+function openPart(p){
+ if(reading||busy||!p||p===currentItem())return;
+ rememberPart();const token=++revision;pvReset();setPhoto(null);
+ selectedFile=p.file;
+ ({shape,slicedEst,fileMeta,modelState,whConfirmed,qtyActual,appliedEst,appliedVals,manualSnapshot,nozzle}=p);
+ setNozzleUI();$("fMat").value=p.mat;$("fQty").value=Math.min(50,p.q);$("fWeight").value=p.w;$("fHours").value=p.h;$("partLayer").value=p.layer;
+ setPhoto(p.file);update();pvShow(p.file,token);
+}
+function removePart(p){
+ if(busy||reading||!p)return;
+ resetSent();const active=p===currentItem();partsList=partsList.filter(x=>x!==p);
+ if(!partsList.length){$("partLayer").value="";chooseFile(null)}
+ else if(active)openPart(partsList[0]);else update();
+}
+async function addParts(files){
+ if(busy||reading||!files.length)return;
+ const incoming=Array.from(files),skipped=[],initial=$("fMat").value;
+ $("model").value="";reading=true;rememberPart();
+ const lock=[...document.querySelectorAll("#estimator input,#estimator select,#segNozzle button,#apply,#clear,#removeFile,#pickFile")].filter(e=>!e.disabled);
+ lock.forEach(e=>e.disabled=true);
+ try{
+  for(const file of incoming){
+   if(!file.size||file.size>25000000||!/[.](stl|step|stp|3mf|png|jpe?g|webp|heic|heif)$/i.test(file.name)||partsList.some(p=>p.file.name===file.name&&p.file.size===file.size&&p.file.lastModified===file.lastModified)){skipped.push(file.name);continue}
+   partsList.push({file});$("partLayer").value="";$("fMat").value=initial;
+   if(partsList.length>1){manualSnapshot=null;$("fWeight").value=5;$("fHours").value=.5}
+   await chooseFile({files:[file]});await previewTask;update();rememberPart();
+  }
+ }finally{
+  reading=false;lock.forEach(e=>e.disabled=false);
+  $("batchWarning").textContent=skipped.length?batchLabels()[7]+": "+skipped.join(", "):"";
+  update();
+ }
+}
+$("partLayer").onchange=()=>{resetSent();update()};
+$("model").onchange=()=>addParts($("model").files);
 $("pickFile").onclick=()=>$("model").click();
-$("clear").onclick=$("removeFile").onclick=()=>chooseFile(null);
+$("clear").onclick=$("removeFile").onclick=()=>removePart(currentItem());
 $("fileLink").oninput=()=>{$("linkErr").hidden=true;resetSent();summary()};
 const fileService="https://wedding-3d-files.softpaste2.chatgpt.site";
 let previousUpload=null;
@@ -2579,7 +2682,7 @@ function errText(err,d){
  return d.blockedFile+" ("+(err&&err.status?("HTTP "+err.status):String(err&&err.message||err))+")";
 }
 async function submitInquiry(withFile){
- if(busy||sentDone)return;
+ if(busy||reading||sentDone)return;
  track("3d-send-click");
  const status=$("status"),contact=$("iContact").value.trim();
  const link=$("fileLink").value.trim(), hasFile=!!selectedFile;
@@ -2611,12 +2714,20 @@ async function submitInquiry(withFile){
  if(hasFile&&!withFile)lines.push(d.noFile);
  if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact))data.set("email",contact);
  let transferring=withFile;
- const controls=[...document.querySelectorAll("#estimator input,#estimator select,#segNozzle button,#inquiry input,#inquiry select,#inquiry textarea,[data-entry],[data-sample],#send,#direct,#pickFile,#removeFile,#clear,#apply")].filter(el=>!el.disabled);
- busy=true;for(const el of controls)el.disabled=true;status.textContent=d.pending;
+ const controls=[...document.querySelectorAll("#partLayer,#estimator input,#estimator select,#segNozzle button,#inquiry input,#inquiry select,#inquiry textarea,[data-entry],[data-sample],#send,#direct,#pickFile,#removeFile,#clear,#apply")].filter(el=>!el.disabled);
+ busy=true;drawParts();for(const el of controls)el.disabled=true;status.textContent=d.pending;
  try{
   if(withFile){
    setUpProgress(0);
-   const url=await transfer(file);
+   const urls=[];
+   for(const [i,p] of partsList.entries()){
+    status.textContent=d.pending+" "+(i+1)+" / "+partsList.length;
+    previousUpload=p.cached||null;
+    const href=await transfer(p.file);
+    p.cached=previousUpload;
+    urls.push(partsList.length===1?href:(i+1)+". "+p.file.name+" — "+href);
+   }
+   const url=urls.join("\n");
    setUpProgress(null);
    data.set("download_7_days",url);
    lines.push(d.sDownload+": "+url);
@@ -2756,7 +2867,7 @@ function showOkCheck(){var ok=$("okCheck");if(!ok)return;ok.hidden=true;void ok.
   e.preventDefault();depth=0;show(false);
   var file=e.dataTransfer.files&&e.dataTransfer.files[0];
   if(!file||busy)return;
-  chooseFile({files:[file]});
+  addParts(e.dataTransfer.files);
   var est=$("estimator");if(est)est.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
  });
 })();
