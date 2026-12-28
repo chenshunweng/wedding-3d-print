@@ -797,7 +797,7 @@ p,li,td,th,summary,.sec-sub,.tier-lab,.card,.step,.entry,h1,h2,h3{hyphens:auto;o
 <p class="fine" data-t="tiers"></p>
 <p class="fine offer-hint" data-t="offerSeparate">Die Schätzung zeigt reguläre Preise. Das Erstteil-Angebot wird separat nach Dateiprüfung bestätigt.</p>
 <p class="fine" data-t="rExample">Beispiel: PETG-Halter, ca. 45 g / 3 h → ca. 16,50 € bis 21 €. Kein File? Foto + Maße reichen für die Prüfung.</p>
-<p class="fine" data-t="rFine">Gesamtpreis inkl. Dateiprüfung, Material und Nacharbeit; der Endpreis steht im schriftlichen Angebot nach der Prüfung. Risiken, Toleranzen und Materialempfehlung inklusive. Sicherheitskritische Teile nur als Prototyp, ohne Festigkeitszusage.</p>
+<p class="fine" id="rFine" data-t="rFine">Gesamtpreis inkl. Dateiprüfung, Material und Nacharbeit; der Endpreis steht im schriftlichen Angebot nach der Prüfung. Risiken, Toleranzen und Materialempfehlung inklusive. Sicherheitskritische Teile nur als Prototyp, ohne Festigkeitszusage.</p>
 <p class="fine" data-t="trustNote">Antwort innerhalb von 24 h (Werktage) · schriftliches Angebot nach Prüfung · Foto vor Abholung/Versand</p>
 <a class="btn btn-primary" href="#inquiry" style="margin-top:14px;width:100%" data-t-html="rCta">Mit dieser Schätzung anfragen<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg></a>
 </div>
@@ -1095,7 +1095,7 @@ fType:"需求类型",optFile:"有文件打印（STL / 3MF / STEP）",optRescue:"
 optFile2:"有文件打印（STL / 3MF / STEP）",optRescue2:"只有照片、没有模型——我重新建模",optBatch2:"小商家小批量",
 fMat:"材料",fWeight:"单件重量",fWeightHint:"上传文件自动估算",fHours:"单件打印时长",fHoursHint:"上传文件自动估算",
 fQty:"数量",fNozzle:"喷嘴",fRush:"急件",fRushHint:"优先排产，约 +40%",fCad:"需要 CAD 帮忙",fCadHint:"估算含 €30 起步价；建模 €60/小时起，审图时报工时上限",
-rTag:"估算区间 · 初步估算",rFine:"区间为总价，含审图、材料与后处理；最终价格以审图后的书面报价为准，结构风险、公差和材料建议会一并说明。安全关键件只做原型验证，不作承重保证。",
+rTag:"估算区间 · 初步估算",rFine:"区间为总价，含审图、材料与后处理；最终价格以审图后的书面报价为准，结构风险、公差和材料建议会一并说明。安全关键件只做原型验证，不作承重保证。",rFineCad:"区间为总价，含审图、材料、后处理与 CAD 建模 €30 起步价；建模 €60/小时起，最终工时与价格以审图后的书面报价为准，工时上限开工前确认。安全关键件只做原型验证，不作承重保证。",perPieceCad:"每件价含一次性 CAD 起步价摊分",
 rCta:"带着这个估算去询价<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",perPiece:"约 {p} / 件",qtyUnit:"件",
 rExample:"示例：PETG 支架约 45 g / 3 h → 约 €16.50–€21。没有文件？照片 + 尺寸即可审图。",
 proH:"怎么做",proSub:"四步：发文件<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>审图报价<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>打印<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>照片确认后自提或寄送。",
@@ -1145,7 +1145,7 @@ fType:"Anfragetyp",optFile:"Druck aus Datei (STL / 3MF / STEP)",optRescue:"Nur F
 optFile2:"Druck aus Datei (STL / 3MF / STEP)",optRescue2:"Nur Foto, kein Modell – ich konstruiere es neu",optBatch2:"Kleinserie für Betriebe",
 fMat:"Material",fWeight:"Gewicht pro Stück",fWeightHint:"Wird aus der Datei geschätzt",fHours:"Druckzeit pro Stück",fHoursHint:"Wird aus der Datei geschätzt",
 fQty:"Stückzahl",fNozzle:"Düse",fRush:"Eilauftrag",fRushHint:"Priorisierte Fertigung, ca. +40 %",fCad:"CAD-Hilfe nötig",fCadHint:"Schätzung inkl. 30 € Startpreis; Modellieren ab 60 €/h, Stundenobergrenze vor Start",
-rTag:"Schätzung · vorläufig",rFine:"Gesamtpreis inkl. Dateiprüfung, Material und Nacharbeit; der Endpreis steht im schriftlichen Angebot nach der Prüfung. Risiken, Toleranzen und Materialempfehlung inklusive. Sicherheitskritische Teile nur als Prototyp, ohne Festigkeitszusage.",
+rTag:"Schätzung · vorläufig",rFine:"Gesamtpreis inkl. Dateiprüfung, Material und Nacharbeit; der Endpreis steht im schriftlichen Angebot nach der Prüfung. Risiken, Toleranzen und Materialempfehlung inklusive. Sicherheitskritische Teile nur als Prototyp, ohne Festigkeitszusage.",rFineCad:"Gesamtpreis inkl. Dateiprüfung, Material, Nacharbeit und 30 € Startpreis für CAD-Modellierung; Modellierung ab 60 €/h, Endpreis und Stundenobergrenze stehen im schriftlichen Angebot nach der Prüfung. Sicherheitskritische Teile nur als Prototyp, ohne Festigkeitszusage.",perPieceCad:"Stückpreis inkl. einmaligem CAD-Startpreis, auf die Stückzahl verteilt",
 rCta:"Mit dieser Schätzung anfragen<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",perPiece:"ca. {p}/Stück",qtyUnit:"Stk.",
 rExample:"Beispiel: PETG-Halter, ca. 45 g / 3 h → ca. 16,50 € bis 21 €. Kein File? Foto + Maße reichen für die Prüfung.",
 proH:"So läuft es",proSub:"Vier Schritte: Datei senden<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>Prüfung und Angebot<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>Druck<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>Foto-Bestätigung, dann Abholung oder Versand.",
@@ -1195,7 +1195,7 @@ fType:"Request type",optFile:"Print from file (STL / 3MF / STEP)",optRescue:"Pho
 optFile2:"Print from file (STL / 3MF / STEP)",optRescue2:"Photo only, no model — I remodel it for you",optBatch2:"Small-business batch",
 fMat:"Material",fWeight:"Weight per piece",fWeightHint:"Estimated from your file",fHours:"Print time per piece",fHoursHint:"Estimated from your file",
 fQty:"Quantity",fNozzle:"Nozzle",fRush:"Rush job",fRushHint:"Priority scheduling, approx. +40%",fCad:"CAD help needed",fCadHint:"Estimate includes €30 starter fee; modelling from €60/h, hour cap agreed first",
-rTag:"Estimated range · preliminary",rFine:"Total price incl. file review, material and finishing; the final price is the written quote after review. Risks, tolerances and material advice included. Safety-critical parts are prototypes only, with no strength guarantee.",
+rTag:"Estimated range · preliminary",rFine:"Total price incl. file review, material and finishing; the final price is the written quote after review. Risks, tolerances and material advice included. Safety-critical parts are prototypes only, with no strength guarantee.",rFineCad:"Total price incl. file review, material, finishing and the €30 CAD modelling starter fee; modelling from €60/h, final price and hour cap are set in the written quote after review. Safety-critical parts are prototypes only, with no strength guarantee.",perPieceCad:"per-piece price includes the one-off CAD starter fee spread across pieces",
 rCta:"Inquire with this estimate<svg class='arr' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>",perPiece:"approx. {p} / piece",qtyUnit:"pcs",
 rExample:"Example: PETG bracket, approx. 45 g / 3 h → approx. €16.50–€21. No file? A photo + dimensions is enough for review.",
 proH:"How it works",proSub:"Four steps: send file<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>review and quote<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>print<svg class='arr flow' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h15m-6-6 6 6-6 6'/></svg>photo confirmation, then pickup or shipping.",
@@ -1313,7 +1313,8 @@ var w=+$("fWeight").value, h=+$("fHours").value, q=+$("fQty").value;
 var total=orderTotal(partCost({mat:m.id,w,h,q,nozzle}),$("fRush").checked,$("fCad").checked);
 lastRange=rangeFor(total);
 if($("rPrice").textContent!==lastRange){$("rPrice").textContent=lastRange;feedback($("rPrice"))}
-$("rPer").textContent=d.perPiece.replace("{p}",eur(total/q))+" · "+q+" "+qtyUnitFor(q)+" · "+m.id;
+$("rPer").textContent=d.perPiece.replace("{p}",eur(total/q))+" · "+q+" "+qtyUnitFor(q)+" · "+m.id+($("fCad").checked?" · "+d.perPieceCad:"");
+$("rFine").textContent=$("fCad").checked?d.rFineCad:d.rFine;
 var en=$("estNote");if(en){en.hidden=!estPending();en.textContent=estPending()?d.estPending:""}
 var qn=$("qtyNote");if(qn){qn.hidden=qtyActual==null;qn.textContent=qtyActual!=null?d.qtyOver50.replace("{n}",qtyActual):""}
 $("vWeight").textContent=w+" g";
