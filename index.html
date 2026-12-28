@@ -1281,7 +1281,7 @@ b.addEventListener("click",function(){
 var s=SAMPLES[+b.getAttribute("data-sample")];
 $("fMat").value=s.mat;
 if(s.noz){nozzle=s.noz;document.querySelectorAll("#segNozzle button").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-nozzle")===nozzle)})}
-if(s.w!=null){$("fWeight").value=s.w;whConfirmed=true;appliedEst=false;appliedVals=null}
+if(s.w!=null){$("fWeight").value=s.w;whConfirmed=true;manualWH|=1;appliedEst=false;appliedVals=null}
 paramRestored=false;
 update();
 showCarry(s.w!=null?T[lang].carrySample.replace("{m}",s.mat).replace("{n}",s.noz).replace("{w}",s.w):T[lang].carrySampleNoW.replace("{m}",s.mat).replace("{n}",s.noz));
@@ -1300,9 +1300,9 @@ function feedback(el){
  el.animate([{transform:"translateY(2px)",opacity:.78},{transform:"translateY(0)",opacity:1}],{duration:200,easing:"cubic-bezier(0.22,1,0.36,1)"});
 }
 function track(name){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:name,event:true})}catch(e){}}
-var whConfirmed=false,qtyActual=null,qtyEditRevision=0;
+var whConfirmed=false,manualWH=0,qtyActual=null,qtyEditRevision=0;
 var shapeOutside=false;
-function estPending(){return !!(selectedFile&&/\.(stl|step|stp|3mf)$/i.test(selectedFile.name)&&!whConfirmed&&(!shape||shapeOutside)&&!(slicedEst&&slicedEst.weight>0&&slicedEst.seconds>0&&!shapeOutside))}
+function estPending(){return !!(selectedFile&&/\.(stl|step|stp|3mf)$/i.test(selectedFile.name)&&manualWH!==3&&(!shape||shapeOutside)&&!(slicedEst&&slicedEst.weight>0&&slicedEst.seconds>0&&!shapeOutside))}
 function estDisplay(){if(totalLabel)return totalLabel;if(qtyActual!=null)return T[lang].qtyOver50Estimate;return lastRange+(estPending()?" ("+T[lang].estPendingShort+")":"")}
 function qtyShown(){return qtyActual!=null?qtyActual:+$("fQty").value}
 function eurSmall(v){return v!==0&&Math.abs(v)<1?"<"+eur(1):eur(v)}
@@ -1498,7 +1498,7 @@ saveDraft();
 });
 ["fType","fMat","fWeight","fHours","fQty","fRush","fCad"].forEach(function(id){
 $(id).addEventListener("input",function(){
-if(id==="fWeight"||id==="fHours"){whConfirmed=true;if(appliedEst){appliedEst=false;syncApplyBtn()}paramRestored=false}
+if(id==="fWeight"||id==="fHours"){whConfirmed=true;manualWH|=id==="fWeight"?1:2;if(appliedEst){appliedEst=false;syncApplyBtn()}paramRestored=false}
 if(id==="fQty"){qtyActual=null;qtyEditRevision++}
 if(id==="fType"){$("iType").value=$("fType").value;$("fCad").checked=$("fType").value==="rescue";if($("fType").value==="rescue")flashCad()}
 if(id==="fType"&&descTouched)checkDesc();
@@ -1649,7 +1649,7 @@ pvDown:["Großes Modell: Vorschau vereinfacht dargestellt.","模型较大，预�
 sDim:["Abmessungen","尺寸","Dimensions"],sFile:["Datei","文件","File"],sDownload:["Download (7 Tage)","下载链接（7天）","Download (7 days)"],
 sPaths:["Druckbahnen","打印路径","Toolpaths"],sTris:["Dreiecke","三角面","Triangles"],sParts:["Teile","零件数","Parts"],sPlates:["Druckplatten","打印盘","Build plates"],
 sManualFill:["bitte in der Beschreibung angeben","请在零件描述中写明","please state in the description"],sAfterSend:["wird beim Senden erstellt (7 Tage gültig)","发送时生成（7天有效）","created when sending (valid 7 days)"],
-estPending:["Gewicht/Zeit pro Stück noch nicht bestätigt – Schätzung nur zur Orientierung.","单件重量/时长待确认，估算仅供参考。","Per-piece weight/time not yet confirmed — estimate is indicative only."],
+estPending:["Gewicht/Zeit pro Stück noch nicht bestätigt – beide Werte prüfen. Schätzung nur zur Orientierung.","单件重量、时长均需确认，估算仅供参考。","Per-piece weight/time not yet confirmed — check both values. Estimate is indicative only."],
 estPendingShort:["Werte ausstehend","待切片确认","pending slicer values"],
 qtyOver50Estimate:["Mengenpreis auf Anfrage","批量价格需询价","Volume quote on request"],
 qtyOver50:["{n} Stück erkannt – über 50 Stück bitte Mengenpreis anfragen; die Stückzahl wird in der Anfrage vermerkt.","已识别 {n} 件，超过 50 件请询价确认批量价，实际数量会写入询价。","{n} pieces detected — over 50, please ask for batch pricing; the actual quantity is noted in your inquiry."],
@@ -2426,12 +2426,12 @@ async function pvShow(file,token){
 
 let shape=null,slicedEst=null,modelState="",estimate=null,manualSnapshot=null,appliedEst=false,appliedVals=null,paramRestored=false;
 function syncApplyBtn(){var b=$("apply");if(!b)return;if(!estimate){b.hidden=true;return}b.hidden=false;b.textContent=appliedEst?(T[lang].appliedBtn+" · "+T[lang].restoreBtn):T[lang].apply;b.setAttribute("aria-pressed",String(appliedEst))}
-function reapplyIfApplied(){if(!appliedEst||(!shape&&!slicedEst))return;if(estimate){$("fWeight").value=estimate.w;$("fHours").value=estimate.h;appliedVals={w:estimate.w,h:estimate.h}}else{if(manualSnapshot){$("fWeight").value=manualSnapshot.w;$("fHours").value=manualSnapshot.h}appliedEst=false;appliedVals=null;whConfirmed=false}update();saveDraft()}
+function reapplyIfApplied(){if(!appliedEst||(!shape&&!slicedEst))return;if(estimate){$("fWeight").value=estimate.w;$("fHours").value=estimate.h;appliedVals={w:estimate.w,h:estimate.h}}else{if(manualSnapshot){$("fWeight").value=manualSnapshot.w;$("fHours").value=manualSnapshot.h}appliedEst=false;appliedVals=null;whConfirmed=false;manualWH=0}update();saveDraft()}
 function applyEstimate(auto){
  if(!estimate)return;
  if(!appliedEst){
   if(!manualSnapshot)manualSnapshot={w:+$("fWeight").value,h:+$("fHours").value,q:+$("fQty").value,mat:$("fMat").value};
-  $("fWeight").value=estimate.w;$("fHours").value=estimate.h;appliedVals={w:estimate.w,h:estimate.h};appliedEst=true;whConfirmed=true;
+  $("fWeight").value=estimate.w;$("fHours").value=estimate.h;appliedVals={w:estimate.w,h:estimate.h};appliedEst=true;whConfirmed=true;manualWH=0;
  }else{
   if(manualSnapshot){$("fWeight").value=manualSnapshot.w;$("fHours").value=manualSnapshot.h}
   appliedEst=false;appliedVals=null;
@@ -2508,7 +2508,7 @@ async function chooseFile(input){
  shape=null;slicedEst=null;workerFellBack=false;
  if(input&&file&&manualSnapshot&&(appliedEst||fileMeta)){$("fWeight").value=manualSnapshot.w;$("fHours").value=manualSnapshot.h;$("fQty").value=manualSnapshot.q;if(manualSnapshot.mat)$("fMat").value=manualSnapshot.mat;manualSnapshot=null}
  if(input&&file){appliedEst=false;appliedVals=null}selectedFile=null;fileMeta=null;previousUpload=null;pvReset();setPhoto(null);
- whConfirmed=false;qtyActual=null;paramRestored=false;
+ whConfirmed=false;manualWH=0;qtyActual=null;paramRestored=false;
  if(file)$("fQty").value=1;
  if(file)manualSnapshot={w:+$("fWeight").value,h:+$("fHours").value,q:+$("fQty").value,mat:$("fMat").value};
  if(!file){
@@ -2558,8 +2558,8 @@ function currentItem(){return partsList.find(p=>p.file===selectedFile)}
 function rememberPart(){
  const p=currentItem();if(!p)return;
  Object.assign(p,{mat:$("fMat").value,q:qtyShown(),w:+$("fWeight").value,h:+$("fHours").value,layer:$("partLayer").value,nozzle,
- shape,slicedEst,fileMeta,modelState,whConfirmed,qtyActual,appliedEst,appliedVals,manualSnapshot,
- pending:photoSelected()||qtyActual!=null||shapeOutside||(!whConfirmed&&!appliedEst)});
+ shape,slicedEst,fileMeta,modelState,whConfirmed,manualWH,qtyActual,appliedEst,appliedVals,manualSnapshot,
+ pending:photoSelected()||qtyActual!=null||shapeOutside||estPending()||(!whConfirmed&&!appliedEst)});
 }
 function partCost(p){
  const q=p.q,unit=matById(p.mat).rate*p.w+PRICING.hour*p.h*(p.nozzle==="0.4"?1.12:p.nozzle==="0.8" ? 0.85 : 1)+PRICING.perPiece;
@@ -2610,7 +2610,7 @@ function openPart(p){
  if(reading||busy||!p||p===currentItem())return;
  rememberPart();const token=++revision;pvReset();setPhoto(null);
  selectedFile=p.file;
- ({shape,slicedEst,fileMeta,modelState,whConfirmed,qtyActual,appliedEst,appliedVals,manualSnapshot,nozzle}=p);
+ ({shape,slicedEst,fileMeta,modelState,whConfirmed,manualWH,qtyActual,appliedEst,appliedVals,manualSnapshot,nozzle}=p);
  setNozzleUI();$("fMat").value=p.mat;$("fQty").value=Math.min(50,p.q);$("fWeight").value=p.w;$("fHours").value=p.h;$("partLayer").value=p.layer;
  setPhoto(p.file);update();pvShow(p.file,token);
 }
