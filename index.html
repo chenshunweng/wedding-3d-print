@@ -1303,7 +1303,7 @@ function track(name){try{if(window.goatcounter&&window.goatcounter.count)window.
 var whConfirmed=false,qtyActual=null,qtyEditRevision=0;
 var shapeOutside=false;
 function estPending(){return !!(selectedFile&&/\.(stl|step|stp|3mf)$/i.test(selectedFile.name)&&!whConfirmed&&(!shape||shapeOutside)&&!(slicedEst&&slicedEst.weight>0&&slicedEst.seconds>0&&!shapeOutside))}
-function estDisplay(){if(totalLabel)return totalLabel;return lastRange+(estPending()?" ("+T[lang].estPendingShort+")":"")}
+function estDisplay(){if(totalLabel)return totalLabel;if(qtyActual!=null)return T[lang].qtyOver50Estimate;return lastRange+(estPending()?" ("+T[lang].estPendingShort+")":"")}
 function qtyShown(){return qtyActual!=null?qtyActual:+$("fQty").value}
 function eurSmall(v){return v!==0&&Math.abs(v)<1?"<"+eur(1):eur(v)}
 function calc(){
@@ -1311,9 +1311,9 @@ var onBtn=document.querySelector("#segNozzle button.on");if(onBtn)nozzle=onBtn.g
 var d=T[lang], m=matById($("fMat").value);
 var w=+$("fWeight").value, h=+$("fHours").value, q=+$("fQty").value;
 var total=orderTotal(partCost({mat:m.id,w,h,q,nozzle}),$("fRush").checked,$("fCad").checked);
-lastRange=rangeFor(total);
+lastRange=qtyActual!=null?d.qtyOver50Estimate:rangeFor(total);
 if($("rPrice").textContent!==lastRange){$("rPrice").textContent=lastRange;feedback($("rPrice"))}
-$("rPer").textContent=d.perPiece.replace("{p}",eur(total/q))+" · "+q+" "+qtyUnitFor(q)+" · "+m.id+($("fCad").checked?" · "+d.perPieceCad:"");
+$("rPer").textContent=qtyActual!=null?qtyActual+" "+qtyUnitFor(qtyActual)+" · "+m.id:d.perPiece.replace("{p}",eur(total/q))+" · "+q+" "+qtyUnitFor(q)+" · "+m.id+($("fCad").checked?" · "+d.perPieceCad:"");
 $("rFine").textContent=$("fCad").checked?d.rFineCad:d.rFine;
 var en=$("estNote");if(en){en.hidden=!estPending();en.textContent=estPending()?d.estPending:""}
 var qn=$("qtyNote");if(qn){qn.hidden=qtyActual==null;qn.textContent=qtyActual!=null?d.qtyOver50.replace("{n}",qtyActual):""}
@@ -1651,6 +1651,7 @@ sPaths:["Druckbahnen","打印路径","Toolpaths"],sTris:["Dreiecke","三角面",
 sManualFill:["bitte in der Beschreibung angeben","请在零件描述中写明","please state in the description"],sAfterSend:["wird beim Senden erstellt (7 Tage gültig)","发送时生成（7天有效）","created when sending (valid 7 days)"],
 estPending:["Gewicht/Zeit pro Stück noch nicht bestätigt – Schätzung nur zur Orientierung.","单件重量/时长待确认，估算仅供参考。","Per-piece weight/time not yet confirmed — estimate is indicative only."],
 estPendingShort:["Werte ausstehend","待切片确认","pending slicer values"],
+qtyOver50Estimate:["Mengenpreis auf Anfrage","批量价格需询价","Volume quote on request"],
 qtyOver50:["{n} Stück erkannt – über 50 Stück bitte Mengenpreis anfragen; die Stückzahl wird in der Anfrage vermerkt.","已识别 {n} 件，超过 50 件请询价确认批量价，实际数量会写入询价。","{n} pieces detected — over 50, please ask for batch pricing; the actual quantity is noted in your inquiry."],
 pastDate:["Bitte ein Datum ab heute wählen.","请选择今天或之后的日期。","Please choose today or a later date."],
 rescueGuideTitle:["Drei Angaben helfen mir weiter","发照片时请写清三件事","Three details help me assess it"],
