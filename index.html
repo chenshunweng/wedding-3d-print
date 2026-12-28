@@ -138,6 +138,8 @@ h1 em{font-style:normal;color:var(--accent-on-dark)}
 .btn-ghost{background:transparent;color:var(--text-on-dark);border:1px solid var(--border-dark-strong)}
 .btn-ghost:hover{border-color:var(--text-on-dark-3)}
 .hero-note{margin-top:16px;font-size:13px;color:var(--text-on-dark-3)}
+.hero-photo-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 0;border:0;background:transparent;color:var(--text-on-dark);font:inherit;font-weight:650;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.hero-photo-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}.hero-photo-link:disabled{opacity:.55;cursor:not-allowed}
 .trust-bar{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
 .trust-bar li{font-size:12.5px;line-height:1.35;color:var(--text-on-dark-2);border:1px solid color-mix(in srgb,var(--text-on-dark) 18%,transparent);border-radius:999px;padding:6px 11px;overflow-wrap:anywhere}
 #estimator .trust-bar { margin:0 0 16px; }
@@ -687,7 +689,7 @@ p,li,td,th,summary,.sec-sub,.tier-lab,.card,.step,.entry,h1,h2,h3{hyphens:auto;o
 <a class="btn btn-primary" id="offerCta" href="#estimator" data-t="offerCta">Erstteil anfragen</a>
 <a class="btn btn-ghost" href="#estimator" data-t-html="ctaQuote">Preis schätzen</a>
 </div>
-<p class="hero-note" data-t="heroNote">Kein Modell? Ein Foto mit Maßen reicht für die erste Einschätzung.</p>
+<p class="hero-note"><span data-t="heroNote">Kein Modell? Ein Foto mit Maßen reicht für die erste Einschätzung.</span> <button type="button" class="hero-photo-link" id="heroPhotoCta" data-entry="rescue" data-t-html="eGo2">Mit Foto anfragen<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></p>
 </div>
 <div class="machine" id="assembly">
 
@@ -1468,7 +1470,7 @@ document.querySelectorAll(".lang a[data-lang]").forEach(function(a){
 });
 function showCarry(text){var c=$("carryNote");if(!c)return;delete c.dataset.offerWarning;paramRestored=false;if(typeof modelInfo==="function")modelInfo();c.textContent=text;c.hidden=false}
 function flashCad(){var t=$("fCad").closest(".toggle");if(!t)return;t.classList.add("flash");setTimeout(function(){t.classList.remove("flash")},1800)}
-document.querySelectorAll(".entry").forEach(function(b){
+document.querySelectorAll("[data-entry]").forEach(function(b){
 b.addEventListener("click",function(){
 var t=b.getAttribute("data-entry");
 $("fType").value=t; $("iType").value=t;
