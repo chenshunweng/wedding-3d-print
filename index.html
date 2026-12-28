@@ -276,7 +276,7 @@ footer p{margin:4px 0;font-size:13.5px;max-width:44em}
 #menu{display:none}
 #model{max-width:100%;font-size:14px;scroll-margin-top:135px}
 #analysis,#attachment{overflow-wrap:anywhere}
-#analysis{font-size:14px;color:var(--text-secondary)}
+#analysis{font-size:14px;color:var(--text-secondary);white-space:pre-line}
 #apply,#clear,::file-selector-button,#menu{border:1px solid var(--border);border-radius:6px;padding:8px 12px;color:var(--text-primary);background:var(--surface-2);cursor:pointer}
 #status{color:var(--text-info-on-dark)}
 #consent{width:18px;height:18px;accent-color:var(--accent)}
@@ -1304,7 +1304,8 @@ function feedback(el){
 function track(name){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:name,event:true})}catch(e){}}
 var whConfirmed=false,manualWH=0,qtyActual=null,qtyEditRevision=0;
 var shapeOutside=false;
-function estPending(){return !!(selectedFile&&/\.(stl|step|stp|3mf)$/i.test(selectedFile.name)&&manualWH!==3&&(!shape||shapeOutside)&&!(slicedEst&&slicedEst.weight>0&&slicedEst.seconds>0&&!shapeOutside))}
+function slicedMaterialReview(){return !!(slicedEst?.sourceVerified&&(!slicedEst.material||![...$("fMat").options].some(o=>o.value===slicedEst.material)))}
+function estPending(){if(slicedMaterialReview()&&manualWH!==3)return true;return !!(selectedFile&&/\.(stl|step|stp|3mf)$/i.test(selectedFile.name)&&manualWH!==3&&(!shape||shapeOutside)&&!(slicedEst&&slicedEst.weight>0&&slicedEst.seconds>0&&!shapeOutside))}
 function estDisplay(){if(totalLabel)return totalLabel;if(qtyActual!=null)return T[lang].qtyOver50Estimate;return lastRange+(estPending()?" ("+T[lang].estPendingShort+")":"")}
 function qtyShown(){return qtyActual!=null?qtyActual:+$("fQty").value}
 function eurSmall(v){return v!==0&&Math.abs(v)<1?"<"+eur(1):eur(v)}
@@ -1329,7 +1330,7 @@ function offerConflict(){
  const d=T[lang];
  if(photoSelected()||$("iType").value==="rescue")return d.offerNeedsModel;
  if(partsList.length>1||$("iType").value==="batch"||qtyShown()!==1)return d.offerSingle;
- if(!["PLA","PETG"].includes($("fMat").value))return d.offerMaterial;
+ if(!["PLA","PETG"].includes($("fMat").value)||slicedMaterialReview())return d.offerMaterial;
  if($("fRush").checked||$("fCad").checked)return d.offerExtras;
  if(+$("fWeight").value>50||(slicedEst&&slicedEst.weight/Math.max(1,fileMeta?.objects||1)>50))return d.offerWeight;
  if(shapeOutside)return d.offerConditions;
@@ -1366,6 +1367,8 @@ function inquiryData(downloadUrl){
  const parts=fileMeta?fileMeta.objects:((pvState&&pvState.kind==="ok")?(pvState.objects||1):null);
  if(parts!=null)put("part_count",parts);
  if(fileMeta)put("plate_count",fileMeta.plates);
+ if(slicedEst?.sourceVerified&&partsList.length===1){put("slicer_total_weight_g",slicedEst.weight);put("slicer_total_seconds",slicedEst.seconds);put("slicer_source_object_count",slicedEst.objects);if(slicedEst.materials.length)put("slicer_source_materials",slicedEst.materials.join(" / "));const p=slicedEst.profile||{};if(p.nozzles?.length)put("slicer_source_nozzle_mm",p.nozzles.join(" / "));put("slicer_source_layer_mm",p.layer);put("slicer_source_wall_loops",p.walls);put("slicer_source_infill_pct",p.infill);if(p.support!=null)put("slicer_source_supports",p.support?"yes":"no");}
+
  if(size)put("dimensions_mm",size.map(f).join(" × "));
  if(pvState&&pvState.kind==="ok"&&typeof pvFitResult==="function"){const fr=pvFitResult();if(fr)put("build_volume_fit",fr.text)}
  if(pvState&&pvState.kind==="ok")put(pvState.lines?"toolpath_count":"triangle_count",pvState.tris);
@@ -1398,7 +1401,9 @@ function inquiryLines(downloadUrl,forSending=false){
  lines.push(d.sContact+": "+($("iContact").value.trim()||d.sNone));
  if(fields.customer_name)lines.push(d.sName+": "+fields.customer_name);
  lines.push(d.sType+": "+d.typeName[$("iType").value]);
- if(partsList.length<2&&$("iType").value!=="rescue")lines.push(d.fWeight+": "+$("fWeight").value+" g · "+d.fHours+": "+$("fHours").value+" "+d.hourUnit+" · "+d.sNozzle+": "+nozzle+" mm");
+ if(slicedEst?.sourceVerified&&partsList.length===1)lines.push(d.slicerSummary+": "+slicerSourceText(slicedEst,slicedEst.objects));
+ if(partsList.length>1)partsList.forEach((p,i)=>{if(p.slicedEst?.sourceVerified)lines.push(d.slicerSummary+" "+(i+1)+": "+slicerSourceText(p.slicedEst,p.slicedEst.objects))});
+ if(partsList.length<2&&$("iType").value!=="rescue")lines.push((slicedEst?.sourceVerified?d.quoteBasis+" · "+d.fWeight:d.fWeight)+": "+$("fWeight").value+" g · "+d.fHours+": "+$("fHours").value+" "+d.hourUnit+" · "+d.sNozzle+": "+nozzle+" mm");
  lines.push(d.fRush+": "+($("fRush").checked?d.yes:d.no)+" · "+d.fCad+": "+($("fCad").checked?d.yes:d.no));
  if(fields.build_volume_fit)lines.push(d.sFit+": "+fields.build_volume_fit);
  if(fields.part_count)lines.push(d.sParts+": "+fields.part_count+(fields.plate_count?" · "+d.sPlates+": "+fields.plate_count:""));
@@ -1597,7 +1602,14 @@ emptyFile:["Leere Datei. Bitte neu auswählen.","文件为空，请重新选择�
 onlyStl:["Automatische Berechnung für STL, 3MF und STEP.","STL、3MF 与 STEP 支持自动估算。","Automatic estimates for STL, 3MF and STEP."],
 mfFound:["{n} Objekte auf {p} Druckplatten erkannt. bitte Stückzahl prüfen und Gewicht und Zeit pro Stück aus dem Slicer eintragen.","已识别 {p} 个打印盘共 {n} 个零件。请核对数量，并按切片结果填写单件重量和单件时长。","{n} objects on {p} plates detected. Check the quantity and enter per-piece weight and time from your slicer."],
 mfEst:["{n} Objekte erkannt – Gewicht und Zeit pro Stück automatisch geschätzt.","已识别 {n} 个零件，单件重量与时长已自动估算。","{n} objects detected — per-piece weight and time estimated automatically."],
-mfSliced:["Geschnittene Datei erkannt: {n} Objekte, Slicer-Werte übernommen – ca. {w} g und {h} h pro Stück.","已识别切片文件：{n} 个零件，已带入切片值，单件约 {w} g / {h} 小时。","Sliced file detected: {n} objects, slicer values applied — approx. {w} g and {h} h per piece."],
+mfSliced:["Geschnittene Datei erkannt: {n} Objekte, Kalkulationswerte ca. {w} g und {h} h pro Stück.","已识别切片文件：{n} 个零件，报价参考单件约 {w} g / {h} 小时。","Sliced file detected: {n} objects, quote inputs approx. {w} g and {h} h per piece."],
+slicerOriginal:["Slicer-Datei: {n} Teile · gesamt {w} g / {t} · Ø pro Teil {a} g / {b}","原切片文件：{n} 件 · 合计 {w} g / {t} · 单件平均 {a} g / {b}","Original sliced file: {n} parts · total {w} g / {t} · average per part {a} g / {b}"],
+slicerOriginalSingle:["Slicer-Datei: 1 Teil · {w} g / {t}","原切片文件：1 件 · {w} g / {t}","Original sliced file: 1 part · {w} g / {t}"],
+slicerQuote:["Kalkulation separat, in Stufen (mind. 5 g / 0,5 h).","报价滑块单独按档位计算（最低 5 g / 0.5 小时）。","Quote sliders use separate steps (minimum 5 g / 0.5 h)."],
+slicerReview:["Material manuell prüfen.","请人工核对材料。","Check material manually."],
+slicerSummary:["Slicer-Originaldaten","原切片数据","Original slicer data"],
+quoteBasis:["Kalkulationswerte","报价计算值","Quote inputs"],
+slicerNozzle:["Düse","喷嘴","Nozzle"],slicerLayer:["Schichthöhe","层高","Layer height"],slicerWalls:["Wandlinien","墙线","Wall loops"],slicerInfill:["Füllung","填充","Infill"],slicerSupports:["Stützen aktiviert","启用支撑","Supports enabled"],slicerProfile:["Datei-Einstellungen","切片文件设置","Sliced project settings"],
 mfManual:["Für diese Datei gibt es keine automatische Schätzung. Bitte Stückzahl, Gewicht und Zeit pro Stück aus dem Slicer eintragen.","该文件无法自动估算，请按切片结果填写数量、单件重量和单件时长。","No automatic estimate for this file. Enter quantity, per-piece weight and time from your slicer."],
 badContact:["Bitte eine gültige E-Mail oder Telefonnummer angeben.","请填写有效的邮箱或电话号码。","Enter a valid email or phone number."],
 blockedFile:["Upload fehlgeschlagen. Anfrage nicht gesendet. Erneut versuchen oder ohne Datei senden. Bereits hochgeladene Dateien werden beim erneuten Versuch wiederverwendet.","上传失败，询价尚未提交。请重试或选择仅发送询价。重试不会重复上传已传文件。","Upload failed. Inquiry not sent. Retry or send without the file. Files already uploaded are reused on retry."],
@@ -1765,7 +1777,47 @@ async function slicedPieceCount(entries,read){
   if(!pieces.length||pieces.some(o=>!Array.isArray(o.bbox)||o.bbox.length<4||!o.bbox.slice(0,4).every(Number.isFinite)))return null;
   objects+=pieces.length;
  }
- return {objects,plates:plates.size};
+ const result={objects,plates:plates.size};
+ // Slicer information is independent of the model geometry: ordinary Bambu
+ // projects contain both. Only trust complete, positive per-plate totals.
+ try{
+  const raw=await read("Metadata/slice_info.config");if(!raw||raw.length>2000000)return result;
+  const xml=new TextDecoder().decode(raw),records=new Map(),materials=new Set();let materialIncomplete=false;
+  const attr=(tag,k)=>{const m=tag.match(new RegExp("(?:^|\\s)"+k+'="([^"]*)"'));return m?m[1]:null};
+  for(const block of xml.matchAll(/<plate(?:\s[^>]*)?>([\s\S]*?)<\/plate>/g)){
+   const values=new Map();
+   for(const node of block[1].matchAll(/<metadata\b[^>]*>/g)){
+    const k=attr(node[0],"key"),v=attr(node[0],"value");
+    if(["index","prediction","weight"].includes(k)){if(values.has(k))return result;values.set(k,v)}
+   }
+   const id=Number(values.get("index"));if(!Number.isInteger(id)||!plates.has(id)||records.has(id))return result;
+   const weight=Number(values.get("weight")),seconds=Number(values.get("prediction"));
+   if(!Number.isFinite(weight)||weight<=0||!Number.isFinite(seconds)||seconds<=0)return result;
+   records.set(id,{weight,seconds});
+   let plateMaterial=false;
+   for(const node of block[1].matchAll(/<filament\b[^>]*>/g)){const m=attr(node[0],"type");if(m&&/^[A-Za-z0-9+ _-]{1,32}$/.test(m)){materials.add(m.toUpperCase());plateMaterial=true}else materialIncomplete=true}
+   if(!plateMaterial)materialIncomplete=true;
+  }
+  if(records.size!==plates.size)return result;
+  const sums=[...records.values()].reduce((a,r)=>({weight:a.weight+r.weight,seconds:a.seconds+r.seconds}),{weight:0,seconds:0});
+  if(!Number.isFinite(sums.weight)||!Number.isFinite(sums.seconds))return result;
+  result.sliced={...sums,objects,material:materials.size===1&&!materialIncomplete?[...materials][0]:null,materials:[...materials],sourceVerified:true};
+  // Optional actual project settings, never invented when unavailable.
+  try{
+   const cfgRaw=await read("Metadata/project_settings.config");
+   if(cfgRaw&&cfgRaw.length<=2000000){
+    const c=JSON.parse(new TextDecoder().decode(cfgRaw)),profile={};
+    const positive=(v,max)=>typeof v==="number"||typeof v==="string"?Number.isFinite(Number(v))&&Number(v)>0&&Number(v)<=max:false;
+    if(Array.isArray(c.nozzle_diameter)&&c.nozzle_diameter.length&&c.nozzle_diameter.length<=16&&c.nozzle_diameter.every(v=>positive(v,2)))profile.nozzles=[...new Set(c.nozzle_diameter.map(Number))];
+    if(positive(c.layer_height,2))profile.layer=Number(c.layer_height);
+    if((typeof c.wall_loops==="string"&&/^\d+$/.test(c.wall_loops)||typeof c.wall_loops==="number")&&Number.isInteger(Number(c.wall_loops))&&Number(c.wall_loops)>=0&&Number(c.wall_loops)<=100)profile.walls=Number(c.wall_loops);
+    if(typeof c.sparse_infill_density==="string"&&/^\d+(?:\.\d+)?%$/.test(c.sparse_infill_density)&&parseFloat(c.sparse_infill_density)<=100)profile.infill=parseFloat(c.sparse_infill_density);
+    if(c.enable_support==="0"||c.enable_support==="1"||c.enable_support===0||c.enable_support===1)profile.support=Number(c.enable_support)===1;
+    if(Object.keys(profile).length)result.sliced.profile=profile;
+   }
+  }catch{/* source totals remain usable */}
+ }catch{/* count still valid; incomplete slicing data remains an estimate */}
+ return result;
 }
 async function parse3mf(file){
  const buf=new Uint8Array(await file.arrayBuffer()),view=new DataView(buf.buffer,buf.byteOffset,buf.byteLength);
@@ -2404,7 +2456,7 @@ async function pvShow(file,token){
   if(token!==revision)return;
   if(sliced){pvCount=0;if(pvRaf)cancelAnimationFrame(pvRaf);pvRaf=0;
    pvState={kind:"ok",size:size,slicedLo,slicedHi,tris:total,down:false,objects,lines:true,slicedInfo:{weight:sliced.weight,seconds:sliced.seconds,material:sliced.material,objects:Math.max(1,objects||1)}};track("3d-preview-ok");pvRenderThumbs(thumbs,token);
-   if(sliced.weight>0&&sliced.seconds>0){slicedEst={weight:sliced.weight,seconds:sliced.seconds,objects:Math.max(1,objects||1),material:sliced.material};const matAlias={"PA-CF":"PA6-CF","PETG-CF":"PET-CF","PLA-CF":"PLA","ASA-CF":"ASA","ABS-GF":"ABS"};const matId=matAlias[sliced.material]||sliced.material;if(reading&&matId&&[...$("fMat").options].some(o=>o.value===matId))$("fMat").value=matId}
+   if(sliced.weight>0&&sliced.seconds>0&&!slicedEst?.sourceVerified){slicedEst={weight:sliced.weight,seconds:sliced.seconds,objects:Math.max(1,objects||1),material:sliced.material};const matAlias={"PA-CF":"PA6-CF","PETG-CF":"PET-CF","PLA-CF":"PLA","ASA-CF":"ASA","ABS-GF":"ABS"};const matId=matAlias[sliced.material]||sliced.material;if(reading&&matId&&[...$("fMat").options].some(o=>o.value===matId))$("fMat").value=matId}
    update();if(estimate&&!appliedEst&&!whConfirmed)applyEstimate(true);pvText();return}
   const g=pvGeom(tris);
   if(total!=null&&total!==g.tris){g.tris=total;g.down=total>PV_MAX_TRIS}
@@ -2441,13 +2493,28 @@ function applyEstimate(auto){
  paramRestored=false;
  update();saveDraft();
 }
+function slicerSourceText(s,n){
+ const nf=v=>v.toLocaleString(lang,{maximumFractionDigits:2});
+ const duration=v=>{const secs=Math.round(v),h=Math.floor(secs/3600),m=Math.floor((secs%3600)/60),r=secs%60;return (h?h+" h ":"")+(m?m+" min ":"")+(r||(!h&&!m)?r+" s":"")};
+ n=Math.max(1,n||s.objects||1);
+ const d=T[lang],p=s.profile||{},details=[];
+ if(p.nozzles?.length)details.push(d.slicerNozzle+" "+p.nozzles.map(nf).join("/")+" mm");
+ if(p.layer!=null)details.push(d.slicerLayer+" "+nf(p.layer)+" mm");
+ if(p.walls!=null)details.push(d.slicerWalls+" "+p.walls);
+ if(p.infill!=null)details.push(d.slicerInfill+" "+nf(p.infill)+"%");
+ if(p.support!=null)details.push(d.slicerSupports+" "+(p.support?d.yes:d.no));
+ return (n===1?d.slicerOriginalSingle:d.slicerOriginal).replace("{n}",n).replace("{w}",nf(s.weight)).replace("{t}",duration(s.seconds).trim()).replace("{a}",nf(s.weight/n)).replace("{b}",duration(s.seconds/n).trim())+(s.materials?.length?" · "+s.materials.join(" / "):"")+(details.length?" · "+d.slicerProfile+": "+details.join(", "):"");
+}
 function modelInfo(){
  const d=T[lang];estimate=null;shapeOutside=false;
+ const whHint=slicedEst?.sourceVerified?d.quoteBasis:null;
+ document.querySelector('[data-t="fWeightHint"]').textContent=whHint||d.fWeightHint;
+ document.querySelector('[data-t="fHoursHint"]').textContent=whHint||d.fHoursHint;
  if(slicedEst&&fileMeta){
   const n=fileMeta.objects,wRaw=slicedEst.weight/n,hRaw=slicedEst.seconds/3600/n;
   const w=Math.min(400,Math.max(5,Math.round(wRaw/5)*5)),h=Math.min(24,Math.max(.5,Math.round(hRaw*2)/2));
-  const fr=typeof pvFitResult==="function"?pvFitResult():null;shapeOutside=wRaw>400||hRaw>24||(fr&&fr.cls==="bad");if(wRaw>0&&hRaw>0&&!shapeOutside)estimate={w,h};
-  $("analysis").textContent=d.mfSliced.replace("{n}",n).replace("{w}",w).replace("{h}",h)+(slicedEst.material?" · "+slicedEst.material:"")+((wRaw>400||hRaw>24)?" · "+d.outside:"");
+  const fr=typeof pvFitResult==="function"?pvFitResult():null;shapeOutside=wRaw>400||hRaw>24||(fr&&fr.cls==="bad");if(wRaw>0&&hRaw>0&&!shapeOutside&&!slicedMaterialReview())estimate={w,h};
+  $("analysis").textContent=(slicedEst.sourceVerified?slicerSourceText(slicedEst,n).replace(" · "+d.slicerProfile+":","\n"+d.slicerProfile+":")+"\n"+d.slicerQuote+(slicedMaterialReview()?" "+d.slicerReview:""):d.mfSliced.replace("{n}",n).replace("{w}",w).replace("{h}",h)+(slicedEst.material?" · "+slicedEst.material:""))+((wRaw>400||hRaw>24)?" · "+d.outside:"");
   syncApplyBtn();return;
  }
  $("analysis").textContent=modelState==="bad"?d.bad:"";
@@ -2544,7 +2611,7 @@ async function chooseFile(input){
   if(shape&&estimate&&!appliedEst&&!whConfirmed)applyEstimate(true);
  }
  if(selectedFile&&/\.3mf$/i.test(file.name)){
-  try{const meta=await parseViaWorker("mfCount",file,()=>parse3mf(file));if(token!==revision)return;fileMeta=meta;if(!manualSnapshot)manualSnapshot={w:+$("fWeight").value,h:+$("fHours").value,q:+$("fQty").value,mat:$("fMat").value};if(meta&&qtyEditAtSelection===qtyEditRevision){$("fQty").value=Math.min(50,meta.objects);qtyActual=meta.objects>50?meta.objects:null}}
+  try{const meta=await parseViaWorker("mfCount",file,()=>parse3mf(file));if(token!==revision)return;fileMeta=meta;if(meta?.sliced){slicedEst=meta.sliced;if(reading&&slicedEst.material&&[...$("fMat").options].some(o=>o.value===slicedEst.material))$("fMat").value=slicedEst.material}if(!manualSnapshot)manualSnapshot={w:+$("fWeight").value,h:+$("fHours").value,q:+$("fQty").value,mat:$("fMat").value};if(meta&&qtyEditAtSelection===qtyEditRevision){$("fQty").value=Math.min(50,meta.objects);qtyActual=meta.objects>50?meta.objects:null}}
   catch{if(token!==revision)return;fileMeta=null}
   update();if(appliedEst)reapplyIfApplied();else if(estimate&&!whConfirmed)applyEstimate(true);
  }
