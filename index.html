@@ -816,18 +816,18 @@ p,li,td,th,summary,.sec-sub,.tier-lab,.card,.step,.entry,h1,h2,h3{hyphens:auto;o
 <div class="card">
 <div class="form-grid">
 <div class="field"><label for="iName" data-t="iName">Ihr Name / Betrieb</label><input type="text" id="iName" data-ph="iNamePh" placeholder="z. B. Café Müller"></div>
-<div class="field"><label for="iContact"><span data-t="iContact">Kontakt</span> <span class="req" aria-hidden="true">*</span></label><input type="text" id="iContact" required data-ph="iContactPh" placeholder="E-Mail oder Telefon"><p class="field-err" id="contactErr" role="alert" hidden></p></div>
+<div class="field"><label for="iContact"><span data-t="iContact">Kontakt</span> <span class="req" aria-hidden="true">*</span></label><input type="text" id="iContact" required aria-describedby="contactErr" data-ph="iContactPh" placeholder="E-Mail oder Telefon"><p class="field-err" id="contactErr" role="alert" hidden></p></div>
 <div class="field"><label for="iType" data-t="iType">Anfragetyp</label>
 <select id="iType">
 <option value="file" data-t="optFile2">Druck aus Datei (STL / 3MF / STEP)</option>
 <option value="rescue" data-t="optRescue2">Nur Foto, kein Modell – ich konstruiere es neu</option>
 <option value="batch" data-t="optBatch2">Kleinserie für Betriebe</option>
 </select></div>
-<div class="field"><label for="iDate" data-t="iDate">Wunschtermin</label><div class="date-wrap"><input type="date" id="iDate"></div><p class="fine" data-t="dateHint"></p><p class="field-err" id="dateErr" role="alert" hidden></p></div>
+<div class="field"><label for="iDate" data-t="iDate">Wunschtermin</label><div class="date-wrap"><input type="date" id="iDate" aria-describedby="dateErr"></div><p class="fine" data-t="dateHint"></p><p class="field-err" id="dateErr" role="alert" hidden></p></div>
 </div>
 <div class="rescue-guide" id="rescueGuide" hidden><b data-t="rescueGuideTitle">Drei Angaben helfen mir weiter</b><p data-t="rescueGuideBody">An welchem Gerät sitzt das Teil, welche Hauptmaße hat es und wie viele Stück benötigen Sie? Das Foto können Sie auf dieser Seite hinzufügen. Ich prüfe zuerst die Machbarkeit und nenne dann Stundenobergrenze und Gesamtpreis.</p></div>
 <div class="field"><label for="iDesc"><span data-t="iDesc">Teilebeschreibung</span> <span class="req" id="descReq" hidden aria-hidden="true">*</span></label>
-<textarea id="iDesc" maxlength="4000" data-ph="iDescPh" placeholder="Einsatz, Hauptmaße, Last-/Temperaturanforderungen, Farbe … Bei Ersatzteilen: an welchem Gerät sitzt das Teil?"></textarea><p class="field-err" id="descErr" role="alert" hidden></p></div>
+<textarea id="iDesc" aria-describedby="descErr" maxlength="4000" data-ph="iDescPh" placeholder="Einsatz, Hauptmaße, Last-/Temperaturanforderungen, Farbe … Bei Ersatzteilen: an welchem Gerät sitzt das Teil?"></textarea><p class="field-err" id="descErr" role="alert" hidden></p></div>
 <p style="margin:0;color:var(--text-secondary);font-size:13px" data-t="iNote">Material, Stückzahl und Schätzung werden aus dem Rechner oben übernommen.</p>
 <p class="fine"><span data-t="draftNote"></span> <a href="#faq" data-t="faqLink"></a></p>
 <p class="fine" data-t="replyNote"></p>
@@ -839,10 +839,10 @@ p,li,td,th,summary,.sec-sub,.tier-lab,.card,.step,.entry,h1,h2,h3{hyphens:auto;o
 <div id="photoThumb" hidden><img id="photoImg2" alt=""></div>
 <button type="button" id="pickFile" class="pickerBtn" data-t="pickFile"></button>
 <details class="linkOption"><summary data-t="linkLabel"></summary><label for="fileLink">URL</label>
-<input type="url" id="fileLink" maxlength="2000" placeholder="https://" autocapitalize="off" spellcheck="false"><p class="field-err" id="linkErr" role="alert" hidden></p></details>
+<input type="url" id="fileLink" aria-describedby="linkErr" maxlength="2000" placeholder="https://" autocapitalize="off" spellcheck="false"><p class="field-err" id="linkErr" role="alert" hidden></p></details>
 <p id="attachment" role="status"></p>
 <button type="button" id="removeFile" hidden data-t="remove"></button>
-<p><label><input id="consent" type="checkbox"> <span class="req" aria-hidden="true">*</span> <span data-t="consent"></span></label> <a href="datenschutz.html">Datenschutz</a></p>
+<p><label><input id="consent" type="checkbox" required aria-describedby="consentErr"> <span class="req" aria-hidden="true">*</span> <span data-t="consent"></span></label> <a href="datenschutz.html">Datenschutz</a></p>
 <p class="field-err" id="consentErr" role="alert" hidden></p>
 <p class="fine" id="noFileNote" data-t="noFileOk"></p>
 <p class="fine" data-t="payNote"></p>
@@ -1430,7 +1430,7 @@ $("summary").innerHTML=lines.map(function(l,i){
 }).join("");
 var sb=$("sbPrice");if(sb)sb.textContent=$("iType").value==="rescue"?T[lang].rescueEstimate:estDisplay();
 var sf=$("sbFile");if(sf)sf.textContent=selectedFile?selectedFile.name:T[lang].noFileState;
-var dr=$("descReq");if(dr)dr.hidden=$("iType").value!=="rescue";
+var dr=$("descReq"),needsDesc=$("iType").value==="rescue";if(dr)dr.hidden=!needsDesc;$("iDesc").required=needsDesc;
  var rg=$("rescueGuide");if(rg)rg.hidden=$("iType").value!=="rescue";
 }
 function update(){calc();modelInfo();summary();pvText()}
@@ -2643,7 +2643,7 @@ $("partLayer").onchange=()=>{resetSent();update()};
 $("model").onchange=()=>addParts($("model").files);
 $("pickFile").onclick=()=>$("model").click();
 $("clear").onclick=$("removeFile").onclick=()=>removePart(currentItem());
-$("fileLink").oninput=()=>{$("linkErr").hidden=true;resetSent();summary()};
+$("fileLink").oninput=()=>{$("linkErr").hidden=true;$("fileLink").removeAttribute("aria-invalid");resetSent();summary()};
 const fileService="https://wedding-3d-files.softpaste2.chatgpt.site";
 let previousUpload=null;
 function setUpProgress(p){
@@ -2690,8 +2690,8 @@ async function submitInquiry(withFile){
  const link=$("fileLink").value.trim(), hasFile=!!selectedFile;
  if(withFile&&!hasFile)return;
  var errors=[];
- if(link){try{const u=new URL(link);if(u.protocol!=="https:"||!u.hostname||u.password||u.username)throw Error()}catch{var le=$("linkErr");le.hidden=false;le.textContent=T[lang].linkError;var det=$("fileLink").closest("details");if(det)det.open=true;errors.push($("fileLink"))}}
- else{$("linkErr").hidden=true}
+ if(link){try{const u=new URL(link);if(u.protocol!=="https:"||!u.hostname||u.password||u.username)throw Error()}catch{var le=$("linkErr");le.hidden=false;le.textContent=T[lang].linkError;$("fileLink").setAttribute("aria-invalid","true");var det=$("fileLink").closest("details");if(det)det.open=true;errors.push($("fileLink"))}}
+ else{$("linkErr").hidden=true;$("fileLink").removeAttribute("aria-invalid")}
  contactTouched=true;
  if(!validateContact(true))errors.push($("iContact"));
  if(!checkDate())errors.push($("iDate"));
