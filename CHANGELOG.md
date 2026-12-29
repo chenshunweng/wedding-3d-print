@@ -1,3 +1,7 @@
+## 2026-12-29 — 结束 3D 自测时保留统计退出选择
+- QA 复现旧逻辑通过 selftest=0 删除用户退出设置。wedding-analytics.js 改为只读四个共享退出键，自测单独使用 cw-wedding-selftest。index.html 和两份德语指南更新脚本版本。新自测仅覆盖 3D 三页，其他站点不读取此标记。旧自测与真实退出无法区分，保留原退出状态。
+- tools/check-attribution.mjs 新用例在修复前复现失败。修复后按下方两条命令运行模拟及同一哈希官方脚本，各 93 次 VM 访问通过，覆盖四键预存退出、直接清除自测及测试期间退出。未做线上统计或真实询价。
+
 ## 2026-12-29 — 保留 3D 外部来源并更正 GoatCounter 判空说明
 - index.html、stl-drucken-berlin-wedding.html、kunststoff-ersatzteil-nach-foto-berlin-wedding.html 使用同一个 wedding-analytics.js，采用站内绝对路径以兼容无尾斜杠入口。发布时需包含新脚本。原指南与首页分别使用 cw-utm-source 和 cw-wedding-source，现仅使用后者。
 - 修正首版只识别 Google、Bing 而丢失其他外部来源的问题。白名单 UTM 优先，Google、Bing、Kleinanzeigen、Instagram、Facebook、nebenan.de、LinkedIn、Reddit 的已知域名及子域映射为固定标签。只在同源 3D 首页和两指南之间延续白名单键。其他外部 HTTP(S) 域名仅本页使用 URL.origin，不存入会话。排除 IP 字面量、单标签及常见私网和保留后缀，不做 DNS 查询。来源缺失留空，历史未知无法回补。

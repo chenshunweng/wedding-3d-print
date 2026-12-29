@@ -2,15 +2,14 @@
    No cookies, no personal data, no query strings; respects Do-Not-Track / Global Privacy Control. */
 (function(){
   var optKeys=['gc-opt-out','cw-analytics-optout','sparkueche-analytics-optout','gc-optout'];
-  // Self-test opt-out: ?selftest=1 or utm_source=selftest marks this browser
-  // (all legacy keys, shared same-origin across the three sites) and the
-  // current visit is not counted either. ?selftest=0 clears the mark.
+  // Legacy opt-outs cannot be distinguished from older self-tests. Never clear them.
+  const testKey="cw-wedding-selftest";
   try{
     var q=new URLSearchParams(location.search);
     var marking=q.get("selftest")==="1"||(q.get("utm_source")||"").toLowerCase()==="selftest";
     var clearing=q.get("selftest")==="0";
-    if(marking)optKeys.forEach(function(k){localStorage.setItem(k,"1")});
-    else if(clearing)optKeys.forEach(function(k){localStorage.removeItem(k)});
+    if(marking)localStorage.setItem(testKey,"1");
+    else if(clearing)localStorage.removeItem(testKey);
     if(marking||clearing){
       q.delete("selftest");
       if((q.get("utm_source")||"").toLowerCase()==="selftest")q.delete("utm_source");
@@ -23,7 +22,7 @@
     if(marking||navigator.webdriver===true||/HeadlessChrome|Playwright|Puppeteer/i.test(navigator.userAgent||""))return true;
     if(navigator.doNotTrack==="1"||window.doNotTrack==="1"||navigator.globalPrivacyControl)return true;
     try{
-      return optKeys.some(k=>localStorage.getItem(k)==="1") ||
+      return localStorage.getItem(testKey)==="1" || optKeys.some(k=>localStorage.getItem(k)==="1") ||
         (localStorage.getItem("skipgc")==="t" && location.hash!=="#toggle-goatcounter");
     }catch(e){return true}
   }
