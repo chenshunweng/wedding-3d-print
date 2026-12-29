@@ -1640,6 +1640,7 @@ bad:["Keine sichere STL-Schätzung. Werte manuell eingeben.","无法可靠估算
 rough:["Grobe Schätzung: {wall} mm Wand (rechnerisch ca. {loops} Wandlinien bei Düsenbreite), 15 % Füllung, ohne Stützen. Keine Slicer-Einstellungen ausgelesen.","粗估假设：壁厚 {wall} mm（按喷嘴直径折算约 {loops} 圈）、15% 填充、不含支撑。未读取切片参数。","Rough estimate assumes a {wall} mm wall (about {loops} wall loops at nozzle-width extrusion), 15% infill and no supports. No slicer settings read."],
 roughProfile:["Referenzprofil X2D · 0,30 mm Schichthöhe · Orientierung und Stützen können die Werte ändern.","X2D 参考配置 · 0.30 mm 层高 · 摆放方向和支撑会影响结果。","X2D reference profile · 0.30 mm layer height · orientation and supports can change these values."],
 refEstimate:["STL-Referenzschätzung","STL 参考估算","STL reference estimate"],
+refStepEstimate:["STEP-Referenzschätzung","STEP 参考估算","STEP reference estimate"],
 refRange:["Orientierungsbereich","参考范围","Indicative range"],
 refProfile:["Bambu-Referenzwerte: X2D, {mat}, {noz} mm Düse, {layer} mm Schichthöhe, 2 Wandlinien, 15% Füllung, ohne Stützen. Kein Slicer-Lauf für diese Datei; Angebot nach Prüfung.","依据实际 Bambu 切片参考数据：X2D、{mat}、{noz} mm 喷嘴、{layer} mm 层高、2 圈墙、15% 填充、无支撑。不是该文件的真实切片结果，仍需审图。","Compared with Bambu slicer reference data: X2D, {mat}, {noz} mm nozzle, {layer} mm layer, 2 wall loops, 15% infill, no supports. This file has not been sliced; subject to review."],
 refLayerMismatch:["Gewünschte Schichthöhe nicht im Referenzprofil – in der Kalkulation nicht separat berücksichtigt.","所请求的层高不在参考配置内，报价暂未单独计算其影响。","Requested layer height differs from the reference profile; its effect is not calculated separately."],
@@ -2148,6 +2149,36 @@ async function pvLoadOcct(){
  pvOcct=await occtimportjs({locateFile:n=>"https://cdn.jsdelivr.net/npm/occt-import-js@0.0.23/dist/"+n});
  return pvOcct;
 }
+// Conservative eligibility for the reference curve, not a CAD repair or printability proof.
+// Face tessellation may duplicate vertices on seams. Weld only at a very small
+// millimetre tolerance, require every edge exactly twice in opposing directions
+// and one connected shell; larger/complex meshes keep the existing rough path.
+function pvStepReferenceClosed(meshes,origin){
+ if(meshes.length!==1)return false;
+ const m=meshes[0],p=m.attributes?.position?.array,idx=m.index?.array;
+ if(!p||!idx||p.length%3||idx.length%3||!idx.length||idx.length>300000||p.length>900000)return false;
+ const weld=new Map(),edges=new Map(),ids=new Int32Array(p.length/3),parents=[];
+ function find(a){while(parents[a]!==a){parents[a]=parents[parents[a]];a=parents[a]}return a}
+ function join(a,b){a=find(a);b=find(b);if(a!==b)parents[b]=a}
+ for(let i=0;i<p.length;i+=3){
+  if(!Number.isFinite(p[i])||!Number.isFinite(p[i+1])||!Number.isFinite(p[i+2]))return false;
+  const key=[0,1,2].map(k=>Math.round((p[i+k]-origin[k])*100000)).join(",");
+  let id=weld.get(key);if(id==null){id=parents.length;weld.set(key,id);parents.push(id)}ids[i/3]=id;
+ }
+ for(let i=0;i<idx.length;i+=3){
+  const vs=[idx[i],idx[i+1],idx[i+2]];if(!vs.every(x=>Number.isInteger(x)&&x>=0&&x<ids.length))return false;
+  const [a,b,c]=vs.map(x=>ids[x]);if(a===b||b===c||a===c)return false;
+  for(const [u,v] of [[a,b],[b,c],[c,a]]){
+   const key=u<v?u+","+v:v+","+u,sign=u<v?1:-1;const old=edges.get(key);
+   if(old){old.n++;old.sum+=sign;if(old.n>2)return false}else edges.set(key,{n:1,sum:sign});
+   join(u,v);
+  }
+ }
+ if(!parents.length||!edges.size)return false;
+ const r=find(0);if(parents.some((_,i)=>find(i)!==r))return false;
+ for(const e of edges.values())if(e.n!==2||e.sum!==0)return false;
+ return true;
+}
 async function pvParseSTEP(file){
  const occt=await pvLoadOcct();
  const bytes=new Uint8Array(await file.arrayBuffer());
@@ -2176,7 +2207,7 @@ async function pvParseSTEP(file){
  }
  const size=hi.map((v,k)=>v-lo[k]),cc=vol6/6000;
  const ccOk=Number.isFinite(cc)&&cc>0&&cc<=size.reduce((x,y)=>x*y,1)/999&&Number.isFinite(area)&&area>0;
- return {tris,total,size,partSizes,objects:result.meshes.length,cc:ccOk?cc:null,area:ccOk?area:null};
+ return {tris,total,size,partSizes,objects:result.meshes.length,cc:ccOk?cc:null,area:ccOk?area:null,stepClosed:ccOk&&pvStepReferenceClosed(result.meshes,org)};
 }
 function pvInitGL(){
  if(pvGL)return true;
@@ -2462,10 +2493,10 @@ async function pvShow(file,token){
  const isStep=ext==="step"||ext==="stp";
  pvState={kind:"loading",step:isStep};pvText();if(typeof modelInfo==="function")modelInfo();
  try{
-  let tris,total=null,size=null,partSizes=null,slicedLo=null,slicedHi=null,objects=null,cc=null,area=null,sliced=null,thumbs=null;
+  let tris,total=null,size=null,partSizes=null,slicedLo=null,slicedHi=null,objects=null,cc=null,area=null,sliced=null,thumbs=null,stepClosed=false;
   if(ext==="stl"){const r=await parseViaWorker("stlPreview",file,async()=>{const t=await pvParseSTL(file);return {tris:t,total:t.length/9,size:null,objects:1}});tris=r.tris;total=r.total;size=r.size;objects=r.objects}
   else if(ext==="3mf"){const r=await parseViaWorker("mfPreview",file,()=>pvParse3MF(file));tris=r.tris;total=r.total;size=r.size;partSizes=r.partSizes;objects=r.objects;cc=r.cc;area=r.area;if(r.slicedOnly){sliced=r.sliced;thumbs=r.thumbs;slicedLo=r.slicedLo;slicedHi=r.slicedHi}}
-  else{const r=await pvParseSTEP(file);tris=r.tris;total=r.total;size=r.size;partSizes=r.partSizes;objects=r.objects;cc=r.cc;area=r.area}
+  else{const r=await pvParseSTEP(file);tris=r.tris;total=r.total;size=r.size;partSizes=r.partSizes;objects=r.objects;cc=r.cc;area=r.area;stepClosed=r.stepClosed}
   if(token!==revision)return;
   if(sliced){pvCount=0;if(pvRaf)cancelAnimationFrame(pvRaf);pvRaf=0;
    pvState={kind:"ok",size:size,slicedLo,slicedHi,tris:total,down:false,objects,lines:true,slicedInfo:{weight:sliced.weight,seconds:sliced.seconds,material:sliced.material,objects:Math.max(1,objects||1)}};track("3d-preview-ok");pvRenderThumbs(thumbs,token);
@@ -2476,7 +2507,7 @@ async function pvShow(file,token){
   if(size&&size.every(Number.isFinite))g.size=size;
   pvState={kind:"ok",size:g.size,partSizes:(partSizes&&partSizes.length)?partSizes:[g.size],tris:g.tris,down:g.down,objects,lines:false};track("3d-preview-ok");
   if(ext==="3mf"&&cc>0&&Number.isFinite(cc)){shape={cc,area:area>0?area:null,size:g.size,partSizes:pvState.partSizes,plate:true,objects:Math.max(1,objects||1)};update();if(estimate&&!appliedEst&&!whConfirmed)applyEstimate(true)}
-  if(isStep&&cc>0&&Number.isFinite(cc)){const n=Math.max(1,objects||1);shape={cc,area:area>0?area:null,size:g.size,partSizes:pvState.partSizes,step:true,objects:n};update();if(estimate&&!appliedEst&&!whConfirmed)applyEstimate(true)}
+  if(isStep&&cc>0&&Number.isFinite(cc)){const n=Math.max(1,objects||1);shape={cc,area:area>0?area:null,size:g.size,partSizes:pvState.partSizes,step:true,objects:n,stepClosed};update();if(estimate&&!appliedEst&&!whConfirmed)applyEstimate(true)}
   if(!shape)update(); // cc invalid: leave loading text, fall back to manual hint
   if(!pvInitGL()){pvState.nogl=true;pvText();return}
   const gl=pvGL;
@@ -2551,7 +2582,7 @@ function modelInfo(){
  const flow=nozzle==="0.4"?12:(nozzle==="0.8"?34:22); // cm3/h by nozzle, calibrated vs slicer
  // X2D Bambu Studio 02.09.02.65 reference curves, each independently
  // trained on 56 original geometry slices and tested on 22 held-out labels.
- // One closed STL within validated geometry bounds; no support calculation.
+ // STL or a conservatively checked single closed STEP shell within validated geometry bounds; no support calculation.
  const layerRequest=$("partLayer").value,refMat=$("fMat").value;
  const refProfiles={
   "PETG/0.6":{id:"X2D_PETG_06_030_Bambu_02090265",layer:"0.30",wall:.110355,scale:.927519,prep:286.5732,rate:96.7223,height:0,ratio:4.5953,cap:5.1038},
@@ -2560,7 +2591,9 @@ function modelInfo(){
  };
  const refP=refProfiles[refMat+"/"+nozzle];
  const refMaterial=refP&&areaEach!=null?(.15*ccEach+.85*Math.min(ccEach,areaEach*refP.wall))*refP.scale:null;
- const refV2=!!(refP&&selectedFile&&/\.stl$/i.test(selectedFile.name)&&!shape.step&&!shape.plate&&div===1&&(!layerRequest||layerRequest===refP.layer)&&shape.size.every(Number.isFinite)&&Math.max(shape.size[0],shape.size[1])<=180&&shape.size[2]>=5&&shape.size[2]<=130&&ccEach>=.5&&ccEach<=270&&refMaterial!=null&&refMaterial>=.3);
+ const refStep=!!(selectedFile&&/\.(step|stp)$/i.test(selectedFile.name)&&shape.step&&shape.objects===1&&shape.stepClosed);
+ const refSTL=!!(selectedFile&&/\.stl$/i.test(selectedFile.name)&&!shape.step);
+ const refV2=!!(refP&&(refSTL||refStep)&&!shape.plate&&div===1&&(!layerRequest||layerRequest===refP.layer)&&shape.size.every(Number.isFinite)&&Math.max(shape.size[0],shape.size[1])<=180&&shape.size[2]>=5&&shape.size[2]<=130&&ccEach>=.5&&ccEach<=270&&refMaterial!=null&&refMaterial>=.3);
  const refSeconds=refV2?refP.prep+refP.rate*refMaterial+refP.height*shape.size[2]+refP.ratio*shape.size[2]*Math.min(shape.size[2]/Math.max(refMaterial,.1),refP.cap):null;
  const height=shape.size[2],calibrated=$("fMat").value==="PETG"&&nozzle==="0.6"&&shell!=null&&(!shape.plate||(fileMeta&&fileMeta.objects===1))&&Number.isFinite(height)&&height>=4&&height<=240&&material>=2&&material<=260&&height/Math.max(3,material)<=6;
  const seconds=refV2?refSeconds:calibrated?Math.max(60,75+98.5*material-20.5*height+9.1*height*height/Math.max(material,3)):null;
@@ -2574,7 +2607,7 @@ function modelInfo(){
   const gMin=Math.max(.1,Math.floor(grams*.75*10)/10),gMax=Math.ceil(grams*1.25*10)/10;
   const delta=Math.max(180,seconds*.25),tMin=Math.max(1,Math.floor((seconds-delta)/60)),tMax=Math.ceil((seconds+delta)/60);
   const timeStr=m=>{const h=Math.floor(m/60),r=m%60;return lang==="zh"?((h?h+" 小时":"")+(r?" "+r+" 分":"")).trim():((h?h+" h":"")+(r?" "+r+" min":"")).trim()};
-  $("analysis").textContent=shape.size.map(nf).join(" × ")+" mm · "+d.refEstimate+": ≈ "+grams.toLocaleString(lang,{maximumFractionDigits:1})+" g / "+timeStr(Math.max(1,Math.round(seconds/60)))+"\n"+d.refRange+": "+nf(gMin)+"–"+nf(gMax)+" g / "+timeStr(tMin)+"–"+timeStr(tMax)+"\n"+d.refProfile.replace("{mat}",refMat).replace("{noz}",nf(Number(nozzle))).replace("{layer}",Number(refP.layer).toLocaleString(lang,{minimumFractionDigits:2,maximumFractionDigits:2}))+"\n"+d.slicerQuote;
+  $("analysis").textContent=shape.size.map(nf).join(" × ")+" mm · "+(refStep?d.refStepEstimate:d.refEstimate)+": ≈ "+grams.toLocaleString(lang,{maximumFractionDigits:1})+" g / "+timeStr(Math.max(1,Math.round(seconds/60)))+"\n"+d.refRange+": "+nf(gMin)+"–"+nf(gMax)+" g / "+timeStr(tMin)+"–"+timeStr(tMax)+"\n"+d.refProfile.replace("{mat}",refMat).replace("{noz}",nf(Number(nozzle))).replace("{layer}",Number(refP.layer).toLocaleString(lang,{minimumFractionDigits:2,maximumFractionDigits:2}))+"\n"+d.slicerQuote;
   document.querySelector('[data-t="fWeightHint"]').textContent=d.quoteBasis;
   document.querySelector('[data-t="fHoursHint"]').textContent=d.quoteBasis;
  }else if(!outside&&calibrated){
