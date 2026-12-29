@@ -1770,7 +1770,51 @@ function mesh(buffer){
  return {cc,area,size};
 }
 
-async function inflateRaw(bytes){if(typeof DecompressionStream==="undefined")throw Error();const ds=new DecompressionStream("deflate-raw");return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(ds)).arrayBuffer())}
+// All 3MF archive readers (main and worker) share the same bounded decoder.
+ // The selected compressed file limit is not an expanded-size limit. Refuse
+ // unsafe archive structures and oversized entries before allocation/decoding;
+ // verify actual streamed length even if ZIP headers are wrong.
+async function boundedZipRead(buffer){
+ const buf=new Uint8Array(buffer),view=new DataView(buf.buffer,buf.byteOffset,buf.byteLength);
+ const BAD=()=>Error("zipinvalid"),BIG=()=>Error("toobig");
+ let eocd=-1;
+ for(let i=buf.length-22;i>=Math.max(0,buf.length-65557);i--)if(view.getUint32(i,true)===0x06054b50&&i+22+view.getUint16(i+20,true)===buf.length){eocd=i;break}
+ if(eocd<0)throw BAD();
+ const count=view.getUint16(eocd+10,true),cdStart=view.getUint32(eocd+16,true),cdSize=view.getUint32(eocd+12,true),cdEnd=cdStart+cdSize;
+ if(view.getUint16(eocd+4,true)||view.getUint16(eocd+6,true)||view.getUint16(eocd+8,true)!==count||count===65535||cdEnd!==eocd||cdStart>eocd)throw BAD();
+ if(count>8192)throw BIG();
+ let off=cdStart;const entries=Object.create(null),decoder=new TextDecoder();
+ for(let k=0;k<count;k++){
+  if(off+46>cdEnd||view.getUint32(off,true)!==0x02014b50)throw BAD();
+  const nlen=view.getUint16(off+28,true),elen=view.getUint16(off+30,true),clen=view.getUint16(off+32,true),next=off+46+nlen+elen+clen;
+  if(!nlen||next>cdEnd)throw BAD();
+  const name=decoder.decode(buf.subarray(off+46,off+46+nlen)),method=view.getUint16(off+10,true),flags=view.getUint16(off+8,true),csize=view.getUint32(off+20,true),usize=view.getUint32(off+24,true),lho=view.getUint32(off+42,true);
+  if(Object.hasOwn(entries,name)||flags&1||view.getUint16(off+34,true)||csize===4294967295||usize===4294967295||lho+30>cdStart||view.getUint32(lho,true)!==0x04034b50)throw BAD();
+  const localName=view.getUint16(lho+26,true),localExtra=view.getUint16(lho+28,true),start=lho+30+localName+localExtra;
+  if(start>cdStart||csize>cdStart-start||view.getUint16(lho+8,true)!==method||view.getUint16(lho+6,true)!==flags||localName!==nlen||decoder.decode(buf.subarray(lho+30,lho+30+localName))!==name)throw BAD();
+  entries[name]={method,csize,usize,start};off=next;
+ }
+ if(off!==cdEnd)throw BAD();
+ let budget=0;
+ async function read(name){
+  const e=entries[name];if(!e)return null;
+  const cap=/\.(model|gcode)$/i.test(name)?64*1024*1024:8*1024*1024;
+  if(e.usize>cap||budget+e.usize>96*1024*1024)throw BIG();
+  budget+=e.usize;
+  const data=buf.subarray(e.start,e.start+e.csize);
+  if(e.method===0){if(e.csize!==e.usize)throw BAD();return data}
+  if(e.method!==8||typeof DecompressionStream==="undefined")throw Error("zipmethod");
+  const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw")),reader=stream.getReader();
+  const result=new Uint8Array(e.usize);let size=0;
+  try{
+   for(;;){const {done,value}=await reader.read();if(done)break;if(size+value.length>cap)throw BIG();if(size+value.length>e.usize)throw BAD();result.set(value,size);size+=value.length}
+   if(size!==e.usize)throw BAD();
+   return result;
+  }catch(err){try{await reader.cancel()}catch{}throw err}
+  finally{reader.releaseLock()}
+ }
+ return {entries,read};
+}
 // Only count confirmed printable instances, never CAD components or resource definitions.
 async function slicedPieceCount(entries,read){
  const names=Object.keys(entries),plates=new Map(),reports=new Map();
@@ -1834,13 +1878,7 @@ async function slicedPieceCount(entries,read){
  return result;
 }
 async function parse3mf(file){
- const buf=new Uint8Array(await file.arrayBuffer()),view=new DataView(buf.buffer,buf.byteOffset,buf.byteLength);
- let eocd=-1;for(let i=buf.length-22;i>=Math.max(0,buf.length-65557);i--){if(view.getUint32(i,true)===0x06054b50){eocd=i;break}}
- if(eocd<0)throw Error();
- const total=view.getUint16(eocd+10,true);let off=view.getUint32(eocd+16,true);const entries={};
- for(let k=0;k<total;k++){if(view.getUint32(off,true)!==0x02014b50)break;const nlen=view.getUint16(off+28,true),elen=view.getUint16(off+30,true),clen=view.getUint16(off+32,true);entries[new TextDecoder().decode(buf.subarray(off+46,off+46+nlen))]={method:view.getUint16(off+10,true),csize:view.getUint32(off+20,true),lho:view.getUint32(off+42,true)};off+=46+nlen+elen+clen}
- async function read(name){const e=entries[name];if(!e)return null;const start=e.lho+30+view.getUint16(e.lho+26,true)+view.getUint16(e.lho+28,true),data=buf.subarray(start,start+e.csize);if(e.method===0)return data;if(e.method===8)return inflateRaw(data);throw Error()}
- return slicedPieceCount(entries,read);
+ const {entries,read}=await boundedZipRead(await file.arrayBuffer());return slicedPieceCount(entries,read);
 }
 function todayStr(){var t=new Date();return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")}
 function datePast(v){return v&&v<todayStr()}
@@ -2057,15 +2095,7 @@ async function pvParseSTL(file){
  }
  return tris;
 }
-async function pvZipEntries(file){
- const buf=new Uint8Array(await file.arrayBuffer()),view=new DataView(buf.buffer,buf.byteOffset,buf.byteLength);
- let eocd=-1;for(let i=buf.length-22;i>=Math.max(0,buf.length-65557);i--){if(view.getUint32(i,true)===0x06054b50){eocd=i;break}}
- if(eocd<0)throw Error("zip");
- const total=view.getUint16(eocd+10,true);let off=view.getUint32(eocd+16,true);const entries={};
- for(let k=0;k<total;k++){if(view.getUint32(off,true)!==0x02014b50)break;const nlen=view.getUint16(off+28,true),elen=view.getUint16(off+30,true),clen=view.getUint16(off+32,true);entries[new TextDecoder().decode(buf.subarray(off+46,off+46+nlen))]={method:view.getUint16(off+10,true),csize:view.getUint32(off+20,true),lho:view.getUint32(off+42,true)};off+=46+nlen+elen+clen}
- async function read(name){const e=entries[name];if(!e)return null;const start=e.lho+30+view.getUint16(e.lho+26,true)+view.getUint16(e.lho+28,true),data=buf.subarray(start,start+e.csize);if(e.method===0)return data;if(e.method===8)return inflateRaw(data);throw Error("zipmethod")}
- return {entries,read};
-}
+async function pvZipEntries(file){return boundedZipRead(await file.arrayBuffer())}
 function pvXform(attr){
  if(!attr)return null;const v=attr.trim().split(/\s+/).map(Number);return v.length===12&&v.every(Number.isFinite)?v:null;
 }
@@ -2266,16 +2296,7 @@ function pvLoop(){
 var pvWorker=null,pvWorkerSeq=0,pvWorkerPending={},workerFellBack=false;
 function pvWorkerMain(){
  const PV_MAX_TRIS=300000,PV_PARSE_TRIS=1500000,PV_HARD_TRIS=5000000;
- async function inflateRaw(bytes){if(typeof DecompressionStream==="undefined")throw Error("nods");const ds=new DecompressionStream("deflate-raw");return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(ds)).arrayBuffer())}
- async function zipRead(buffer){
-  const buf=new Uint8Array(buffer),view=new DataView(buf.buffer,buf.byteOffset,buf.byteLength);
-  let eocd=-1;for(let i=buf.length-22;i>=Math.max(0,buf.length-65557);i--){if(view.getUint32(i,true)===0x06054b50){eocd=i;break}}
-  if(eocd<0)throw Error("zip");
-  const total=view.getUint16(eocd+10,true);let off=view.getUint32(eocd+16,true);const entries={};
-  for(let k=0;k<total;k++){if(view.getUint32(off,true)!==0x02014b50)break;const nlen=view.getUint16(off+28,true),elen=view.getUint16(off+30,true),clen=view.getUint16(off+32,true);entries[new TextDecoder().decode(buf.subarray(off+46,off+46+nlen))]={method:view.getUint16(off+10,true),csize:view.getUint32(off+20,true),lho:view.getUint32(off+42,true)};off+=46+nlen+elen+clen}
-  async function read(name){const e=entries[name];if(!e)return null;const start=e.lho+30+view.getUint16(e.lho+26,true)+view.getUint16(e.lho+28,true),data=buf.subarray(start,start+e.csize);if(e.method===0)return data;if(e.method===8)return inflateRaw(data);throw Error("zipmethod")}
-  return {entries,read};
- }
+ async function zipRead(buffer){return boundedZipRead(buffer)}
  function stlEstimate(buffer){
   const view=new DataView(buffer),n=buffer.byteLength>=84?view.getUint32(80,true):0;
   let count=0,volume=0,area=0,lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity],origin;
@@ -2454,13 +2475,18 @@ function pvWorkerCall(type,file){
   return new Promise(function(resolve,reject){
    try{
     if(!pvWorker){
-     pvWorker=new Worker(URL.createObjectURL(new Blob([slicedPieceCount.toString()+"\n("+pvWorkerMain.toString()+")()"],{type:"text/javascript"})));
+     pvWorker=new Worker(URL.createObjectURL(new Blob([boundedZipRead.toString()+"\n"+slicedPieceCount.toString()+"\n("+pvWorkerMain.toString()+")()"],{type:"text/javascript"})));
      pvWorker.onmessage=function(e){var d=e.data,p=pvWorkerPending[d.id];if(!p)return;delete pvWorkerPending[d.id];if(d.ok)p.resolve(d.result);else p.reject(Error(d.error))};
      pvWorker.onerror=function(){for(var k in pvWorkerPending){pvWorkerPending[k].reject(Error("worker"));delete pvWorkerPending[k]}pvWorker=null};
     }
     var id=++pvWorkerSeq;pvWorkerPending[id]={resolve:resolve,reject:reject};
     var copy=buf.slice(0);pvWorker.postMessage({id:id,type:type,buffer:copy},[copy]);
-    setTimeout(function(){if(pvWorkerPending[id]){delete pvWorkerPending[id];reject(Error("timeout"))}},30000);
+    setTimeout(function(){
+     if(!pvWorkerPending[id])return;
+     // A timed-out parse must not keep running or start the same expensive operation on the UI thread.
+     if(pvWorker)pvWorker.terminate();pvWorker=null;
+     for(const k in pvWorkerPending){pvWorkerPending[k].reject(Error("timeout"));delete pvWorkerPending[k]}
+    },30000);
    }catch(e){reject(e)}
   });
  });
@@ -2468,7 +2494,10 @@ function pvWorkerCall(type,file){
 async function parseViaWorker(type,file,fallbackFn){
  const rev=revision;
  try{return await pvWorkerCall(type,file)}
- catch(e){if(rev===revision)workerFellBack=true;return fallbackFn()}
+ catch(e){
+  if(["toobig","zipinvalid","timeout"].includes(e?.message))throw e;
+  if(rev===revision)workerFellBack=true;return fallbackFn()
+ }
 }
 
 async function pvRenderThumbs(thumbs,token){
