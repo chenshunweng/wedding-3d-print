@@ -107,7 +107,18 @@ for(const host of ['localhost','dev.localhost','printer','printer.local','vpn.in
 for(const url of ['file:///PRIVATE','data:text/plain,PRIVATE','broken','ftp://example.org/PRIVATE'])visit('',url,'');
 for(const privacy of [{doNotTrack:'1'},{globalPrivacyControl:true},{webdriver:true}])visit('?utm_source=google','',null,privacy);
 for(const key of ['gc-opt-out','cw-analytics-optout','sparkueche-analytics-optout','gc-optout']){
-  localStorage.setItem(key,'1');visit('','',null);localStorage.removeItem(key);
+  localStorage.setItem(key,'1');
+  visit('','',null);
+  visit('?selftest=0','',null);
+  visit(guides[0]+'?selftest=1','',null);
+  visit('?selftest=0','',null);
+  assert.equal(localStorage.getItem(key),'1');
+  localStorage.removeItem(key);
+  visit('?utm_source=selftest','',null);
+  localStorage.setItem(key,'1');
+  visit('?selftest=0','',null);
+  assert.equal(localStorage.getItem(key),'1');
+  localStorage.removeItem(key);
 }
 localStorage.setItem('skipgc','t');
 visit('','',null);
