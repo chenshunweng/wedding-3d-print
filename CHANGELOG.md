@@ -1,3 +1,8 @@
+## 2026-12-29 — Optional analytics must not change inquiry success or expose raw URL queries
+- Actual isolated Chromium baseline: when the optional count.js script arrived after the visitor completed the form, all existing early conversion events were lost in all 3 languages. A synthetic counter exception after a confirmed form response falsely displayed "submission unconfirmed" even though the form had accepted exactly one POST.
+- Keep fixed existing conversion event names and allowlisted source in a bounded in-memory queue while optional analytics loads; preserve privacy gates and do not send form values. Counter failures are isolated from the inquiry result. Verified current official count.js (SHA256 792b7abd26c1fb6ae62906833e09a301251e2641816e69e4f95aba518f3fe3f0) serializes full location.search as q even with a clean path; remove q during count data generation, preserve source label, fail closed for an incompatible script. No new event types, cookies, or service, no estimation or price changes.
+- Verification: 12 real Chromium UI tests (3 languages, delayed/throwing counter, 5 privacy gates, blocker); real downloaded vendor script with all sendBeacon calls captured locally confirmed 6 event/page paths, no query or sentinel and correct source. 22 source, 13 general, 8 deep, 6 form retry, 9 flyer CTA, 21 nozzle/profile regression checks passed. No external inquiry, upload, or actual analytics request; historical missed counts/revenue unknown.
+
 ## 2026年12月29日 已切片文件默认喷嘴与原数据一致
 - 实际官方 Bambu 0.4 mm 的 PLA/PETG 标准切片文件原始喷嘴正确读取，但报价喷嘴仍错误保持0.6mm。此前两个真实文件复现，现仅当来源明确为一种受支持喷嘴且用户未显式选择覆盖时，将报价喷嘴带入来源值。
 - 按文件保存显式选择与来源默认；多文件各自独立，移除自动来源文件恢复之前默认，手动选择与草稿保留。已切片文件喷嘴或材料与手动报价参数不同时明确提醒需重新切片；混合/不支持喷嘴需人工核对，不自动当作单一喷嘴。原切片数值和设置字段不变；费率、最低收费与价格档位不变。
