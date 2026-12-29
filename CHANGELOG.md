@@ -1,3 +1,9 @@
+## 2026-12-29 — Re-render validation messages and privacy link on language switch
+- Switching language in place left already visible validation messages in the previous language, and the privacy link stayed German in Chinese and English.
+- Re-run the description, contact and date checks after a language switch and refresh visible consent and link errors from the dictionary. The privacy link text now comes from the three language dictionary in the form and the footer.
+- Prices, form fields and submission behaviour unchanged.
+- Rollback: revert this PR.
+
 ## 2026-12-29 — Correct sitemap last-modified dates after substantive updates
 - All five public entries had December 16/17 dates despite the actual December 29 estimator/source-data, inquiry-entry and guide metadata updates. Correct only the five verified page dates, retain the exact existing URL/language alternates and exclude legal/address pages as before. XML parsed, same five unique URLs and all five production HTTPS GET 200. No bulk crawl request, no claim of indexing or ranking.
 - Google's official explanation of accurate significant-change lastmod: https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
