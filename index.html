@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="de" data-type="service">
-<head>
+<head><script>/* Client-side fall-back only; enforce HTTPS in hosting settings. */if(location.protocol==="http:"&&["www.chenshunweng.com","chenshunweng.com"].includes(location.hostname))location.replace("https://www.chenshunweng.com"+location.pathname+location.search+location.hash);</script>
 <meta name="page-type" content="service"><meta name="site-kind" content="other">
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
@@ -2786,6 +2786,7 @@ function errText(err,d){
  return d.blockedFile+" ("+(err&&err.status?("HTTP "+err.status):String(err&&err.message||err))+")";
 }
 async function submitInquiry(withFile){
+ if(location.protocol==="http:"&&["www.chenshunweng.com","chenshunweng.com"].includes(location.hostname)){location.replace("https://www.chenshunweng.com"+location.pathname+location.search+location.hash);return}
  if(busy||reading||sentDone)return;
  track("3d-send-click");
  const status=$("status"),contact=$("iContact").value.trim();
