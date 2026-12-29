@@ -1406,7 +1406,7 @@ function inquiryLines(downloadUrl,forSending=false){
  if(fields.customer_name)lines.push(d.sName+": "+fields.customer_name);
  lines.push(d.sType+": "+d.typeName[$("iType").value]);
  if(slicedEst?.sourceVerified&&partsList.length===1)lines.push(d.slicerSummary+": "+slicerSourceText(slicedEst,slicedEst.objects));
- if(estimate?.reference&&partsList.length===1)lines.push(d.refEstimate+": ≈ "+estimate.rawW.toLocaleString(lang,{maximumFractionDigits:1})+" g / "+Math.max(1,Math.round(estimate.rawSeconds/60))+" min");
+ if(estimate?.reference&&partsList.length===1)lines.push((estimate.referenceFormat==="STEP"?d.refStepEstimate:d.refEstimate)+": ≈ "+estimate.rawW.toLocaleString(lang,{maximumFractionDigits:1})+" g / "+Math.max(1,Math.round(estimate.rawSeconds/60))+" min");
 
  if(partsList.length>1)partsList.forEach((p,i)=>{if(p.slicedEst?.sourceVerified)lines.push(d.slicerSummary+" "+(i+1)+": "+slicerSourceText(p.slicedEst,p.slicedEst.objects))});
  if(partsList.length<2&&$("iType").value!=="rescue")lines.push(((slicedEst?.sourceVerified||estimate?.reference)?d.quoteBasis+" · "+d.fWeight:d.fWeight)+": "+$("fWeight").value+" g · "+d.fHours+": "+$("fHours").value+" "+d.hourUnit+" · "+d.sNozzle+": "+nozzle+" mm");
@@ -2646,7 +2646,7 @@ function modelInfo(){
   $("analysis").textContent=shape.size.map(nf).join(" × ")+" mm · "+gMin+"–"+gMax+" g / "+timeStr(tMin)+"–"+timeStr(tMax)+" · "+d.rough.replace("{wall}",nf(wallCm*10)).replace("{loops}",2)+" "+d.roughProfile;
  }
  if(!outside&&refP&&layerRequest&&layerRequest!==refP.layer)$("analysis").textContent+="\n"+d.refLayerMismatch;
- if(!outside){estimate=refV2?{w,h,reference:refP.id,rawW:grams,rawSeconds:seconds}: {w,h}}
+ if(!outside){estimate=refV2?{w,h,reference:refP.id,referenceFormat:refStep?"STEP":"STL",rawW:grams,rawSeconds:seconds}: {w,h}}
  syncApplyBtn();
 }
 $("apply").onclick=()=>applyEstimate(false);
