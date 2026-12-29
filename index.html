@@ -844,7 +844,7 @@ p,li,td,th,summary,.sec-sub,.tier-lab,.card,.step,.entry,h1,h2,h3{hyphens:auto;o
 <input type="url" id="fileLink" aria-describedby="linkErr" maxlength="2000" placeholder="https://" autocapitalize="off" spellcheck="false"><p class="field-err" id="linkErr" role="alert" hidden></p></details>
 <p id="attachment" role="status"></p>
 <button type="button" id="removeFile" hidden data-t="remove"></button>
-<p><label><input id="consent" type="checkbox" required aria-describedby="consentErr"> <span class="req" aria-hidden="true">*</span> <span data-t="consent"></span></label> <a href="datenschutz.html">Datenschutz</a></p>
+<p><label><input id="consent" type="checkbox" required aria-describedby="consentErr"> <span class="req" aria-hidden="true">*</span> <span data-t="consent"></span></label> <a href="datenschutz.html" data-t="privacyLink">Datenschutz</a></p>
 <p class="field-err" id="consentErr" role="alert" hidden></p>
 <p class="fine" id="noFileNote" data-t="noFileOk"></p>
 <p class="fine" data-t="payNote"></p>
@@ -1010,7 +1010,7 @@ p,li,td,th,summary,.sec-sub,.tier-lab,.card,.step,.entry,h1,h2,h3{hyphens:auto;o
 <p lang="de"><a href="/wedding-3d-print/stl-drucken-berlin-wedding.html">STL-Datei in Berlin-Wedding drucken lassen · Anleitung</a></p>
 <p lang="de"><a href="/wedding-3d-print/kunststoff-ersatzteil-nach-foto-berlin-wedding.html">Kunststoff-Ersatzteil nach Foto anfragen · Anleitung</a></p>
 <p><span data-t="footMore">Mehr von mir</span>: <a href="https://www.chenshunweng.com/?utm_source=wedding3d" data-t="footPhoto">Fotografie</a> · <a href="https://www.chenshunweng.com/sparkueche/?utm_source=wedding3d" data-t="footSpark">SparKüche Supermarktangebote</a></p>
-<p><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
+<p><a href="impressum.html">Impressum</a> · <a href="datenschutz.html" data-t="privacyLink">Datenschutz</a></p>
 </div>
 </div>
 </footer>
@@ -1477,6 +1477,11 @@ document.querySelectorAll(".lang a[data-lang]").forEach(function(a){
   else u.searchParams.set("lang",lang);
   history.replaceState(null,"",u);
   renderStatic();update();
+  if(descTouched)checkDesc();
+  if(contactTouched)validateContact(false);
+  if(!$("dateErr").hidden)checkDate();
+  if(!$("consentErr").hidden)$("consentErr").textContent=T[lang].consentRequired;
+  if(!$("linkErr").hidden)$("linkErr").textContent=T[lang].linkError;
  });
 });
 function showCarry(text){var c=$("carryNote");if(!c)return;delete c.dataset.offerWarning;paramRestored=false;if(typeof modelInfo==="function")modelInfo();c.textContent=text;c.hidden=false}
@@ -1628,6 +1633,7 @@ yes:["Ja","是","Yes"],no:["Nein","否","No"],
 tiers:["Rabatt nur auf die jeweiligen Stücke","按件分段折扣","Discount on units in each tier only"].map(x=>x+" · 10–24: −10% / 25–49: −18% / 50: −25%"),
 inqSub:["Kontaktdaten und Einsatzzweck angeben. Datei und Vorschau unten prüfen, dann senden. Antwort innerhalb von 24 Stunden an Werktagen.","请填写联系方式和用途，核对附件与估算后发送。24 小时内回复（工作日）。","Enter contact details and intended use. Review the attachment and estimate before sending. Reply within 24 hours on working days."],
 sumTag:["Anfrage prüfen","确认询价内容","Review inquiry"],
+privacyLink:["Datenschutz","隐私说明","Privacy"],
 consent:["Ich stimme zu, dass meine Anfrage an die E-Mail-Adresse des Betreibers gesendet wird. Anhänge werden über einen Dateidienst gespeichert; wer den Link hat, kann sie 7 Tage lang herunterladen.","我同意将询价发送到站主邮箱；附件经文件服务保存，持链接者 7 天内可下载。","I agree to send this inquiry to the site owner's email. Attachments are kept by a file service; anyone with the link can download them for 7 days."],
 send:["Anfrage senden","发送询价","Send inquiry"],pending:["Wird gesendet…","发送中…","Sending…"],
 sent:["Anfrage übermittelt. Antwort innerhalb von 24 Stunden an Werktagen – mit Prüfungsergebnis und Festpreis.","询价已提交。24 小时内回复（工作日），附审图结论与书面报价。","Inquiry submitted. Reply within 24 hours on working days, with review findings and a written quote."],
