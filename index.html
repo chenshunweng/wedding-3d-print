@@ -741,7 +741,7 @@ p,li,td,th,summary,.sec-sub,.tier-lab,.card,.step,.entry,h1,h2,h3{hyphens:auto;o
 <label class="picker" for="model"><svg class="up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span data-t="upload"></span><input id="model" type="file" multiple accept=".stl,.3mf,.step,.stp,.png,.jpg,.jpeg,.webp,.heic,.heif"></label>
 <button type="button" id="clear" hidden data-t="remove"></button>
 <p class="fine" id="batchHelp" role="status"></p><div id="partList"></div><p id="batchWarning" role="alert"></p>
-<div id="layerBox" hidden><label for="partLayer" id="layerTitle"></label><select id="partLayer"><option value=""></option><option value="0.08">0.08 mm</option><option value="0.10">0.10 mm</option><option value="0.12">0.12 mm</option><option value="0.16">0.16 mm</option><option value="0.20">0.20 mm</option><option value="0.24">0.24 mm</option><option value="0.28">0.28 mm</option></select><p class="fine" id="layerHint"></p></div>
+<div id="layerBox" hidden><label for="partLayer" id="layerTitle"></label><select id="partLayer"><option value=""></option><option value="0.08">0.08 mm</option><option value="0.10">0.10 mm</option><option value="0.12">0.12 mm</option><option value="0.16">0.16 mm</option><option value="0.20">0.20 mm</option><option value="0.24">0.24 mm</option><option value="0.28">0.28 mm</option><option value="0.30">0.30 mm</option></select><p class="fine" id="layerHint"></p></div>
 <p id="fileNote" role="status"></p><p id="analysis" role="status"></p><button id="apply" type="button" hidden data-t="apply"></button>
 <p class="fine"><span data-t="fmtHint"></span> <a href="#faq" data-t="faqLink"></a></p>
 <div id="preview" hidden>
@@ -1367,6 +1367,8 @@ function inquiryData(downloadUrl){
  const parts=fileMeta?fileMeta.objects:((pvState&&pvState.kind==="ok")?(pvState.objects||1):null);
  if(parts!=null)put("part_count",parts);
  if(fileMeta)put("plate_count",fileMeta.plates);
+ if(estimate?.reference&&partsList.length===1){put("geometry_reference_profile",estimate.reference);put("geometry_reference_weight_g",estimate.rawW.toFixed(2));put("geometry_reference_seconds",Math.round(estimate.rawSeconds));}
+
  if(slicedEst?.sourceVerified&&partsList.length===1){put("slicer_total_weight_g",slicedEst.weight);put("slicer_total_seconds",slicedEst.seconds);put("slicer_source_object_count",slicedEst.objects);if(slicedEst.materials.length)put("slicer_source_materials",slicedEst.materials.join(" / "));const p=slicedEst.profile||{};if(p.nozzles?.length)put("slicer_source_nozzle_mm",p.nozzles.join(" / "));put("slicer_source_layer_mm",p.layer);put("slicer_source_wall_loops",p.walls);put("slicer_source_infill_pct",p.infill);if(p.support!=null)put("slicer_source_supports",p.support?"yes":"no");}
 
  if(size)put("dimensions_mm",size.map(f).join(" × "));
@@ -1402,8 +1404,10 @@ function inquiryLines(downloadUrl,forSending=false){
  if(fields.customer_name)lines.push(d.sName+": "+fields.customer_name);
  lines.push(d.sType+": "+d.typeName[$("iType").value]);
  if(slicedEst?.sourceVerified&&partsList.length===1)lines.push(d.slicerSummary+": "+slicerSourceText(slicedEst,slicedEst.objects));
+ if(estimate?.reference&&partsList.length===1)lines.push(d.refEstimate+": ≈ "+estimate.rawW.toLocaleString(lang,{maximumFractionDigits:1})+" g / "+Math.max(1,Math.round(estimate.rawSeconds/60))+" min");
+
  if(partsList.length>1)partsList.forEach((p,i)=>{if(p.slicedEst?.sourceVerified)lines.push(d.slicerSummary+" "+(i+1)+": "+slicerSourceText(p.slicedEst,p.slicedEst.objects))});
- if(partsList.length<2&&$("iType").value!=="rescue")lines.push((slicedEst?.sourceVerified?d.quoteBasis+" · "+d.fWeight:d.fWeight)+": "+$("fWeight").value+" g · "+d.fHours+": "+$("fHours").value+" "+d.hourUnit+" · "+d.sNozzle+": "+nozzle+" mm");
+ if(partsList.length<2&&$("iType").value!=="rescue")lines.push(((slicedEst?.sourceVerified||estimate?.reference)?d.quoteBasis+" · "+d.fWeight:d.fWeight)+": "+$("fWeight").value+" g · "+d.fHours+": "+$("fHours").value+" "+d.hourUnit+" · "+d.sNozzle+": "+nozzle+" mm");
  lines.push(d.fRush+": "+($("fRush").checked?d.yes:d.no)+" · "+d.fCad+": "+($("fCad").checked?d.yes:d.no));
  if(fields.build_volume_fit)lines.push(d.sFit+": "+fields.build_volume_fit);
  if(fields.part_count)lines.push(d.sParts+": "+fields.part_count+(fields.plate_count?" · "+d.sPlates+": "+fields.plate_count:""));
@@ -1630,6 +1634,10 @@ local:["Bereit zum Senden","已选好，发送时上传","Ready to send"],
 bad:["Keine sichere STL-Schätzung. Werte manuell eingeben.","无法可靠估算，请手动填写。","No reliable STL estimate. Enter values manually."],
 rough:["Grobe Schätzung: {wall} mm Wand (rechnerisch ca. {loops} Wandlinien bei Düsenbreite), 15 % Füllung, ohne Stützen. Keine Slicer-Einstellungen ausgelesen.","粗估假设：壁厚 {wall} mm（按喷嘴直径折算约 {loops} 圈）、15% 填充、不含支撑。未读取切片参数。","Rough estimate assumes a {wall} mm wall (about {loops} wall loops at nozzle-width extrusion), 15% infill and no supports. No slicer settings read."],
 roughProfile:["Referenzprofil X2D · 0,30 mm Schichthöhe · Orientierung und Stützen können die Werte ändern.","X2D 参考配置 · 0.30 mm 层高 · 摆放方向和支撑会影响结果。","X2D reference profile · 0.30 mm layer height · orientation and supports can change these values."],
+refEstimate:["STL-Referenzschätzung","STL 参考估算","STL reference estimate"],
+refRange:["Orientierungsbereich","参考范围","Indicative range"],
+refProfile:["Bambu-Referenzwerte: X2D, PETG, 0,6 mm Düse, 0,30 mm Schichthöhe, 2 Wandlinien, 15% Füllung, ohne Stützen. Kein Slicer-Lauf für diese Datei; Angebot nach Prüfung.","依据实际 Bambu 切片参考数据：X2D、PETG、0.6 mm 喷嘴、0.30 mm 层高、2 圈墙、15% 填充、无支撑。不是该文件的真实切片结果，仍需审图。","Compared with Bambu slicer reference data: X2D, PETG, 0.6 mm nozzle, 0.30 mm layer, 2 wall loops, 15% infill, no supports. This file has not been sliced; subject to review."],
+refLayerMismatch:["Gewünschte Schichthöhe nicht im Referenzprofil – in der Kalkulation nicht separat berücksichtigt.","所请求的层高不在参考配置内，报价暂未单独计算其影响。","Requested layer height differs from the reference profile; its effect is not calculated separately."],
 roughSolid:["Grobe Schätzung: pauschal 35 % des Vollvolumens, ohne Stützen. Wandlinien wurden nicht berechnet.","粗估按实心体积的 35% 折算，不含支撑；未计算壁圈。","Rough estimate uses 35% of the solid volume, excluding supports. Wall loops were not calculated."],
 outside:["Außerhalb des Rechnerbereichs. Bitte manuell anfragen.","超出估算范围，请联系人工报价。","Outside calculator limits. Request a manual quote."],
 samH:["Anwendungsbeispiele","应用示例","Applications"],
@@ -2536,23 +2544,36 @@ function modelInfo(){
  const shell=areaEach!=null?Math.min(ccEach,areaEach*wallCm):null;
  const material=shell!=null?shell+(ccEach-shell)*0.15:ccEach*.35;
  const flow=nozzle==="0.4"?12:(nozzle==="0.8"?34:22); // cm3/h by nozzle, calibrated vs slicer
- // Profile calibration from synthetic Bambu X2D PETG / 0.6 mm / 0.30 mm
- // slices (2 wall loops, 15% infill, no supports). Keep other profiles unchanged.
+ // X2D PETG 0.6 / 0.30: measured reference from Bambu Studio 02.09.02.65,
+ // trained on 56 original geometry slices; 22 untouched validation shapes.
+ // Restrict to validated single-STL domain; other profiles unchanged.
+ const layerRequest=$("partLayer").value;
+ const refMaterial=areaEach!=null?(.15*ccEach+.85*Math.min(ccEach,areaEach*.110355))*.927519:null;
+ const refV2=!!(selectedFile&&/\.stl$/i.test(selectedFile.name)&&!shape.step&&!shape.plate&&div===1&&$("fMat").value==="PETG"&&nozzle==="0.6"&&(!layerRequest||layerRequest==="0.30")&&shape.size.every(Number.isFinite)&&Math.max(shape.size[0],shape.size[1])<=180&&shape.size[2]>=5&&shape.size[2]<=130&&ccEach>=.5&&ccEach<=270&&refMaterial!=null&&refMaterial>=.3);
+ const refSeconds=refV2?286.5732+96.7223*refMaterial+4.5953*shape.size[2]*Math.min(shape.size[2]/Math.max(refMaterial,.1),5.1038):null;
  const height=shape.size[2],calibrated=$("fMat").value==="PETG"&&nozzle==="0.6"&&shell!=null&&(!shape.plate||(fileMeta&&fileMeta.objects===1))&&Number.isFinite(height)&&height>=4&&height<=240&&material>=2&&material<=260&&height/Math.max(3,material)<=6;
- const seconds=calibrated?Math.max(60,75+98.5*material-20.5*height+9.1*height*height/Math.max(material,3)):null;
- const grams=material*density*(calibrated ? 0.93 : 1),hours=calibrated?seconds/3600:material/flow;
+ const seconds=refV2?refSeconds:calibrated?Math.max(60,75+98.5*material-20.5*height+9.1*height*height/Math.max(material,3)):null;
+ const grams=refV2?refMaterial*density:material*density*(calibrated ? 0.93 : 1),hours=(refV2||calibrated)?seconds/3600:material/flow;
  const fitWorst=pvFitCheck(shape.partSizes&&shape.partSizes.length?shape.partSizes:[shape.size]);const outside=grams>400||hours>24||(fitWorst&&fitWorst.status==="over");
  shapeOutside=outside;
  const w=Math.max(5,Math.round(grams/5)*5),h=Math.max(.5,Math.round(hours*2)/2);
  const nf=x=>x.toLocaleString(lang,{maximumFractionDigits:2});
  $("analysis").textContent=(shape.plate?(fileMeta?d.mfEst.replace("{n}",div)+" ":"3MF · "):shape.step?"STEP · ":"")+shape.size.map(nf).join(" × ")+" mm · "+nf(ccEach)+" cm³ · "+(outside?d.outside:"≈ "+w+" g / "+h+" "+d.hourUnit+" · "+(shell==null?d.roughSolid:d.rough.replace("{wall}",nf(wallCm*10)).replace("{loops}",Math.round(wallCm*10/Number(nozzle)))));
- if(!outside&&calibrated){
+ if(!outside&&refV2){
+  const gMin=Math.max(.1,Math.floor(grams*.75*10)/10),gMax=Math.ceil(grams*1.25*10)/10;
+  const delta=Math.max(180,seconds*.25),tMin=Math.max(1,Math.floor((seconds-delta)/60)),tMax=Math.ceil((seconds+delta)/60);
+  const timeStr=m=>{const h=Math.floor(m/60),r=m%60;return lang==="zh"?((h?h+" 小时":"")+(r?" "+r+" 分":"")).trim():((h?h+" h":"")+(r?" "+r+" min":"")).trim()};
+  $("analysis").textContent=shape.size.map(nf).join(" × ")+" mm · "+d.refEstimate+": ≈ "+grams.toLocaleString(lang,{maximumFractionDigits:1})+" g / "+timeStr(Math.max(1,Math.round(seconds/60)))+"\n"+d.refRange+": "+nf(gMin)+"–"+nf(gMax)+" g / "+timeStr(tMin)+"–"+timeStr(tMax)+"\n"+d.refProfile+"\n"+d.slicerQuote;
+  document.querySelector('[data-t="fWeightHint"]').textContent=d.quoteBasis;
+  document.querySelector('[data-t="fHoursHint"]').textContent=d.quoteBasis;
+ }else if(!outside&&calibrated){
   const gMin=Math.max(1,Math.floor(grams*.8)),gMax=Math.ceil(grams*1.2);
   const tMin=Math.max(5,Math.floor((seconds-Math.max(600,seconds*.25))/300)*5),tMax=Math.ceil((seconds+Math.max(600,seconds*.25))/300)*5;
   const timeStr=m=>{const h=Math.floor(m/60),r=m%60;return lang==="zh"?((h?h+" 小时":"")+(r?" "+r+" 分":"")).trim():((h?h+" h":"")+(r?" "+r+" min":"")).trim()};
   $("analysis").textContent=shape.size.map(nf).join(" × ")+" mm · "+gMin+"–"+gMax+" g / "+timeStr(tMin)+"–"+timeStr(tMax)+" · "+d.rough.replace("{wall}",nf(wallCm*10)).replace("{loops}",2)+" "+d.roughProfile;
  }
- if(!outside){estimate={w,h}}
+ if(!outside&&layerRequest&&layerRequest!=="0.30"&&$("fMat").value==="PETG"&&nozzle==="0.6")$("analysis").textContent+="\n"+d.refLayerMismatch;
+ if(!outside){estimate=refV2?{w,h,reference:"X2D_PETG_06_030_Bambu_02090265",rawW:grams,rawSeconds:seconds}: {w,h}}
  syncApplyBtn();
 }
 $("apply").onclick=()=>applyEstimate(false);
@@ -2708,7 +2729,7 @@ async function addParts(files){
   update();
  }
 }
-$("partLayer").onchange=()=>{resetSent();update()};
+$("partLayer").onchange=()=>{resetSent();const wasRef=!!estimate?.reference;update();if(appliedEst&&(wasRef||estimate?.reference))reapplyIfApplied();saveDraft()};
 $("model").onchange=()=>addParts($("model").files);
 $("pickFile").onclick=()=>$("model").click();
 $("clear").onclick=$("removeFile").onclick=()=>removePart(currentItem());
