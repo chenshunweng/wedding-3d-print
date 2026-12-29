@@ -1,3 +1,9 @@
+## 2026-12-29 — 保留 3D 外部来源并更正 GoatCounter 判空说明
+- index.html、stl-drucken-berlin-wedding.html、kunststoff-ersatzteil-nach-foto-berlin-wedding.html 使用同一个 wedding-analytics.js，采用站内绝对路径以兼容无尾斜杠入口。发布时需包含新脚本。原指南与首页分别使用 cw-utm-source 和 cw-wedding-source，现仅使用后者。
+- 修正首版只识别 Google、Bing 而丢失其他外部来源的问题。白名单 UTM 优先，Google、Bing、Kleinanzeigen、Instagram、Facebook、nebenan.de、LinkedIn、Reddit 的已知域名及子域映射为固定标签。只在同源 3D 首页和两指南之间延续白名单键。其他外部 HTTP(S) 域名仅本页使用 URL.origin，不存入会话。排除 IP 字面量、单标签及常见私网和保留后缀，不做 DNS 查询。来源缺失留空，历史未知无法回补。
+- 更正 e2b0d76 的判断。https://gc.zgo.at/count.js（SHA256 792b7abd26c1fb6ae62906833e09a301251e2641816e69e4f95aba518f3fe3f0）的 is_empty 只匹配 null、undefined 和函数，空字符串不会回填。未发现原有空字符串导致的泄露。保留清空 q，显式覆盖 r 作为防御性措施。
+- tools/check-attribution.mjs 通过 `node tools/check-attribution.mjs` 与 `curl -fsSL https://gc.zgo.at/count.js | node tools/check-attribution.mjs /dev/stdin` 分别模拟未来回填行为和运行哈希校验后的官方脚本，各 73 次 VM 访问。直接断言包装前空字符串与 null 行为，检查拦截的页面与事件参数、来源隔离、无尾斜杠、私网、退出和自测。`node tools/check-i18n.mjs` 通过。未验证真实浏览器、线上统计、客户提交或收件。
+
 ## 2026-12-29 — Re-render inquiry status summary on language switch
 - After the validation fix, the summary line under the send button still stayed in the previous language when switching in place.
 - Status, carry and skipped file notes now keep a render function and re-render from the three language dictionary on switch. Prices and submission behaviour unchanged.
