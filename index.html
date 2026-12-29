@@ -1301,7 +1301,7 @@ function feedback(el){
  el.getAnimations().forEach(a=>a.cancel());
  el.animate([{transform:"translateY(2px)",opacity:.78},{transform:"translateY(0)",opacity:1}],{duration:200,easing:"cubic-bezier(0.22,1,0.36,1)"});
 }
-function track(name){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:name,event:true})}catch(e){}}
+function track(name){try{window.weddingAnalytics?.track(name)}catch(e){}}
 var whConfirmed=false,manualWH=0,qtyActual=null,qtyEditRevision=0;
 var shapeOutside=false;
 function slicedMaterialReview(){return !!(slicedEst?.sourceVerified&&(!slicedEst.material||![...$("fMat").options].some(o=>o.value===slicedEst.material)))}
@@ -2846,7 +2846,7 @@ async function submitInquiry(withFile){
    return;
   }
   status.textContent=(withFile?T[lang].complete:link&&!withFile?T[lang].sentLink:hasFile&&!withFile?T[lang].sentPlain:T[lang].sent)+" "+T[lang].correctNote;$("consent").checked=false;sentDone=true;clearDraft();showOkCheck();
-  if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"3d-inquiry-sent",title:"3D inquiry sent",event:true,referrer:window.goatcounter.referrer||""});
+  track("3d-inquiry-sent");
  }catch(err){setUpProgress(null);if(transferring)track("3d-upload-fail");status.textContent=transferring?errText(err,T[lang]):((err instanceof TypeError||(err&&err.name==="TypeError"))?T[lang].netError:T[lang].failed)}
  finally{busy=false;for(const el of controls)el.disabled=false;summary()}
 };
@@ -2949,10 +2949,29 @@ if(typeof window!=="undefined"){
     try{const r=new URL(document.referrer);if(r.origin!==location.origin&&["http:","https:"].includes(r.protocol))referrer=r.origin;}catch(e){}
   }
   window.goatcounter={no_onload:true,path:function(){return location.pathname},referrer};
-
+  // Keep early conversion events in this page only while the optional script loads.
+  // Never send form values; only fixed events and the already-sanitized source.
+  const allowedEvents=new Set(["3d-first-part-offer-click","3d_no_file_entry","3d-preview-ok","3d-preview-fail","3d-file-selected","3d-send-click","3d-inquiry-invalid","3d-upload-fail","3d-inquiry-sent"]);
+  const queue=[];let ready=false;
+  function count(data){try{window.goatcounter.count(data)}catch(e){}}
+  window.weddingAnalytics={track(name){
+    if(!allowedEvents.has(name))return;
+    const event={path:name,title:name==="3d-inquiry-sent"?"3D inquiry sent":name,event:true,referrer};
+    if(ready)count(event);
+    else {if(queue.length>=40)queue.shift();queue.push(event)}
+  }};
   var sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";sc.referrerPolicy="no-referrer";
   sc.setAttribute("data-goatcounter","https://chenshunweng.goatcounter.com/count");
-  sc.addEventListener("load",function(){if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:location.pathname,title:document.title,referrer})});
+  sc.addEventListener("load",function(){
+    const counter=window.goatcounter;
+    // The current public count.js also serializes location.search as "q".
+    // Retain the allowlisted source label, never the raw URL query. If the
+    // library changes and cannot be sanitized, leave optional stats off.
+    if(typeof counter?.count!=="function"||typeof counter.get_data!=="function"){queue.length=0;return}
+    const getData=counter.get_data;
+    counter.get_data=function(vars){const data=getData.call(this,vars);return {...data,q:""}};
+    ready=true;count({path:location.pathname,title:document.title,referrer});queue.splice(0).forEach(count)
+  });
   document.head.appendChild(sc);
 })();
 
