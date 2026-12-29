@@ -1,3 +1,8 @@
+## 2026-12-29 — Re-render inquiry status summary on language switch
+- After the validation fix, the summary line under the send button still stayed in the previous language when switching in place.
+- Status, carry and skipped file notes now keep a render function and re-render from the three language dictionary on switch. Prices and submission behaviour unchanged.
+- Rollback: revert this PR.
+
 ## 2026-12-29 — Re-render validation messages and privacy link on language switch
 - Switching language in place left already visible validation messages in the previous language, and the privacy link stayed German in Chinese and English.
 - Re-run the description, contact and date checks after a language switch and refresh visible consent and link errors from the dictionary. The privacy link text now comes from the three language dictionary in the form and the footer.
