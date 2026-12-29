@@ -1286,7 +1286,7 @@ if(s.noz){nozzle=s.noz;nozzleManual=true;document.querySelectorAll("#segNozzle b
 if(s.w!=null){$("fWeight").value=s.w;whConfirmed=true;manualWH|=1;appliedEst=false;appliedVals=null}
 paramRestored=false;
 update();
-showCarry(s.w!=null?T[lang].carrySample.replace("{m}",s.mat).replace("{n}",s.noz).replace("{w}",s.w):T[lang].carrySampleNoW.replace("{m}",s.mat).replace("{n}",s.noz));
+showCarry(()=>s.w!=null?T[lang].carrySample.replace("{m}",s.mat).replace("{n}",s.noz).replace("{w}",s.w):T[lang].carrySampleNoW.replace("{m}",s.mat).replace("{n}",s.noz));
 saveDraft();
 document.getElementById("estimator").scrollIntoView();
 });
@@ -1465,6 +1465,9 @@ $("offerCta").addEventListener("click",function(){
 });
 $("iFirstPartOffer").addEventListener("change",function(){resetSent();summary()});
 
+var statusRender=null,carryRender=null,skippedFiles=[];
+function setStatus(fn){statusRender=fn;$("status").textContent=fn?fn():""}
+function renderDynamicNotes(){if(statusRender)$("status").textContent=statusRender();var c=$("carryNote");if(carryRender&&c&&!c.dataset.offerWarning&&!c.hidden)c.textContent=carryRender();$("batchWarning").textContent=skippedFiles.length?batchLabels()[7]+": "+skippedFiles.join(", "):""}
 document.querySelectorAll(".lang a[data-lang]").forEach(function(a){
  a.addEventListener("click",function(e){
   if(e.defaultPrevented||e.button!==0||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
@@ -1482,9 +1485,10 @@ document.querySelectorAll(".lang a[data-lang]").forEach(function(a){
   if(!$("dateErr").hidden)checkDate();
   if(!$("consentErr").hidden)$("consentErr").textContent=T[lang].consentRequired;
   if(!$("linkErr").hidden)$("linkErr").textContent=T[lang].linkError;
+  renderDynamicNotes();
  });
 });
-function showCarry(text){var c=$("carryNote");if(!c)return;delete c.dataset.offerWarning;paramRestored=false;if(typeof modelInfo==="function")modelInfo();c.textContent=text;c.hidden=false}
+function showCarry(text){var c=$("carryNote");if(!c)return;delete c.dataset.offerWarning;paramRestored=false;if(typeof modelInfo==="function")modelInfo();carryRender=typeof text==="function"?text:null;c.textContent=carryRender?carryRender():text;c.hidden=false}
 function flashCad(){var t=$("fCad").closest(".toggle");if(!t)return;t.classList.add("flash");setTimeout(function(){t.classList.remove("flash")},1800)}
 document.querySelectorAll("[data-entry]").forEach(function(b){
 b.addEventListener("click",function(){
@@ -1499,7 +1503,7 @@ if(t==="rescue"){
  return;
 }
 update();
-showCarry(t==="batch"?T[lang].carryBatch:T[lang].carryFile);
+showCarry(()=>t==="batch"?T[lang].carryBatch:T[lang].carryFile);
 saveDraft();
 document.getElementById("estimator").scrollIntoView();
 });
@@ -1556,7 +1560,7 @@ navigator.clipboard.writeText(text).then(done,function(){fallback()});
 }else fallback();
 function fallback(){
 var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
-ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}ta.remove();if(ok)done();else $("status").textContent=T[lang].manual;
+ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}ta.remove();if(ok)done();else setStatus(()=>T[lang].manual);
 }
 });
 const labels={
@@ -1746,7 +1750,7 @@ hourUnit:["h","小时","h"],
 };
 for(const [k,v] of Object.entries(labels))['de','zh','en'].forEach((l,i)=>T[l][k]=v[i]);
 const menu=$("menu");
-document.addEventListener("input",()=>{if(!busy)$("status").textContent=""});
+document.addEventListener("input",()=>{if(!busy)setStatus(null)});
 function toggleMenu(open){menu.setAttribute("aria-expanded",String(open));$("links").classList.toggle("open",open)}
 menu.onclick=()=>toggleMenu(menu.getAttribute("aria-expanded")!=="true");
 document.addEventListener("click",e=>{if(!menu.contains(e.target))toggleMenu(false)});
@@ -2673,7 +2677,7 @@ async function chooseFile(input){
  const file=input?.files[0];
  if(input&&!file)return;
  const token=++revision,qtyEditAtSelection=qtyEditRevision;
- $("status").textContent="";
+ setStatus(null);
  shape=null;slicedEst=null;workerFellBack=false;
  if(input&&file&&manualSnapshot&&(appliedEst||fileMeta)){$("fWeight").value=manualSnapshot.w;$("fHours").value=manualSnapshot.h;$("fQty").value=manualSnapshot.q;if(manualSnapshot.mat)$("fMat").value=manualSnapshot.mat;manualSnapshot=null}
  if(input&&file){appliedEst=false;appliedVals=null}selectedFile=null;fileMeta=null;previousUpload=null;pvReset();setPhoto(null);
@@ -2805,7 +2809,7 @@ async function addParts(files){
   }
  }finally{
   reading=false;lock.forEach(e=>e.disabled=false);
-  $("batchWarning").textContent=skipped.length?batchLabels()[7]+": "+skipped.join(", "):"";
+  skippedFiles=skipped.slice();renderDynamicNotes();
   update();
  }
 }
@@ -2820,7 +2824,7 @@ function setUpProgress(p){
  var bar=$("upBar"),fill=$("upFill");if(!bar)return;
  if(p==null){bar.hidden=true;return}
  bar.hidden=false;fill.style.width=Math.max(0,Math.min(100,p))+"%";
- $("status").textContent=T[lang].uploadingPct.replace("{p}",Math.round(p));
+ setStatus(()=>T[lang].uploadingPct.replace("{p}",Math.round(p)));
 }
 async function transfer(file){
  if(previousUpload?.file===file && previousUpload.until>Date.now())return previousUpload.url;
@@ -2871,7 +2875,7 @@ async function submitInquiry(withFile){
  if(!$("consent").checked){var ce=$("consentErr");ce.hidden=false;ce.textContent=T[lang].consentRequired;$("consent").setAttribute("aria-invalid","true");errors.push($("consent"))}
  if(errors.length){
   track("3d-inquiry-invalid");
-  status.textContent=T[lang].fixErrors.replace("{n}",errors.length);
+  setStatus(()=>T[lang].fixErrors.replace("{n}",errors.length));
   var first=errors[0],smooth=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   first.scrollIntoView({behavior:smooth?"smooth":"auto",block:"center"});
   setTimeout(function(){try{first.focus({preventScroll:true})}catch(e){first.focus()}},smooth?380:0);
@@ -2888,13 +2892,13 @@ async function submitInquiry(withFile){
  if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact))data.set("email",contact);
  let transferring=withFile;
  const controls=[...document.querySelectorAll("#partLayer,#estimator input,#estimator select,#segNozzle button,#inquiry input,#inquiry select,#inquiry textarea,[data-entry],[data-sample],#send,#direct,#pickFile,#removeFile,#clear,#apply")].filter(el=>!el.disabled);
- busy=true;drawParts();for(const el of controls)el.disabled=true;status.textContent=d.pending;
+ busy=true;drawParts();for(const el of controls)el.disabled=true;setStatus(()=>T[lang].pending);
  try{
   if(withFile){
    setUpProgress(0);
    const urls=[];
    for(const [i,p] of partsList.entries()){
-    status.textContent=d.pending+" "+(i+1)+" / "+partsList.length;
+    setStatus(()=>T[lang].pending+" "+(i+1)+" / "+partsList.length);
     previousUpload=p.cached||null;
     const href=await transfer(p.file);
     p.cached=previousUpload;
@@ -2904,19 +2908,19 @@ async function submitInquiry(withFile){
    setUpProgress(null);
    data.set("download_7_days",url);
    lines.push(d.sDownload+": "+url);
-   transferring=false;status.textContent=T[lang].pending;
+   transferring=false;setStatus(()=>T[lang].pending);
   }
   data.set("message",lines.join("\n"));
   const res=await fetch("https://formspree.io/f/meogvvze",{method:"POST",headers:{Accept:"application/json"},body:data});
   const result=await res.json().catch(()=>({}));
   if(!res.ok||result.ok===false||(!result.ok&&!result.next)||result.errors?.length){
    const reason=String(result.errors?.[0]?.message||result.error||"").slice(0,200);
-   status.textContent=(data.has("attachment")?T[lang].blockedFile:T[lang].failed)+" (HTTP "+res.status+") "+reason;
+   setStatus(()=>(data.has("attachment")?T[lang].blockedFile:T[lang].failed)+" (HTTP "+res.status+") "+reason);
    return;
   }
-  status.textContent=(withFile?T[lang].complete:link&&!withFile?T[lang].sentLink:hasFile&&!withFile?T[lang].sentPlain:T[lang].sent)+" "+T[lang].correctNote;$("consent").checked=false;sentDone=true;clearDraft();showOkCheck();
+  setStatus(()=>(withFile?T[lang].complete:link&&!withFile?T[lang].sentLink:hasFile&&!withFile?T[lang].sentPlain:T[lang].sent)+" "+T[lang].correctNote);$("consent").checked=false;sentDone=true;clearDraft();showOkCheck();
   track("3d-inquiry-sent");
- }catch(err){setUpProgress(null);if(transferring)track("3d-upload-fail");status.textContent=transferring?errText(err,T[lang]):((err instanceof TypeError||(err&&err.name==="TypeError"))?T[lang].netError:T[lang].failed)}
+ }catch(err){setUpProgress(null);if(transferring)track("3d-upload-fail");setStatus(()=>transferring?errText(err,T[lang]):((err instanceof TypeError||(err&&err.name==="TypeError"))?T[lang].netError:T[lang].failed))}
  finally{busy=false;for(const el of controls)el.disabled=false;summary()}
 };
 
