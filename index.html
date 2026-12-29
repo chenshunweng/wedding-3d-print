@@ -1636,7 +1636,7 @@ rough:["Grobe Schätzung: {wall} mm Wand (rechnerisch ca. {loops} Wandlinien bei
 roughProfile:["Referenzprofil X2D · 0,30 mm Schichthöhe · Orientierung und Stützen können die Werte ändern.","X2D 参考配置 · 0.30 mm 层高 · 摆放方向和支撑会影响结果。","X2D reference profile · 0.30 mm layer height · orientation and supports can change these values."],
 refEstimate:["STL-Referenzschätzung","STL 参考估算","STL reference estimate"],
 refRange:["Orientierungsbereich","参考范围","Indicative range"],
-refProfile:["Bambu-Referenzwerte: X2D, PETG, 0,6 mm Düse, 0,30 mm Schichthöhe, 2 Wandlinien, 15% Füllung, ohne Stützen. Kein Slicer-Lauf für diese Datei; Angebot nach Prüfung.","依据实际 Bambu 切片参考数据：X2D、PETG、0.6 mm 喷嘴、0.30 mm 层高、2 圈墙、15% 填充、无支撑。不是该文件的真实切片结果，仍需审图。","Compared with Bambu slicer reference data: X2D, PETG, 0.6 mm nozzle, 0.30 mm layer, 2 wall loops, 15% infill, no supports. This file has not been sliced; subject to review."],
+refProfile:["Bambu-Referenzwerte: X2D, {mat}, {noz} mm Düse, {layer} mm Schichthöhe, 2 Wandlinien, 15% Füllung, ohne Stützen. Kein Slicer-Lauf für diese Datei; Angebot nach Prüfung.","依据实际 Bambu 切片参考数据：X2D、{mat}、{noz} mm 喷嘴、{layer} mm 层高、2 圈墙、15% 填充、无支撑。不是该文件的真实切片结果，仍需审图。","Compared with Bambu slicer reference data: X2D, {mat}, {noz} mm nozzle, {layer} mm layer, 2 wall loops, 15% infill, no supports. This file has not been sliced; subject to review."],
 refLayerMismatch:["Gewünschte Schichthöhe nicht im Referenzprofil – in der Kalkulation nicht separat berücksichtigt.","所请求的层高不在参考配置内，报价暂未单独计算其影响。","Requested layer height differs from the reference profile; its effect is not calculated separately."],
 roughSolid:["Grobe Schätzung: pauschal 35 % des Vollvolumens, ohne Stützen. Wandlinien wurden nicht berechnet.","粗估按实心体积的 35% 折算，不含支撑；未计算壁圈。","Rough estimate uses 35% of the solid volume, excluding supports. Wall loops were not calculated."],
 outside:["Außerhalb des Rechnerbereichs. Bitte manuell anfragen.","超出估算范围，请联系人工报价。","Outside calculator limits. Request a manual quote."],
@@ -2544,13 +2544,19 @@ function modelInfo(){
  const shell=areaEach!=null?Math.min(ccEach,areaEach*wallCm):null;
  const material=shell!=null?shell+(ccEach-shell)*0.15:ccEach*.35;
  const flow=nozzle==="0.4"?12:(nozzle==="0.8"?34:22); // cm3/h by nozzle, calibrated vs slicer
- // X2D PETG 0.6 / 0.30: measured reference from Bambu Studio 02.09.02.65,
- // trained on 56 original geometry slices; 22 untouched validation shapes.
- // Restrict to validated single-STL domain; other profiles unchanged.
- const layerRequest=$("partLayer").value;
- const refMaterial=areaEach!=null?(.15*ccEach+.85*Math.min(ccEach,areaEach*.110355))*.927519:null;
- const refV2=!!(selectedFile&&/\.stl$/i.test(selectedFile.name)&&!shape.step&&!shape.plate&&div===1&&$("fMat").value==="PETG"&&nozzle==="0.6"&&(!layerRequest||layerRequest==="0.30")&&shape.size.every(Number.isFinite)&&Math.max(shape.size[0],shape.size[1])<=180&&shape.size[2]>=5&&shape.size[2]<=130&&ccEach>=.5&&ccEach<=270&&refMaterial!=null&&refMaterial>=.3);
- const refSeconds=refV2?286.5732+96.7223*refMaterial+4.5953*shape.size[2]*Math.min(shape.size[2]/Math.max(refMaterial,.1),5.1038):null;
+ // X2D Bambu Studio 02.09.02.65 reference curves, each independently
+ // trained on 56 original geometry slices and tested on 22 held-out labels.
+ // One closed STL within validated geometry bounds; no support calculation.
+ const layerRequest=$("partLayer").value,refMat=$("fMat").value;
+ const refProfiles={
+  "PETG/0.6":{id:"X2D_PETG_06_030_Bambu_02090265",layer:"0.30",wall:.110355,scale:.927519,prep:286.5732,rate:96.7223,height:0,ratio:4.5953,cap:5.1038},
+  "PLA/0.4":{id:"X2D_PLA_04_020_Bambu_02090265",layer:"0.20",wall:.088595,scale:.952166,prep:345.9205,rate:100.2791,height:0,ratio:4.9626,cap:6.2734},
+  "PETG/0.4":{id:"X2D_PETG_04_020_Bambu_02090265",layer:"0.20",wall:.088644,scale:.923462,prep:298.9144,rate:105.3272,height:7.4569,ratio:8.7157,cap:4.3708}
+ };
+ const refP=refProfiles[refMat+"/"+nozzle];
+ const refMaterial=refP&&areaEach!=null?(.15*ccEach+.85*Math.min(ccEach,areaEach*refP.wall))*refP.scale:null;
+ const refV2=!!(refP&&selectedFile&&/\.stl$/i.test(selectedFile.name)&&!shape.step&&!shape.plate&&div===1&&(!layerRequest||layerRequest===refP.layer)&&shape.size.every(Number.isFinite)&&Math.max(shape.size[0],shape.size[1])<=180&&shape.size[2]>=5&&shape.size[2]<=130&&ccEach>=.5&&ccEach<=270&&refMaterial!=null&&refMaterial>=.3);
+ const refSeconds=refV2?refP.prep+refP.rate*refMaterial+refP.height*shape.size[2]+refP.ratio*shape.size[2]*Math.min(shape.size[2]/Math.max(refMaterial,.1),refP.cap):null;
  const height=shape.size[2],calibrated=$("fMat").value==="PETG"&&nozzle==="0.6"&&shell!=null&&(!shape.plate||(fileMeta&&fileMeta.objects===1))&&Number.isFinite(height)&&height>=4&&height<=240&&material>=2&&material<=260&&height/Math.max(3,material)<=6;
  const seconds=refV2?refSeconds:calibrated?Math.max(60,75+98.5*material-20.5*height+9.1*height*height/Math.max(material,3)):null;
  const grams=refV2?refMaterial*density:material*density*(calibrated ? 0.93 : 1),hours=(refV2||calibrated)?seconds/3600:material/flow;
@@ -2563,7 +2569,7 @@ function modelInfo(){
   const gMin=Math.max(.1,Math.floor(grams*.75*10)/10),gMax=Math.ceil(grams*1.25*10)/10;
   const delta=Math.max(180,seconds*.25),tMin=Math.max(1,Math.floor((seconds-delta)/60)),tMax=Math.ceil((seconds+delta)/60);
   const timeStr=m=>{const h=Math.floor(m/60),r=m%60;return lang==="zh"?((h?h+" 小时":"")+(r?" "+r+" 分":"")).trim():((h?h+" h":"")+(r?" "+r+" min":"")).trim()};
-  $("analysis").textContent=shape.size.map(nf).join(" × ")+" mm · "+d.refEstimate+": ≈ "+grams.toLocaleString(lang,{maximumFractionDigits:1})+" g / "+timeStr(Math.max(1,Math.round(seconds/60)))+"\n"+d.refRange+": "+nf(gMin)+"–"+nf(gMax)+" g / "+timeStr(tMin)+"–"+timeStr(tMax)+"\n"+d.refProfile+"\n"+d.slicerQuote;
+  $("analysis").textContent=shape.size.map(nf).join(" × ")+" mm · "+d.refEstimate+": ≈ "+grams.toLocaleString(lang,{maximumFractionDigits:1})+" g / "+timeStr(Math.max(1,Math.round(seconds/60)))+"\n"+d.refRange+": "+nf(gMin)+"–"+nf(gMax)+" g / "+timeStr(tMin)+"–"+timeStr(tMax)+"\n"+d.refProfile.replace("{mat}",refMat).replace("{noz}",nf(Number(nozzle))).replace("{layer}",Number(refP.layer).toLocaleString(lang,{minimumFractionDigits:2,maximumFractionDigits:2}))+"\n"+d.slicerQuote;
   document.querySelector('[data-t="fWeightHint"]').textContent=d.quoteBasis;
   document.querySelector('[data-t="fHoursHint"]').textContent=d.quoteBasis;
  }else if(!outside&&calibrated){
@@ -2572,8 +2578,8 @@ function modelInfo(){
   const timeStr=m=>{const h=Math.floor(m/60),r=m%60;return lang==="zh"?((h?h+" 小时":"")+(r?" "+r+" 分":"")).trim():((h?h+" h":"")+(r?" "+r+" min":"")).trim()};
   $("analysis").textContent=shape.size.map(nf).join(" × ")+" mm · "+gMin+"–"+gMax+" g / "+timeStr(tMin)+"–"+timeStr(tMax)+" · "+d.rough.replace("{wall}",nf(wallCm*10)).replace("{loops}",2)+" "+d.roughProfile;
  }
- if(!outside&&layerRequest&&layerRequest!=="0.30"&&$("fMat").value==="PETG"&&nozzle==="0.6")$("analysis").textContent+="\n"+d.refLayerMismatch;
- if(!outside){estimate=refV2?{w,h,reference:"X2D_PETG_06_030_Bambu_02090265",rawW:grams,rawSeconds:seconds}: {w,h}}
+ if(!outside&&refP&&layerRequest&&layerRequest!==refP.layer)$("analysis").textContent+="\n"+d.refLayerMismatch;
+ if(!outside){estimate=refV2?{w,h,reference:refP.id,rawW:grams,rawSeconds:seconds}: {w,h}}
  syncApplyBtn();
 }
 $("apply").onclick=()=>applyEstimate(false);
